@@ -1,0 +1,56 @@
+{
+  "_comment": "メルカリの売り切れ（SOLD）検索の設定。シリーズを足すときは series に1つ追加するだけ。",
+  "windowDays": 30,
+  "maxPagesPerQuery": 3,
+  "delaySecondsMin": 8,
+  "delaySecondsMax": 15,
+  "minCountToShow": 1,
+  "globalExclude": ["まとめ", "大量", "直筆", "サイン入り", "缶バッジ", "アクスタ", "タオル", "ポスター", "ブロマイド", "うちわ", "セミコンプ", "ヨリのみ", "チュウのみ", "ヒキのみ"],
+  "series": [
+    {
+      "id": "mercari-2026-dahlia-bigribbon-comp",
+      "label": "ダリア＋ビッグリボン 6種コンプ",
+      "event": "大感謝祭2026",
+      "saleDate": "2026-12",
+      "cutsPerSet": 6,
+      "queries": ["乃木坂 生写真 ダリア ビックリボン コンプ", "乃木坂 生写真 ダリア ビッグリボン コンプ"],
+      "requireAll": ["ダリア", "コンプ"],
+      "requireAny": ["ビックリボン", "ビッグリボン", "リボン"],
+      "priceRange": [2000, 60000]
+    },
+    {
+      "id": "mercari-2026-dahlia-comp",
+      "label": "ダリア 3種コンプ",
+      "event": "大感謝祭2026",
+      "saleDate": "2026-12",
+      "cutsPerSet": 3,
+      "queries": ["乃木坂 生写真 ダリア コンプ"],
+      "requireAll": ["ダリア", "コンプ"],
+      "excludeAny": ["リボン", "6種"],
+      "priceRange": [800, 40000]
+    },
+    {
+      "id": "mercari-2026-bigribbon-comp",
+      "label": "ビッグリボン 3種コンプ",
+      "event": "大感謝祭2026",
+      "saleDate": "2026-12",
+      "cutsPerSet": 3,
+      "queries": ["乃木坂 生写真 ビックリボン コンプ", "乃木坂 生写真 ビッグリボン コンプ"],
+      "requireAny": ["ビックリボン", "ビッグリボン"],
+      "requireAll": ["コンプ"],
+      "excludeAny": ["ダリア", "6種"],
+      "priceRange": [300, 30000]
+    },
+    {
+      "id": "mercari-2026-6th-blazer-comp",
+      "label": "6期ブレザー 3種コンプ",
+      "event": "大感謝祭2026",
+      "saleDate": "2026-12",
+      "cutsPerSet": 3,
+      "queries": ["乃木坂 生写真 6期 ブレザー コンプ"],
+      "requireAll": ["ブレザー", "コンプ"],
+      "excludeAny": ["ダリア", "リボン"],
+      "priceRange": [200, 20000]
+    }
+  ]
+}

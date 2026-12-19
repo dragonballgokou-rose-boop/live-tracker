@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- ~/Library/LaunchAgents/ に置いて launchctl load する。REPO_PATH は実際の場所に書き換える -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.livetracker.mercari</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>REPO_PATH/scripts/mercari/run.sh</string>
+  </array>
+  <!-- 1日3回: 8:30 / 14:30 / 21:30（Mac の時刻 = 日本時間） -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>30</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/tmp/livetracker-mercari.log</string>
+  <key>StandardErrorPath</key><string>/tmp/livetracker-mercari.log</string>
+</dict>
+</plist>

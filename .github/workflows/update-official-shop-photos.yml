@@ -1,0 +1,36 @@
+name: Check Official Shop Photo Series
+
+on:
+  schedule:
+    # 毎日 06:30 JST (= 21:30 UTC)
+    - cron: '30 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Read official web shop
+        run: node scripts/official-shop/scrape.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- public/official-photo-series.json && git ls-files --error-unmatch public/official-photo-series.json >/dev/null 2>&1; then
+            echo "No changes"; exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/official-photo-series.json
+          git commit -m "chore: check official shop photo series (auto)"
+          git pull --rebase -q origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

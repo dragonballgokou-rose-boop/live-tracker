@@ -18,7 +18,8 @@ import { fetchOfficialMembers } from '../officialMembers.js';
 import type { OfficialMember } from '../types.js';
 
 // ── 型（ローカル参照用） ─────────────────────────────────────
-interface RateEntry    { memberName: string; rank: Rank; }
+interface MarketStats  { median: number; low: number; high: number; n: number; perPhoto?: number; asOf: string; }
+interface RateEntry    { memberName: string; rank: Rank; market?: MarketStats; }
 interface SeriesEntry  {
   id: string;
   label: string;
@@ -28,6 +29,9 @@ interface SeriesEntry  {
   saleDate?: string;
   price?: number;
   sourceUrl?: string;
+  source?: 'mercari-sold' | string;
+  cutsPerSet?: number;
+  officialCategoryId?: string;
   rates: RateEntry[];
   _userOverridden?: boolean;
 }
@@ -45,6 +49,28 @@ let activeSeriesFilter: string | null = null;
 let watchlistOnly = false;
 let editMode = false;
 let officialMembersCache: OfficialMember[] = [];
+let expandedRowKey: string | null = null;
+
+// ── 根拠データ（無くても本体は表示する） ─────────────────────
+interface SoldItem { id: string; seriesId: string; member: string; price: number; title: string; firstSeenAt: string; }
+interface OfficialCheck {
+  checkedAt: string;
+  series: { categoryId: string; name: string; parentName?: string; url: string; yearMonth?: string | null; ended?: boolean; members?: string[] }[];
+  comparison: {
+    app: { appSeriesId: string; label: string; official: { categoryId: string; name: string; url: string } | null }[];
+    missingInApp: { categoryId: string; name: string; parentName?: string; url: string; yearMonth?: string | null }[];
+  };
+}
+let soldItemsCache: SoldItem[] | null = null;
+let officialCheckCache: OfficialCheck | null = null;
+
+async function loadJsonQuiet<T>(path: string): Promise<T | null> {
+  try {
+    const res = await fetch(`${path}?v=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch { return null; }
+}
 
 const WATCH_KEY = 'livetracker:photo-watchlist';
 const ALL_RANKS: Rank[] = ['S+', 'S', 'S-', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C'];
@@ -104,7 +130,7 @@ export async function renderPhotos(): Promise<void> {
           <span id="photos-updated" style="margin-left:auto;font-size:11px;color:var(--text-tertiary);"></span>
         </div>
         <p style="font-size:12px;color:var(--text-tertiary);margin:0;line-height:1.55;">
-          歴代 BIRTHDAY LIVE / シングル個別 の生写真レート。編集モードでご自身の正確な情報を入力できます（端末内に保存）。
+          公式ウェブショップで確認した生写真と、メルカリで実際に売れた値段（直近30日の中央値）。値段の行をタップすると根拠の商品が見られます。編集モードでご自身の情報も入力できます（端末内に保存）。
         </p>
       </div>
       <div id="photos-body">
@@ -119,7 +145,13 @@ export async function renderPhotos(): Promise<void> {
     officialMembersCache = (f.members || []).filter(m => !m.graduated);
   } catch { officialMembersCache = []; }
 
-  const data = await fetchPhotoRates({ noCache: true });
+  const [data, sold, official] = await Promise.all([
+    fetchPhotoRates({ noCache: true }),
+    loadJsonQuiet<{ items: SoldItem[] }>('./mercari-sold.json'),
+    loadJsonQuiet<OfficialCheck>('./official-photo-series.json'),
+  ]);
+  soldItemsCache = sold?.items ?? null;
+  officialCheckCache = official;
   const body = document.getElementById('photos-body');
   if (!body) return;
 
@@ -200,6 +232,7 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
   const watchCount = watchlist.size;
 
   body.innerHTML = `
+    ${renderOfficialBanner(data)}
     <div class="history-filter" id="photos-series-filter" style="margin-bottom:10px;">
       <button class="history-chip ${activeSeriesFilter === null ? 'history-chip-active' : ''}" data-series="">すべて</button>
       ${chips}
@@ -282,6 +315,17 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
     });
   });
 
+  // 行タップで根拠（メルカリで売れた商品）を開閉
+  body.querySelectorAll<HTMLElement>('[data-row-key]').forEach(row => {
+    row.addEventListener('click', (e) => {
+      if (editMode) return;
+      if ((e.target as HTMLElement).closest('button, select, a')) return;
+      const key = row.dataset.rowKey!;
+      expandedRowKey = expandedRowKey === key ? null : key;
+      renderBody(data, body);
+    });
+  });
+
   // Edit mode: rank 変更
   body.querySelectorAll<HTMLSelectElement>('[data-edit-rank]').forEach(sel => {
     sel.addEventListener('change', () => {
@@ -322,7 +366,7 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
 }
 
 function renderRateRow(
-  r: { seriesId: string; seriesLabel: string; memberName: string; rank: Rank },
+  r: { seriesId: string; seriesLabel: string; memberName: string; rank: Rank; market?: MarketStats },
   watchlist: Set<string>,
   rankPrices: RatesFile['rankPriceYen'],
   memberNicknameByName: Map<string, string | null>,
@@ -348,7 +392,7 @@ function renderRateRow(
       </button>`;
 
   return `
-    <div class="photo-rate-row" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border-color);">
+    <div class="photo-rate-row" data-row-key="${escapeHtml(key)}" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border-color);${r.market ? 'cursor:pointer;' : ''}">
       <div style="min-width:46px;text-align:center;">${rankCell}</div>
       <div style="min-width:0;flex:1;">
         <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
@@ -357,10 +401,16 @@ function renderRateRow(
         <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">${escapeHtml(r.seriesLabel)}</div>
       </div>
       <div style="text-align:right;min-width:110px;">
-        <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">${formatRankPrice(r.rank, rankPrices)}</div>
+        ${r.market ? `
+          <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">¥${r.market.median.toLocaleString()}</div>
+          <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">売れた${r.market.n}件${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}</div>
+        ` : `
+          <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">${formatRankPrice(r.rank, rankPrices)}</div>
+        `}
       </div>
       ${rightCell}
     </div>
+    ${r.market && expandedRowKey === key ? renderSoldEvidence(r.seriesId, r.memberName, r.market) : ''}
   `;
 }
 
@@ -446,6 +496,52 @@ function handleAddRate(data: RatesFile): void {
   }
   showToast(`${memberName} (${rank}) を「${series.label}」に追加`, 'success');
   rerender();
+}
+
+// ── 根拠の表示 ─────────────────────────────────────────────
+function fmtDate(iso: string): string {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function renderSoldEvidence(seriesId: string, memberName: string, market: MarketStats): string {
+  const items = (soldItemsCache || [])
+    .filter(i => i.seriesId === seriesId && normalizeName(i.member) === normalizeName(memberName))
+    .slice(0, 8);
+  const rows = items.map(i => `
+    <a href="https://jp.mercari.com/item/${encodeURIComponent(i.id)}" target="_blank" rel="noopener"
+       style="display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border-color);color:var(--text-secondary);text-decoration:none;font-size:11px;">
+      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(i.title)}</span>
+      <span style="flex-shrink:0;font-variant-numeric:tabular-nums;">¥${i.price.toLocaleString()}・${escapeHtml(fmtDate(i.firstSeenAt))}</span>
+    </a>`).join('');
+  return `
+    <div style="padding:8px 14px 12px 70px;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border-color);">
+      <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
+        メルカリで売り切れ（直近30日・${market.n}件）の中央値。集計 ${escapeHtml(fmtDate(market.asOf))}
+      </div>
+      ${rows || '<div style="font-size:11px;color:var(--text-tertiary);">根拠データを読み込めませんでした。</div>'}
+    </div>`;
+}
+
+function renderOfficialBanner(data: RatesFile): string {
+  const oc = officialCheckCache;
+  if (!oc) return '';
+  const missing = oc.comparison?.missingInApp ?? [];
+  const newestApp = data.series.map(s => s.saleDate || (s.saleYear ? `${s.saleYear}-06` : '')).sort().pop() || '';
+  const newestOfficial = (oc.series || []).map(s => s.yearMonth || '').sort().pop() || '';
+  const upToDate = missing.length === 0;
+  const list = missing.slice(0, 6).map(m => `
+    <li style="margin:2px 0;"><a href="${escapeHtml(m.url)}" target="_blank" rel="noopener" style="color:var(--text-secondary);">${escapeHtml(m.parentName && m.parentName !== '生写真' ? `${m.parentName} / ${m.name}` : m.name)}</a></li>`).join('');
+  return `
+    <div class="card" style="padding:10px 14px;margin-bottom:10px;font-size:12px;line-height:1.6;">
+      <div style="display:flex;justify-content:space-between;gap:8px;">
+        <strong style="color:${upToDate ? '#4ade80' : '#fbbf24'};">${upToDate ? '公式ショップと一致' : `公式ショップにあってアプリに無い生写真 ${missing.length}件`}</strong>
+        <span style="color:var(--text-tertiary);font-size:11px;">公式確認 ${escapeHtml(fmtDate(oc.checkedAt))}</span>
+      </div>
+      <div style="color:var(--text-tertiary);font-size:11px;">アプリの最新 ${escapeHtml(newestApp.replace('-', '/'))}・公式の最新 ${escapeHtml(newestOfficial.replace('-', '/'))}</div>
+      ${missing.length ? `<ul style="margin:6px 0 0 16px;padding:0;font-size:11px;">${list}</ul>${missing.length > 6 ? `<div style="font-size:11px;color:var(--text-tertiary);">ほか${missing.length - 6}件</div>` : ''}` : ''}
+    </div>`;
 }
 
 function normalizeName(s: string): string {
