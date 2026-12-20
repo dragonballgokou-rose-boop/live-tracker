@@ -157,6 +157,14 @@ export function extractPerformances(text) {
   let pendingPref = null;
   // 既に別の公演の会場として使った行。前方探索で横取りしないよう記録する。
   const usedVenueLines = new Set();
+  // 「日程」欄で日付行が続き、会場が最後にまとめて書かれる告知
+  //   2027年1月16日(土)開場16:30／開演18:00
+  //   2027年1月17日(日)開場16:30／開演18:00
+  //   [会場] 東京・有明アリーナ
+  // では、先の日付行の前方探索が次の日付行で止まり会場が付かない。
+  // そうした「直後が日付行」の公演を保留しておき、続く公演で会場が
+  // 見つかったらそれを引き継がせる（乃木坂スター誕生!SIX LIVE で 1/16 が落ちていた）。
+  let awaitingVenue = [];
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -200,16 +208,39 @@ export function extractPerformances(text) {
     }
 
     const sorted = [...new Set(dates)].sort();
-    out.push({
+    const perf = {
       dates: sorted,
       dateStart: sorted[0],
       dateEnd: sorted[sorted.length - 1],
       venue: venue ? cleanVenue(venue) : null,
       prefecture: pendingPref,
-    });
+    };
+    out.push(perf);
+
+    if (perf.venue) {
+      for (const p of awaitingVenue) {
+        p.venue = perf.venue;
+        if (!p.prefecture) p.prefecture = perf.prefecture;
+      }
+      awaitingVenue = [];
+    } else if (nextLineIsPerformanceDate(lines, i, carry)) {
+      awaitingVenue.push(perf);
+    } else {
+      awaitingVenue = [];
+    }
   }
 
   return dedupePerformances(out);
+}
+
+/** i 行目の次の空でない行が、公演日の行（販売・受付の行ではない）か */
+function nextLineIsPerformanceDate(lines, i, carry) {
+  for (let j = i + 1; j < lines.length; j++) {
+    const cand = lines[j];
+    if (!cand.trim()) continue;
+    return extractDatesFromLine(cand, carry).dates.length > 0 && !TICKET_LINE.test(cand);
+  }
+  return false;
 }
 
 function cleanVenue(s) {

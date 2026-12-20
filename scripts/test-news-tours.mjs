@@ -314,6 +314,36 @@ console.log('parseNewsList');
     parseNewsList('<html>no links</html>', 'text/html', null), []);
 }
 
+console.log('extractPerformances (日付行が続き、会場が後にまとめて書かれる)');
+{
+  // 乃木坂スター誕生!SIX LIVE (news 102396) の日程欄。1/16 が会場なしで落ちていた。
+  const text = htmlToText(
+    '<p>［日程］</p>' +
+    '<p>2027年1月16日(土)開場16:30／開演18:00（予定）</p>' +
+    '<p>2027年1月17日(日)開場16:30／開演18:00（予定）</p>' +
+    '<p>［会場］</p><p>東京・有明アリーナ</p>' +
+    '<p>［料金］</p><p>全席指定：9,900円（税込）</p>');
+  const perfs = extractPerformances(text).filter(p => p.venue);
+  check('両日とも会場付きで残る', perfs.map(p => [p.dateStart, p.venue]),
+    [['2027-01-16', '東京・有明アリーナ'], ['2027-01-17', '東京・有明アリーナ']]);
+  const live = buildProvisionalLive({
+    artist: '乃木坂46', idPrefix: 'nogi', newsId: '102396',
+    title: '「乃木坂スター誕生！SIX LIVE」第2弾が2027年1月16日(土)・17日(日)に開催決定！',
+    url: 'https://example.invalid/news/102396', performances: perfs, scrapedAt: 'x',
+  });
+  check('期間が 1/16〜1/17 になる', [live.dateStart, live.dateEnd], ['2027-01-16', '2027-01-17']);
+  check('同じ会場なのでツアー扱いしない', live.eventType, 'live');
+}
+{
+  // 販売受付の日付行が続いても、その会場を公演日に付けない
+  const text = htmlToText(
+    '<p>2027年3月1日(月)開演18:00</p>' +
+    '<p>チケット先行受付：2027年1月10日(日)より</p>' +
+    '<p>東京ドーム</p>');
+  const perfs = extractPerformances(text);
+  check('先行受付の行は公演として拾わない', perfs.map(p => p.dateStart), ['2027-03-01']);
+}
+
 console.log();
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail === 0 ? 0 : 1);
