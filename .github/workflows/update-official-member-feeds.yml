@@ -64,7 +64,7 @@ jobs:
           VAPID_SUBJECT:      ${{ secrets.VAPID_SUBJECT }}
           # 既存の同期用 Secret を再利用 (RLS allow-all なので anon key で十分)
           SUPABASE_URL:       ${{ secrets.VITE_SUPABASE_URL }}
-          SUPABASE_ANON_KEY:  ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}  # テーブルは匿名キーでは読めない（supabase/migrations 参照）
           APP_URL:            ${{ secrets.APP_URL }}
         run: node scripts/send-push-notifications.mjs --feeds-diff
 

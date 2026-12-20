@@ -3,6 +3,7 @@
 // ============================================
 
 import { supabase } from './supabase.js';
+import { requirePassphrase, handlePassphraseFailure } from './passphrase.js';
 import type {
   Live, Member, Attendance, AttendanceStatus,
   LiveRow, MemberRow, AttendanceRow, SyncResult,
@@ -179,36 +180,28 @@ function rowToAttendance(row: AttendanceRow): Attendance {
 // Supabase sync
 // ============================================
 
+/** このセッションでクラウドの内容を読み込めたか（読めるまでは書き込まない） */
+let remoteLoaded = false;
+
 async function syncCollectionToSupabase<T extends { id: string }, R>(
   tableName: string,
   localItems: T[],
   toRow: (item: T) => R,
 ): Promise<void> {
   if (!supabase) return;
+  // クラウドの内容を一度も読めていない端末（合言葉未入力など）から同期すると、
+  // 端末に無い行＝他の人のデータを消してしまうので、読み込みが済むまで書かない。
+  if (!remoteLoaded) throw new Error('remote not loaded yet; skip sync');
 
-  const { data: existing, error: fetchError } = await supabase
-    .from(tableName)
-    .select('id');
-  if (fetchError) throw fetchError;
-
-  const existingIds = new Set((existing || []).map((r: { id: string }) => r.id));
-  const localIds    = new Set(localItems.map(i => i.id));
-
-  if (localItems.length > 0) {
-    const { error: upsertError } = await supabase
-      .from(tableName)
-      .upsert(localItems.map(toRow) as any, { onConflict: 'id' });
-    if (upsertError) throw upsertError;
-  }
-
-  const toDelete = [...existingIds].filter(id => !localIds.has(id));
-  if (toDelete.length > 0) {
-    const { error: deleteError } = await supabase
-      .from(tableName)
-      .delete()
-      .in('id', toDelete);
-    if (deleteError) throw deleteError;
-  }
+  // 端末の内容に揃える（upsert ＋ 端末に無い行の削除）を、合言葉付きの RPC 1 回で行う。
+  // テーブルへの直接アクセスは匿名キーでは許可していない（supabase/migrations 参照）。
+  const pass = requirePassphrase();
+  const { error } = await supabase.rpc('lt_sync', {
+    p_pass:  pass,
+    p_table: tableName,
+    p_rows:  localItems.map(toRow),
+  });
+  if (error) handlePassphraseFailure(error);
 }
 
 // ---------- debounced sync ----------
@@ -297,15 +290,13 @@ export async function fetchFromSupabase(): Promise<boolean> {
   try {
     window.dispatchEvent(new CustomEvent('livetracker:sync-start'));
 
-    const [livesRes, membersRes, attendanceRes] = await Promise.all([
-      supabase.from('lives').select('*'),
-      supabase.from('members').select('*'),
-      supabase.from('attendance').select('*'),
-    ]);
-
-    if (livesRes.error)      throw livesRes.error;
-    if (membersRes.error)    throw membersRes.error;
-    if (attendanceRes.error) throw attendanceRes.error;
+    const pass = requirePassphrase();
+    const { data: all, error: fetchError } = await supabase.rpc('lt_fetch_all', { p_pass: pass });
+    if (fetchError) handlePassphraseFailure(fetchError);
+    remoteLoaded = true;
+    const livesRes      = { data: ((all as any)?.lives      ?? []) as any[] };
+    const membersRes    = { data: ((all as any)?.members    ?? []) as any[] };
+    const attendanceRes = { data: ((all as any)?.attendance ?? []) as any[] };
 
     const remoteHasData =
       livesRes.data.length > 0 ||

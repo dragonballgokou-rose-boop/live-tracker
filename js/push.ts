@@ -89,13 +89,10 @@ async function getSubscription(): Promise<PushSubscription | null> {
 /** Supabase から現在の prefs を取得。無ければ null */
 async function fetchPrefs(endpoint: string): Promise<PushPrefs | null> {
   if (!supabase) return null;
-  const { data, error } = await supabase
-    .from('push_subscriptions')
-    .select('prefs')
-    .eq('endpoint', endpoint)
-    .maybeSingle();
+  // テーブルは直接読めないので、endpoint を指定する関数で自分の購読だけを読む
+  const { data, error } = await supabase.rpc('lt_push_get', { p_endpoint: endpoint });
   if (error || !data) return null;
-  return { ...DEFAULT_PREFS, ...(data.prefs as Partial<PushPrefs>) };
+  return { ...DEFAULT_PREFS, ...(data as Partial<PushPrefs>) };
 }
 
 /** 現在の購読状態を取得 */
@@ -156,21 +153,16 @@ export async function enablePush(args: EnableArgs): Promise<{ ok: true; prefs: P
   const rawAuth = sub.getKey('auth');
   if (!rawKey || !rawAuth) return { ok: false, reason: 'no-keys' };
 
-  const row = {
-    endpoint:   sub.endpoint,
-    p256dh:     bufferToBase64Url(rawKey),
-    auth:       bufferToBase64Url(rawAuth),
-    member_id:  args.memberId,
-    oshi_code:  args.oshiCode ?? null,
-    oshi_group: args.oshiGroup ?? null,
-    prefs:      DEFAULT_PREFS,
-    user_agent: navigator.userAgent,
-    updated_at: new Date().toISOString(),
-  };
-
-  const { error } = await supabase
-    .from('push_subscriptions')
-    .upsert(row, { onConflict: 'endpoint' });
+  const { error } = await supabase.rpc('lt_push_upsert', {
+    p_endpoint:   sub.endpoint,
+    p_p256dh:     bufferToBase64Url(rawKey),
+    p_auth:       bufferToBase64Url(rawAuth),
+    p_member_id:  args.memberId,
+    p_oshi_code:  args.oshiCode ?? null,
+    p_oshi_group: args.oshiGroup ?? null,
+    p_prefs:      DEFAULT_PREFS,
+    p_user_agent: navigator.userAgent,
+  });
   if (error) {
     console.warn('push_subscriptions upsert failed:', error);
     return { ok: false, reason: 'supabase-error' };
@@ -184,7 +176,7 @@ export async function disablePush(): Promise<void> {
   if (sub) {
     try { await sub.unsubscribe(); } catch { /* noop */ }
     if (supabase) {
-      await supabase.from('push_subscriptions').delete().eq('endpoint', sub.endpoint);
+      await supabase.rpc('lt_push_delete', { p_endpoint: sub.endpoint });
     }
   }
 }
@@ -196,10 +188,10 @@ export async function updatePrefs(partial: Partial<PushPrefs>): Promise<PushPref
   if (!sub) return null;
   const current = (await fetchPrefs(sub.endpoint)) || DEFAULT_PREFS;
   const next: PushPrefs = { ...current, ...partial };
-  const { error } = await supabase
-    .from('push_subscriptions')
-    .update({ prefs: next, updated_at: new Date().toISOString() })
-    .eq('endpoint', sub.endpoint);
+  const { error } = await supabase.rpc('lt_push_update', {
+    p_endpoint: sub.endpoint, p_prefs: next,
+    p_member_id: null, p_oshi_code: null, p_oshi_group: null, p_set_oshi: false,
+  });
   if (error) {
     console.warn('push_subscriptions update failed:', error);
     return current;
@@ -219,13 +211,12 @@ export async function syncOshiToSubscription(args: {
   if (!supabase) return;
   const sub = await getSubscription();
   if (!sub) return;
-  await supabase
-    .from('push_subscriptions')
-    .update({
-      member_id:  args.memberId,
-      oshi_code:  args.oshiCode  ?? null,
-      oshi_group: args.oshiGroup ?? null,
-      updated_at: new Date().toISOString(),
-    })
-    .eq('endpoint', sub.endpoint);
+  await supabase.rpc('lt_push_update', {
+    p_endpoint:   sub.endpoint,
+    p_prefs:      null,
+    p_member_id:  args.memberId,
+    p_oshi_code:  args.oshiCode  ?? null,
+    p_oshi_group: args.oshiGroup ?? null,
+    p_set_oshi:   true,
+  });
 }

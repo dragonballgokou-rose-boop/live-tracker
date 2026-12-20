@@ -62,29 +62,17 @@ create index if not exists attendance_member_id_idx  on attendance (member_id);
 
 -- ============================================
 -- Row Level Security (RLS)
--- 認証なしで匿名アクセスを許可する設定
+-- RLS は有効。ポリシーは作らない（下の注記を参照）
 -- ============================================
 
 alter table lives      enable row level security;
 alter table members    enable row level security;
 alter table attendance enable row level security;
 
--- 全操作を許可（認証なしアプリのため）
-create policy "allow all for lives"
-  on lives for all
-  using (true)
-  with check (true);
-
-create policy "allow all for members"
-  on members for all
-  using (true)
-  with check (true);
-
-create policy "allow all for attendance"
-  on attendance for all
-  using (true)
-  with check (true);
-
+-- 匿名キー（公開されている）からの直接の読み書きは許可しない。
+-- アプリは合言葉付きの関数（lt_fetch_all / lt_sync / lt_push_*）経由で読み書きする。
+-- 関数と権限は supabase/migrations/20261220_01_*.sql と 20261220_02_*.sql を参照。
+-- （以前の「allow all」ポリシーは、誰でも全データを消せる状態だったため削除した）
 
 -- ===== LIVES =====
 INSERT INTO lives (id, name, artist, venue, date_start, date_end, memo, icon, icon_img, color, prefecture, created_at, updated_at) VALUES ('l1', '真夏の全国ツアー2026', '乃木坂46', 'サンドーム福井', '2026-06-12T15:00:00.000Z', '2026-06-13T15:00:00.000Z', NULL, NULL, NULL, NULL, NULL, '2026-02-25T14:51:40.747Z', '2026-02-25T15:15:08.991Z');

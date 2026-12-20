@@ -14,7 +14,7 @@
 //
 // 必須環境変数:
 //   VAPID_PUBLIC_KEY   / VAPID_PRIVATE_KEY   / VAPID_SUBJECT (mailto:... or https://...)
-//   SUPABASE_URL       / SUPABASE_SERVICE_KEY  (service_role 推奨 / anon でも可)
+//   SUPABASE_URL       / SUPABASE_SERVICE_KEY  (service_role 必須。anon ではテーブルを読めない)
 //
 // デバッグ用オプション:
 //   --dry-run    実際には送信せず、送信予定件数をログに出すだけ
@@ -45,7 +45,8 @@ const VAPID_PUBLIC  = process.env.VAPID_PUBLIC_KEY  || '';
 const VAPID_PRIVATE = process.env.VAPID_PRIVATE_KEY || '';
 const VAPID_SUBJECT = process.env.VAPID_SUBJECT     || 'mailto:push@example.com';
 const SUPABASE_URL  = process.env.SUPABASE_URL      || '';
-const SUPABASE_KEY  = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY || '';
+// 購読者の一覧はテーブルを直接読むので service_role キーが必要（匿名キーでは読めない）
+const SUPABASE_KEY  = process.env.SUPABASE_SERVICE_KEY || '';
 
 if (!VAPID_PUBLIC || !VAPID_PRIVATE) {
   console.warn('VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY が未設定です。push 送信をスキップします。');
