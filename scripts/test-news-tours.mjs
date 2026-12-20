@@ -386,6 +386,21 @@ console.log('extractPerformances (日付行が続き、会場が後にまとめ�
     [['2027-03-01', '東京ドーム'], ['2027-03-05', null]]);
 }
 
+{
+  // 真夏の全国ツアー2027 (news 102520)。「明治神宮野球場」が会場と認識されず東京公演が落ちていた。
+  const text = htmlToText(
+    '<p>■「真夏の全国ツアー2027」</p>' +
+    '<p>【福岡公演】</p><p>2027年8月14日(土)・15日(日)</p><p>会場:マリンメッセ福岡A館</p>' +
+    '<p>【東京公演】</p><p>2027年9月2日(木)・3日(金)・4日(土)・5日(日)</p><p>会場:明治神宮野球場</p>' +
+    '<p>■乃木坂46デビュー15周年特設サイト</p>');
+  const perfs = extractPerformances(text).filter(p => p.venue);
+  check('東京公演（明治神宮野球場 9/2〜9/5）が残る',
+    perfs.map(p => [p.venue, p.dateStart, p.dateEnd]),
+    [['マリンメッセ福岡A館', '2027-08-14', '2027-08-15'], ['明治神宮野球場', '2027-09-02', '2027-09-05']]);
+  check('「会場:」と明記された行は語に関係なく会場', looksLikeVenue('会場:よみうりランド オープンシアターEAST'), true);
+  check('「会場:」でも開場時刻の行は会場ではない', looksLikeVenue('開場:16:30'), false);
+}
+
 console.log();
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail === 0 ? 0 : 1);

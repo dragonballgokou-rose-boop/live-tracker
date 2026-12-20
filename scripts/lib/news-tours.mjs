@@ -23,7 +23,7 @@ const PREFECTURES = [
 
 /** 会場名に含まれがちな語。行が会場行かどうかの判定に使う */
 const VENUE_KEYWORDS =
-  /(Zepp|ゼップ|アリーナ|ARENA|ドーム|DOME|ホール|HALL|会館|スタジアム|STADIUM|劇場|シアター|THEATER|THEATRE|フォーラム|メッセ|コロシアム|体育館|武道館|プラザ|文化センター|市民会館|県民|サンドーム|ガーデン|Garden|グランド|パーク)/i;
+  /(Zepp|ゼップ|アリーナ|ARENA|ドーム|DOME|ホール|HALL|会館|スタジアム|STADIUM|劇場|シアター|THEATER|THEATRE|フォーラム|メッセ|コロシアム|体育館|武道館|プラザ|文化センター|市民会館|県民|サンドーム|ガーデン|Garden|グランド|パーク|球場|競技場)/i;
 
 /** 公演日ではなく販売・受付の日付が書かれている行。公演として拾わない。 */
 const TICKET_LINE = /(チケット|受付|発売|先行|抽選|申込|申し込み|一般販売|予約)/;
@@ -100,6 +100,9 @@ export function looksLikeVenue(line) {
   // 「■「15th YEAR BIRTHDAY LIVE at TOKYO DOME」」のような見出し行は会場ではない
   if (/^[■□◆◇★☆▼▽▲△]/.test(s)) return false;
   if (/(開場|開演|受付|発売|チケット|問い合わせ|お問合せ)/.test(s)) return false;
+  // 「会場:明治神宮野球場」のように会場と明記された行は、名前に関係なく会場とみなす
+  // （「野球場」が会場の語に無く、真夏の全国ツアー2027 の東京公演が落ちていた）
+  if (/^[【\[<＜(（]?\s*会場\s*[】\]>＞)）]?\s*[:：]\s*\S/.test(s)) return true;
   return VENUE_KEYWORDS.test(s);
 }
 
