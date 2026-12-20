@@ -26,6 +26,25 @@ assert.equal(matchSingleMember('梅澤美波 ダリア コンプ', members), nul
 // 2人以上は混在として外す
 assert.equal(matchSingleMember('井上和 遠藤さくら ダリア コンプ', members), null);
 
+// 6種コンプ: 「コンプ」と書いていない出品も拾い、ばら売りは落とす（2026-12-20 川﨑桜が抜けていた件）
+{
+  const six = config.series.find(s => s.id === 'mercari-2026-dahlia-bigribbon-comp');
+  const fits = t => titleFitsSeries(t, six, config.globalExclude);
+  assert.ok(fits('乃木坂46 生写真 川﨑桜　ダリア　ビックリボン'));
+  assert.ok(fits('乃木坂46 川端晃菜 生写真 大感謝祭 ビックリボン ダリア 6種コンプ'));
+  assert.ok(fits('乃木坂46 ダリア ビッグリボン ヨリ チュウ ヒキ 6種 遠藤さくら'));
+  assert.ok(!fits('乃木坂46 増田三莉音 生写真 ダリア ヨリ ヒキ ビッグリボン ヨリ'));
+  assert.ok(!fits('乃木坂46 海邉朱莉 生写真 ダリア ヨリチュウ ビッグリボン チュウ'));
+  assert.ok(!fits('乃木坂46 井上和 ダリア ビッグリボン 2枚'));
+  assert.ok(!fits('乃木坂46 井上和 ダリア ビッグリボン セミコンプ'));
+  assert.ok(!fits('乃木坂46 井上和 ダリア 3種コンプ'));   // リボンが無いものは 6種 ではない
+  // 6種に入ったものは 3種のシリーズに二重に入らない
+  const obs = classifyItems([
+    { id: 'k1', title: '乃木坂46 生写真 川﨑桜　ダリア　ビックリボン', price: 8888, sold: true },
+  ], config.series, members, { globalExclude: config.globalExclude, seenAt: 'x' });
+  assert.deepEqual(obs.map(o => [o.seriesId, o.member]), [['mercari-2026-dahlia-bigribbon-comp', '川﨑 桜']]);
+}
+
 // 価格
 assert.equal(parsePrice('12,222'), 12222);
 assert.equal(parsePrice('乃木坂 井上和 の画像 売り切れ 12,222円'), 12222);

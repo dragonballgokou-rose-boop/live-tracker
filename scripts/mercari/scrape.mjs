@@ -169,7 +169,13 @@ async function main() {
   diag.series = built.map(s => ({ id: s.id, members: s.rates.length }));
   console.log(JSON.stringify(diag, null, 2));
 
-  if (DRY) return;
+  if (DRY) {
+    // 診断用: MERCARI_DRY_OUT を指定すると、今回振り分けた商品とシリーズ別の結果を書き出す（公開ファイルは触らない）
+    if (process.env.MERCARI_DRY_OUT) {
+      await writeFile(process.env.MERCARI_DRY_OUT, JSON.stringify({ fresh, built }, null, 2) + '\n');
+    }
+    return;
+  }
   // 取れなかった回（ブロック・エラー・0件）は根拠もレートも書き換えない
   if (diag.blocked || diag.error || fresh.length === 0) {
     await writeFile(P.diag, JSON.stringify(diag, null, 2) + '\n');
