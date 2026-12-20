@@ -17,6 +17,8 @@ on:
 
 permissions:
   contents: write
+  # 変更を push した後に deploy.yml を起動するため
+  actions: write
 
 jobs:
   scrape:
@@ -39,6 +41,7 @@ jobs:
         run: node scripts/scrape-official.mjs
 
       - name: Commit updated JSON if changed
+        id: commit
         run: |
           if git diff --quiet -- public/official-lives.json; then
             echo "No changes"
@@ -49,3 +52,12 @@ jobs:
           git add public/official-lives.json
           git commit -m "chore: update official lives (auto)"
           git push origin HEAD:${{ github.ref_name }}
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN で push した commit では deploy.yml の push トリガーが動かないため、
+      # 変更を main に push した時は明示的に Pages の公開を起動する
+      - name: Trigger Pages deploy
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main -R "${{ github.repository }}"
