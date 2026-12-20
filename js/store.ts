@@ -158,8 +158,10 @@ function attendanceToRow(att: Attendance): AttendanceRow {
     id:         att.id,
     live_id:    att.liveId,
     member_id:  att.memberId,
-    // Supabase の status_check は 'going'/'notgoing'/'undecided' のみ許可 (アンダースコア無し)
-    status:     att.status === 'not_going' ? 'notgoing' : att.status,
+    // Supabase の status_check は 'going'/'notgoing'/'undecided'/'planned' のみ許可（アンダースコア無し）。
+    // ライブ画面の日別ボタンは 'not-going'（ハイフン）を書くので、どちらも 'notgoing' に揃える。
+    status:     (att.status as string) === 'not_going' || (att.status as string) === 'not-going'
+      ? 'notgoing' : att.status,
     created_at: att.createdAt ?? null,
     updated_at: att.updatedAt ?? null,
   };
