@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: write
+  # 変更を push した後に deploy.yml を起動するため
+  actions: write
 
 jobs:
   check:
@@ -24,6 +26,7 @@ jobs:
       - name: Read official web shop
         run: node scripts/official-shop/scrape.mjs
       - name: Commit if changed
+        id: commit
         run: |
           if git diff --quiet -- public/official-photo-series.json && git ls-files --error-unmatch public/official-photo-series.json >/dev/null 2>&1; then
             echo "No changes"; exit 0
@@ -34,3 +37,12 @@ jobs:
           git commit -m "chore: check official shop photo series (auto)"
           git pull --rebase -q origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN で push した commit では deploy.yml の push トリガーが動かないため、
+      # 変更を main に push した時は明示的に Pages の公開を起動する
+      - name: Trigger Pages deploy
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main -R "${{ github.repository }}"
