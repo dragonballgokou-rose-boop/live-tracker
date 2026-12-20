@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-20T04:42:56.027Z",
+  "startedAt": "2026-12-20T05:30:06.122Z",
   "dryRun": false,
   "pages": [
     {
@@ -13,8 +13,8 @@
       "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
       "page": 1,
       "status": 200,
-      "items": 37,
-      "sold": 37
+      "items": 39,
+      "sold": 39
     },
     {
       "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
@@ -27,7 +27,7 @@
       "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
       "page": 0,
       "status": 200,
-      "items": 64,
+      "items": 65,
       "sold": 28
     },
     {
@@ -48,8 +48,8 @@
       "q": "乃木坂 生写真 ダリア ビックリボン",
       "page": 1,
       "status": 200,
-      "items": 60,
-      "sold": 60
+      "items": 65,
+      "sold": 65
     },
     {
       "q": "乃木坂 生写真 ダリア ビックリボン",
@@ -62,8 +62,8 @@
       "q": "乃木坂 生写真 ダリア ビッグリボン",
       "page": 0,
       "status": 200,
-      "items": 78,
-      "sold": 34
+      "items": 80,
+      "sold": 35
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン",
@@ -76,8 +76,8 @@
       "q": "乃木坂 生写真 ダリア コンプ",
       "page": 0,
       "status": 200,
-      "items": 118,
-      "sold": 118
+      "items": 119,
+      "sold": 119
     },
     {
       "q": "乃木坂 生写真 ダリア コンプ",
@@ -90,8 +90,8 @@
       "q": "乃木坂 生写真 ダリア コンプ",
       "page": 2,
       "status": 200,
-      "items": 84,
-      "sold": 84
+      "items": 96,
+      "sold": 96
     },
     {
       "q": "乃木坂 生写真 ビックリボン コンプ",
@@ -104,22 +104,22 @@
       "q": "乃木坂 生写真 ビックリボン コンプ",
       "page": 1,
       "status": 200,
-      "items": 110,
-      "sold": 110
+      "items": 112,
+      "sold": 112
     },
     {
       "q": "乃木坂 生写真 ビックリボン コンプ",
       "page": 2,
       "status": 200,
-      "items": 16,
-      "sold": 16
+      "items": 23,
+      "sold": 23
     },
     {
       "q": "乃木坂 生写真 ビッグリボン コンプ",
       "page": 0,
       "status": 200,
-      "items": 42,
-      "sold": 42
+      "items": 44,
+      "sold": 44
     },
     {
       "q": "乃木坂 生写真 ビッグリボン コンプ",
@@ -152,10 +152,10 @@
   ],
   "blocked": false,
   "error": null,
-  "rawItems": 1407,
-  "matched": 560,
-  "finishedAt": "2026-12-20T04:50:37.828Z",
-  "observationsInWindow": 560,
+  "rawItems": 1441,
+  "matched": 578,
+  "finishedAt": "2026-12-20T05:37:31.678Z",
+  "observationsInWindow": 578,
   "series": [
     {
       "id": "mercari-2026-dahlia-bigribbon-comp",
