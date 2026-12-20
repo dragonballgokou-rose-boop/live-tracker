@@ -55,6 +55,18 @@ function fieldsDiffer(field: DiffFieldName, a: unknown, b: unknown): boolean {
   return aStr !== bStr;
 }
 
+/** 開始日の差分（同じライブだと確実に言える時だけ返す） */
+function startDateDiff(local: Live, official: OfficialLive): FieldDiff | null {
+  const ls = (local.dateStart || local.date || '').slice(0, 10);
+  const os = (official.dateStart || '').slice(0, 10);
+  const oe = (official.dateEnd || official.dateStart || '').slice(0, 10);
+  if (!ls || !os || ls === os) return null;
+  const idMatch = !!local.officialId && local.officialId === official.officialId;
+  const extendsEarlier = os < ls && ls <= oe;
+  if (!idMatch && !extendsEarlier) return null;
+  return { field: 'dateStart', from: ls, to: os };
+}
+
 // ---------- fetch ----------
 
 let _cached: OfficialLivesFile | null = null;
@@ -328,6 +340,13 @@ export function computeDiff(
         diffs.push({ field, from: a, to: b });
       }
     }
+    // 開始日: 公式の日程が前に延びた（例: SIX LIVE が 1/17 だけ → 1/16〜1/17）時に
+    // 既存のライブへ反映できるよう差分に出す。dateStart は同一性の判定にも使うため、
+    // 確実に同じライブと言える時だけに絞る:
+    //   - officialId が一致している、または
+    //   - 公式の期間がローカルの開始日を含み、かつ前に延びている
+    const dateStartDiff = startDateDiff(local, official);
+    if (dateStartDiff) diffs.push(dateStartDiff);
     // ツアー: 公式に新しく追加された子公演があれば差分として扱う
     const newChildren = findNewOfficialChildren(official, local, localLives);
     // ツアー: 既存のローカル子公演で公式と重なるが venue/dateEnd 等が不足しているもの

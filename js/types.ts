@@ -239,7 +239,7 @@ export interface AttendanceRow {
 // 公式同期モーダル関連
 // ============================================
 
-export type DiffFieldName = 'venue' | 'prefecture' | 'dateEnd' | 'eventType';
+export type DiffFieldName = 'venue' | 'prefecture' | 'dateStart' | 'dateEnd' | 'eventType';
 
 export interface FieldDiff {
   field: DiffFieldName;

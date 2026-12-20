@@ -344,6 +344,48 @@ console.log('extractPerformances (日付行が続き、会場が後にまとめ�
   check('先行受付の行は公演として拾わない', perfs.map(p => p.dateStart), ['2027-03-01']);
 }
 
+{
+  // 15th YEAR BIRTHDAY LIVE (news 102519)。会場が日程より先に書かれ日付行が続く形式で、
+  // 2/18〜2/22 が会場なしで落ち、有明が 2/17 だけになっていた。
+  const text = htmlToText(
+    '<p>■「15th YEAR BIRTHDAY LIVE at ARIAKE ARENA」</p>' +
+    '<p>チケット先行:12月27日(日)12:00開始予定</p>' +
+    '<p>会場:有明アリーナ</p><p>日程:</p>' +
+    '<p>2027年2月17日(水) Team SMILE</p>' +
+    '<p>2027年2月18日(木) Team EFFORT</p>' +
+    '<p>2027年2月19日(金) Team SMILE</p>' +
+    '<p>2027年2月20日(土) 昼公演:Team SMILE/夜公演:Team EFFORT</p>' +
+    '<p>2027年2月21日(日) 昼公演:Team EFFORT/夜公演:Team SMILE</p>' +
+    '<p>2027年2月22日(月) Team EFFORT</p>' +
+    '<p>&lt;Team EFFORT&gt;</p><p>遠藤さくら、井上和</p>' +
+    '<p>■「15th YEAR BIRTHDAY LIVE at TOKYO DOME」</p>' +
+    '<p>会場:東京ドーム</p>' +
+    '<p>日程:2027年5月1日(土)、5月2日(日)</p>');
+  const perfs = extractPerformances(text).filter(p => p.venue);
+  check('有明の 6 日すべてに会場が付く',
+    perfs.filter(p => p.venue === '有明アリーナ').map(p => p.dateStart),
+    ['2027-02-17', '2027-02-18', '2027-02-19', '2027-02-20', '2027-02-21', '2027-02-22']);
+  const live = buildProvisionalLive({
+    artist: '乃木坂46', idPrefix: 'nogi', newsId: '102519',
+    title: '乃木坂46「15th YEAR BIRTHDAY LIVE」開催決定!',
+    url: 'https://example.invalid/news/102519', performances: perfs, scrapedAt: 'x',
+  });
+  check('期間が 2/17〜5/2', [live.dateStart, live.dateEnd], ['2027-02-17', '2027-05-02']);
+  check('公演地は 有明 2/17〜2/22 と 東京ドーム 5/1〜5/2 の 2 件',
+    live.children.map(c => [c.venue, c.dateStart, c.dateEnd]),
+    [['有明アリーナ', '2027-02-17', '2027-02-22'], ['東京ドーム', '2027-05-01', '2027-05-02']]);
+}
+{
+  // 会場付きの公演の直後でも、間に別の行があれば会場を引き継がない
+  const text = htmlToText(
+    '<p>2027年3月1日(月)</p><p>東京ドーム</p>' +
+    '<p>■別イベント</p>' +
+    '<p>2027年3月5日(金)</p>');
+  const perfs = extractPerformances(text);
+  check('離れた日付行には会場を付けない', perfs.map(p => [p.dateStart, p.venue]),
+    [['2027-03-01', '東京ドーム'], ['2027-03-05', null]]);
+}
+
 console.log();
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail === 0 ? 0 : 1);
