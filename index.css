@@ -2442,212 +2442,146 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   50%       { transform: translate(-6vw, -8vh) scale(1.1); }
 }
 
-/* タブバーの色。アクセントを変えたい時はここ 1 行だけ差し替える。
-   例: Apple Music と同じ赤にするなら #FA2D48 */
+/* ================================================================
+   Liquid Glass tab bar（iOS 26 風）
+   動きと JS 側の調整値は js/components/BottomTabBar.ts の TUNING。
+   色・大きさはここの変数だけ差し替える。
+   ================================================================ */
 :root {
-  --tabbar-bg: rgba(30, 30, 33, 0.93);   /* LINE 実測 rgb(33,33,33) 相当 */
-  --tabbar-accent: #a78bfa;             /* アプリのブランド紫 */
-  --tabbar-inactive: rgba(255, 255, 255, 0.72);
+  --tabbar-accent: #a78bfa;                 /* 選択中の色（アプリのブランド紫） */
+  --tabbar-ink: rgba(255, 255, 255, 0.92);  /* 非選択の色 */
+  --tabbar-height: 62px;
+  --tabbar-inset: 20px;                     /* 画面の左右・下端からの距離 */
+  --tabbar-glass-top: rgba(48, 48, 58, 0.42);
+  --tabbar-glass-bottom: rgba(24, 24, 30, 0.52);
 }
 
-/* ② Frosted-glass tab bar
-   – Fallback (Firefox / Safari): CSS backdrop blur
-   – Enhanced (Chrome): replaced by SVG liquid-glass filter via .liquid-glass-ready
-   – 不透明度を上げてリスト被りを防止
-*/
 .bottom-nav {
   position: fixed;
-  /* 画面下にしっかり寄せつつ home indicator と被らない位置 */
-  /* iOS 26 のシステムタブバー実測値に合わせる
-     (GitHub / LINE を実機スクショから計測: 左右20pt / 高さ60pt / 下端から20pt)
-     セーフエリアを足すと実機で 44pt も浮いてしまい別物に見えるため足さない。
-     ホームインジケータはこの 20pt の帯に収まる。 */
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
+  /* iOS 26 のシステムタブバー実測: 左右20pt / 下端から20pt。
+     セーフエリアを足すと実機で浮きすぎるため足さない（ホームインジケータはこの帯に収まる） */
+  bottom: var(--tabbar-inset);
+  left: var(--tabbar-inset);
+  right: var(--tabbar-inset);
   max-width: 480px;
   margin: 0 auto;
-  height: 60px;
-
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 8px;
-
-  /* GPU 層に固定して rubber-band でも安定させる。
-     iOS で画面を持ち上げた（オーバースクロールした）時に position:fixed が
-     ページと一緒に流れてタブバーが見えなくなるのを防ぐ。 */
+  height: var(--tabbar-height);
+  z-index: 101;
+  touch-action: none;           /* なぞる操作をスクロールに取られない */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* iOS のオーバースクロールで position:fixed が流れないよう GPU 層に固定 */
   transform: translateZ(0);
   -webkit-transform: translate3d(0, 0, 0);
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-
-  /* 囲みは見せる（濃いガラス）。枠は付けない */
-  background: var(--tabbar-bg);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-
-  border-radius: 30px;   /* 高さ60pt のカプセル */
-  border: none;
-
-  /* 上端に光を乗せ、縁を薄く光らせてガラスの厚みを出す */
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.07),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
-    0 6px 22px rgba(0, 0, 0, 0.40),
-    0 1px 3px rgba(0, 0, 0, 0.22);
-
-  z-index: 101;
-  overflow: hidden;
-  isolation: isolate;
-
 }
 
-/* 物理ベースの Liquid Glass (#liquid-glass-nav) はここでは使わない。
-   backdrop-filter のチェーンに url() を混ぜると Chrome では blur() が無効化され、
-   バーの背後のテキストがぼけずに読めてしまい可読性が壊れる（実測で確認）。
-   ガラス感は上の blur(30px) + saturate(180%) と、下のエッジハイライトで出す。 */
-
-/* Apple Music 風スライドインジケーター
-   アクティブタブの後ろに柔らかいピル背景がスプリング移動する。
-   offsetLeft / offsetWidth を BottomTabBar.ts が直接 style に書き込む。 */
-.tab-indicator {
+/* バー本体: 透けるガラス。縁に光が回り込む */
+.bottom-nav-bg {
   position: absolute;
-  top: 50%;
-  left: 0;
-  width: 0;
-  height: 53px;          /* バー60pt の 88% */
-  transform: translateY(-50%);
-  /* 角丸ではなくカプセル（楕円）。Apple Music の実測でも
-     上端6%の位置での角の食い込みが高さの24%＝半径が高さの半分だった。
-     バー自体もカプセルなので、端のタブを選んだ時に形が馴染む。 */
-  border-radius: 999px;
-  /* iOS 26 のタブバー同様、選択中のチップははっきり明るく見せる */
-  background: rgba(255, 255, 255, 0.16);
+  inset: 0;
+  border-radius: calc(var(--tabbar-height) / 2);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--tabbar-glass-top), var(--tabbar-glass-bottom));
+  backdrop-filter: blur(16px) saturate(200%) brightness(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(200%) brightness(1.08);
+  border: 0.5px solid rgba(255, 255, 255, 0.20);
   box-shadow:
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  pointer-events: none;
-  z-index: 0;
-  /* 選択チップのスプリング移動（わずかにオーバーシュートさせる） */
-  transition:
-    left   0.44s cubic-bezier(0.34, 1.28, 0.42, 1),
-    width  0.44s cubic-bezier(0.34, 1.28, 0.42, 1),
-    height 0.32s cubic-bezier(0.32, 0.72, 0.26, 1),
-    border-radius 0.32s ease;
+    inset 0 1.2px 0 rgba(255, 255, 255, 0.42),
+    inset 1.2px 0 0 rgba(255, 255, 255, 0.16),
+    inset -1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+    0 12px 34px rgba(0, 0, 0, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.bottom-nav-bg::after {                 /* 上端のハイライト線 */
+  content: "";
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.7) 30%, rgba(255,255,255,.9) 50%, rgba(255,255,255,.7) 70%, transparent);
 }
 
-.tab-indicator.no-transition {
-  transition: none;
+.bottom-nav-row {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
 }
 
-/* ── Tab items ── Apple Music 風 */
 .bottom-nav-item {
   flex: 1;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 58px;
-  color: var(--tabbar-inactive);
+  color: var(--tabbar-ink);
   text-decoration: none;
-  position: relative;
-  z-index: 1;
-  transition: color 0.15s ease;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
 }
+.bottom-nav-item:focus-visible {
+  outline: 2px solid var(--tabbar-accent);
+  outline-offset: -4px;
+  border-radius: 999px;
+}
+.bottom-nav-item.active { color: var(--tabbar-accent); }
 
-/* タップ時は svg のスケールで押し込み感を出す（下の svg rule 参照） */
-
-/* 非アクティブは枠なし、active のみ上部フィルタチップのような柔らか枠が出る */
 .item-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 3px;
-  padding: 0 8px;
-  height: 53px;
-  width: 100%;
-  border-radius: 999px;
-  border: none;
-  background: transparent;
 }
 
 .tab-icon {
-  display: block;
   position: relative;
+  display: block;
   width: 26px;
   height: 26px;
   flex-shrink: 0;
 }
-
 .tab-icon svg {
   position: absolute;
   inset: 0;
+  width: 26px;
+  height: 26px;
   display: block;
-  transition: opacity 0.18s ease;
-}
-
-/* 非選択はアウトライン、選択中は塗りつぶし（LINE / GitHub と同じ挙動） */
-.tab-icon-filled { opacity: 0; }
-.bottom-nav-item.active .tab-icon-outline { opacity: 0; }
-.bottom-nav-item.active .tab-icon-filled  { opacity: 1; }
-
-.bottom-nav-item svg {
-  flex-shrink: 0;
-}
-
-/* タップ中のシャキッとした押し込み感（Apple Music ライク） */
-.bottom-nav-item:active svg {
-  transform: scale(0.88);
-  transition-duration: 0.06s;
 }
 
 .nav-label {
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;
 }
 
-/* 選択時にアイコンを一度だけ弾ませる */
-@keyframes tab-icon-pop {
-  0%   { transform: scale(1); }
-  38%  { transform: scale(1.22); }
-  100% { transform: scale(1); }
+/* 選択中のレンズ。位置・大きさ・光り方は BottomTabBar.ts が毎フレーム書き込む */
+.tab-lens {
+  position: absolute;
+  left: 0; top: 0; width: 0; height: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  backdrop-filter: blur(10px) saturate(170%);
+  -webkit-backdrop-filter: blur(10px) saturate(170%);
+  will-change: left, top, width, height;
 }
-
-.tab-icon-pop {
-  animation: tab-icon-pop 0.34s cubic-bezier(0.34, 1.36, 0.32, 1);
+.tab-lens-fill,
+.tab-lens-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
 }
-
-/* 動きを減らす設定の端末では、縮小・ポップともアニメーションしない */
-@media (prefers-reduced-motion: reduce) {
-  .tab-indicator,
-  .bottom-nav-item svg { transition: none; }
-  .tab-icon-pop { animation: none; }
-}
-
-.bottom-nav-item:hover {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* active: 色変化のみ（背景はスライドインジケーターが担当）。
-   Apple Music と同様、光彩（drop-shadow）は付けない。 */
-.bottom-nav-item.active {
-  color: var(--tabbar-accent);
-}
-
-.bottom-nav-item.active svg {
-  transition: transform 0.3s cubic-bezier(0.34, 1.36, 0.32, 1);
-}
-
-.bottom-nav-item.active .nav-label {
-  font-weight: 700;
-  color: var(--tabbar-accent);
+.tab-lens-row {
+  inset: auto;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
 }
 
 /* content padding adjustment because nav is fixed at bottom */
