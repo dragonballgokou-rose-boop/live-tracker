@@ -55,7 +55,7 @@ create table if not exists attendance (
   id          text primary key,
   live_id     text not null,
   member_id   text not null,
-  status      text not null check (status in ('going', 'notgoing', 'undecided')),
+  status      text not null check (status in ('going', 'notgoing', 'undecided', 'planned')),
   created_at  timestamptz,
   updated_at  timestamptz
 );
