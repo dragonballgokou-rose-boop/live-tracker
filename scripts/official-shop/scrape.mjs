@@ -16,6 +16,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   SHOP_ORIGIN, extractShopLinks, contentCategories, memberInProductName, guessYearMonth, compareWithApp,
+  selectPhotoCategories, recentPhotoCategories, nextPagePath,
 } from './lib.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -25,7 +26,8 @@ const RATES = resolve(ROOT, 'public', 'photo-rates.json');
 const MEMBERS = resolve(ROOT, 'public', 'official-members.json');
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
-const MAX_REQUESTS = 80;
+const MAX_REQUESTS = 120;             // 個別生写真の下の階層とページ送りの分を足した上限
+const MAX_PAGES_PER_CATEGORY = 4;     // 1 カテゴリの商品一覧で読むページ数の上限
 const LIVE_CATEGORIES_TO_CHECK = 8;   // LIVE グッズの新しい方から何件見るか
 let requests = 0;
 
@@ -53,14 +55,17 @@ async function main() {
   const series = [];
   const errors = [];
 
-  // 1) 生写真から探す: 今年・去年の「◯月 … 生写真 …」カテゴリ（メニュー含む）
+  // 1) 生写真から探す: トップの「2026年 生写真」等の年まとめページ（今年・去年）を開き、
+  //    その下の「◯月 … 生写真 …」カテゴリを集める。トップに直接あるものも拾う。
   const photoTop = extractShopLinks(await getHtml('/category/2'));
-  const photoCats = contentCategories(photoTop).filter(l => {
-    if (!/生写真/.test(l.name)) return false;
-    if (/^\d{4}年\s*生写真$/.test(l.name)) return false;          // 年まとめページそのもの
-    const ym = guessYearMonth(l.name);
-    return ym && parseInt(ym.slice(0, 4), 10) >= thisYear - 1;
-  });
+  const { yearPages, direct } = selectPhotoCategories(photoTop, thisYear);
+  const photoCats = [...direct];
+  for (const yp of yearPages) {
+    try {
+      const children = recentPhotoCategories(extractShopLinks(await getHtml(`/category/${yp.id}`)), thisYear, [yp.id]);
+      photoCats.push(...children);
+    } catch (e) { errors.push(String(e.message || e)); }
+  }
 
   // 2) LIVE から探す: 新しい方から数件 → その下の「グッズ」カテゴリ
   const liveTop = contentCategories(extractShopLinks(await getHtml('/category/4'))).slice(0, LIVE_CATEGORIES_TO_CHECK);
@@ -75,13 +80,38 @@ async function main() {
   }
 
   // 3) 各カテゴリの商品から、生写真とメンバーを拾う
+  //    - 商品一覧は ?p=2 … とページに分かれるので、続きも読む
+  //    - 個別生写真は「カテゴリ → その下のカテゴリ（例 963 …/クリスマス2026）→ 商品」の作りなので、
+  //      生写真カテゴリに商品が無ければ、1 段下の生写真カテゴリの商品を集める
+  async function readProducts(catId) {
+    const products = [];
+    let children = [];
+    let path = `/category/${catId}`;
+    for (let pageNo = 1; path && pageNo <= MAX_PAGES_PER_CATEGORY; pageNo++) {
+      const html = await getHtml(path);
+      const links = extractShopLinks(html);
+      products.push(...links.filter(l => l.kind === 'product'));
+      if (pageNo === 1) children = contentCategories(links);
+      path = nextPagePath(html, catId, pageNo);
+    }
+    return { products, children };
+  }
+
   const seen = new Set();
   for (const cat of [...photoCats.map(c => ({ ...c, parentName: '生写真' })), ...liveCats]) {
     if (seen.has(cat.id)) continue;
     seen.add(cat.id);
     try {
-      const links = extractShopLinks(await getHtml(`/category/${cat.id}`));
-      const products = links.filter(l => l.kind === 'product');
+      const first = await readProducts(cat.id);
+      let products = first.products;
+      if (products.length === 0 && cat.parentName === '生写真') {
+        const subs = first.children.filter(c => !seen.has(c.id) && /生写真/.test(c.name) && !/^\d{4}年\s*生写真$/.test(c.name));
+        for (const sub of subs) {
+          seen.add(sub.id);
+          products.push(...(await readProducts(sub.id)).products);
+        }
+      }
+      products = [...new Map(products.map(p => [p.id, p])).values()];
       const photoProducts = cat.parentName === '生写真' ? products : products.filter(p => /生写真/.test(p.name));
       if (photoProducts.length === 0) continue;
       const memberSet = new Set(photoProducts.map(p => memberInProductName(p.name, members)).filter(Boolean));

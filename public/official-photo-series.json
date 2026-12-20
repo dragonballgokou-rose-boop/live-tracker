@@ -1,0 +1,2466 @@
+{
+  "checkedAt": "2026-12-20T01:01:10.119Z",
+  "note": "乃木坂46 OFFICIAL WEB SHOP の公開ページ（サインインなし）で確認した生写真シリーズ。",
+  "sources": [
+    "https://www.nogizaka46shop.com/category/2",
+    "https://www.nogizaka46shop.com/category/4"
+  ],
+  "requests": 114,
+  "errors": [],
+  "series": [
+    {
+      "categoryId": "973",
+      "name": "【WebShop 限定】2026年12月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/973",
+      "yearMonth": "2026-12",
+      "ended": false,
+      "productCount": 1,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年12月月間ランダム生写真5枚セット/フォルテシモ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16399"
+        }
+      ]
+    },
+    {
+      "categoryId": "962",
+      "name": "【WebShop 限定】2026年11月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/962",
+      "yearMonth": "2026-11",
+      "ended": true,
+      "productCount": 33,
+      "members": [
+        "愛宕 心響",
+        "五百城 茉央",
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "伊藤 理々杏",
+        "井上 和",
+        "岩本 蓮加",
+        "遠藤 さくら",
+        "大越 ひなの",
+        "岡本 姫奈",
+        "小川 彩",
+        "奥田 いろは",
+        "小津 玲奈",
+        "海邉 朱莉",
+        "賀喜 遥香",
+        "金川 紗耶",
+        "川﨑 桜",
+        "川端 晃菜",
+        "黒見 明香",
+        "柴田 柚菜",
+        "菅原 咲月",
+        "鈴木 佑捺",
+        "瀬戸口 心月",
+        "田村 真佑",
+        "筒井 あやめ",
+        "冨里 奈央",
+        "長嶋 凛桜",
+        "中西 アルノ",
+        "林 瑠奈",
+        "増田 三莉音",
+        "森平 麗心",
+        "矢田 萌華",
+        "弓木 奈於"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年11月個別生写真5枚セット/クリスマス2026 愛宕心響 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16332"
+        },
+        {
+          "name": "【予約商品】2026年11月個別生写真5枚セット/クリスマス2026 五百城茉央 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16331"
+        },
+        {
+          "name": "【予約商品】2026年11月個別生写真5枚セット/クリスマス2026 池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16330"
+        }
+      ]
+    },
+    {
+      "categoryId": "961",
+      "name": "【WebShop 限定】2026年11月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/961",
+      "yearMonth": "2026-11",
+      "ended": true,
+      "productCount": 3,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年11月ランダム生写真5枚セット/重ね着パーカー &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16398"
+        },
+        {
+          "name": "【予約商品】2026年11月ランダム生写真5枚セット/デニムセットアップ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16299"
+        },
+        {
+          "name": "【予約商品】2026年11月月間ランダム生写真5枚セット/是非に及ばず &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16298"
+        }
+      ]
+    },
+    {
+      "categoryId": "955",
+      "name": "【WebShop 限定】2026年10月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/955",
+      "yearMonth": "2026-10",
+      "ended": true,
+      "productCount": 2,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年10月ランダム生写真5枚セット/バブーシュカ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16286"
+        },
+        {
+          "name": "【予約商品】2026年10月月間ランダム生写真5枚セット/真夏の全国ツアー2026衣装 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16260"
+        }
+      ]
+    },
+    {
+      "categoryId": "940",
+      "name": "【WebShop 限定】2026年9月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/940",
+      "yearMonth": "2026-09",
+      "ended": true,
+      "productCount": 74,
+      "members": [
+        "五百城 茉央",
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "井上 和",
+        "岩本 蓮加",
+        "遠藤 さくら",
+        "大越 ひなの",
+        "賀喜 遥香",
+        "川﨑 桜",
+        "菅原 咲月",
+        "瀬戸口 心月",
+        "田村 真佑",
+        "筒井 あやめ",
+        "中西 アルノ",
+        "林 瑠奈",
+        "森平 麗心",
+        "矢田 萌華",
+        "弓木 奈於",
+        "愛宕 心響",
+        "伊藤 理々杏",
+        "岡本 姫奈",
+        "小川 彩",
+        "奥田 いろは",
+        "小津 玲奈",
+        "海邉 朱莉",
+        "金川 紗耶",
+        "川端 晃菜",
+        "黒見 明香",
+        "柴田 柚菜",
+        "鈴木 佑捺",
+        "冨里 奈央",
+        "長嶋 凛桜"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年9月個別生写真5枚セット/「是非に及ばず」MV 五百城茉央 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16190"
+        },
+        {
+          "name": "【予約商品】2026年9月個別生写真5枚セット/「是非に及ばず」MV 池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16189"
+        },
+        {
+          "name": "【予約商品】2026年9月個別生写真5枚セット/「是非に及ばず」MV 一ノ瀬美空 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16188"
+        }
+      ]
+    },
+    {
+      "categoryId": "938",
+      "name": "【WebShop 限定】2026年9月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/938",
+      "yearMonth": "2026-09",
+      "ended": true,
+      "productCount": 3,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年9月ランダム生写真5枚セット/紅葉狩り &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16216"
+        },
+        {
+          "name": "【予約商品】2026年9月ランダム生写真5枚セット/愛って羨ましい &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16215"
+        },
+        {
+          "name": "【予約商品】2026年9月月間ランダム生写真5枚セット/ベースボールシャツ2026 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16138"
+        }
+      ]
+    },
+    {
+      "categoryId": "930",
+      "name": "【WebShop 限定】2026年8月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/930",
+      "yearMonth": "2026-08",
+      "ended": true,
+      "productCount": 3,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年8月ランダム生写真5枚セット/結成15周年記念 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16103"
+        },
+        {
+          "name": "【予約商品】2026年8月ランダム生写真5枚セット/フレンチガーリー &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15974"
+        },
+        {
+          "name": "【予約商品】2026年8月月間ランダム生写真5枚セット/最後に階段を駆け上がったのはいつだ？ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15947"
+        }
+      ]
+    },
+    {
+      "categoryId": "927",
+      "name": "【WebShop 限定】2026年7月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/927",
+      "yearMonth": "2026-07",
+      "ended": true,
+      "productCount": 2,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年7月ランダム生写真5枚セット/サマーニット &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15913"
+        },
+        {
+          "name": "【予約商品】2026年7月月間ランダム生写真5枚セット/真夏の全国ツアー2026Tシャツ A ver. &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15866"
+        }
+      ]
+    },
+    {
+      "categoryId": "922",
+      "name": "【WebShop 限定】2026年6月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/922",
+      "yearMonth": "2026-06",
+      "ended": true,
+      "productCount": 2,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年6月ランダム生写真5枚セット/トレンチワンピース &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15815"
+        },
+        {
+          "name": "【予約商品】2026年6月月間ランダム生写真5枚セット/41st制服 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15743"
+        }
+      ]
+    },
+    {
+      "categoryId": "916",
+      "name": "【WebShop 限定】2026年5月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/916",
+      "yearMonth": "2026-05",
+      "ended": true,
+      "productCount": 6,
+      "members": [
+        "梅澤 美波"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年5月ランダム生写真5枚セット/ショート丈ジャージ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15707"
+        },
+        {
+          "name": "【予約商品】2026年5月ランダム生写真5枚セット/14thBDライブTシャツ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15706"
+        },
+        {
+          "name": "【予約商品】2026年5月ランダム生写真5枚セット/14周年記念 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15705"
+        }
+      ]
+    },
+    {
+      "categoryId": "906",
+      "name": "【WebShop 限定】2026年4月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/906",
+      "yearMonth": "2026-04",
+      "ended": true,
+      "productCount": 61,
+      "members": [
+        "五百城 茉央",
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "井上 和",
+        "梅澤 美波",
+        "遠藤 さくら",
+        "小川 彩",
+        "賀喜 遥香",
+        "川﨑 桜",
+        "菅原 咲月",
+        "田村 真佑",
+        "筒井 あやめ",
+        "冨里 奈央",
+        "中西 アルノ",
+        "林 瑠奈",
+        "弓木 奈於",
+        "愛宕 心響",
+        "伊藤 理々杏",
+        "岩本 蓮加",
+        "大越 ひなの",
+        "岡本 姫奈",
+        "奥田 いろは",
+        "海邉 朱莉",
+        "金川 紗耶",
+        "川端 晃菜",
+        "黒見 明香",
+        "佐藤 璃果",
+        "柴田 柚菜",
+        "鈴木 佑捺",
+        "瀬戸口 心月",
+        "長嶋 凛桜",
+        "増田 三莉音",
+        "森平 麗心",
+        "矢田 萌華",
+        "吉田 綾乃クリスティー"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年4月個別生写真5枚セット/「君ばかり」MV 五百城茉央 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15600"
+        },
+        {
+          "name": "【予約商品】2026年4月個別生写真5枚セット/「君ばかり」MV 池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15599"
+        },
+        {
+          "name": "【予約商品】2026年4月個別生写真5枚セット/「君ばかり」MV 一ノ瀬美空 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15598"
+        }
+      ]
+    },
+    {
+      "categoryId": "905",
+      "name": "【WebShop 限定】2026年4月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/905",
+      "yearMonth": "2026-04",
+      "ended": true,
+      "productCount": 3,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年4月ランダム生写真5枚セット/パフスリーブAラインワンピ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15584"
+        },
+        {
+          "name": "【予約商品】2026年4月ランダム生写真5枚セット/チェック &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15538"
+        },
+        {
+          "name": "【予約商品】2026年4月月間ランダム生写真5枚セット/紅白2025衣装 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15537"
+        }
+      ]
+    },
+    {
+      "categoryId": "896",
+      "name": "【WebShop 限定】2026年3月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/896",
+      "yearMonth": "2026-03",
+      "ended": true,
+      "productCount": 4,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年3月ランダム生写真5枚セット/純粋とは何か？ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15498"
+        },
+        {
+          "name": "【予約商品】2026年3月ランダム生写真5枚セット/エレガント &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15484"
+        },
+        {
+          "name": "【予約商品】2026年3月ランダム生写真5枚セット/アリスコーデ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15483"
+        }
+      ]
+    },
+    {
+      "categoryId": "889",
+      "name": "【WebShop 限定】2026年2月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/889",
+      "yearMonth": "2026-02",
+      "ended": true,
+      "productCount": 35,
+      "members": [
+        "五百城 茉央",
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "伊藤 理々杏",
+        "井上 和",
+        "岩本 蓮加",
+        "梅澤 美波",
+        "遠藤 さくら",
+        "岡本 姫奈",
+        "小川 彩",
+        "奥田 いろは",
+        "賀喜 遥香",
+        "金川 紗耶",
+        "川﨑 桜",
+        "黒見 明香",
+        "佐藤 璃果",
+        "柴田 柚菜",
+        "菅原 咲月",
+        "田村 真佑",
+        "筒井 あやめ",
+        "冨里 奈央",
+        "中西 アルノ",
+        "林 瑠奈",
+        "弓木 奈於",
+        "吉田 綾乃クリスティー",
+        "愛宕 心響",
+        "大越 ひなの",
+        "海邉 朱莉",
+        "川端 晃菜",
+        "鈴木 佑捺",
+        "瀬戸口 心月",
+        "長嶋 凛桜",
+        "増田 三莉音",
+        "森平 麗心",
+        "矢田 萌華"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年2月個別生写真5枚セット/バレンタイン 五百城茉央 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15407"
+        },
+        {
+          "name": "【予約商品】2026年2月個別生写真5枚セット/バレンタイン 池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15406"
+        },
+        {
+          "name": "【予約商品】2026年2月個別生写真5枚セット/バレンタイン 一ノ瀬美空 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15405"
+        }
+      ]
+    },
+    {
+      "categoryId": "887",
+      "name": "【WebShop 限定】2026年2月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/887",
+      "yearMonth": "2026-02",
+      "ended": true,
+      "productCount": 3,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年2月ランダム生写真5枚セット/ モノトーン &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15465"
+        },
+        {
+          "name": "【予約商品】2026年2月ランダム生写真5枚セット/ パステルコート &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15464"
+        },
+        {
+          "name": "【予約商品】2026年2月月間ランダム生写真5枚セット/スペシャル衣装48 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15372"
+        }
+      ]
+    },
+    {
+      "categoryId": "875",
+      "name": "【WebShop 限定】2026年1月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/875",
+      "yearMonth": "2026-01",
+      "ended": true,
+      "productCount": 37,
+      "members": [
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "井上 和",
+        "梅澤 美波",
+        "遠藤 さくら",
+        "岡本 姫奈",
+        "小川 彩",
+        "賀喜 遥香",
+        "川﨑 桜",
+        "菅原 咲月",
+        "瀬戸口 心月",
+        "筒井 あやめ",
+        "中西 アルノ",
+        "矢田 萌華",
+        "弓木 奈於",
+        "五百城 茉央",
+        "伊藤 理々杏",
+        "岩本 蓮加",
+        "奥田 いろは",
+        "金川 紗耶",
+        "黒見 明香",
+        "佐藤 璃果",
+        "柴田 柚菜",
+        "田村 真佑",
+        "冨里 奈央",
+        "林 瑠奈",
+        "吉田 綾乃クリスティー",
+        "愛宕 心響",
+        "大越 ひなの",
+        "海邉 朱莉",
+        "川端 晃菜",
+        "鈴木 佑捺",
+        "長嶋 凛桜",
+        "増田 三莉音",
+        "森平 麗心"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年1月個別生写真5枚セット/「ビリヤニ」MV 池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15076"
+        },
+        {
+          "name": "【予約商品】2026年1月個別生写真5枚セット/「ビリヤニ」MV 一ノ瀬美空 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15075"
+        },
+        {
+          "name": "【予約商品】2026年1月個別生写真5枚セット/「ビリヤニ」MV 井上和 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15074"
+        }
+      ]
+    },
+    {
+      "categoryId": "870",
+      "name": "【WebShop 限定】2026年1月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/870",
+      "yearMonth": "2026-01",
+      "ended": true,
+      "productCount": 3,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2026年1月ランダム生写真5枚セット/クロップドジャケット &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15334"
+        },
+        {
+          "name": "【予約商品】2026年1月ランダム生写真5枚セット/ボアコート &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/15309"
+        },
+        {
+          "name": "【予約商品】2026年1月月間ランダム生写真5枚セット/干支 午 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14923"
+        }
+      ]
+    },
+    {
+      "categoryId": "853",
+      "name": "【WebShop 限定】2025年12月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/853",
+      "yearMonth": "2025-12",
+      "ended": true,
+      "productCount": 1,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年12月月間ランダム生写真5枚セット/不道徳な夏 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14869"
+        }
+      ]
+    },
+    {
+      "categoryId": "845",
+      "name": "【WebShop 限定】2025年11月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/845",
+      "yearMonth": "2025-11",
+      "ended": true,
+      "productCount": 38,
+      "members": [
+        "五百城 茉央",
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "伊藤 理々杏",
+        "井上 和",
+        "岩本 蓮加",
+        "梅澤 美波",
+        "遠藤 さくら",
+        "岡本 姫奈",
+        "小川 彩",
+        "奥田 いろは",
+        "賀喜 遥香",
+        "金川 紗耶",
+        "川﨑 桜",
+        "久保 史緒里",
+        "黒見 明香",
+        "佐藤 璃果",
+        "柴田 柚菜",
+        "菅原 咲月",
+        "田村 真佑",
+        "筒井 あやめ",
+        "冨里 奈央",
+        "中西 アルノ",
+        "林 瑠奈",
+        "松尾 美佑",
+        "矢久保 美緒",
+        "弓木 奈於",
+        "吉田 綾乃クリスティー",
+        "愛宕 心響",
+        "大越 ひなの",
+        "海邉 朱莉",
+        "川端 晃菜",
+        "鈴木 佑捺",
+        "瀬戸口 心月",
+        "長嶋 凛桜",
+        "増田 三莉音",
+        "森平 麗心",
+        "矢田 萌華"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年11月個別生写真5枚セット/クリスマス2025 五百城茉央 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14613"
+        },
+        {
+          "name": "【予約商品】2025年11月個別生写真5枚セット/クリスマス2025 池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14612"
+        },
+        {
+          "name": "【予約商品】2025年11月個別生写真5枚セット/クリスマス2025 一ノ瀬美空 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14611"
+        }
+      ]
+    },
+    {
+      "categoryId": "842",
+      "name": "【WebShop 限定】2025年11月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/842",
+      "yearMonth": "2025-11",
+      "ended": true,
+      "productCount": 3,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年11月ランダム生写真5枚セット/スカーフ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14622"
+        },
+        {
+          "name": "【予約商品】2025年11月ランダム生写真5枚セット/6期生スペシャル2 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14614"
+        },
+        {
+          "name": "【予約商品】2025年11月月間ランダム生写真5枚セット/スペシャル衣装47 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14534"
+        }
+      ]
+    },
+    {
+      "categoryId": "839",
+      "name": "【WebShop 限定】2025年10月ランダムミニ生写真6枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/839",
+      "yearMonth": "2025-10",
+      "ended": true,
+      "productCount": 1,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年10月ランダムミニ生写真6枚セット/Same numbers &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14510"
+        }
+      ]
+    },
+    {
+      "categoryId": "835",
+      "name": "【WebShop 限定】2025年10月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/835",
+      "yearMonth": "2025-10",
+      "ended": true,
+      "productCount": 1,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年10月月間ランダム生写真5枚セット/39th制服 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14487"
+        }
+      ]
+    },
+    {
+      "categoryId": "832",
+      "name": "【WebShop 限定】2025年9月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/832",
+      "yearMonth": "2025-09",
+      "ended": true,
+      "productCount": 38,
+      "members": [
+        "五百城 茉央",
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "伊藤 理々杏",
+        "井上 和",
+        "岩本 蓮加",
+        "梅澤 美波",
+        "遠藤 さくら",
+        "岡本 姫奈",
+        "小川 彩",
+        "奥田 いろは",
+        "賀喜 遥香",
+        "金川 紗耶",
+        "川﨑 桜",
+        "久保 史緒里",
+        "黒見 明香",
+        "佐藤 璃果",
+        "柴田 柚菜",
+        "菅原 咲月",
+        "田村 真佑",
+        "筒井 あやめ",
+        "冨里 奈央",
+        "中西 アルノ",
+        "林 瑠奈",
+        "松尾 美佑",
+        "矢久保 美緒",
+        "弓木 奈於",
+        "吉田 綾乃クリスティー",
+        "愛宕 心響",
+        "大越 ひなの",
+        "海邉 朱莉",
+        "川端 晃菜",
+        "鈴木 佑捺",
+        "瀬戸口 心月",
+        "長嶋 凛桜",
+        "増田 三莉音",
+        "森平 麗心",
+        "矢田 萌華"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年9月個別生写真5枚セット/ハロウィン2025 五百城茉央 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14463"
+        },
+        {
+          "name": "【予約商品】2025年9月個別生写真5枚セット/ハロウィン2025 池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14462"
+        },
+        {
+          "name": "【予約商品】2025年9月個別生写真5枚セット/ハロウィン2025 一ノ瀬美空 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14461"
+        }
+      ]
+    },
+    {
+      "categoryId": "831",
+      "name": "【WebShop 限定】2025年9月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/831",
+      "yearMonth": "2025-09",
+      "ended": true,
+      "productCount": 1,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年9月月間ランダム生写真5枚セット/Same numbers &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14380"
+        }
+      ]
+    },
+    {
+      "categoryId": "823",
+      "name": "【WebShop 限定】2025年8月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/823",
+      "yearMonth": "2025-08",
+      "ended": true,
+      "productCount": 38,
+      "members": [
+        "五百城 茉央",
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "井上 和",
+        "梅澤 美波",
+        "遠藤 さくら",
+        "岡本 姫奈",
+        "小川 彩",
+        "賀喜 遥香",
+        "川﨑 桜",
+        "久保 史緒里",
+        "菅原 咲月",
+        "筒井 あやめ",
+        "冨里 奈央",
+        "中西 アルノ",
+        "弓木 奈於",
+        "伊藤 理々杏",
+        "岩本 蓮加",
+        "奥田 いろは",
+        "金川 紗耶",
+        "黒見 明香",
+        "佐藤 璃果",
+        "柴田 柚菜",
+        "田村 真佑",
+        "林 瑠奈",
+        "松尾 美佑",
+        "矢久保 美緒",
+        "吉田 綾乃クリスティー",
+        "愛宕 心響",
+        "大越 ひなの",
+        "海邉 朱莉",
+        "川端 晃菜",
+        "鈴木 佑捺",
+        "瀬戸口 心月",
+        "長嶋 凛桜",
+        "増田 三莉音",
+        "森平 麗心",
+        "矢田 萌華"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年8月個別生写真5枚セット/「Same numbers」MV五百城茉央 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14342"
+        },
+        {
+          "name": "【予約商品】2025年8月個別生写真5枚セット/「Same numbers」MV池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14341"
+        },
+        {
+          "name": "【予約商品】2025年8月個別生写真5枚セット/「Same numbers」MV一ノ瀬美空 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14340"
+        }
+      ]
+    },
+    {
+      "categoryId": "822",
+      "name": "【WebShop 限定】2025年8月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/822",
+      "yearMonth": "2025-08",
+      "ended": true,
+      "productCount": 2,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年8月ランダム生写真5枚セット/13thBDライブ衣装2 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14365"
+        },
+        {
+          "name": "【予約商品】2025年8月月間ランダム生写真5枚セット/13thBDライブ衣装1 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14302"
+        }
+      ]
+    },
+    {
+      "categoryId": "819",
+      "name": "【WebShop 限定】2025年7月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/819",
+      "yearMonth": "2025-07",
+      "ended": true,
+      "productCount": 2,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年7月ランダム生写真5枚セット/真夏の全国ツアー2025 TシャツB ver. &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14275"
+        },
+        {
+          "name": "【予約商品】2025年7月月間ランダム生写真5枚セット/ベースボールシャツ2025 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14236"
+        }
+      ]
+    },
+    {
+      "categoryId": "815",
+      "name": "【WebShop 限定】2025年6月ランダムミニ生写真6枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/815",
+      "yearMonth": "2025-06",
+      "ended": true,
+      "productCount": 1,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年6月ランダムミニ生写真6枚セット/ネーブルオレンジ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14016"
+        }
+      ]
+    },
+    {
+      "categoryId": "812",
+      "name": "【WebShop 限定】2025年6月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/812",
+      "yearMonth": "2025-06",
+      "ended": true,
+      "productCount": 2,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年6月ランダム生写真5枚セット/38th制服 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/14014"
+        },
+        {
+          "name": "【予約商品】2025年6月月間ランダム生写真5枚セット/交感神経優位 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13986"
+        }
+      ]
+    },
+    {
+      "categoryId": "804",
+      "name": "【WebShop 限定】2025年5月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/804",
+      "yearMonth": "2025-05",
+      "ended": true,
+      "productCount": 1,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年5月月間ランダム生写真5枚セット/ネーブルオレンジ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13879"
+        }
+      ]
+    },
+    {
+      "categoryId": "799",
+      "name": "【WebShop 限定】2025年4月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/799",
+      "yearMonth": "2025-04",
+      "ended": true,
+      "productCount": 40,
+      "members": [
+        "五百城 茉央",
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "井上 和",
+        "梅澤 美波",
+        "遠藤 さくら",
+        "小川 彩",
+        "奥田 いろは",
+        "賀喜 遥香",
+        "金川 紗耶",
+        "川﨑 桜",
+        "久保 史緒里",
+        "菅原 咲月",
+        "田村 真佑",
+        "筒井 あやめ",
+        "冨里 奈央",
+        "中西 アルノ",
+        "林 瑠奈",
+        "弓木 奈於",
+        "伊藤 理々杏",
+        "岩本 蓮加",
+        "岡本 姫奈",
+        "黒見 明香",
+        "佐藤 楓",
+        "佐藤 璃果",
+        "柴田 柚菜",
+        "松尾 美佑",
+        "矢久保 美緒",
+        "吉田 綾乃クリスティー",
+        "愛宕 心響",
+        "大越 ひなの",
+        "小津 玲奈",
+        "海邉 朱莉",
+        "川端 晃菜",
+        "鈴木 佑捺",
+        "瀬戸口 心月",
+        "長嶋 凛桜",
+        "増田 三莉音",
+        "森平 麗心",
+        "矢田 萌華"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年4月個別生写真5枚セット/「ネーブルオレンジ」MV 五百城茉央 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13838"
+        },
+        {
+          "name": "【予約商品】2025年4月個別生写真5枚セット/「ネーブルオレンジ」MV 池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13837"
+        },
+        {
+          "name": "【予約商品】2025年4月個別生写真5枚セット/「ネーブルオレンジ」MV 一ノ瀬美空 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13836"
+        }
+      ]
+    },
+    {
+      "categoryId": "785",
+      "name": "【WebShop 限定】2025年4月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/785",
+      "yearMonth": "2025-04",
+      "ended": true,
+      "productCount": 3,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年4月ランダム生写真5枚セット/6期生スペシャル &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13818"
+        },
+        {
+          "name": "【予約商品】2025年4月ランダム生写真5枚セット/カレッジ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13819"
+        },
+        {
+          "name": "【予約商品】2025年4月月間ランダム生写真5枚セット/それまでの猶予 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13790"
+        }
+      ]
+    },
+    {
+      "categoryId": "780",
+      "name": "【WebShop 限定】2025年3月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/780",
+      "yearMonth": "2025-03",
+      "ended": true,
+      "productCount": 3,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年3月ランダム生写真5枚セット/ファー &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13578"
+        },
+        {
+          "name": "【予約商品】2025年3月ランダム生写真5枚セット/ジップアップカーデ &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13579"
+        },
+        {
+          "name": "【予約商品】2025年3月月間ランダム生写真5枚セット/スペシャル衣装45 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13564"
+        }
+      ]
+    },
+    {
+      "categoryId": "779",
+      "name": "【WebShop 限定】2025年2月ランダムミニ生写真6枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/779",
+      "yearMonth": "2025-02",
+      "ended": true,
+      "productCount": 1,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年2月ランダムミニ生写真6枚セット/歩道橋 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13559"
+        }
+      ]
+    },
+    {
+      "categoryId": "775",
+      "name": "【WebShop 限定】2025年2月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/775",
+      "yearMonth": "2025-02",
+      "ended": true,
+      "productCount": 30,
+      "members": [
+        "五百城 茉央",
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "伊藤 理々杏",
+        "井上 和",
+        "梅澤 美波",
+        "遠藤 さくら",
+        "岡本 姫奈",
+        "小川 彩",
+        "奥田 いろは",
+        "賀喜 遥香",
+        "金川 紗耶",
+        "川﨑 桜",
+        "久保 史緒里",
+        "黒見 明香",
+        "佐藤 楓",
+        "佐藤 璃果",
+        "柴田 柚菜",
+        "菅原 咲月",
+        "田村 真佑",
+        "筒井 あやめ",
+        "冨里 奈央",
+        "中西 アルノ",
+        "中村 麗乃",
+        "林 瑠奈",
+        "松尾 美佑",
+        "矢久保 美緒",
+        "弓木 奈於",
+        "吉田 綾乃クリスティー",
+        "与田 祐希"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年2月個別生写真5枚セット/バレンタイン 五百城茉央 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13516"
+        },
+        {
+          "name": "【予約商品】2025年2月個別生写真5枚セット/バレンタイン 池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13515"
+        },
+        {
+          "name": "【予約商品】2025年2月個別生写真5枚セット/バレンタイン 一ノ瀬美空 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13514"
+        }
+      ]
+    },
+    {
+      "categoryId": "774",
+      "name": "【WebShop 限定】2025年2月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/774",
+      "yearMonth": "2025-02",
+      "ended": true,
+      "productCount": 2,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年2月ランダム生写真5枚セット/「懐かしさの先」MV &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13560"
+        },
+        {
+          "name": "【予約商品】2025年2月月間ランダム生写真5枚セット/歩道橋 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13486"
+        }
+      ]
+    },
+    {
+      "categoryId": "767",
+      "name": "【WebShop 限定】2025年1月個別生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/767",
+      "yearMonth": "2025-01",
+      "ended": true,
+      "productCount": 42,
+      "members": [
+        "五百城 茉央",
+        "池田 瑛紗",
+        "一ノ瀬 美空",
+        "井上 和",
+        "岩本 蓮加",
+        "梅澤 美波",
+        "遠藤 さくら",
+        "小川 彩",
+        "奥田 いろは",
+        "賀喜 遥香",
+        "金川 紗耶",
+        "川﨑 桜",
+        "久保 史緒里",
+        "田村 真佑",
+        "筒井 あやめ",
+        "中西 アルノ",
+        "林 瑠奈",
+        "弓木 奈於",
+        "与田 祐希",
+        "伊藤 理々杏",
+        "岡本 姫奈",
+        "黒見 明香",
+        "佐藤 楓",
+        "佐藤 璃果",
+        "柴田 柚菜",
+        "菅原 咲月",
+        "冨里 奈央",
+        "中村 麗乃",
+        "松尾 美佑",
+        "矢久保 美緒",
+        "吉田 綾乃クリスティー"
+      ],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年1月個別生写真5枚セット/「歩道橋」MV 五百城茉央 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13451"
+        },
+        {
+          "name": "【予約商品】2025年1月個別生写真5枚セット/「歩道橋」MV 池田瑛紗 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13450"
+        },
+        {
+          "name": "【予約商品】2025年1月個別生写真5枚セット/「歩道橋」MV 一ノ瀬美空 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13449"
+        }
+      ]
+    },
+    {
+      "categoryId": "766",
+      "name": "【WebShop 限定】2025年1月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/766",
+      "yearMonth": "2025-01",
+      "ended": true,
+      "productCount": 2,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2025年1月ランダム生写真5枚セット/猫耳ニット帽 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13467"
+        },
+        {
+          "name": "【予約商品】2025年1月月間ランダム生写真5枚セット/干支 巳 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/13387"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "app": [
+      {
+        "appSeriesId": "13th-birthday-anniv",
+        "label": "13周年記念",
+        "official": null
+      },
+      {
+        "appSeriesId": "13th-birthday-tshirt",
+        "label": "13th BDライブTシャツ",
+        "official": null
+      },
+      {
+        "appSeriesId": "12th-birthday-anniv",
+        "label": "12周年記念",
+        "official": null
+      },
+      {
+        "appSeriesId": "12th-birthday-animal",
+        "label": "アニマルルームウェア",
+        "official": null
+      }
+    ],
+    "missingInApp": [
+      {
+        "categoryId": "973",
+        "name": "【WebShop 限定】2026年12月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/973",
+        "yearMonth": "2026-12",
+        "ended": false,
+        "productCount": 1,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年12月月間ランダム生写真5枚セット/フォルテシモ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16399"
+          }
+        ]
+      },
+      {
+        "categoryId": "962",
+        "name": "【WebShop 限定】2026年11月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/962",
+        "yearMonth": "2026-11",
+        "ended": true,
+        "productCount": 33,
+        "members": [
+          "愛宕 心響",
+          "五百城 茉央",
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "伊藤 理々杏",
+          "井上 和",
+          "岩本 蓮加",
+          "遠藤 さくら",
+          "大越 ひなの",
+          "岡本 姫奈",
+          "小川 彩",
+          "奥田 いろは",
+          "小津 玲奈",
+          "海邉 朱莉",
+          "賀喜 遥香",
+          "金川 紗耶",
+          "川﨑 桜",
+          "川端 晃菜",
+          "黒見 明香",
+          "柴田 柚菜",
+          "菅原 咲月",
+          "鈴木 佑捺",
+          "瀬戸口 心月",
+          "田村 真佑",
+          "筒井 あやめ",
+          "冨里 奈央",
+          "長嶋 凛桜",
+          "中西 アルノ",
+          "林 瑠奈",
+          "増田 三莉音",
+          "森平 麗心",
+          "矢田 萌華",
+          "弓木 奈於"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年11月個別生写真5枚セット/クリスマス2026 愛宕心響 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16332"
+          },
+          {
+            "name": "【予約商品】2026年11月個別生写真5枚セット/クリスマス2026 五百城茉央 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16331"
+          },
+          {
+            "name": "【予約商品】2026年11月個別生写真5枚セット/クリスマス2026 池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16330"
+          }
+        ]
+      },
+      {
+        "categoryId": "961",
+        "name": "【WebShop 限定】2026年11月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/961",
+        "yearMonth": "2026-11",
+        "ended": true,
+        "productCount": 3,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年11月ランダム生写真5枚セット/重ね着パーカー &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16398"
+          },
+          {
+            "name": "【予約商品】2026年11月ランダム生写真5枚セット/デニムセットアップ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16299"
+          },
+          {
+            "name": "【予約商品】2026年11月月間ランダム生写真5枚セット/是非に及ばず &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16298"
+          }
+        ]
+      },
+      {
+        "categoryId": "955",
+        "name": "【WebShop 限定】2026年10月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/955",
+        "yearMonth": "2026-10",
+        "ended": true,
+        "productCount": 2,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年10月ランダム生写真5枚セット/バブーシュカ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16286"
+          },
+          {
+            "name": "【予約商品】2026年10月月間ランダム生写真5枚セット/真夏の全国ツアー2026衣装 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16260"
+          }
+        ]
+      },
+      {
+        "categoryId": "940",
+        "name": "【WebShop 限定】2026年9月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/940",
+        "yearMonth": "2026-09",
+        "ended": true,
+        "productCount": 74,
+        "members": [
+          "五百城 茉央",
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "井上 和",
+          "岩本 蓮加",
+          "遠藤 さくら",
+          "大越 ひなの",
+          "賀喜 遥香",
+          "川﨑 桜",
+          "菅原 咲月",
+          "瀬戸口 心月",
+          "田村 真佑",
+          "筒井 あやめ",
+          "中西 アルノ",
+          "林 瑠奈",
+          "森平 麗心",
+          "矢田 萌華",
+          "弓木 奈於",
+          "愛宕 心響",
+          "伊藤 理々杏",
+          "岡本 姫奈",
+          "小川 彩",
+          "奥田 いろは",
+          "小津 玲奈",
+          "海邉 朱莉",
+          "金川 紗耶",
+          "川端 晃菜",
+          "黒見 明香",
+          "柴田 柚菜",
+          "鈴木 佑捺",
+          "冨里 奈央",
+          "長嶋 凛桜"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年9月個別生写真5枚セット/「是非に及ばず」MV 五百城茉央 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16190"
+          },
+          {
+            "name": "【予約商品】2026年9月個別生写真5枚セット/「是非に及ばず」MV 池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16189"
+          },
+          {
+            "name": "【予約商品】2026年9月個別生写真5枚セット/「是非に及ばず」MV 一ノ瀬美空 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16188"
+          }
+        ]
+      },
+      {
+        "categoryId": "938",
+        "name": "【WebShop 限定】2026年9月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/938",
+        "yearMonth": "2026-09",
+        "ended": true,
+        "productCount": 3,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年9月ランダム生写真5枚セット/紅葉狩り &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16216"
+          },
+          {
+            "name": "【予約商品】2026年9月ランダム生写真5枚セット/愛って羨ましい &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16215"
+          },
+          {
+            "name": "【予約商品】2026年9月月間ランダム生写真5枚セット/ベースボールシャツ2026 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16138"
+          }
+        ]
+      },
+      {
+        "categoryId": "930",
+        "name": "【WebShop 限定】2026年8月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/930",
+        "yearMonth": "2026-08",
+        "ended": true,
+        "productCount": 3,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年8月ランダム生写真5枚セット/結成15周年記念 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16103"
+          },
+          {
+            "name": "【予約商品】2026年8月ランダム生写真5枚セット/フレンチガーリー &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15974"
+          },
+          {
+            "name": "【予約商品】2026年8月月間ランダム生写真5枚セット/最後に階段を駆け上がったのはいつだ？ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15947"
+          }
+        ]
+      },
+      {
+        "categoryId": "927",
+        "name": "【WebShop 限定】2026年7月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/927",
+        "yearMonth": "2026-07",
+        "ended": true,
+        "productCount": 2,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年7月ランダム生写真5枚セット/サマーニット &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15913"
+          },
+          {
+            "name": "【予約商品】2026年7月月間ランダム生写真5枚セット/真夏の全国ツアー2026Tシャツ A ver. &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15866"
+          }
+        ]
+      },
+      {
+        "categoryId": "922",
+        "name": "【WebShop 限定】2026年6月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/922",
+        "yearMonth": "2026-06",
+        "ended": true,
+        "productCount": 2,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年6月ランダム生写真5枚セット/トレンチワンピース &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15815"
+          },
+          {
+            "name": "【予約商品】2026年6月月間ランダム生写真5枚セット/41st制服 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15743"
+          }
+        ]
+      },
+      {
+        "categoryId": "916",
+        "name": "【WebShop 限定】2026年5月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/916",
+        "yearMonth": "2026-05",
+        "ended": true,
+        "productCount": 6,
+        "members": [
+          "梅澤 美波"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年5月ランダム生写真5枚セット/ショート丈ジャージ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15707"
+          },
+          {
+            "name": "【予約商品】2026年5月ランダム生写真5枚セット/14thBDライブTシャツ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15706"
+          },
+          {
+            "name": "【予約商品】2026年5月ランダム生写真5枚セット/14周年記念 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15705"
+          }
+        ]
+      },
+      {
+        "categoryId": "906",
+        "name": "【WebShop 限定】2026年4月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/906",
+        "yearMonth": "2026-04",
+        "ended": true,
+        "productCount": 61,
+        "members": [
+          "五百城 茉央",
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "井上 和",
+          "梅澤 美波",
+          "遠藤 さくら",
+          "小川 彩",
+          "賀喜 遥香",
+          "川﨑 桜",
+          "菅原 咲月",
+          "田村 真佑",
+          "筒井 あやめ",
+          "冨里 奈央",
+          "中西 アルノ",
+          "林 瑠奈",
+          "弓木 奈於",
+          "愛宕 心響",
+          "伊藤 理々杏",
+          "岩本 蓮加",
+          "大越 ひなの",
+          "岡本 姫奈",
+          "奥田 いろは",
+          "海邉 朱莉",
+          "金川 紗耶",
+          "川端 晃菜",
+          "黒見 明香",
+          "佐藤 璃果",
+          "柴田 柚菜",
+          "鈴木 佑捺",
+          "瀬戸口 心月",
+          "長嶋 凛桜",
+          "増田 三莉音",
+          "森平 麗心",
+          "矢田 萌華",
+          "吉田 綾乃クリスティー"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年4月個別生写真5枚セット/「君ばかり」MV 五百城茉央 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15600"
+          },
+          {
+            "name": "【予約商品】2026年4月個別生写真5枚セット/「君ばかり」MV 池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15599"
+          },
+          {
+            "name": "【予約商品】2026年4月個別生写真5枚セット/「君ばかり」MV 一ノ瀬美空 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15598"
+          }
+        ]
+      },
+      {
+        "categoryId": "905",
+        "name": "【WebShop 限定】2026年4月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/905",
+        "yearMonth": "2026-04",
+        "ended": true,
+        "productCount": 3,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年4月ランダム生写真5枚セット/パフスリーブAラインワンピ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15584"
+          },
+          {
+            "name": "【予約商品】2026年4月ランダム生写真5枚セット/チェック &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15538"
+          },
+          {
+            "name": "【予約商品】2026年4月月間ランダム生写真5枚セット/紅白2025衣装 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15537"
+          }
+        ]
+      },
+      {
+        "categoryId": "896",
+        "name": "【WebShop 限定】2026年3月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/896",
+        "yearMonth": "2026-03",
+        "ended": true,
+        "productCount": 4,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年3月ランダム生写真5枚セット/純粋とは何か？ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15498"
+          },
+          {
+            "name": "【予約商品】2026年3月ランダム生写真5枚セット/エレガント &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15484"
+          },
+          {
+            "name": "【予約商品】2026年3月ランダム生写真5枚セット/アリスコーデ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15483"
+          }
+        ]
+      },
+      {
+        "categoryId": "889",
+        "name": "【WebShop 限定】2026年2月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/889",
+        "yearMonth": "2026-02",
+        "ended": true,
+        "productCount": 35,
+        "members": [
+          "五百城 茉央",
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "伊藤 理々杏",
+          "井上 和",
+          "岩本 蓮加",
+          "梅澤 美波",
+          "遠藤 さくら",
+          "岡本 姫奈",
+          "小川 彩",
+          "奥田 いろは",
+          "賀喜 遥香",
+          "金川 紗耶",
+          "川﨑 桜",
+          "黒見 明香",
+          "佐藤 璃果",
+          "柴田 柚菜",
+          "菅原 咲月",
+          "田村 真佑",
+          "筒井 あやめ",
+          "冨里 奈央",
+          "中西 アルノ",
+          "林 瑠奈",
+          "弓木 奈於",
+          "吉田 綾乃クリスティー",
+          "愛宕 心響",
+          "大越 ひなの",
+          "海邉 朱莉",
+          "川端 晃菜",
+          "鈴木 佑捺",
+          "瀬戸口 心月",
+          "長嶋 凛桜",
+          "増田 三莉音",
+          "森平 麗心",
+          "矢田 萌華"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年2月個別生写真5枚セット/バレンタイン 五百城茉央 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15407"
+          },
+          {
+            "name": "【予約商品】2026年2月個別生写真5枚セット/バレンタイン 池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15406"
+          },
+          {
+            "name": "【予約商品】2026年2月個別生写真5枚セット/バレンタイン 一ノ瀬美空 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15405"
+          }
+        ]
+      },
+      {
+        "categoryId": "887",
+        "name": "【WebShop 限定】2026年2月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/887",
+        "yearMonth": "2026-02",
+        "ended": true,
+        "productCount": 3,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年2月ランダム生写真5枚セット/ モノトーン &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15465"
+          },
+          {
+            "name": "【予約商品】2026年2月ランダム生写真5枚セット/ パステルコート &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15464"
+          },
+          {
+            "name": "【予約商品】2026年2月月間ランダム生写真5枚セット/スペシャル衣装48 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15372"
+          }
+        ]
+      },
+      {
+        "categoryId": "875",
+        "name": "【WebShop 限定】2026年1月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/875",
+        "yearMonth": "2026-01",
+        "ended": true,
+        "productCount": 37,
+        "members": [
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "井上 和",
+          "梅澤 美波",
+          "遠藤 さくら",
+          "岡本 姫奈",
+          "小川 彩",
+          "賀喜 遥香",
+          "川﨑 桜",
+          "菅原 咲月",
+          "瀬戸口 心月",
+          "筒井 あやめ",
+          "中西 アルノ",
+          "矢田 萌華",
+          "弓木 奈於",
+          "五百城 茉央",
+          "伊藤 理々杏",
+          "岩本 蓮加",
+          "奥田 いろは",
+          "金川 紗耶",
+          "黒見 明香",
+          "佐藤 璃果",
+          "柴田 柚菜",
+          "田村 真佑",
+          "冨里 奈央",
+          "林 瑠奈",
+          "吉田 綾乃クリスティー",
+          "愛宕 心響",
+          "大越 ひなの",
+          "海邉 朱莉",
+          "川端 晃菜",
+          "鈴木 佑捺",
+          "長嶋 凛桜",
+          "増田 三莉音",
+          "森平 麗心"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年1月個別生写真5枚セット/「ビリヤニ」MV 池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15076"
+          },
+          {
+            "name": "【予約商品】2026年1月個別生写真5枚セット/「ビリヤニ」MV 一ノ瀬美空 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15075"
+          },
+          {
+            "name": "【予約商品】2026年1月個別生写真5枚セット/「ビリヤニ」MV 井上和 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15074"
+          }
+        ]
+      },
+      {
+        "categoryId": "870",
+        "name": "【WebShop 限定】2026年1月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/870",
+        "yearMonth": "2026-01",
+        "ended": true,
+        "productCount": 3,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2026年1月ランダム生写真5枚セット/クロップドジャケット &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15334"
+          },
+          {
+            "name": "【予約商品】2026年1月ランダム生写真5枚セット/ボアコート &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/15309"
+          },
+          {
+            "name": "【予約商品】2026年1月月間ランダム生写真5枚セット/干支 午 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14923"
+          }
+        ]
+      },
+      {
+        "categoryId": "853",
+        "name": "【WebShop 限定】2025年12月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/853",
+        "yearMonth": "2025-12",
+        "ended": true,
+        "productCount": 1,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年12月月間ランダム生写真5枚セット/不道徳な夏 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14869"
+          }
+        ]
+      },
+      {
+        "categoryId": "845",
+        "name": "【WebShop 限定】2025年11月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/845",
+        "yearMonth": "2025-11",
+        "ended": true,
+        "productCount": 38,
+        "members": [
+          "五百城 茉央",
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "伊藤 理々杏",
+          "井上 和",
+          "岩本 蓮加",
+          "梅澤 美波",
+          "遠藤 さくら",
+          "岡本 姫奈",
+          "小川 彩",
+          "奥田 いろは",
+          "賀喜 遥香",
+          "金川 紗耶",
+          "川﨑 桜",
+          "久保 史緒里",
+          "黒見 明香",
+          "佐藤 璃果",
+          "柴田 柚菜",
+          "菅原 咲月",
+          "田村 真佑",
+          "筒井 あやめ",
+          "冨里 奈央",
+          "中西 アルノ",
+          "林 瑠奈",
+          "松尾 美佑",
+          "矢久保 美緒",
+          "弓木 奈於",
+          "吉田 綾乃クリスティー",
+          "愛宕 心響",
+          "大越 ひなの",
+          "海邉 朱莉",
+          "川端 晃菜",
+          "鈴木 佑捺",
+          "瀬戸口 心月",
+          "長嶋 凛桜",
+          "増田 三莉音",
+          "森平 麗心",
+          "矢田 萌華"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年11月個別生写真5枚セット/クリスマス2025 五百城茉央 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14613"
+          },
+          {
+            "name": "【予約商品】2025年11月個別生写真5枚セット/クリスマス2025 池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14612"
+          },
+          {
+            "name": "【予約商品】2025年11月個別生写真5枚セット/クリスマス2025 一ノ瀬美空 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14611"
+          }
+        ]
+      },
+      {
+        "categoryId": "842",
+        "name": "【WebShop 限定】2025年11月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/842",
+        "yearMonth": "2025-11",
+        "ended": true,
+        "productCount": 3,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年11月ランダム生写真5枚セット/スカーフ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14622"
+          },
+          {
+            "name": "【予約商品】2025年11月ランダム生写真5枚セット/6期生スペシャル2 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14614"
+          },
+          {
+            "name": "【予約商品】2025年11月月間ランダム生写真5枚セット/スペシャル衣装47 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14534"
+          }
+        ]
+      },
+      {
+        "categoryId": "839",
+        "name": "【WebShop 限定】2025年10月ランダムミニ生写真6枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/839",
+        "yearMonth": "2025-10",
+        "ended": true,
+        "productCount": 1,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年10月ランダムミニ生写真6枚セット/Same numbers &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14510"
+          }
+        ]
+      },
+      {
+        "categoryId": "835",
+        "name": "【WebShop 限定】2025年10月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/835",
+        "yearMonth": "2025-10",
+        "ended": true,
+        "productCount": 1,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年10月月間ランダム生写真5枚セット/39th制服 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14487"
+          }
+        ]
+      },
+      {
+        "categoryId": "832",
+        "name": "【WebShop 限定】2025年9月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/832",
+        "yearMonth": "2025-09",
+        "ended": true,
+        "productCount": 38,
+        "members": [
+          "五百城 茉央",
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "伊藤 理々杏",
+          "井上 和",
+          "岩本 蓮加",
+          "梅澤 美波",
+          "遠藤 さくら",
+          "岡本 姫奈",
+          "小川 彩",
+          "奥田 いろは",
+          "賀喜 遥香",
+          "金川 紗耶",
+          "川﨑 桜",
+          "久保 史緒里",
+          "黒見 明香",
+          "佐藤 璃果",
+          "柴田 柚菜",
+          "菅原 咲月",
+          "田村 真佑",
+          "筒井 あやめ",
+          "冨里 奈央",
+          "中西 アルノ",
+          "林 瑠奈",
+          "松尾 美佑",
+          "矢久保 美緒",
+          "弓木 奈於",
+          "吉田 綾乃クリスティー",
+          "愛宕 心響",
+          "大越 ひなの",
+          "海邉 朱莉",
+          "川端 晃菜",
+          "鈴木 佑捺",
+          "瀬戸口 心月",
+          "長嶋 凛桜",
+          "増田 三莉音",
+          "森平 麗心",
+          "矢田 萌華"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年9月個別生写真5枚セット/ハロウィン2025 五百城茉央 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14463"
+          },
+          {
+            "name": "【予約商品】2025年9月個別生写真5枚セット/ハロウィン2025 池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14462"
+          },
+          {
+            "name": "【予約商品】2025年9月個別生写真5枚セット/ハロウィン2025 一ノ瀬美空 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14461"
+          }
+        ]
+      },
+      {
+        "categoryId": "831",
+        "name": "【WebShop 限定】2025年9月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/831",
+        "yearMonth": "2025-09",
+        "ended": true,
+        "productCount": 1,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年9月月間ランダム生写真5枚セット/Same numbers &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14380"
+          }
+        ]
+      },
+      {
+        "categoryId": "823",
+        "name": "【WebShop 限定】2025年8月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/823",
+        "yearMonth": "2025-08",
+        "ended": true,
+        "productCount": 38,
+        "members": [
+          "五百城 茉央",
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "井上 和",
+          "梅澤 美波",
+          "遠藤 さくら",
+          "岡本 姫奈",
+          "小川 彩",
+          "賀喜 遥香",
+          "川﨑 桜",
+          "久保 史緒里",
+          "菅原 咲月",
+          "筒井 あやめ",
+          "冨里 奈央",
+          "中西 アルノ",
+          "弓木 奈於",
+          "伊藤 理々杏",
+          "岩本 蓮加",
+          "奥田 いろは",
+          "金川 紗耶",
+          "黒見 明香",
+          "佐藤 璃果",
+          "柴田 柚菜",
+          "田村 真佑",
+          "林 瑠奈",
+          "松尾 美佑",
+          "矢久保 美緒",
+          "吉田 綾乃クリスティー",
+          "愛宕 心響",
+          "大越 ひなの",
+          "海邉 朱莉",
+          "川端 晃菜",
+          "鈴木 佑捺",
+          "瀬戸口 心月",
+          "長嶋 凛桜",
+          "増田 三莉音",
+          "森平 麗心",
+          "矢田 萌華"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年8月個別生写真5枚セット/「Same numbers」MV五百城茉央 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14342"
+          },
+          {
+            "name": "【予約商品】2025年8月個別生写真5枚セット/「Same numbers」MV池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14341"
+          },
+          {
+            "name": "【予約商品】2025年8月個別生写真5枚セット/「Same numbers」MV一ノ瀬美空 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14340"
+          }
+        ]
+      },
+      {
+        "categoryId": "822",
+        "name": "【WebShop 限定】2025年8月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/822",
+        "yearMonth": "2025-08",
+        "ended": true,
+        "productCount": 2,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年8月ランダム生写真5枚セット/13thBDライブ衣装2 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14365"
+          },
+          {
+            "name": "【予約商品】2025年8月月間ランダム生写真5枚セット/13thBDライブ衣装1 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14302"
+          }
+        ]
+      },
+      {
+        "categoryId": "819",
+        "name": "【WebShop 限定】2025年7月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/819",
+        "yearMonth": "2025-07",
+        "ended": true,
+        "productCount": 2,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年7月ランダム生写真5枚セット/真夏の全国ツアー2025 TシャツB ver. &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14275"
+          },
+          {
+            "name": "【予約商品】2025年7月月間ランダム生写真5枚セット/ベースボールシャツ2025 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14236"
+          }
+        ]
+      },
+      {
+        "categoryId": "815",
+        "name": "【WebShop 限定】2025年6月ランダムミニ生写真6枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/815",
+        "yearMonth": "2025-06",
+        "ended": true,
+        "productCount": 1,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年6月ランダムミニ生写真6枚セット/ネーブルオレンジ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14016"
+          }
+        ]
+      },
+      {
+        "categoryId": "812",
+        "name": "【WebShop 限定】2025年6月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/812",
+        "yearMonth": "2025-06",
+        "ended": true,
+        "productCount": 2,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年6月ランダム生写真5枚セット/38th制服 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/14014"
+          },
+          {
+            "name": "【予約商品】2025年6月月間ランダム生写真5枚セット/交感神経優位 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13986"
+          }
+        ]
+      },
+      {
+        "categoryId": "804",
+        "name": "【WebShop 限定】2025年5月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/804",
+        "yearMonth": "2025-05",
+        "ended": true,
+        "productCount": 1,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年5月月間ランダム生写真5枚セット/ネーブルオレンジ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13879"
+          }
+        ]
+      },
+      {
+        "categoryId": "799",
+        "name": "【WebShop 限定】2025年4月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/799",
+        "yearMonth": "2025-04",
+        "ended": true,
+        "productCount": 40,
+        "members": [
+          "五百城 茉央",
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "井上 和",
+          "梅澤 美波",
+          "遠藤 さくら",
+          "小川 彩",
+          "奥田 いろは",
+          "賀喜 遥香",
+          "金川 紗耶",
+          "川﨑 桜",
+          "久保 史緒里",
+          "菅原 咲月",
+          "田村 真佑",
+          "筒井 あやめ",
+          "冨里 奈央",
+          "中西 アルノ",
+          "林 瑠奈",
+          "弓木 奈於",
+          "伊藤 理々杏",
+          "岩本 蓮加",
+          "岡本 姫奈",
+          "黒見 明香",
+          "佐藤 楓",
+          "佐藤 璃果",
+          "柴田 柚菜",
+          "松尾 美佑",
+          "矢久保 美緒",
+          "吉田 綾乃クリスティー",
+          "愛宕 心響",
+          "大越 ひなの",
+          "小津 玲奈",
+          "海邉 朱莉",
+          "川端 晃菜",
+          "鈴木 佑捺",
+          "瀬戸口 心月",
+          "長嶋 凛桜",
+          "増田 三莉音",
+          "森平 麗心",
+          "矢田 萌華"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年4月個別生写真5枚セット/「ネーブルオレンジ」MV 五百城茉央 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13838"
+          },
+          {
+            "name": "【予約商品】2025年4月個別生写真5枚セット/「ネーブルオレンジ」MV 池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13837"
+          },
+          {
+            "name": "【予約商品】2025年4月個別生写真5枚セット/「ネーブルオレンジ」MV 一ノ瀬美空 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13836"
+          }
+        ]
+      },
+      {
+        "categoryId": "785",
+        "name": "【WebShop 限定】2025年4月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/785",
+        "yearMonth": "2025-04",
+        "ended": true,
+        "productCount": 3,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年4月ランダム生写真5枚セット/6期生スペシャル &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13818"
+          },
+          {
+            "name": "【予約商品】2025年4月ランダム生写真5枚セット/カレッジ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13819"
+          },
+          {
+            "name": "【予約商品】2025年4月月間ランダム生写真5枚セット/それまでの猶予 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13790"
+          }
+        ]
+      },
+      {
+        "categoryId": "780",
+        "name": "【WebShop 限定】2025年3月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/780",
+        "yearMonth": "2025-03",
+        "ended": true,
+        "productCount": 3,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年3月ランダム生写真5枚セット/ファー &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13578"
+          },
+          {
+            "name": "【予約商品】2025年3月ランダム生写真5枚セット/ジップアップカーデ &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13579"
+          },
+          {
+            "name": "【予約商品】2025年3月月間ランダム生写真5枚セット/スペシャル衣装45 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13564"
+          }
+        ]
+      },
+      {
+        "categoryId": "779",
+        "name": "【WebShop 限定】2025年2月ランダムミニ生写真6枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/779",
+        "yearMonth": "2025-02",
+        "ended": true,
+        "productCount": 1,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年2月ランダムミニ生写真6枚セット/歩道橋 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13559"
+          }
+        ]
+      },
+      {
+        "categoryId": "775",
+        "name": "【WebShop 限定】2025年2月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/775",
+        "yearMonth": "2025-02",
+        "ended": true,
+        "productCount": 30,
+        "members": [
+          "五百城 茉央",
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "伊藤 理々杏",
+          "井上 和",
+          "梅澤 美波",
+          "遠藤 さくら",
+          "岡本 姫奈",
+          "小川 彩",
+          "奥田 いろは",
+          "賀喜 遥香",
+          "金川 紗耶",
+          "川﨑 桜",
+          "久保 史緒里",
+          "黒見 明香",
+          "佐藤 楓",
+          "佐藤 璃果",
+          "柴田 柚菜",
+          "菅原 咲月",
+          "田村 真佑",
+          "筒井 あやめ",
+          "冨里 奈央",
+          "中西 アルノ",
+          "中村 麗乃",
+          "林 瑠奈",
+          "松尾 美佑",
+          "矢久保 美緒",
+          "弓木 奈於",
+          "吉田 綾乃クリスティー",
+          "与田 祐希"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年2月個別生写真5枚セット/バレンタイン 五百城茉央 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13516"
+          },
+          {
+            "name": "【予約商品】2025年2月個別生写真5枚セット/バレンタイン 池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13515"
+          },
+          {
+            "name": "【予約商品】2025年2月個別生写真5枚セット/バレンタイン 一ノ瀬美空 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13514"
+          }
+        ]
+      },
+      {
+        "categoryId": "774",
+        "name": "【WebShop 限定】2025年2月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/774",
+        "yearMonth": "2025-02",
+        "ended": true,
+        "productCount": 2,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年2月ランダム生写真5枚セット/「懐かしさの先」MV &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13560"
+          },
+          {
+            "name": "【予約商品】2025年2月月間ランダム生写真5枚セット/歩道橋 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13486"
+          }
+        ]
+      },
+      {
+        "categoryId": "767",
+        "name": "【WebShop 限定】2025年1月個別生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/767",
+        "yearMonth": "2025-01",
+        "ended": true,
+        "productCount": 42,
+        "members": [
+          "五百城 茉央",
+          "池田 瑛紗",
+          "一ノ瀬 美空",
+          "井上 和",
+          "岩本 蓮加",
+          "梅澤 美波",
+          "遠藤 さくら",
+          "小川 彩",
+          "奥田 いろは",
+          "賀喜 遥香",
+          "金川 紗耶",
+          "川﨑 桜",
+          "久保 史緒里",
+          "田村 真佑",
+          "筒井 あやめ",
+          "中西 アルノ",
+          "林 瑠奈",
+          "弓木 奈於",
+          "与田 祐希",
+          "伊藤 理々杏",
+          "岡本 姫奈",
+          "黒見 明香",
+          "佐藤 楓",
+          "佐藤 璃果",
+          "柴田 柚菜",
+          "菅原 咲月",
+          "冨里 奈央",
+          "中村 麗乃",
+          "松尾 美佑",
+          "矢久保 美緒",
+          "吉田 綾乃クリスティー"
+        ],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年1月個別生写真5枚セット/「歩道橋」MV 五百城茉央 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13451"
+          },
+          {
+            "name": "【予約商品】2025年1月個別生写真5枚セット/「歩道橋」MV 池田瑛紗 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13450"
+          },
+          {
+            "name": "【予約商品】2025年1月個別生写真5枚セット/「歩道橋」MV 一ノ瀬美空 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13449"
+          }
+        ]
+      },
+      {
+        "categoryId": "766",
+        "name": "【WebShop 限定】2025年1月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/766",
+        "yearMonth": "2025-01",
+        "ended": true,
+        "productCount": 2,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2025年1月ランダム生写真5枚セット/猫耳ニット帽 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13467"
+          },
+          {
+            "name": "【予約商品】2025年1月月間ランダム生写真5枚セット/干支 巳 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/13387"
+          }
+        ]
+      }
+    ]
+  }
+}

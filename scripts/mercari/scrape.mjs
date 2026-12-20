@@ -22,6 +22,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   buildMemberMatchers, classifyItems, mergeObservations, buildSeries, applyToRatesFile, parsePrice,
+  looksBlocked,
 } from './lib.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -66,7 +67,8 @@ function extractInPage() {
     const label = img ? img.getAttribute('aria-label') || '' : '';
     const nameEl = li.querySelector('[data-testid="thumbnail-item-name"]');
     const title = (nameEl && nameEl.textContent) || label.replace(/の画像.*$/, '') || '';
-    const priceEl = li.querySelector('[class*="number"]');
+    // 価格は <span data-testid="item-tile-price"><span>¥</span><span>4,999</span></span>（2026-12 時点）
+    const priceEl = li.querySelector('[data-testid="item-tile-price"]') || li.querySelector('[class*="number"]');
     const priceText = (priceEl && priceEl.textContent) || '';
     const text = li.textContent || '';
     const sold = /売り切れ|SOLD/i.test(label) || /SOLD/.test(text) ||
@@ -75,10 +77,8 @@ function extractInPage() {
   });
 }
 
-function looksBlocked(html, status) {
-  if (status === 403 || status === 429) return true;
-  return /アクセスが集中|しばらく時間をおいて|Access Denied|captcha|ロボットではありません/i.test(html || '');
-}
+// 診断用: MERCARI_DEBUG_DIR を指定すると、最初のページの HTML と見えている文字を保存する
+const DEBUG_DIR = process.env.MERCARI_DEBUG_DIR || '';
 
 async function main() {
   const startedAt = new Date().toISOString();
@@ -112,10 +112,15 @@ async function main() {
             await page.mouse.wheel(0, 1500);
             await sleep(600);
           }
-          const html = await page.content();
-          if (looksBlocked(html, status)) {
+          const visibleText = await page.evaluate(() => document.body ? document.body.innerText : '');
+          const cellCount = await page.locator('li[data-testid="item-cell"]').count();
+          if (DEBUG_DIR && diag.pages.length === 0) {
+            await writeFile(resolve(DEBUG_DIR, 'mercari-page0.html'), await page.content());
+            await writeFile(resolve(DEBUG_DIR, 'mercari-page0.txt'), visibleText);
+          }
+          if (looksBlocked({ status, visibleText, cellCount })) {
             diag.blocked = true;
-            diag.pages.push({ q, page: p, status, blocked: true });
+            diag.pages.push({ q, page: p, status, cells: cellCount, blocked: true });
             break outer;
           }
           const items = (await page.evaluate(extractInPage)).map(it => ({

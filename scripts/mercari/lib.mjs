@@ -59,6 +59,20 @@ export function parsePrice(text) {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
+const BLOCK_TEXT_RE = /アクセスが集中|しばらく時間をおいて|Access Denied|ロボットではありません|captcha/i;
+
+/**
+ * アクセス制限の画面かどうか。
+ * HTML 全体ではなく「画面に見えている文字」で判定する（HTML にはスクリプト由来の
+ * "captcha" 等の文字列が普通に含まれ、誤検知する）。
+ * 商品カードが出ているなら制限ではない。
+ */
+export function looksBlocked({ status, visibleText, cellCount }) {
+  if (status === 403 || status === 429) return true;
+  if ((cellCount || 0) > 0) return false;
+  return BLOCK_TEXT_RE.test(String(visibleText || ''));
+}
+
 /**
  * 取得した生の商品一覧（{id,title,price,sold}）を、シリーズ・メンバーに振り分けた観測に変える。
  * 同じ商品 id は最初に当たったシリーズにだけ入れる。

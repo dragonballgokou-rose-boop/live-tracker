@@ -1,6 +1,9 @@
 // オフライン検証: node scripts/official-shop/test.mjs
 import assert from 'node:assert/strict';
-import { extractShopLinks, contentCategories, memberInProductName, guessYearMonth, compareWithApp } from './lib.mjs';
+import {
+  extractShopLinks, contentCategories, memberInProductName, guessYearMonth, compareWithApp,
+  selectPhotoCategories, recentPhotoCategories, nextPagePath,
+} from './lib.mjs';
 
 const html = `
 <ul><li><a href="/category/1"><img>アイテムから探す</a></li></ul>
@@ -27,4 +30,28 @@ const cmp = compareWithApp([{ id: 'a', label: '13th BDライブTシャツ', offi
 assert.equal(cmp.app[0].official.categoryId, '783');
 assert.equal(cmp.app[1].official, null);
 assert.deepEqual(cmp.missingInApp.map(o => o.categoryId), ['918']);
+// 生写真トップ: 年まとめページの下に月ごとのシリーズがある作り
+const top = extractShopLinks(`
+<a href="/category/863"><p>2026年 生写真</p></a>
+<a href="/category/765"><p>2025年 生写真</p></a>
+<a href="/category/664"><p>2024年 生写真</p></a>
+<a href="/category/426"><p>CHOOSE 5 PHOTOS!</p></a>`);
+const sel = selectPhotoCategories(top, 2026);
+assert.deepEqual(sel.yearPages.map(c => c.id), ['863', '765']);
+assert.deepEqual(sel.direct, []);
+const yearPage = extractShopLinks(`
+<a href="/category/2"><p>生写真から探す</p></a>
+<a href="/category/863"><p>2026年 生写真</p></a>
+<a href="/category/973"><p>【WebShop 限定】2026年12月ランダム生写真5枚セット</p></a>
+<a href="/category/962"><p>【WebShop 限定】2026年11月個別生写真5枚セット</p></a>
+<a href="/category/500"><p>【WebShop 限定】2023年1月ランダム生写真5枚セット</p></a>`);
+assert.deepEqual(recentPhotoCategories(yearPage, 2026, ['863']).map(c => c.id), ['973', '962']);
+
+// 商品一覧のページ送り
+const pager = '<ul class="pagerLists"><li><a href="/category/963?p=2">2</a></li><li><a href="/category/963?p=3">3</a></li></ul>';
+assert.equal(nextPagePath(pager, '963', 1), '/category/963?p=2');
+assert.equal(nextPagePath(pager, '963', 2), '/category/963?p=3');
+assert.equal(nextPagePath(pager, '963', 3), null);
+assert.equal(nextPagePath(pager, '96', 1), null);
+
 console.log('official-shop lib: all tests passed');

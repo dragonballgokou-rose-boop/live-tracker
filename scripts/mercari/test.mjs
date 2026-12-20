@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
   normalizeText, buildMemberMatchers, matchSingleMember, titleFitsSeries, parsePrice,
-  classifyItems, mergeObservations, buildSeries, priceToRank, applyToRatesFile,
+  classifyItems, mergeObservations, buildSeries, priceToRank, applyToRatesFile, looksBlocked,
 } from './lib.mjs';
 
 const config = JSON.parse(await readFile(new URL('./config.json', import.meta.url), 'utf8'));
@@ -78,5 +78,13 @@ assert.ok(applied.series.some(s => s.id === '13th-birthday-anniv'));
 assert.ok(applied.series.some(s => s.id === combo.id));
 assert.ok(!applied.series.some(s => s.id === blazer.id));
 assert.equal(applied.generatedAt, now);
+
+// アクセス制限の判定: HTML 内の "captcha" 等では反応しない。商品が出ていれば制限ではない
+assert.equal(looksBlocked({ status: 200, visibleText: '検索結果 120件', cellCount: 30 }), false);
+assert.equal(looksBlocked({ status: 200, visibleText: 'captcha', cellCount: 30 }), false);
+assert.equal(looksBlocked({ status: 200, visibleText: 'アクセスが集中しています', cellCount: 0 }), true);
+assert.equal(looksBlocked({ status: 200, visibleText: '該当する商品が見つかりません', cellCount: 0 }), false);
+assert.equal(looksBlocked({ status: 403, visibleText: '', cellCount: 0 }), true);
+assert.equal(looksBlocked({ status: 429, visibleText: '', cellCount: 30 }), true);
 
 console.log('mercari lib: all tests passed');

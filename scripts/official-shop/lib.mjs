@@ -64,6 +64,50 @@ export function guessYearMonth(name) {
 }
 
 /**
+ * 商品一覧の次ページのパス（"/category/963?p=2" 等）。無ければ null。
+ * ページ送りは <a href="/category/ID?p=N"> の形。
+ */
+export function nextPagePath(html, categoryId, currentPage) {
+  const want = currentPage + 1;
+  const re = new RegExp(`href=["'](?:https?://www\\.nogizaka46shop\\.com)?/category/${categoryId}\\?(?:[^"']*&)?p=(\\d+)`, 'g');
+  let m;
+  while ((m = re.exec(String(html))) !== null) {
+    if (parseInt(m[1], 10) === want) return `/category/${categoryId}?p=${want}`;
+  }
+  return null;
+}
+
+const YEAR_PAGE_RE =/^(\d{4})年\s*生写真$/;
+
+/**
+ * 生写真のトップ（/category/2）から、読むべきカテゴリを選ぶ。
+ * トップには「2026年 生写真」のような年まとめページが並び、月ごとのシリーズはその下にある。
+ * - yearPages … 今年・去年の年まとめページ（この下を読む）
+ * - direct    … トップに直接ある、今年・去年の月ごとの生写真カテゴリ（あれば）
+ */
+export function selectPhotoCategories(topLinks, thisYear) {
+  const cats = contentCategories(topLinks);
+  const yearPages = cats.filter(l => {
+    const m = YEAR_PAGE_RE.exec(l.name);
+    return m && parseInt(m[1], 10) >= thisYear - 1;
+  });
+  const direct = recentPhotoCategories(cats, thisYear);
+  return { yearPages, direct };
+}
+
+/** 名前に「生写真」と今年・去年の年月がある、年まとめ以外のカテゴリ */
+export function recentPhotoCategories(links, thisYear, excludeIds = []) {
+  const ex = new Set(excludeIds.map(String));
+  return contentCategories(links).filter(l => {
+    if (ex.has(l.id)) return false;
+    if (!/生写真/.test(l.name)) return false;
+    if (YEAR_PAGE_RE.test(l.name)) return false;
+    const ym = guessYearMonth(l.name);
+    return ym && parseInt(ym.slice(0, 4), 10) >= thisYear - 1;
+  });
+}
+
+/**
  * アプリのシリーズと公式のシリーズを突き合わせる。
  * - app 側に officialCategoryId があればそれで一致
  * - なければラベルの主要語（数字＋カタカナ/漢字）がすべて公式名に含まれるかで判定
