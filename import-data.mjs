@@ -1,10 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
 import { readFileSync } from 'fs';
 
-const SUPABASE_URL = 'https://pkayjsveiqelpouaaizi.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBrYXlqc3ZlaXFlbHBvdWFhaXppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI3ODgwNTEsImV4cCI6MjA4ODM2NDA1MX0.iZV_RIh5NF34k69YkZg5PgGpEYJ31w0DffOYfxb4NP4';
+// 一度きりのデータ取り込み用。テーブルは匿名キーでは書けないので service_role キーを使う。
+//   SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_KEY=... node import-data.mjs
+const SUPABASE_URL = process.env.SUPABASE_URL || '';
+const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY || '';
+if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
+  console.error('SUPABASE_URL と SUPABASE_SERVICE_KEY を環境変数で指定してください');
+  process.exit(1);
+}
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY, { auth: { persistSession: false } });
 
 const data = JSON.parse(readFileSync('/home/user/live-tracker/import-data.json', 'utf8'));
 

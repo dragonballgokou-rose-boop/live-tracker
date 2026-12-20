@@ -11,7 +11,9 @@ import { renderLives } from './js/views/lives.js';
 import { renderMembers } from './js/views/members.js';
 import { renderPhotos } from './js/views/photos.js';
 import { exportData, importData, fetchFromSupabase } from './js/store.js';
-import { showToast } from './js/utils.js';
+import { showToast, showModal, closeModal } from './js/utils.js';
+import { supabase } from './js/supabase.js';
+import { setPassphrase, isInvalidPassphraseError, PASSPHRASE_REQUIRED_EVENT } from './js/passphrase.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './js/views/details.js';
 import { showOfficialSyncModal, refreshOfficialSyncBadge } from './js/views/officialSync.js';
 
@@ -112,6 +114,50 @@ window.addEventListener('livetracker:sync-error', () => {
     showSyncIndicator('同期エラー');
     hideTopProgress();
     setTimeout(hideSyncIndicator, 3000);
+});
+
+// ---------- 合言葉の入力（クラウド同期用） ----------
+let passphraseDialogOpen = false;
+
+function openPassphraseDialog(reason: 'missing' | 'invalid'): void {
+    if (passphraseDialogOpen || !supabase) return;
+    passphraseDialogOpen = true;
+    showModal('クラウド同期の合言葉', `
+        <p style="font-size:13px;line-height:1.6;margin:0 0 10px;">
+            ${reason === 'invalid' ? '合言葉が違うようです。もう一度入力してください。' : 'みんなのデータと同期するには、合言葉を一度だけ入力してください（この端末に保存されます）。'}
+        </p>
+        <form id="passphrase-form" autocomplete="off">
+            <input id="passphrase-input" type="password" class="form-input" autocomplete="current-password" required style="width:100%;margin-bottom:10px;" />
+            <div id="passphrase-msg" style="font-size:12px;color:var(--text-tertiary);min-height:1.4em;margin-bottom:8px;"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">保存して同期</button>
+        </form>
+    `);
+    const form  = document.getElementById('passphrase-form') as HTMLFormElement | null;
+    const input = document.getElementById('passphrase-input') as HTMLInputElement | null;
+    const msg   = document.getElementById('passphrase-msg');
+    document.getElementById('modal-close')?.addEventListener('click', () => { passphraseDialogOpen = false; }, { once: true });
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const value = input?.value ?? '';
+        if (!value || !supabase) return;
+        if (msg) msg.textContent = '確認中...';
+        const { error } = await supabase.rpc('lt_check', { p_pass: value });
+        if (error) {
+            if (msg) msg.textContent = isInvalidPassphraseError(error) ? '合言葉が違います。' : '確認できませんでした。通信状態を確かめてください。';
+            return;
+        }
+        setPassphrase(value);
+        passphraseDialogOpen = false;
+        closeModal();
+        await fetchFromSupabase();
+        router.currentRoute = null;
+        router.resolve();
+    });
+}
+
+window.addEventListener(PASSPHRASE_REQUIRED_EVENT, (e) => {
+    const reason = ((e as CustomEvent).detail?.reason === 'invalid') ? 'invalid' : 'missing';
+    openPassphraseDialog(reason);
 });
 
 // ---------- Pull to Refresh ----------

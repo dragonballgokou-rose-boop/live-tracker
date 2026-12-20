@@ -69,28 +69,17 @@ create index if not exists attendance_member_id_idx  on attendance (member_id);
 
 -- ============================================
 -- Row Level Security (RLS)
--- 認証なしで匿名アクセスを許可する設定
+-- RLS は有効。ポリシーは作らない（下の注記を参照）
 -- ============================================
 
 alter table lives      enable row level security;
 alter table members    enable row level security;
 alter table attendance enable row level security;
 
--- 全操作を許可（認証なしアプリのため）
-create policy "allow all for lives"
-  on lives for all
-  using (true)
-  with check (true);
-
-create policy "allow all for members"
-  on members for all
-  using (true)
-  with check (true);
-
-create policy "allow all for attendance"
-  on attendance for all
-  using (true)
-  with check (true);
+-- 匿名キー（公開されている）からの直接の読み書きは許可しない。
+-- アプリは合言葉付きの関数（lt_fetch_all / lt_sync / lt_push_*）経由で読み書きする。
+-- 関数と権限は supabase/migrations/20261220_01_*.sql と 20261220_02_*.sql を参照。
+-- （以前の「allow all」ポリシーは、誰でも全データを消せる状態だったため削除した）
 
 -- ============================================
 -- Web Push 通知
@@ -116,8 +105,5 @@ create index if not exists push_subscriptions_member_id_idx on push_subscription
 create index if not exists push_subscriptions_oshi_idx      on push_subscriptions (oshi_group, oshi_code);
 
 alter table push_subscriptions enable row level security;
+-- ポリシーは作らない。通知の購読は lt_push_* 関数経由（上の注記を参照）
 
-create policy "allow all for push_subscriptions"
-  on push_subscriptions for all
-  using (true)
-  with check (true);

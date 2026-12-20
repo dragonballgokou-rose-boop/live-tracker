@@ -32,7 +32,7 @@ jobs:
           VAPID_PRIVATE_KEY:  ${{ secrets.VAPID_PRIVATE_KEY }}
           VAPID_SUBJECT:      ${{ secrets.VAPID_SUBJECT }}
           SUPABASE_URL:       ${{ secrets.VITE_SUPABASE_URL }}
-          SUPABASE_ANON_KEY:  ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}  # テーブルは匿名キーでは読めない（supabase/migrations 参照）
           APP_URL:            ${{ secrets.APP_URL }}
         run: node scripts/send-push-notifications.mjs --live-reminders
 
