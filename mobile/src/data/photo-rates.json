@@ -1,9 +1,10 @@
 {
   "version": "1",
-  "generatedAt": "2026-04-21T15:03:22.408Z",
+  "generatedAt": "2026-12-20T03:14:24.566Z",
   "sources": [
     "https://nogizakaworld.com/rate/",
-    "https://nogizakarate.com/"
+    "https://nogizakarate.com/",
+    "https://jp.mercari.com/"
   ],
   "rankPriceYen": {
     "S+": {
@@ -48,6 +49,1210 @@
     }
   },
   "series": [
+    {
+      "id": "mercari-2026-6th-blazer-comp",
+      "label": "6期ブレザー 3種コンプ",
+      "group": "nogi",
+      "event": "大感謝祭2026",
+      "saleDate": "2026-12",
+      "saleYear": 2026,
+      "source": "mercari-sold",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+6%E6%9C%9F+%E3%83%96%E3%83%AC%E3%82%B6%E3%83%BC+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "cutsPerSet": 3,
+      "rates": [
+        {
+          "memberName": "瀬戸口 心月",
+          "rank": "A+",
+          "market": {
+            "median": 3666,
+            "low": 2299,
+            "high": 4900,
+            "n": 18,
+            "perPhoto": 1222,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "大越 ひなの",
+          "rank": "A",
+          "market": {
+            "median": 2333,
+            "low": 1555,
+            "high": 4444,
+            "n": 19,
+            "perPhoto": 778,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "森平 麗心",
+          "rank": "A",
+          "market": {
+            "median": 2199,
+            "low": 1555,
+            "high": 4100,
+            "n": 23,
+            "perPhoto": 733,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "海邉 朱莉",
+          "rank": "A-",
+          "market": {
+            "median": 1722,
+            "low": 1000,
+            "high": 2777,
+            "n": 20,
+            "perPhoto": 574,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "増田 三莉音",
+          "rank": "A-",
+          "market": {
+            "median": 1666,
+            "low": 999,
+            "high": 2599,
+            "n": 27,
+            "perPhoto": 555,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "鈴木 佑捺",
+          "rank": "A-",
+          "market": {
+            "median": 1500,
+            "low": 555,
+            "high": 3222,
+            "n": 31,
+            "perPhoto": 500,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "矢田 萌華",
+          "rank": "B+",
+          "market": {
+            "median": 1444,
+            "low": 555,
+            "high": 2999,
+            "n": 27,
+            "perPhoto": 481,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "愛宕 心響",
+          "rank": "B+",
+          "market": {
+            "median": 1222,
+            "low": 700,
+            "high": 2444,
+            "n": 19,
+            "perPhoto": 407,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "小津 玲奈",
+          "rank": "B",
+          "market": {
+            "median": 738,
+            "low": 333,
+            "high": 1300,
+            "n": 26,
+            "perPhoto": 246,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "川端 晃菜",
+          "rank": "B",
+          "market": {
+            "median": 666,
+            "low": 300,
+            "high": 888,
+            "n": 14,
+            "perPhoto": 222,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "長嶋 凛桜",
+          "rank": "B",
+          "market": {
+            "median": 611,
+            "low": 300,
+            "high": 1200,
+            "n": 12,
+            "perPhoto": 204,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercari-2026-bigribbon-comp",
+      "label": "ビッグリボン 3種コンプ",
+      "group": "nogi",
+      "event": "大感謝祭2026",
+      "saleDate": "2026-12",
+      "saleYear": 2026,
+      "source": "mercari-sold",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%93%E3%83%83%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%B3+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "cutsPerSet": 3,
+      "rates": [
+        {
+          "memberName": "一ノ瀬 美空",
+          "rank": "S",
+          "market": {
+            "median": 5999,
+            "low": 5999,
+            "high": 5999,
+            "n": 1,
+            "perPhoto": 2000,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "賀喜 遥香",
+          "rank": "S-",
+          "market": {
+            "median": 5389,
+            "low": 5222,
+            "high": 5555,
+            "n": 2,
+            "perPhoto": 1796,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "遠藤 さくら",
+          "rank": "S-",
+          "market": {
+            "median": 4777,
+            "low": 4777,
+            "high": 4777,
+            "n": 1,
+            "perPhoto": 1592,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "井上 和",
+          "rank": "A+",
+          "market": {
+            "median": 4444,
+            "low": 4444,
+            "high": 4444,
+            "n": 1,
+            "perPhoto": 1481,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "五百城 茉央",
+          "rank": "A+",
+          "market": {
+            "median": 4444,
+            "low": 3999,
+            "high": 4444,
+            "n": 3,
+            "perPhoto": 1481,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "中西 アルノ",
+          "rank": "A+",
+          "market": {
+            "median": 4444,
+            "low": 4444,
+            "high": 4444,
+            "n": 1,
+            "perPhoto": 1481,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "池田 瑛紗",
+          "rank": "A+",
+          "market": {
+            "median": 4222,
+            "low": 3999,
+            "high": 4444,
+            "n": 2,
+            "perPhoto": 1407,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "瀬戸口 心月",
+          "rank": "A+",
+          "market": {
+            "median": 3777,
+            "low": 3777,
+            "high": 3999,
+            "n": 3,
+            "perPhoto": 1259,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "大越 ひなの",
+          "rank": "A+",
+          "market": {
+            "median": 3777,
+            "low": 3000,
+            "high": 4444,
+            "n": 5,
+            "perPhoto": 1259,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "川﨑 桜",
+          "rank": "A+",
+          "market": {
+            "median": 3333,
+            "low": 3333,
+            "high": 3333,
+            "n": 1,
+            "perPhoto": 1111,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "海邉 朱莉",
+          "rank": "A+",
+          "market": {
+            "median": 2999,
+            "low": 1999,
+            "high": 3333,
+            "n": 3,
+            "perPhoto": 1000,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "菅原 咲月",
+          "rank": "A",
+          "market": {
+            "median": 2900,
+            "low": 2900,
+            "high": 2900,
+            "n": 1,
+            "perPhoto": 967,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "森平 麗心",
+          "rank": "A",
+          "market": {
+            "median": 2777,
+            "low": 2777,
+            "high": 2777,
+            "n": 1,
+            "perPhoto": 926,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "鈴木 佑捺",
+          "rank": "A",
+          "market": {
+            "median": 2333,
+            "low": 2222,
+            "high": 2500,
+            "n": 3,
+            "perPhoto": 778,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "愛宕 心響",
+          "rank": "A",
+          "market": {
+            "median": 2277,
+            "low": 1999,
+            "high": 2555,
+            "n": 2,
+            "perPhoto": 759,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "岩本 蓮加",
+          "rank": "A-",
+          "market": {
+            "median": 1999,
+            "low": 1111,
+            "high": 1999,
+            "n": 3,
+            "perPhoto": 666,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "岡本 姫奈",
+          "rank": "A-",
+          "market": {
+            "median": 1833,
+            "low": 1666,
+            "high": 2000,
+            "n": 2,
+            "perPhoto": 611,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "増田 三莉音",
+          "rank": "A-",
+          "market": {
+            "median": 1789,
+            "low": 1333,
+            "high": 2999,
+            "n": 6,
+            "perPhoto": 596,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "林 瑠奈",
+          "rank": "A-",
+          "market": {
+            "median": 1666,
+            "low": 1111,
+            "high": 1999,
+            "n": 5,
+            "perPhoto": 555,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "筒井 あやめ",
+          "rank": "A-",
+          "market": {
+            "median": 1555,
+            "low": 1555,
+            "high": 1555,
+            "n": 1,
+            "perPhoto": 518,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "矢田 萌華",
+          "rank": "A-",
+          "market": {
+            "median": 1499,
+            "low": 1499,
+            "high": 1499,
+            "n": 1,
+            "perPhoto": 500,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "冨里 奈央",
+          "rank": "B+",
+          "market": {
+            "median": 1216,
+            "low": 999,
+            "high": 1433,
+            "n": 2,
+            "perPhoto": 405,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "田村 真佑",
+          "rank": "B+",
+          "market": {
+            "median": 1200,
+            "low": 1200,
+            "high": 1200,
+            "n": 1,
+            "perPhoto": 400,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "金川 紗耶",
+          "rank": "B+",
+          "market": {
+            "median": 1177,
+            "low": 777,
+            "high": 1222,
+            "n": 3,
+            "perPhoto": 392,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "柴田 柚菜",
+          "rank": "B+",
+          "market": {
+            "median": 1055,
+            "low": 888,
+            "high": 1222,
+            "n": 2,
+            "perPhoto": 352,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "奥田 いろは",
+          "rank": "B+",
+          "market": {
+            "median": 999,
+            "low": 888,
+            "high": 1200,
+            "n": 5,
+            "perPhoto": 333,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "小津 玲奈",
+          "rank": "B",
+          "market": {
+            "median": 880,
+            "low": 880,
+            "high": 880,
+            "n": 1,
+            "perPhoto": 293,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "弓木 奈於",
+          "rank": "B",
+          "market": {
+            "median": 611,
+            "low": 300,
+            "high": 999,
+            "n": 6,
+            "perPhoto": 204,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "川端 晃菜",
+          "rank": "B-",
+          "market": {
+            "median": 555,
+            "low": 400,
+            "high": 666,
+            "n": 3,
+            "perPhoto": 185,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "長嶋 凛桜",
+          "rank": "B-",
+          "market": {
+            "median": 499,
+            "low": 400,
+            "high": 1111,
+            "n": 3,
+            "perPhoto": 166,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "黒見 明香",
+          "rank": "B-",
+          "market": {
+            "median": 444,
+            "low": 444,
+            "high": 444,
+            "n": 1,
+            "perPhoto": 148,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercari-2026-dahlia-comp",
+      "label": "ダリア 3種コンプ",
+      "group": "nogi",
+      "event": "大感謝祭2026",
+      "saleDate": "2026-12",
+      "saleYear": 2026,
+      "source": "mercari-sold",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%80%E3%83%AA%E3%82%A2+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "cutsPerSet": 3,
+      "rates": [
+        {
+          "memberName": "井上 和",
+          "rank": "S+",
+          "market": {
+            "median": 13333,
+            "low": 6440,
+            "high": 33333,
+            "n": 7,
+            "perPhoto": 4444,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "遠藤 さくら",
+          "rank": "S",
+          "market": {
+            "median": 6666,
+            "low": 4555,
+            "high": 7888,
+            "n": 5,
+            "perPhoto": 2222,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "賀喜 遥香",
+          "rank": "S-",
+          "market": {
+            "median": 4999,
+            "low": 4555,
+            "high": 5499,
+            "n": 3,
+            "perPhoto": 1666,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "瀬戸口 心月",
+          "rank": "S-",
+          "market": {
+            "median": 4667,
+            "low": 4333,
+            "high": 5000,
+            "n": 2,
+            "perPhoto": 1556,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "川﨑 桜",
+          "rank": "A+",
+          "market": {
+            "median": 4055,
+            "low": 3222,
+            "high": 5444,
+            "n": 4,
+            "perPhoto": 1352,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "池田 瑛紗",
+          "rank": "A+",
+          "market": {
+            "median": 4055,
+            "low": 3777,
+            "high": 5000,
+            "n": 8,
+            "perPhoto": 1352,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "森平 麗心",
+          "rank": "A+",
+          "market": {
+            "median": 3722,
+            "low": 3333,
+            "high": 4111,
+            "n": 2,
+            "perPhoto": 1241,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "中西 アルノ",
+          "rank": "A+",
+          "market": {
+            "median": 3666,
+            "low": 3333,
+            "high": 4444,
+            "n": 3,
+            "perPhoto": 1222,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "菅原 咲月",
+          "rank": "A+",
+          "market": {
+            "median": 3530,
+            "low": 2999,
+            "high": 4444,
+            "n": 3,
+            "perPhoto": 1177,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "小川 彩",
+          "rank": "A+",
+          "market": {
+            "median": 3389,
+            "low": 3333,
+            "high": 3444,
+            "n": 2,
+            "perPhoto": 1130,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "一ノ瀬 美空",
+          "rank": "A+",
+          "market": {
+            "median": 3333,
+            "low": 3322,
+            "high": 3499,
+            "n": 3,
+            "perPhoto": 1111,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "大越 ひなの",
+          "rank": "A+",
+          "market": {
+            "median": 3333,
+            "low": 2555,
+            "high": 3500,
+            "n": 3,
+            "perPhoto": 1111,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "五百城 茉央",
+          "rank": "A+",
+          "market": {
+            "median": 3000,
+            "low": 2999,
+            "high": 4444,
+            "n": 5,
+            "perPhoto": 1000,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "海邉 朱莉",
+          "rank": "A",
+          "market": {
+            "median": 2222,
+            "low": 2110,
+            "high": 3333,
+            "n": 8,
+            "perPhoto": 741,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "愛宕 心響",
+          "rank": "A",
+          "market": {
+            "median": 2211,
+            "low": 2199,
+            "high": 2222,
+            "n": 2,
+            "perPhoto": 737,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "増田 三莉音",
+          "rank": "A",
+          "market": {
+            "median": 2111,
+            "low": 1666,
+            "high": 2555,
+            "n": 4,
+            "perPhoto": 704,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "鈴木 佑捺",
+          "rank": "A-",
+          "market": {
+            "median": 1888,
+            "low": 1666,
+            "high": 2199,
+            "n": 3,
+            "perPhoto": 629,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "筒井 あやめ",
+          "rank": "A-",
+          "market": {
+            "median": 1861,
+            "low": 1499,
+            "high": 2222,
+            "n": 2,
+            "perPhoto": 620,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "田村 真佑",
+          "rank": "A-",
+          "market": {
+            "median": 1666,
+            "low": 1444,
+            "high": 1888,
+            "n": 2,
+            "perPhoto": 555,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "林 瑠奈",
+          "rank": "A-",
+          "market": {
+            "median": 1577,
+            "low": 1222,
+            "high": 1999,
+            "n": 6,
+            "perPhoto": 526,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "矢田 萌華",
+          "rank": "A-",
+          "market": {
+            "median": 1555,
+            "low": 1333,
+            "high": 1899,
+            "n": 6,
+            "perPhoto": 518,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "冨里 奈央",
+          "rank": "B+",
+          "market": {
+            "median": 1333,
+            "low": 999,
+            "high": 2222,
+            "n": 6,
+            "perPhoto": 444,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "柴田 柚菜",
+          "rank": "B+",
+          "market": {
+            "median": 1300,
+            "low": 1222,
+            "high": 1999,
+            "n": 3,
+            "perPhoto": 433,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "岩本 蓮加",
+          "rank": "B+",
+          "market": {
+            "median": 1222,
+            "low": 1222,
+            "high": 1222,
+            "n": 1,
+            "perPhoto": 407,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "弓木 奈於",
+          "rank": "B+",
+          "market": {
+            "median": 1111,
+            "low": 888,
+            "high": 1555,
+            "n": 5,
+            "perPhoto": 370,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "岡本 姫奈",
+          "rank": "B+",
+          "market": {
+            "median": 1000,
+            "low": 999,
+            "high": 1180,
+            "n": 8,
+            "perPhoto": 333,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "奥田 いろは",
+          "rank": "B+",
+          "market": {
+            "median": 999,
+            "low": 999,
+            "high": 999,
+            "n": 2,
+            "perPhoto": 333,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "小津 玲奈",
+          "rank": "B",
+          "market": {
+            "median": 888,
+            "low": 888,
+            "high": 888,
+            "n": 1,
+            "perPhoto": 296,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "川端 晃菜",
+          "rank": "B",
+          "market": {
+            "median": 855,
+            "low": 855,
+            "high": 855,
+            "n": 1,
+            "perPhoto": 285,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercari-2026-dahlia-bigribbon-comp",
+      "label": "ダリア＋ビッグリボン 6種コンプ",
+      "group": "nogi",
+      "event": "大感謝祭2026",
+      "saleDate": "2026-12",
+      "saleYear": 2026,
+      "source": "mercari-sold",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%80%E3%83%AA%E3%82%A2+%E3%83%93%E3%83%83%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%B3+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "cutsPerSet": 6,
+      "rates": [
+        {
+          "memberName": "井上 和",
+          "rank": "S",
+          "market": {
+            "median": 12222,
+            "low": 11111,
+            "high": 12222,
+            "n": 3,
+            "perPhoto": 2037,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "遠藤 さくら",
+          "rank": "S",
+          "market": {
+            "median": 12111,
+            "low": 10999,
+            "high": 12222,
+            "n": 4,
+            "perPhoto": 2019,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "賀喜 遥香",
+          "rank": "S-",
+          "market": {
+            "median": 9999,
+            "low": 9699,
+            "high": 11000,
+            "n": 4,
+            "perPhoto": 1667,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "池田 瑛紗",
+          "rank": "S-",
+          "market": {
+            "median": 9200,
+            "low": 7777,
+            "high": 9300,
+            "n": 3,
+            "perPhoto": 1533,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "一ノ瀬 美空",
+          "rank": "A+",
+          "market": {
+            "median": 8444,
+            "low": 7777,
+            "high": 11111,
+            "n": 3,
+            "perPhoto": 1407,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "菅原 咲月",
+          "rank": "A+",
+          "market": {
+            "median": 8250,
+            "low": 6500,
+            "high": 10000,
+            "n": 2,
+            "perPhoto": 1375,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "瀬戸口 心月",
+          "rank": "A+",
+          "market": {
+            "median": 8111,
+            "low": 7888,
+            "high": 12000,
+            "n": 4,
+            "perPhoto": 1352,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "中西 アルノ",
+          "rank": "A+",
+          "market": {
+            "median": 8000,
+            "low": 8000,
+            "high": 8111,
+            "n": 3,
+            "perPhoto": 1333,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "五百城 茉央",
+          "rank": "A+",
+          "market": {
+            "median": 7777,
+            "low": 7777,
+            "high": 8222,
+            "n": 3,
+            "perPhoto": 1296,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "大越 ひなの",
+          "rank": "A+",
+          "market": {
+            "median": 7777,
+            "low": 5555,
+            "high": 8888,
+            "n": 3,
+            "perPhoto": 1296,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "森平 麗心",
+          "rank": "A+",
+          "market": {
+            "median": 6033,
+            "low": 4999,
+            "high": 8222,
+            "n": 4,
+            "perPhoto": 1006,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "小川 彩",
+          "rank": "A",
+          "market": {
+            "median": 5888,
+            "low": 5111,
+            "high": 7888,
+            "n": 4,
+            "perPhoto": 981,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "海邉 朱莉",
+          "rank": "A",
+          "market": {
+            "median": 5499,
+            "low": 2888,
+            "high": 5800,
+            "n": 5,
+            "perPhoto": 917,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "増田 三莉音",
+          "rank": "A",
+          "market": {
+            "median": 4444,
+            "low": 4444,
+            "high": 4520,
+            "n": 3,
+            "perPhoto": 741,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "愛宕 心響",
+          "rank": "A-",
+          "market": {
+            "median": 4166,
+            "low": 3888,
+            "high": 5300,
+            "n": 4,
+            "perPhoto": 694,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "冨里 奈央",
+          "rank": "A-",
+          "market": {
+            "median": 3899,
+            "low": 3111,
+            "high": 3999,
+            "n": 3,
+            "perPhoto": 650,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "矢田 萌華",
+          "rank": "A-",
+          "market": {
+            "median": 3888,
+            "low": 3888,
+            "high": 3888,
+            "n": 1,
+            "perPhoto": 648,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "林 瑠奈",
+          "rank": "A-",
+          "market": {
+            "median": 3800,
+            "low": 2444,
+            "high": 4099,
+            "n": 3,
+            "perPhoto": 633,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "柴田 柚菜",
+          "rank": "A-",
+          "market": {
+            "median": 3394,
+            "low": 2888,
+            "high": 3900,
+            "n": 2,
+            "perPhoto": 566,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "筒井 あやめ",
+          "rank": "A-",
+          "market": {
+            "median": 3300,
+            "low": 3199,
+            "high": 3799,
+            "n": 3,
+            "perPhoto": 550,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "田村 真佑",
+          "rank": "A-",
+          "market": {
+            "median": 3278,
+            "low": 2666,
+            "high": 3333,
+            "n": 4,
+            "perPhoto": 546,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "岩本 蓮加",
+          "rank": "A-",
+          "market": {
+            "median": 3200,
+            "low": 3111,
+            "high": 3555,
+            "n": 3,
+            "perPhoto": 533,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "鈴木 佑捺",
+          "rank": "A-",
+          "market": {
+            "median": 2999,
+            "low": 2999,
+            "high": 3333,
+            "n": 3,
+            "perPhoto": 500,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "金川 紗耶",
+          "rank": "B+",
+          "market": {
+            "median": 2577,
+            "low": 2555,
+            "high": 2599,
+            "n": 2,
+            "perPhoto": 430,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        },
+        {
+          "memberName": "岡本 姫奈",
+          "rank": "B+",
+          "market": {
+            "median": 2499,
+            "low": 2400,
+            "high": 3111,
+            "n": 3,
+            "perPhoto": 417,
+            "asOf": "2026-12-20T03:14:24.566Z"
+          }
+        }
+      ]
+    },
     {
       "id": "13th-birthday-anniv",
       "label": "13周年記念",

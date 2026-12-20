@@ -1,0 +1,142 @@
+{
+  "startedAt": "2026-12-20T03:08:49.671Z",
+  "dryRun": false,
+  "pages": [
+    {
+      "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 118,
+      "sold": 118
+    },
+    {
+      "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 31,
+      "sold": 31
+    },
+    {
+      "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
+      "page": 2,
+      "status": 200,
+      "items": 0,
+      "sold": 0
+    },
+    {
+      "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 53,
+      "sold": 25
+    },
+    {
+      "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 0,
+      "sold": 0
+    },
+    {
+      "q": "乃木坂 生写真 ダリア コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 118,
+      "sold": 118
+    },
+    {
+      "q": "乃木坂 生写真 ダリア コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 117,
+      "sold": 117
+    },
+    {
+      "q": "乃木坂 生写真 ダリア コンプ",
+      "page": 2,
+      "status": 200,
+      "items": 64,
+      "sold": 64
+    },
+    {
+      "q": "乃木坂 生写真 ビックリボン コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 118,
+      "sold": 118
+    },
+    {
+      "q": "乃木坂 生写真 ビックリボン コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 106,
+      "sold": 106
+    },
+    {
+      "q": "乃木坂 生写真 ビックリボン コンプ",
+      "page": 2,
+      "status": 200,
+      "items": 4,
+      "sold": 4
+    },
+    {
+      "q": "乃木坂 生写真 ビッグリボン コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 111,
+      "sold": 38
+    },
+    {
+      "q": "乃木坂 生写真 ビッグリボン コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 0,
+      "sold": 0
+    },
+    {
+      "q": "乃木坂 生写真 6期 ブレザー コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 115,
+      "sold": 115
+    },
+    {
+      "q": "乃木坂 生写真 6期 ブレザー コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 111,
+      "sold": 111
+    },
+    {
+      "q": "乃木坂 生写真 6期 ブレザー コンプ",
+      "page": 2,
+      "status": 200,
+      "items": 104,
+      "sold": 104
+    }
+  ],
+  "blocked": false,
+  "error": null,
+  "rawItems": 1170,
+  "matched": 500,
+  "finishedAt": "2026-12-20T03:14:24.566Z",
+  "observationsInWindow": 500,
+  "series": [
+    {
+      "id": "mercari-2026-dahlia-bigribbon-comp",
+      "members": 25
+    },
+    {
+      "id": "mercari-2026-dahlia-comp",
+      "members": 29
+    },
+    {
+      "id": "mercari-2026-bigribbon-comp",
+      "members": 31
+    },
+    {
+      "id": "mercari-2026-6th-blazer-comp",
+      "members": 11
+    }
+  ]
+}
