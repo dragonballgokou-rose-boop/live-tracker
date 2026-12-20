@@ -7,7 +7,9 @@ import {
 } from './lib.mjs';
 
 const config = JSON.parse(await readFile(new URL('./config.json', import.meta.url), 'utf8'));
-const rates = JSON.parse(await readFile(new URL('../../public/photo-rates.json', import.meta.url), 'utf8'));
+const ratesFile = JSON.parse(await readFile(new URL('../../public/photo-rates.json', import.meta.url), 'utf8'));
+// 本番の取得で書き込まれたメルカリ由来シリーズは外し、手入力のシリーズだけを前提にする
+const rates = { ...ratesFile, series: ratesFile.series.filter(s => s.source !== 'mercari-sold' && !String(s.id).startsWith('mercari-')) };
 const members = buildMemberMatchers([
   { name: '井上 和', group: 'nogi' },
   { name: '遠藤 さくら', group: 'nogi' },
