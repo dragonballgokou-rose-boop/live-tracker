@@ -1,0 +1,205 @@
+// ============================================
+// メルカリ「売り切れ」価格 → 生写真レート の純粋関数群
+// ============================================
+// ネットワークもブラウザも使わない部分だけをここに置く。
+// `node scripts/mercari/test.mjs` でオフライン検証できる。
+
+const RANK_ORDER = ['S+', 'S', 'S-', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C'];
+
+/** 表記ゆれを吸収した比較用文字列（空白除去・NFKC・異体字の寄せ） */
+export function normalizeText(s) {
+  return String(s ?? '')
+    .normalize('NFKC')
+    .replace(/[﨑]/g, '崎')
+    .replace(/[髙]/g, '高')
+    .replace(/[\s　・･]/g, '')
+    .toLowerCase();
+}
+
+/**
+ * 公式メンバー一覧からマッチャを作る。
+ * 現役の乃木坂46メンバーだけを対象にし、フルネーム（空白なし）で探す。
+ */
+export function buildMemberMatchers(officialMembers) {
+  return (officialMembers || [])
+    .filter(m => m && m.name && !m.graduated && (m.group ?? 'nogi') === 'nogi')
+    .map(m => ({ name: m.name, key: normalizeText(m.name) }))
+    .filter(m => m.key.length >= 3);
+}
+
+/**
+ * タイトルに含まれるメンバーを 1 人だけ返す。
+ * 0 人、または 2 人以上（まとめ売り・混在）の場合は null。
+ */
+export function matchSingleMember(title, matchers) {
+  const t = normalizeText(title);
+  const hits = matchers.filter(m => t.includes(m.key));
+  if (hits.length !== 1) return null;
+  return hits[0].name;
+}
+
+/** シリーズ定義の include / exclude 条件にタイトルが合うか */
+export function titleFitsSeries(title, series, globalExclude = []) {
+  const t = normalizeText(title);
+  const has = w => t.includes(normalizeText(w));
+  if ((series.requireAll || []).some(w => !has(w))) return false;
+  if ((series.requireAny || []).length && !(series.requireAny || []).some(has)) return false;
+  if ([...(series.excludeAny || []), ...globalExclude].some(has)) return false;
+  return true;
+}
+
+/** "12,222円" / "¥12,222" / aria-label 文字列などから価格を取り出す */
+export function parsePrice(text) {
+  if (text == null) return null;
+  const s = String(text).normalize('NFKC');
+  const m = /(?:¥\s*([\d,]+))|(?:([\d,]+)\s*円)/.exec(s);
+  const raw = m ? (m[1] || m[2]) : (/^[\d,]+$/.test(s.trim()) ? s.trim() : null);
+  if (!raw) return null;
+  const n = parseInt(raw.replace(/,/g, ''), 10);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+const BLOCK_TEXT_RE = /アクセスが集中|しばらく時間をおいて|Access Denied|ロボットではありません|captcha/i;
+
+/**
+ * アクセス制限の画面かどうか。
+ * HTML 全体ではなく「画面に見えている文字」で判定する（HTML にはスクリプト由来の
+ * "captcha" 等の文字列が普通に含まれ、誤検知する）。
+ * 商品カードが出ているなら制限ではない。
+ */
+export function looksBlocked({ status, visibleText, cellCount }) {
+  if (status === 403 || status === 429) return true;
+  if ((cellCount || 0) > 0) return false;
+  return BLOCK_TEXT_RE.test(String(visibleText || ''));
+}
+
+/**
+ * 取得した生の商品一覧（{id,title,price,sold}）を、シリーズ・メンバーに振り分けた観測に変える。
+ * 同じ商品 id は最初に当たったシリーズにだけ入れる。
+ */
+export function classifyItems(items, seriesDefs, matchers, { globalExclude = [], seenAt }) {
+  const out = [];
+  const used = new Set();
+  for (const series of seriesDefs) {
+    for (const it of items) {
+      if (!it || !it.id || used.has(it.id)) continue;
+      if (!it.sold) continue;
+      if (!it.price) continue;
+      if (!titleFitsSeries(it.title, series, globalExclude)) continue;
+      const [lo, hi] = series.priceRange || [1, Infinity];
+      if (it.price < lo || it.price > hi) continue;
+      const member = matchSingleMember(it.title, matchers);
+      if (!member) continue;
+      used.add(it.id);
+      out.push({
+        id: it.id,
+        seriesId: series.id,
+        member,
+        price: it.price,
+        title: String(it.title).slice(0, 120),
+        firstSeenAt: seenAt,
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * 既存の観測に今回の観測を足す。
+ * - 同じ商品 id は最初に見つけた日時を保ったまま 1 件にする
+ * - windowDays より古い観測は落とす
+ */
+export function mergeObservations(existing, fresh, { now, windowDays }) {
+  const byId = new Map();
+  for (const o of existing || []) byId.set(o.id, o);
+  for (const o of fresh || []) {
+    const prev = byId.get(o.id);
+    byId.set(o.id, prev ? { ...o, firstSeenAt: prev.firstSeenAt } : o);
+  }
+  const cutoff = new Date(now).getTime() - windowDays * 86400000;
+  return [...byId.values()]
+    .filter(o => new Date(o.firstSeenAt).getTime() >= cutoff)
+    .sort((a, b) => String(b.firstSeenAt).localeCompare(String(a.firstSeenAt)) || a.id.localeCompare(b.id));
+}
+
+function median(nums) {
+  const a = [...nums].sort((x, y) => x - y);
+  if (a.length === 0) return null;
+  const mid = Math.floor(a.length / 2);
+  return a.length % 2 ? a[mid] : Math.round((a[mid - 1] + a[mid]) / 2);
+}
+
+/** 1 枚あたりの価格から、既存のランク表（rankPriceYen）でランクを決める */
+export function priceToRank(perPhotoYen, rankPriceYen) {
+  for (const rank of RANK_ORDER) {
+    const band = rankPriceYen?.[rank];
+    if (band && perPhotoYen >= band.low) return rank;
+  }
+  return 'C';
+}
+
+/**
+ * 観測をシリーズ×メンバーで集計して、photo-rates.json の series 形に直す。
+ * market: { median, low, high, n, asOf, perPhoto }
+ */
+export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minCount = 1 }) {
+  const result = [];
+  for (const def of seriesDefs) {
+    const byMember = new Map();
+    for (const o of observations) {
+      if (o.seriesId !== def.id) continue;
+      if (!byMember.has(o.member)) byMember.set(o.member, []);
+      byMember.get(o.member).push(o.price);
+    }
+    const rates = [];
+    for (const [memberName, prices] of byMember) {
+      if (prices.length < minCount) continue;
+      const med = median(prices);
+      const perPhoto = Math.round(med / Math.max(1, def.cutsPerSet || 1));
+      rates.push({
+        memberName,
+        rank: priceToRank(perPhoto, rankPriceYen),
+        market: {
+          median: med,
+          low: Math.min(...prices),
+          high: Math.max(...prices),
+          n: prices.length,
+          perPhoto,
+          asOf,
+        },
+      });
+    }
+    rates.sort((a, b) => b.market.median - a.market.median || a.memberName.localeCompare(b.memberName, 'ja'));
+    result.push({
+      id: def.id,
+      label: def.label,
+      group: 'nogi',
+      event: def.event,
+      saleDate: def.saleDate,
+      saleYear: def.saleDate ? parseInt(def.saleDate.slice(0, 4), 10) : undefined,
+      source: 'mercari-sold',
+      sourceUrl: def.searchUrls?.[0],
+      cutsPerSet: def.cutsPerSet,
+      rates,
+    });
+  }
+  return result;
+}
+
+/**
+ * photo-rates.json にメルカリ由来シリーズを差し込む。
+ * - 同じ id の既存シリーズは置き換える（集計サイト由来のシリーズには触らない）
+ * - 観測が 0 件のシリーズは、前回の値を残す（ブロックなどで取れなかった回の保護）
+ */
+export function applyToRatesFile(ratesFile, builtSeries, { generatedAt, sourceUrl }) {
+  const out = { ...ratesFile, series: [...ratesFile.series] };
+  for (const s of builtSeries) {
+    const idx = out.series.findIndex(x => x.id === s.id);
+    if (s.rates.length === 0) continue;
+    if (idx >= 0) out.series[idx] = s;
+    else out.series.unshift(s);
+  }
+  if (sourceUrl && !out.sources.includes(sourceUrl)) out.sources = [...out.sources, sourceUrl];
+  out.generatedAt = generatedAt;
+  return out;
+}

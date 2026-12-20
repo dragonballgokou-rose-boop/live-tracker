@@ -1,0 +1,13 @@
+{
+  "name": "live-tracker-mercari",
+  "private": true,
+  "type": "module",
+  "description": "Mac で定期実行する、メルカリ売り切れ価格の取得（本体アプリのビルドには含めない）",
+  "scripts": {
+    "scrape": "node scrape.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

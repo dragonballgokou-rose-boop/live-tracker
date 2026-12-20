@@ -9,7 +9,8 @@ import { mergeSeedWithOverrides } from './photoRatesUser.js';
 
 export type Rank = 'S+' | 'S' | 'S-' | 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C';
 
-export interface RateEntry { memberName: string; rank: Rank; }
+export interface MarketStats { median: number; low: number; high: number; n: number; perPhoto?: number; asOf: string; }
+export interface RateEntry { memberName: string; rank: Rank; market?: MarketStats; }
 export interface SeriesEntry {
   id: string;
   label: string;
@@ -19,6 +20,9 @@ export interface SeriesEntry {
   saleDate?: string;      // "YYYY-MM" — scraper が埋める。無ければ saleYear + 06 で代替
   price?: number;
   sourceUrl?: string;
+  source?: 'mercari-sold' | string;   // メルカリ売り切れ価格から集計したシリーズ
+  cutsPerSet?: number;
+  officialCategoryId?: string;       // 公式ウェブショップのカテゴリ id（突き合わせ用）
   rates: RateEntry[];
 }
 export interface RatesFile {

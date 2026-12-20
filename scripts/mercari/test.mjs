@@ -1,0 +1,90 @@
+// オフライン検証: node scripts/mercari/test.mjs
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import {
+  normalizeText, buildMemberMatchers, matchSingleMember, titleFitsSeries, parsePrice,
+  classifyItems, mergeObservations, buildSeries, priceToRank, applyToRatesFile, looksBlocked,
+} from './lib.mjs';
+
+const config = JSON.parse(await readFile(new URL('./config.json', import.meta.url), 'utf8'));
+const rates = JSON.parse(await readFile(new URL('../../public/photo-rates.json', import.meta.url), 'utf8'));
+const members = buildMemberMatchers([
+  { name: '井上 和', group: 'nogi' },
+  { name: '遠藤 さくら', group: 'nogi' },
+  { name: '川﨑 桜', group: 'nogi' },
+  { name: '瀬戸口 心月', group: 'nogi' },
+  { name: '梅澤 美波', group: 'nogi', graduated: true },
+]);
+
+// 表記ゆれ
+assert.equal(normalizeText('川﨑 桜'), normalizeText('川崎桜'));
+assert.equal(matchSingleMember('乃木坂46 川崎桜 ダリア コンプ', members), '川﨑 桜');
+// 卒業生は対象外
+assert.equal(matchSingleMember('梅澤美波 ダリア コンプ', members), null);
+// 2人以上は混在として外す
+assert.equal(matchSingleMember('井上和 遠藤さくら ダリア コンプ', members), null);
+
+// 価格
+assert.equal(parsePrice('12,222'), 12222);
+assert.equal(parsePrice('乃木坂 井上和 の画像 売り切れ 12,222円'), 12222);
+assert.equal(parsePrice('¥4,444'), 4444);
+assert.equal(parsePrice(''), null);
+
+// シリーズ振り分け
+const [combo, dahlia, ribbon, blazer] = config.series;
+const g = config.globalExclude;
+assert.ok(titleFitsSeries('乃木坂46 井上和 ダリア ビックリボン 6種コンプ', combo, g));
+assert.ok(!titleFitsSeries('乃木坂46 井上和 ダリア ビックリボン 6種コンプ', dahlia, g));
+assert.ok(titleFitsSeries('乃木坂46 井上和 ダリア 3種コンプ 生写真', dahlia, g));
+assert.ok(titleFitsSeries('乃木坂46 井上和 ビッグリボン コンプ', ribbon, g));
+assert.ok(!titleFitsSeries('乃木坂46 井上和 ダリア まとめ コンプ', dahlia, g));
+assert.ok(!titleFitsSeries('乃木坂46 井上和 ダリア セミコンプ', dahlia, g));
+assert.ok(titleFitsSeries('乃木坂46 瀬戸口心月 6期 ブレザー コンプ', blazer, g));
+
+const now = '2026-12-19T12:00:00.000Z';
+const items = [
+  { id: 'm1', title: '乃木坂46 井上和 ダリア ビックリボン 6種コンプ', price: 12222, sold: true },
+  { id: 'm2', title: '乃木坂46 遠藤さくら ダリア ビックリボン 6種コンプ', price: 11999, sold: true },
+  { id: 'm3', title: '乃木坂46 遠藤さくら ダリア ビッグリボン 6種コンプ', price: 12222, sold: true },
+  { id: 'm4', title: '乃木坂46 井上和 ダリア 3種コンプ', price: 6440, sold: true },
+  { id: 'm4', title: '乃木坂46 井上和 ダリア 3種コンプ', price: 6440, sold: true }, // 重複
+  { id: 'm5', title: '乃木坂46 井上和 ダリア 3種コンプ', price: 9999, sold: false }, // 出品中
+  { id: 'm6', title: '乃木坂46 井上和 ダリア 3種コンプ', price: 99, sold: true },   // 範囲外
+];
+const obs = classifyItems(items, config.series, members, { globalExclude: g, seenAt: now });
+assert.equal(obs.length, 4);
+
+// 期間外は落ちる・初見日時は保つ
+const old = [{ id: 'm0', seriesId: combo.id, member: '井上 和', price: 1, title: '', firstSeenAt: '2026-10-01T00:00:00.000Z' },
+             { id: 'm1', seriesId: combo.id, member: '井上 和', price: 12222, title: '', firstSeenAt: '2026-12-18T00:00:00.000Z' }];
+const merged = mergeObservations(old, obs, { now, windowDays: 30 });
+assert.equal(merged.length, 4);
+assert.equal(merged.find(o => o.id === 'm1').firstSeenAt, '2026-12-18T00:00:00.000Z');
+
+// 集計とランク（1枚あたり = 中央値 ÷ 枚数）
+const built = buildSeries(merged, config.series, rates.rankPriceYen, { asOf: now });
+const comboSeries = built.find(s => s.id === combo.id);
+const endo = comboSeries.rates.find(r => r.memberName === '遠藤 さくら');
+assert.equal(endo.market.median, 12111);
+assert.equal(endo.market.n, 2);
+assert.equal(endo.market.perPhoto, 2019);
+assert.equal(endo.rank, 'S');
+assert.equal(priceToRank(4000, rates.rankPriceYen), 'S+');
+assert.equal(priceToRank(10, rates.rankPriceYen), 'C');
+
+// 差し込み: 既存シリーズは残る、0件シリーズは追加しない
+const applied = applyToRatesFile(rates, built, { generatedAt: now, sourceUrl: 'https://jp.mercari.com/' });
+assert.ok(applied.series.some(s => s.id === '13th-birthday-anniv'));
+assert.ok(applied.series.some(s => s.id === combo.id));
+assert.ok(!applied.series.some(s => s.id === blazer.id));
+assert.equal(applied.generatedAt, now);
+
+// アクセス制限の判定: HTML 内の "captcha" 等では反応しない。商品が出ていれば制限ではない
+assert.equal(looksBlocked({ status: 200, visibleText: '検索結果 120件', cellCount: 30 }), false);
+assert.equal(looksBlocked({ status: 200, visibleText: 'captcha', cellCount: 30 }), false);
+assert.equal(looksBlocked({ status: 200, visibleText: 'アクセスが集中しています', cellCount: 0 }), true);
+assert.equal(looksBlocked({ status: 200, visibleText: '該当する商品が見つかりません', cellCount: 0 }), false);
+assert.equal(looksBlocked({ status: 403, visibleText: '', cellCount: 0 }), true);
+assert.equal(looksBlocked({ status: 429, visibleText: '', cellCount: 30 }), true);
+
+console.log('mercari lib: all tests passed');

@@ -81,7 +81,8 @@
           "rank": "A"
         }
       ],
-      "saleDate": "2025-02"
+      "saleDate": "2025-02",
+      "officialCategoryId": "783"
     },
     {
       "id": "13th-birthday-tshirt",
@@ -104,7 +105,8 @@
           "rank": "S"
         }
       ],
-      "saleDate": "2025-02"
+      "saleDate": "2025-02",
+      "officialCategoryId": "783"
     },
     {
       "id": "12th-birthday-anniv",
@@ -127,7 +129,8 @@
           "rank": "S"
         }
       ],
-      "saleDate": "2024-02"
+      "saleDate": "2024-02",
+      "officialCategoryId": "666"
     },
     {
       "id": "12th-birthday-animal",
@@ -146,7 +149,8 @@
           "rank": "A+"
         }
       ],
-      "saleDate": "2024-02"
+      "saleDate": "2024-02",
+      "officialCategoryId": "666"
     }
   ]
 }
