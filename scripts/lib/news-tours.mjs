@@ -97,6 +97,8 @@ function suffixed(p) {
 export function looksLikeVenue(line) {
   const s = String(line || '').trim();
   if (!s || s.length > 40) return false;
+  // 「■「15th YEAR BIRTHDAY LIVE at TOKYO DOME」」のような見出し行は会場ではない
+  if (/^[■□◆◇★☆▼▽▲△]/.test(s)) return false;
   if (/(開場|開演|受付|発売|チケット|問い合わせ|お問合せ)/.test(s)) return false;
   return VENUE_KEYWORDS.test(s);
 }
@@ -165,6 +167,12 @@ export function extractPerformances(text) {
   // そうした「直後が日付行」の公演を保留しておき、続く公演で会場が
   // 見つかったらそれを引き継がせる（乃木坂スター誕生!SIX LIVE で 1/16 が落ちていた）。
   let awaitingVenue = [];
+  // 逆に「会場:有明アリーナ / 日程: / 2/17 / 2/18 … 2/22」と会場が先に来て
+  // 日付行が続く告知では、後退探索が直前の日付行で止まるため 2 行目以降に
+  // 会場が付かない（15th YEAR BIRTHDAY LIVE で 2/18〜2/22 が落ちていた）。
+  // 直前の空でない行が会場付きの公演行なら、その会場を引き継ぐ。
+  let lastPerf = null;
+  let lastPerfLine = -1;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -207,6 +215,10 @@ export function extractPerformances(text) {
       }
     }
 
+    if (!venue && lastPerf && lastPerf.venue && prevNonEmptyLine(lines, i) === lastPerfLine) {
+      venue = lastPerf.venue;
+    }
+
     const sorted = [...new Set(dates)].sort();
     const perf = {
       dates: sorted,
@@ -216,6 +228,8 @@ export function extractPerformances(text) {
       prefecture: pendingPref,
     };
     out.push(perf);
+    lastPerf = perf;
+    lastPerfLine = i;
 
     if (perf.venue) {
       for (const p of awaitingVenue) {
@@ -231,6 +245,12 @@ export function extractPerformances(text) {
   }
 
   return dedupePerformances(out);
+}
+
+/** i 行目より前で最後の空でない行の番号（無ければ -1） */
+function prevNonEmptyLine(lines, i) {
+  for (let j = i - 1; j >= 0; j--) if (lines[j].trim()) return j;
+  return -1;
 }
 
 /** i 行目の次の空でない行が、公演日の行（販売・受付の行ではない）か */
@@ -309,7 +329,7 @@ export function buildProvisionalLive({
   };
 
   if (isTour) {
-    base.children = performances.map(p => ({
+    base.children = groupLegs(performances).map(p => ({
       dateStart: p.dateStart,
       dateEnd: p.dateEnd,
       venue: p.venue || null,
@@ -318,6 +338,30 @@ export function buildProvisionalLive({
   }
 
   return base;
+}
+
+/**
+ * 同じ会場で日付が連続する（間が 1 日以内の）公演を 1 つの公演地にまとめる。
+ * 「有明 2/17, 2/18, … 2/22」を 6 件ではなく「有明 2/17〜2/22」1 件にする。
+ */
+export function groupLegs(performances) {
+  const sorted = [...performances].sort((a, b) => a.dateStart.localeCompare(b.dateStart));
+  const legs = [];
+  for (const p of sorted) {
+    const last = legs[legs.length - 1];
+    if (last && p.venue && last.venue === p.venue && dayGap(last.dateEnd, p.dateStart) <= 1) {
+      if (p.dateEnd > last.dateEnd) last.dateEnd = p.dateEnd;
+      last.dates = [...new Set([...last.dates, ...p.dates])].sort();
+      if (!last.prefecture) last.prefecture = p.prefecture;
+    } else {
+      legs.push({ ...p, dates: [...p.dates] });
+    }
+  }
+  return legs;
+}
+
+function dayGap(a, b) {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
 }
 
 function slug(s) {

@@ -71,6 +71,7 @@ export async function refreshOfficialSyncBadge(): Promise<void> {
 const FIELD_LABEL: Record<string, string> = {
   venue:      '会場',
   prefecture: '都道府県',
+  dateStart:  '開始日',
   dateEnd:    '終了日',
   eventType:  '種別',
 };
