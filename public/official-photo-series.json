@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T01:01:10.119Z",
+  "checkedAt": "2026-12-21T00:36:07.048Z",
   "note": "乃木坂46 OFFICIAL WEB SHOP の公開ページ（サインインなし）で確認した生写真シリーズ。",
   "sources": [
     "https://www.nogizaka46shop.com/category/2",
@@ -1225,6 +1225,26 @@
   ],
   "comparison": {
     "app": [
+      {
+        "appSeriesId": "mercari-2026-6th-blazer-comp",
+        "label": "6期ブレザー 3種コンプ",
+        "official": null
+      },
+      {
+        "appSeriesId": "mercari-2026-bigribbon-comp",
+        "label": "ビッグリボン 3種コンプ",
+        "official": null
+      },
+      {
+        "appSeriesId": "mercari-2026-dahlia-comp",
+        "label": "ダリア 3種コンプ",
+        "official": null
+      },
+      {
+        "appSeriesId": "mercari-2026-dahlia-bigribbon-comp",
+        "label": "ダリア＋ビッグリボン 6種コンプ",
+        "official": null
+      },
       {
         "appSeriesId": "13th-birthday-anniv",
         "label": "13周年記念",
