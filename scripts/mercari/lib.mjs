@@ -44,6 +44,8 @@ export function titleFitsSeries(title, series, globalExclude = []) {
   const has = w => t.includes(normalizeText(w));
   if ((series.requireAll || []).some(w => !has(w))) return false;
   if ((series.requireAny || []).length && !(series.requireAny || []).some(has)) return false;
+  // requireEach: 語のグループごとに、どれか 1 つは入っていること（requireAny を複数並べる形）
+  if ((series.requireEach || []).some(group => !(group || []).some(has))) return false;
   if ([...(series.excludeAny || []), ...globalExclude].some(has)) return false;
   // ばら売りらしい語（ヨリ・チュウ・ヒキ等）は、コンプ・6種のような「全部そろい」の語が無い時だけ除外する。
   // 「ダリア ビックリボン ヨリ チュウ ヒキ 6種コンプ」のように全カットを列挙した出品を落とさないため。
@@ -105,6 +107,19 @@ export function classifyItems(items, seriesDefs, matchers, { globalExclude = [],
     }
   }
   return out;
+}
+
+/**
+ * 貯まっている観測のうち、今の設定のシリーズ条件に合わなくなったものを外す。
+ * 条件を直した時（例: 3種シリーズから 6種の出品を外した時）に、古い観測が
+ * 最大 windowDays 日残り続けて相場をゆがめないようにする。設定から消えたシリーズの観測も外す。
+ */
+export function dropUnfitObservations(observations, seriesDefs, globalExclude = []) {
+  const byId = new Map((seriesDefs || []).map(s => [s.id, s]));
+  return (observations || []).filter(o => {
+    const s = byId.get(o.seriesId);
+    return !!s && titleFitsSeries(o.title, s, globalExclude);
+  });
 }
 
 /**
