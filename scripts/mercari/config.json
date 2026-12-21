@@ -47,14 +47,65 @@
     },
     {
       "id": "mercari-2026-6th-blazer-comp",
-      "label": "6期ブレザー 3種コンプ",
-      "event": "大感謝祭2026",
+      "label": "6期生全国ツアー2026 ブレザー 3種コンプ",
+      "event": "6期生全国ツアー2026",
       "saleDate": "2026-12",
       "cutsPerSet": 3,
-      "queries": ["乃木坂 生写真 6期 ブレザー コンプ"],
+      "queries": ["乃木坂 生写真 6期 ブレザー コンプ", "乃木坂 生写真 6期生全国ツアー2026 ブレザー コンプ"],
       "requireAll": ["ブレザー", "コンプ"],
-      "excludeAny": ["ダリア", "リボン"],
+      "excludeAny": ["ダリア", "リボン", "Tシャツ", "ライブT", "ツアーT", "6種", "9種", "12種"],
       "priceRange": [200, 20000]
+    },
+    {
+      "id": "mercari-2026-6th-final-6set-comp",
+      "label": "6期生ツアーFINAL フォーマルコーデ＋ライブT 6種コンプ",
+      "event": "6期生全国ツアー2026 FINAL",
+      "saleDate": "2026-12",
+      "cutsPerSet": 6,
+      "queries": ["乃木坂 生写真 フォーマルコーデ ライブTシャツ 6種", "乃木坂 生写真 6期生全国ツアー FINAL 6種コンプ"],
+      "requireAny": ["フォーマル", "フォマール"],
+      "requireAll": ["6種"],
+      "excludeAny": ["スペシャル", "Special", "ブレザー", "9種", "12種"],
+      "priceRange": [800, 60000]
+    },
+    {
+      "id": "mercari-2026-6th-final-livet-comp",
+      "label": "6期生ツアーFINAL ライブT 3種コンプ",
+      "event": "6期生全国ツアー2026 FINAL",
+      "saleDate": "2026-12",
+      "cutsPerSet": 3,
+      "queries": ["乃木坂 生写真 6期生全国ツアー FINAL ライブT コンプ", "乃木坂 生写真 6期生全国ツアー2026 Final 3種コンプ"],
+      "requireAny": ["ライブT", "Tシャツ", "ツアーT"],
+      "requireAll": ["コンプ"],
+      "requireEach": [["FINAL", "ファイナル"]],
+      "excludeAny": ["フォーマル", "フォマール", "スペシャル", "Special", "ブレザー", "6種", "9種", "12種"],
+      "priceRange": [200, 30000]
+    },
+    {
+      "id": "mercari-2026-6th-final-formal-comp",
+      "label": "6期生ツアーFINAL フォーマルコーデ 3種コンプ",
+      "event": "6期生全国ツアー2026 FINAL",
+      "saleDate": "2026-12",
+      "cutsPerSet": 3,
+      "queries": ["乃木坂 生写真 フォーマルコーデ コンプ", "乃木坂 生写真 6期生 フォーマルコーデ 3種"],
+      "requireAny": ["フォーマル", "フォマール"],
+      "requireAll": ["コンプ"],
+      "excludeAny": ["ライブT", "Tシャツ", "ツアーT", "スペシャル", "Special", "ブレザー", "6種", "9種", "12種"],
+      "priceRange": [200, 30000]
+    },
+    {
+      "id": "mercari-2026-6th-special3-comp",
+      "label": "6期生スペシャル3 コンプ",
+      "event": "6期生全国ツアー2026 FINAL",
+      "saleDate": "2026-12",
+      "cutsPerSet": 3,
+      "queries": ["乃木坂 生写真 6期生スペシャル3 コンプ", "乃木坂 生写真 6期生Special3 コンプ"],
+      "requireAny": ["スペシャル3", "Special3"],
+      "requireAll": ["コンプ"],
+      "excludeAny": ["フォーマル", "フォマール", "ライブT", "Tシャツ", "ツアーT", "6種", "9種", "12種"],
+      "partialAny": ["ヨリ", "チュウ", "ヒキ"],
+      "fullSetAny": ["3種", "コンプ"],
+      "priceRange": [200, 30000]
     }
   ]
 }

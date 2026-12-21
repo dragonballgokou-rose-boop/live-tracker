@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
   normalizeText, buildMemberMatchers, matchSingleMember, titleFitsSeries, parsePrice,
-  classifyItems, mergeObservations, buildSeries, priceToRank, applyToRatesFile, looksBlocked,
+  classifyItems, mergeObservations, dropUnfitObservations, buildSeries, priceToRank, applyToRatesFile, looksBlocked,
 } from './lib.mjs';
 
 const config = JSON.parse(await readFile(new URL('./config.json', import.meta.url), 'utf8'));
@@ -107,5 +107,30 @@ assert.equal(looksBlocked({ status: 200, visibleText: 'アクセスが集中し�
 assert.equal(looksBlocked({ status: 200, visibleText: '該当する商品が見つかりません', cellCount: 0 }), false);
 assert.equal(looksBlocked({ status: 403, visibleText: '', cellCount: 0 }), true);
 assert.equal(looksBlocked({ status: 429, visibleText: '', cellCount: 30 }), true);
+
+// --- 6期生全国ツアー: ブレザー 3種 と FINAL の振り分け ---
+{
+  const by = id => config.series.find(s => s.id === id);
+  const fits = (id, t) => titleFitsSeries(t, by(id), config.globalExclude);
+  assert.ok(fits('mercari-2026-6th-blazer-comp', '乃木坂46 矢田萌華 ６期生全国ツアー ブレザー 生写真 ３種コンプ'));
+  assert.ok(!fits('mercari-2026-6th-blazer-comp', '乃木坂46 生写真 6期生全国ツアー Tシャツ ブレザー 6種コンプ 鈴木佑捺'));
+  assert.ok(fits('mercari-2026-6th-final-6set-comp', '乃木坂46 生写真 フォーマルコーデ&ライブTシャツ 小津玲奈 6種コンプ'));
+  assert.ok(fits('mercari-2026-6th-final-livet-comp', '乃木坂46 生写真 6期生全国ツアーFINAL ライブT 3種コンプ 増田三莉音'));
+  assert.ok(!fits('mercari-2026-6th-final-livet-comp', '乃木坂46 鈴木佑捺 6期生全国ツアー2026 Final 生写真 3種コンプ'));
+  // ツアー本体のブレザー＋ライブT（FINAL ではない）は FINAL のライブT 3種に入れない
+  assert.ok(!fits('mercari-2026-6th-final-livet-comp', '矢田萌華 コンプ ブレザー ライブT 6期生全国ツアー 生写真 乃木坂46'));
+  assert.ok(!fits('mercari-2026-6th-final-livet-comp', '矢田萌華 6期生全国ツアー 2026Tシャツ 乃木坂46 生写真 3種コンプ'));
+  assert.ok(fits('mercari-2026-6th-final-formal-comp', '乃木坂46 生写真 鈴木佑捺 フォーマルコーデ コンプ 3枚'));
+  assert.ok(fits('mercari-2026-6th-special3-comp', '乃木坂46 生写真 小津玲奈 6期生スペシャル3 3種コンプ'));
+  assert.ok(!fits('mercari-2026-6th-special3-comp', '乃木坂46 瀬戸口心月 フォーマルコーデ 6期生スペシャル3 Tシャツ まとめ'));
+
+  // 条件を直した後、貯まった古い観測も今の条件で選び直す
+  const kept = dropUnfitObservations([
+    { id: 'a', seriesId: 'mercari-2026-6th-blazer-comp', title: '6期生全国ツアー ブレザー 3種コンプ 矢田萌華' },
+    { id: 'b', seriesId: 'mercari-2026-6th-blazer-comp', title: '6期生全国ツアー Tシャツ ブレザー 6種コンプ 海邉朱莉' },
+    { id: 'c', seriesId: 'removed-series', title: 'なんでも' },
+  ], config.series, config.globalExclude);
+  assert.deepEqual(kept.map(o => o.id), ['a']);
+}
 
 console.log('mercari lib: all tests passed');

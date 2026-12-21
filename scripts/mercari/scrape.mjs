@@ -21,7 +21,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  buildMemberMatchers, classifyItems, mergeObservations, buildSeries, applyToRatesFile, parsePrice,
+  buildMemberMatchers, classifyItems, mergeObservations, dropUnfitObservations, buildSeries, applyToRatesFile, parsePrice,
   looksBlocked,
 } from './lib.mjs';
 
@@ -152,7 +152,10 @@ async function main() {
   diag.matched = fresh.length;
 
   const evidence = await readJson(P.evidence, { items: [] });
-  const merged = mergeObservations(evidence.items, fresh, { now, windowDays: config.windowDays ?? 30 });
+  const merged = dropUnfitObservations(
+    mergeObservations(evidence.items, fresh, { now, windowDays: config.windowDays ?? 30 }),
+    config.series, config.globalExclude || [],
+  );
 
   const ratesFile = await readJson(P.rates, null);
   if (!ratesFile) throw new Error('photo-rates.json を読めませんでした');
