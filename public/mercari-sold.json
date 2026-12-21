@@ -1,8 +1,1368 @@
 {
-  "updatedAt": "2026-12-21T13:35:20.882Z",
+  "updatedAt": "2026-12-21T14:34:18.855Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m11417617291",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "鈴木 佑捺",
+      "price": 1500,
+      "title": "乃木坂46 生写真 6期生全国ツアー2026 鈴木佑捺　コンプ ブレザー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m12040614922",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "瀬戸口 心月",
+      "price": 6222,
+      "title": "乃木坂46 瀬戸口心月 6期生全国ツアーライブT フォーマルコーデ 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m12538687139",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "川端 晃菜",
+      "price": 666,
+      "title": "川端晃菜 乃木坂46 生写真 フォーマルコーデ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m12712625298",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "price": 5350,
+      "title": "乃木坂46 瀬戸口心月 生写真 コンプ FINAL! スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m12766756451",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "小津 玲奈",
+      "price": 1666,
+      "title": "乃木坂46 生写真 フォーマルコーデ&ライブTシャツ 小津玲奈　6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m12836908440",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "小津 玲奈",
+      "price": 1111,
+      "title": "乃木坂46 生写真　Tシャツ　フォーマルコーデ　6種コンプ　小津玲奈",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m13348451608",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "川端 晃菜",
+      "price": 1555,
+      "title": "乃木坂46 生写真　ライブTシャツ　フォーマルコーデ　6種コンプ　川端晃菜",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m13777378116",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "森平 麗心",
+      "price": 6500,
+      "title": "乃木坂46 森平麗心 生写真 ツアーT フォーマルコーデ 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m14558571560",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "増田 三莉音",
+      "price": 11000,
+      "title": "乃木坂46 増田三莉音 生写真 コンプ 6期生スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m14665055361",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "森平 麗心",
+      "price": 3199,
+      "title": "乃木坂46 生写真　6期生全国ツアー2026フォーマルコーデ　　森平麗心　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m15254792133",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "川端 晃菜",
+      "price": 700,
+      "title": "乃木坂46 川端晃菜 生写真 6期生全国ツアー ブレザー 私服 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m15588088295",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "森平 麗心",
+      "price": 3333,
+      "title": "森平麗心 生写真 コンプ 6期生スペシャル3 乃木坂",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m16058448737",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "海邉 朱莉",
+      "price": 1999,
+      "title": "乃木坂46 6期生全国ツアー2026 生写真 ブレザー海邉朱莉 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m16642757899",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "矢田 萌華",
+      "price": 1666,
+      "title": "乃木坂46 矢田萌華 6期生スペシャル3 市営 生写真 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m17172358539",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "増田 三莉音",
+      "price": 1777,
+      "title": "増田三莉音 乃木坂46 生写真 6期生スペシャル 3 桜橋を教えてくれた コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m17574385407",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "鈴木 佑捺",
+      "price": 1555,
+      "title": "乃木坂46 生写真　6期生全国ツアーFINAL ライブT 3種コンプ　鈴木佑捺",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m17912189487",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 1800,
+      "title": "乃木坂46 愛宕心響 生写真 コンプ FINAL! スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m18109689423",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "price": 3222,
+      "title": "乃木坂46 瀬戸口心月 生写真 6期生スペシャル3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m18122083321",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "小津 玲奈",
+      "price": 777,
+      "title": "乃木坂46 小津玲奈　フォーマルコーデ　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m18124731475",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "長嶋 凛桜",
+      "price": 666,
+      "title": "長嶋凛桜 乃木坂46 生写真 フォーマルコーデ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m18169419258",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "大越 ひなの",
+      "price": 3333,
+      "title": "乃木坂46 生写真　6期生全国ツアーFINAL ライブT 3種コンプ　大越ひなの",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m18584997129",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "海邉 朱莉",
+      "price": 2444,
+      "title": "5 乃木坂46 生写真　ライブT　フォーマルコーデ　6種コンプ　海邉朱莉",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m18672955862",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "瀬戸口 心月",
+      "price": 3000,
+      "title": "瀬戸口心月　コンプ　フォーマルコーデ　生写真",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m18880411950",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "鈴木 佑捺",
+      "price": 4100,
+      "title": "乃木坂46 鈴木佑捺 生写真 6期生スペシャル3 6枚コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m19217008061",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "矢田 萌華",
+      "price": 2111,
+      "title": "矢田萌華 乃木坂46 生写真 フォーマルコーデ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m21222089518",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "川端 晃菜",
+      "price": 400,
+      "title": "乃木坂46 川端晃菜 6期生全国ツアー2026 生写真 ブレザー 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m21329736691",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "増田 三莉音",
+      "price": 1800,
+      "title": "乃木坂46 増田三莉音 生写真 コンプ FINAL! フォーマルコーデ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m21432804756",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "愛宕 心響",
+      "price": 1400,
+      "title": "乃木坂46 愛宕心響 生写真 6期生全国ツアー ブレザー 私服 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m22970110336",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "鈴木 佑捺",
+      "price": 3900,
+      "title": "乃木坂46 鈴木佑捺 生写真 ツアーT フォーマルコーデ 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m23929012706",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "矢田 萌華",
+      "price": 1500,
+      "title": "乃木坂46 生写真 6期生全国ツアー2026 矢田萌華 コンプ ブレザー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m24108518482",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "鈴木 佑捺",
+      "price": 1555,
+      "title": "乃木坂46 鈴木佑捺 生写真 3種コンプ 6期生全国ツアー2026 ブレザー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m24149716763",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "大越 ひなの",
+      "price": 3700,
+      "title": "乃木坂46 大越ひなの 生写真 6期生スペシャル3 桜橋を教えてくれた コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m24181677151",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "鈴木 佑捺",
+      "price": 1500,
+      "title": "乃木坂46 鈴木佑捺 生写真 6期生全国ツアー ブレザー 私服 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m25013914086",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "愛宕 心響",
+      "price": 1200,
+      "title": "乃木坂46 愛宕心響 6期生全国ツアー2026 生写真 ブレザー 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m25697971711",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "鈴木 佑捺",
+      "price": 1333,
+      "title": "乃木坂46 生写真　フォーマルコーデ　コンプ　鈴木佑捺",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m25790994576",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "川端 晃菜",
+      "price": 666,
+      "title": "乃木坂46 川端晃菜 フォーマルコーデ　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m26005968480",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "川端 晃菜",
+      "price": 555,
+      "title": "乃木坂46 川端晃菜 6期生全国ツアー2026FINAL ライブTコンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m26668455612",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "増田 三莉音",
+      "price": 1333,
+      "title": "乃木坂46 生写真　6期生全国ツアーFINAL ライブT 3種コンプ　増田三莉音",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m27233117915",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "瀬戸口 心月",
+      "price": 3444,
+      "title": "乃木坂46 瀬戸口心月 生写真 6期生全国ツアー ブレザー 私服 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m27630595535",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "愛宕 心響",
+      "price": 2666,
+      "title": "乃木坂46 愛宕心響 6期生全国ツアーライブT フォーマルコーデ 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m27723927537",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "小津 玲奈",
+      "price": 700,
+      "title": "乃木坂46　生写真　小津玲奈　6期生スペシャル3　3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m27980211124",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "増田 三莉音",
+      "price": 3999,
+      "title": "乃木坂46 生写真 増田三莉音 6期生スペシャル3 コンプ 6枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m28627218785",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "増田 三莉音",
+      "price": 1699,
+      "title": "乃木坂46 生写真　6期生全国ツアー2026 ブレザー　増田三莉音　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m29838979993",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "森平 麗心",
+      "price": 2555,
+      "title": "森平麗心 乃木坂46 生写真 フォーマルコーデ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m30918852461",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "愛宕 心響",
+      "price": 1300,
+      "title": "乃木坂46 愛宕心響 生写真 コンプ FINAL! フォー マルコーデ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m31305421032",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "大越 ひなの",
+      "price": 3000,
+      "title": "乃木坂46 大越ひなの フォーマル 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m31644450531",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "矢田 萌華",
+      "price": 2444,
+      "title": "7乃木坂46 生写真　ライブT　フォーマルコーデ　6種コンプ　矢田萌華",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m31903844952",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "矢田 萌華",
+      "price": 1100,
+      "title": "乃木坂46 矢田萌華 6期生全国ツアー2026 生写真 ブレザー 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m32411536884",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "矢田 萌華",
+      "price": 1199,
+      "title": "矢田萌華 生写真 コンプ フォーマルコーデ 乃木坂 6期生",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m33309377413",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "増田 三莉音",
+      "price": 1400,
+      "title": "乃木坂46 増田三莉音 生写真 6期生全国ツアー ブレザー 私服 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m33428103434",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "海邉 朱莉",
+      "price": 1899,
+      "title": "乃木坂46 6期生全国ツアー2026 ブレザー 生写真 海邉朱莉 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m34034340240",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "海邉 朱莉",
+      "price": 3999,
+      "title": "乃木坂46 生写真 海邉朱莉 6期生スペシャル3 コンプ 6枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m34059516746",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "矢田 萌華",
+      "price": 1888,
+      "title": "乃木坂46 生写真 6期生スペシャル3 矢田萌華 市営ダンスホール3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m34072600638",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "増田 三莉音",
+      "price": 3555,
+      "title": "乃木坂46 生写真　ライブTシャツ　フォーマルコーデ　6種コンプ　増田三莉音",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m34208784770",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 2999,
+      "title": "乃木坂46 生写真　6期スペシャル3　3種コンプ　愛宕心響",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m35036192895",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "price": 4500,
+      "title": "瀬戸口心月　コンプ　6期生スペシャル3 市営ダンスホール　生写真",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m35309108169",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "price": 3499,
+      "title": "乃木坂46 生写真　6期生全国ツアー　6期生スペシャル3 瀬戸口心月　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m37335866381",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "長嶋 凛桜",
+      "price": 444,
+      "title": "乃木坂46 生写真 長嶋凛桜 フォーマルコーデ コンプ 3枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m38016100727",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "鈴木 佑捺",
+      "price": 1555,
+      "title": "乃木坂46 6期生全国ツアー2026 生写真 ブレザー鈴木佑捺 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m38821373565",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "海邉 朱莉",
+      "price": 9500,
+      "title": "乃木坂46 海邉朱莉 生写真 コンプ 6期生スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m38973233830",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "川端 晃菜",
+      "price": 3777,
+      "title": "乃木坂46 川端晃菜 生写真 コンプ 6期生スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m39532196501",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "鈴木 佑捺",
+      "price": 3999,
+      "title": "乃木坂46 生写真 鈴木佑捺 6期生スペシャル3 コンプ 6枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m40364178160",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "瀬戸口 心月",
+      "price": 2999,
+      "title": "乃木坂46 生写真　6期生全国ツアー2026フォーマルコーデ　瀬戸口心月　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m41954142652",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "鈴木 佑捺",
+      "price": 1777,
+      "title": "乃木坂46 生写真　6期生全国ツアー2026 フォーマルコーデ　鈴木佑捺　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m42798673619",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 4444,
+      "title": "愛宕心響 生写真 コンプ 6期生スペシャル3 乃木坂 桜橋を教えてくれた",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m43355780936",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "鈴木 佑捺",
+      "price": 1222,
+      "title": "乃木坂46 生写真 鈴木佑捺 フォーマルコーデ コンプ 3枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m44088817932",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "大越 ひなの",
+      "price": 6666,
+      "title": "乃木坂46 生写真　Tシャツ　フォーマルコーデ　6種コンプ　大越ひなの",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m44363762269",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "愛宕 心響",
+      "price": 4444,
+      "title": "乃木坂46 生写真　ライブTシャツ　フォーマルコーデ　6種コンプ　愛宕心響",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m44952520775",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "鈴木 佑捺",
+      "price": 1444,
+      "title": "乃木坂46 生写真 鈴木佑捺 フォーマルコーデ コンプ 3枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m46633362522",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "大越 ひなの",
+      "price": 2999,
+      "title": "乃木坂46 生写真　6期生全国ツアー2026フォーマルコーデ　大越ひなの　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m47801470784",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "愛宕 心響",
+      "price": 1333,
+      "title": "乃木坂46 生写真 愛宕心響 6期生ツアー FINAL Tシャツ コンプ 3枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m48936753821",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "瀬戸口 心月",
+      "price": 3555,
+      "title": "乃木坂46 生写真　6期生全国ツアーFINAL ライブT 3種コンプ　瀬戸口心月",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m49723704832",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 3222,
+      "title": "愛宕心響 生写真 コンプ 6期生スペシャル3 乃木坂 桜橋を教えてくれた",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m50177525175",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "小津 玲奈",
+      "price": 444,
+      "title": "乃木坂46 小津玲奈 6期生全国ツアー2026 生写真 ブレザー 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m50460019707",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "大越 ひなの",
+      "price": 3333,
+      "title": "大越ひなの 乃木坂46 生写真 6期生スペシャル 3 市営ダンスホール コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m51586230806",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "矢田 萌華",
+      "price": 1200,
+      "title": "乃木坂46 矢田萌華 生写真 6期生全国ツアー ブレザー 私服 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m51905914022",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "長嶋 凛桜",
+      "price": 666,
+      "title": "乃木坂46 長嶋凛桜 生写真 コンプ 6期生全国ツアーFINAL! Tシャツ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m53083830991",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "海邉 朱莉",
+      "price": 1555,
+      "title": "乃木坂46 6期生全国ツアー2026 ブレザー 生写真 海邉朱莉 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m53689573822",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "増田 三莉音",
+      "price": 1850,
+      "title": "乃木坂46　増田三莉音　生写真　6期生スペシャル3　市営ダンスホール　3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m54215035952",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "瀬戸口 心月",
+      "price": 3444,
+      "title": "瀬戸口心月 生写真 コンプ フォーマルコーデ 乃木坂 6期生",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m54530806957",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "森平 麗心",
+      "price": 2850,
+      "title": "乃木坂46 森平麗心 生写真 コンプ FINAL! スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m54593124241",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "増田 三莉音",
+      "price": 2222,
+      "title": "増田三莉音 乃木坂46 生写真 フォーマルコーデ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m54868033611",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "瀬戸口 心月",
+      "price": 2860,
+      "title": "乃木坂46 瀬戸口心月 生写真 3種コンプ フォーマルコーデ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m55829122607",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "小津 玲奈",
+      "price": 888,
+      "title": "乃木坂46 小津玲奈 6期生スペシャル3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m56051037973",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "増田 三莉音",
+      "price": 1200,
+      "title": "乃木坂46 増田三莉音 生写真 コンプ 6期生 全国ツアーフォーマルコーデ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m56431344293",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "森平 麗心",
+      "price": 3111,
+      "title": "乃木坂46 森平麗心　フォーマルコーデ　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m57208171907",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "瀬戸口 心月",
+      "price": 2850,
+      "title": "乃木坂46 瀬戸口心月 生写真 コンプ 6期生 全国ツアーフォーマルコーデ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m57251461315",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "増田 三莉音",
+      "price": 3999,
+      "title": "乃木坂46 生写真 増田三莉音 6期生スペシャル3 コンプ 6枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m59329572207",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "川端 晃菜",
+      "price": 500,
+      "title": "川端晃菜 生写真 6期生全国ツアー2026FINAL! Tシャツ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m59743770099",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "愛宕 心響",
+      "price": 1060,
+      "title": "乃木坂46 愛宕心響 生写真 3種コンプ ブレザー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m60574340260",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "小津 玲奈",
+      "price": 450,
+      "title": "乃木坂46 小津玲奈 6期生全国ツアー2026 生写真 ブレザー 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m60634270122",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "大越 ひなの",
+      "price": 3333,
+      "title": "乃木坂46 大越ひなの 生写真 フォーマルコーデ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m61213398327",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "大越 ひなの",
+      "price": 2999,
+      "title": "大越ひなの 乃木坂46 生写真 フォーマルコーデ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m61329757929",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "海邉 朱莉",
+      "price": 12222,
+      "title": "乃木坂46 海邉朱莉 生写真 コンプ 6期生スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m61803395827",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "price": 5800,
+      "title": "乃木坂46 瀬戸口心月 生写真 コンプ FINAL! スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m62130367242",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "鈴木 佑捺",
+      "price": 3999,
+      "title": "乃木坂46 鈴木佑捺 生写真 6期生スペシャル3 6枚コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m62353047911",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "大越 ひなの",
+      "price": 3888,
+      "title": "乃木坂46　生写真　大越ひなの　6期生スペシャル3　3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m62909711085",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "増田 三莉音",
+      "price": 1300,
+      "title": "増田三莉音　コンプ　フォーマルコーデ　生写真",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m63829255573",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "海邉 朱莉",
+      "price": 3333,
+      "title": "乃木坂46 海邉朱莉 6期生スペシャル3 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m64433546860",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "増田 三莉音",
+      "price": 1666,
+      "title": "乃木坂46 生写真 増田三莉音 6期生ツアー FINAL Tシャツ コンプ 3枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m64814552364",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "金川 紗耶",
+      "price": 900,
+      "title": "金川紗耶 ダリア コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m64878661154",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "大越 ひなの",
+      "price": 3555,
+      "title": "乃木坂46 大越ひなの 生写真 コンプ 6期生全国ツアーFINAL! Tシャツ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m65076013851",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "大越 ひなの",
+      "price": 1888,
+      "title": "乃木坂46 大越ひなの 生写真 3種コンプ ブレザー 6期ツアー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m65805643844",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "小津 玲奈",
+      "price": 555,
+      "title": "乃木坂46 6期生全国ツアー2026 ブレザー 生写真 小津玲奈 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m67264250198",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "森平 麗心",
+      "price": 5999,
+      "title": "森平麗心 生写真 コンプ 6期生スペシャル3 乃木坂 市営ダンスホール",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m68115775610",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "森平 麗心",
+      "price": 11111,
+      "title": "乃木坂46 森平麗心 6期生スペシャル3 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m68437922122",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "大越 ひなの",
+      "price": 3800,
+      "title": "大越ひなの　コンプ　6期生スペシャル3　桜橋が教えてくれた　生写真",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m70443470314",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "森平 麗心",
+      "price": 4444,
+      "title": "乃木坂46 森平麗心 生写真 ツアーT フォーマルコーデ 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m70574632781",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "金川 紗耶",
+      "price": 666,
+      "title": "乃木坂46 生写真 金川紗耶 ビックリボン コンプ 3枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m70980528605",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "鈴木 佑捺",
+      "price": 3999,
+      "title": "鈴木佑捺 生写真 コンプ 6期生スペシャル3 乃木坂",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m71102184471",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "鈴木 佑捺",
+      "price": 3333,
+      "title": "乃木坂46 生写真 鈴木佑捺　ダリア　ビックリボン",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m71748648715",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "増田 三莉音",
+      "price": 1111,
+      "title": "乃木坂46 生写真　フォーマルコーデ　コンプ　増田三莉音",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m73009180316",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "森平 麗心",
+      "price": 2400,
+      "title": "乃木坂46 生写真 6期生全国ツアー2026 森平麗心 コンプ ブレザー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m73126961364",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "小津 玲奈",
+      "price": 666,
+      "title": "乃木坂46 生写真 小津玲奈 フォーマルコーデ コンプ 3枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m73167841261",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "海邉 朱莉",
+      "price": 1999,
+      "title": "乃木坂46 生写真 6期生全国ツアー2026 海邉朱莉　コンプ　ブレザー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m74466988333",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "矢田 萌華",
+      "price": 1888,
+      "title": "矢田萌華 生写真 コンプ 6期生スペシャル3 乃木坂",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m74699116268",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 2999,
+      "title": "愛宕心響 生写真 コンプ 6期生スペシャル3 乃木坂 桜橋を教えてくれた",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m74824617129",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "海邉 朱莉",
+      "price": 4999,
+      "title": "乃木坂46 生写真　Tシャツ　フォーマルコーデ　6種コンプ　海邉朱莉",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m75449999181",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "矢田 萌華",
+      "price": 1799,
+      "title": "乃木坂46 生写真　6期生全国ツアー2026 フォーマルコーデ　矢田萌華　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m75501525298",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "大越 ひなの",
+      "price": 2299,
+      "title": "【匿名配送】 乃木坂46 6期生全国ツアー　大越ひなの　生写真　ブレザー コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m75681464836",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "price": 19999,
+      "title": "乃木坂46 瀬戸口心月 生写真 コンプ 6期生スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m76001668939",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "海邉 朱莉",
+      "price": 1222,
+      "title": "乃木坂46 海邉朱莉6期生全国ツアー2026 生写真 3種コンプ　ブレザー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m76617124890",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "瀬戸口 心月",
+      "price": 2777,
+      "title": "乃木坂46 瀬戸口心月 生写真 3種コンプ ブレザー 6期生ツアー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m77161999448",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "森平 麗心",
+      "price": 3333,
+      "title": "森平麗心 生写真 コンプ フォーマルコーデ 乃木坂 6期生",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m77345021626",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "愛宕 心響",
+      "price": 2777,
+      "title": "愛宕心響 生写真 コンプ フォーマルコーデ 乃木坂 6期生",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m77551458587",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "川端 晃菜",
+      "price": 444,
+      "title": "【匿名配送】 川端晃菜 乃木坂46 6期生全国ツアー 生写真 ブレザー コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m77959699637",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "愛宕 心響",
+      "price": 2700,
+      "title": "乃木坂46 愛宕心響 生写真 ツアーT フォーマルコーデ 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m78152847456",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 3999,
+      "title": "愛宕心響 生写真 コンプ 6期生スペシャル3 乃木坂 桜橋を教えてくれた",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m78389867823",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "森平 麗心",
+      "price": 6666,
+      "title": "乃木坂46 生写真 フォーマルコーデ&ライブTシャツ 森平麗心　6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m78961100831",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "海邉 朱莉",
+      "price": 1899,
+      "title": "【匿名配送】 海邉朱莉　乃木坂46 生写真 ブレザー 6期生全国ツアー コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m79202014708",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "大越 ひなの",
+      "price": 2999,
+      "title": "乃木坂46 生写真 大越ひなの フォーマルコーデ コンプ 3枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m79325758543",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 3777,
+      "title": "乃木坂46 生写真6期生全国ツアーFINAL6期スペシャル3 3種コンプ愛宕心響",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m79918918177",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "海邉 朱莉",
+      "price": 3999,
+      "title": "乃木坂　生写真　海邉朱莉　6期生スペシャル3 フルコンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m82140007849",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "矢田 萌華",
+      "price": 1400,
+      "title": "乃木坂46 矢田萌華 生写真 6期生全国ツアー ブレザー 私服 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m82328749562",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "鈴木 佑捺",
+      "price": 10400,
+      "title": "乃木坂46 鈴木佑捺 生写真 コンプ 6期生スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m82686174462",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "price": 4000,
+      "title": "瀬戸口心月　コンプ　6期生スペシャル3　桜橋が教えてくれた　生写真",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m82948946571",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "海邉 朱莉",
+      "price": 5300,
+      "title": "乃木坂46 海邉朱莉 生写真 ツアーTシャツ フォーマルコーデ 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m83256236004",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "瀬戸口 心月",
+      "price": 2900,
+      "title": "乃木坂46 6期生全国ツアー2026 ブレザー 生写真 瀬戸口心月 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m83468861952",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "増田 三莉音",
+      "price": 3999,
+      "title": "乃木坂46 増田三莉音 6期生全国ツアーライブT フォーマルコーデ 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m83665476964",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "大越 ひなの",
+      "price": 2333,
+      "title": "乃木坂46 生写真 6期生全国ツアー2026 大越ひなの コンプ　ブレザー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m83959028460",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "愛宕 心響",
+      "price": 1200,
+      "title": "愛宕心響 生写真 6期生全国ツアー2026FINAL! Tシャツ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m85070835989",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "鈴木 佑捺",
+      "price": 1666,
+      "title": "乃木坂46 生写真 鈴木佑捺 6期生ツアー FINAL Tシャツ コンプ 3枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m85897602597",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "川端 晃菜",
+      "price": 444,
+      "title": "乃木坂46 川端晃菜 6期生スペシャル3種コンプ 桜橋を教えてくれた",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m86978272242",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "矢田 萌華",
+      "price": 888,
+      "title": "乃木坂46 矢田萌華 6期生全国ツアー2026 ブレザー 生写真 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m89315811749",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "小津 玲奈",
+      "price": 1333,
+      "title": "乃木坂46 小津玲奈 6期生全国ツアーライブT フォーマルコーデ 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m89963864934",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 500,
+      "title": "乃木坂46 愛宕心響 生写真 6期生 Special 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m90313021392",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "長嶋 凛桜",
+      "price": 444,
+      "title": "【匿名配送】 乃木坂46 長嶋凛桜 生写真 6期生全国ツアー コンプ ブレザー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m90796143448",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "price": 8500,
+      "title": "乃木坂46　生写真　瀬戸口心月　6期生スペシャル3　コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m90980766653",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "小津 玲奈",
+      "price": 400,
+      "title": "乃木坂46 小津玲奈 6期生全国ツアー2026 ブレザー 生写真 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m90987359177",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "森平 麗心",
+      "price": 4444,
+      "title": "乃木坂46 生写真　Tシャツ　フォーマルコーデ　6種コンプ　森平麗心",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m91381438183",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "海邉 朱莉",
+      "price": 1999,
+      "title": "海邉朱莉 乃木坂46 生写真 フォーマルコーデ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m91572487993",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "瀬戸口 心月",
+      "price": 3555,
+      "title": "乃木坂46 生写真 6期生全国ツアー2026 瀬戸口心月 コンプ ブレザー",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m91618379828",
+      "seriesId": "mercari-2026-6th-final-formal-comp",
+      "member": "鈴木 佑捺",
+      "price": 1999,
+      "title": "鈴木佑捺 乃木坂46 生写真 フォーマルコーデ コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m91804844389",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "矢田 萌華",
+      "price": 1300,
+      "title": "乃木坂46　矢田萌華　生写真　6期生スペシャル3　桜橋　3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m92364856449",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "海邉 朱莉",
+      "price": 2300,
+      "title": "乃木坂46 海邉朱莉 生写真 コンプ FINAL! スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m94031276219",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "森平 麗心",
+      "price": 4222,
+      "title": "乃木坂46 生写真 フォーマルコーデ&ライブTシャツ 森平麗心　6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m94510783738",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "小津 玲奈",
+      "price": 666,
+      "title": "乃木坂46 生写真 小津玲奈 6期生ツアー FINAL Tシャツ コンプ 3枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m94758203468",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "増田 三莉音",
+      "price": 1444,
+      "title": "乃木坂46 6期生全国ツアー2026 ブレザー 生写真 増田三莉音 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m95741438035",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 4000,
+      "title": "愛宕心響　コンプ　6期生スペシャル3　桜橋が教えてくれた　生写真",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m95906391562",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "海邉 朱莉",
+      "price": 2333,
+      "title": "海邉朱莉 生写真 コンプ 6期生スペシャル3 乃木坂",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m96083462251",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "増田 三莉音",
+      "price": 1500,
+      "title": "乃木坂46 増田三莉音 生写真 6期生全国ツアー ブレザー 私服 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m96244692214",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "矢田 萌華",
+      "price": 1233,
+      "title": "乃木坂46 6期生全国ツアー2026 ブレザー 生写真 矢田萌華 コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m96801534637",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "筒井 あやめ",
+      "price": 2888,
+      "title": "筒井あやめ 乃木坂46 大感謝祭 生写真 ダリア ビックリボン 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m96852829286",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "川端 晃菜",
+      "price": 1333,
+      "title": "乃木坂46 川端晃菜 6期生全国ツアーライブT フォーマルコーデ 6種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m97353796402",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "長嶋 凛桜",
+      "price": 530,
+      "title": "乃木坂46 長嶋凛桜 6期生全国ツアー2026 生写真 ブレザー 3種コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m97528228006",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "森平 麗心",
+      "price": 3333,
+      "title": "乃木坂46 森平麗心 生写真 6期生special3 市営ダンスホール コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m97618450215",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 5222,
+      "title": "乃木坂46 愛宕心響 生写真 コンプ 6期生スペシャル3",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m99036121287",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "長嶋 凛桜",
+      "price": 1222,
+      "title": "乃木坂46 生写真 長嶋凛桜 6期生スペシャル3 コンプ 6枚",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m99286368430",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "小津 玲奈",
+      "price": 2222,
+      "title": "乃木坂46 生写真　Tシャツ　フォーマルコーデ　6種コンプ　小津玲奈",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
+    {
+      "id": "m99733143731",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "小津 玲奈",
+      "price": 888,
+      "title": "乃木坂46 小津玲奈 生写真 6期生special3 市営ダンスホール コンプ",
+      "firstSeenAt": "2026-12-21T14:34:18.855Z"
+    },
     {
       "id": "m11802743275",
       "seriesId": "mercari-2026-dahlia-comp",
@@ -924,14 +2284,6 @@
       "firstSeenAt": "2026-12-21T09:13:12.776Z"
     },
     {
-      "id": "m55263977622",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 1999,
-      "title": "3乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　海邉朱莉",
-      "firstSeenAt": "2026-12-21T09:13:12.776Z"
-    },
-    {
       "id": "m57054837111",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "鈴木 佑捺",
@@ -1073,14 +2425,6 @@
       "member": "金川 紗耶",
       "price": 777,
       "title": "乃木坂46 生写真 金川紗耶 ビックリボン コンプ 3枚",
-      "firstSeenAt": "2026-12-21T09:13:12.776Z"
-    },
-    {
-      "id": "m72908353617",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "大越 ひなの",
-      "price": 4111,
-      "title": "乃木坂46 大越ひなの 6期生全国ツアーライブt,ブレザー 生写真 コンプ",
       "firstSeenAt": "2026-12-21T09:13:12.776Z"
     },
     {
@@ -2756,14 +4100,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m11878278474",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 1299,
-      "title": "愛宕心響 ブレザー ライブT コンプ 6期生ライブ2026 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m11893511696",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "大越 ひなの",
@@ -2820,22 +4156,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m12889718901",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 1699,
-      "title": "鈴木佑捺 コンプ ブレザー ライブT 6期生全国ツアー 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m13035528275",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 1200,
-      "title": "乃木坂46 長嶋凛桜 6期生全国ツアー生写真 6種コンプ ブレザー ライブT",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m13595767894",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "岡本 姫奈",
@@ -2844,27 +4164,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m13680381393",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 1222,
-      "title": "乃木坂46 愛宕心響 生写真 6期生ライブTシャツ、ブレザーコンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m13936170691",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "瀬戸口 心月",
       "price": 7999,
       "title": "乃木坂46 生写真 ダリア　ビックリボン　瀬戸口心月 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m14010819178",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 1333,
-      "title": "愛宕心響 生写真 6期生全国ツアー2026 ブレザー ライブT コンプ 6種",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -2916,22 +4220,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m15055498710",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "森平 麗心",
-      "price": 3000,
-      "title": "乃木坂46 森平麗心 生写真 6期生全国ツアー Tシャツ ブレザー 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m15369729736",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 699,
-      "title": "乃木坂46 小津玲奈 6期生全国ツアーライブt,ブレザー 生写真 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m15379622217",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "瀬戸口 心月",
@@ -2948,14 +4236,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m15606119279",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 2444,
-      "title": "乃木坂46 生写真 コンプ 増田三莉音 6期生全国ツアー ブレザー ライブT",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m15716660476",
       "seriesId": "mercari-2026-bigribbon-comp",
       "member": "五百城 茉央",
@@ -2969,14 +4249,6 @@
       "member": "金川 紗耶",
       "price": 2555,
       "title": "金川紗耶 乃木坂46 大感謝祭 生写真 ダリア ビックリボン 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m16214158429",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 3999,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　瀬戸口心月",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -3025,14 +4297,6 @@
       "member": "愛宕 心響",
       "price": 700,
       "title": "乃木坂46 愛宕心響 生写真 6期生全国ツアー2026 ブレザー 制服 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m17252319769",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 1333,
-      "title": "愛宕心響 生写真 6期生全国ツアー2026 ブレザー ライブT コンプ 6種",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -3148,14 +4412,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m20349414440",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 2333,
-      "title": "海邉朱莉 乃木坂46 生写真 6期生全国ツアーTシャツ ブレザー 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m20637391995",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "愛宕 心響",
@@ -3196,35 +4452,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m21356384152",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1444,
-      "title": "矢田萌華 コンプ ブレザー ライブT 6期生全国ツアー 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m21587914427",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "大越 ひなの",
       "price": 3333,
       "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ダリア　大越ひなの",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m21631997261",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 777,
-      "title": "乃木坂46 小津玲奈 6期生全国ツアー ブレザー ライブT コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m21679030215",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1999,
-      "title": "乃木坂46 生写真 増田三莉音6期生全国ツアー ライブTシャツ ブレザー コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -3241,22 +4473,6 @@
       "member": "鈴木 佑捺",
       "price": 1666,
       "title": "鈴木佑捺 乃木坂46大感謝祭 ダリア3種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m22662425875",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 1055,
-      "title": "小津玲奈 生写真 6期生全国ツアー2026 ブレザー ライブT コンプ 6種",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m22946970762",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 4200,
-      "title": "乃木坂46 瀬戸口心月 6期生全国ツアーライブt,ブレザー 生写真 コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -3292,30 +4508,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m23411632572",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "森平 麗心",
-      "price": 3111,
-      "title": "2乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　森平麗心",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m23464769309",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 1899,
-      "title": "海邉朱莉 コンプ ブレザー ライブT 6期生全国ツアー 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m23518863029",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 1888,
-      "title": "海邉朱莉 乃木坂46 生写真 6期生全国ツアーTシャツ ブレザー 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m23927089143",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "中西 アルノ",
@@ -3324,43 +4516,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m24200037435",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 4900,
-      "title": "乃木坂46 瀬戸口心月 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m24769709788",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 2300,
-      "title": "乃木坂46 鈴木佑捺 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m25086678321",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 1444,
-      "title": "愛宕心響 生写真 6期生全国ツアー2026 ブレザー ライブT コンプ 6種",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m25225821706",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "池田 瑛紗",
       "price": 4500,
       "title": "乃木坂46 池田瑛紗 生写真 3枚コンプ 大感謝祭2026　ダリア",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m25348734831",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1666,
-      "title": "矢田萌華 乃木坂46 6期生全国ツアーTシャツ ブレザー 6種コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -3460,14 +4620,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m26951404257",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 999,
-      "title": "長嶋凛桜　乃木坂46　生写真　コンプ　6期生　全国ツアー　ブレザー　Tシャツ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m27328504114",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "弓木 奈於",
@@ -3500,14 +4652,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m27899830774",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1555,
-      "title": "矢田萌華 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m28225925674",
       "seriesId": "mercari-2026-bigribbon-comp",
       "member": "井上 和",
@@ -3529,14 +4673,6 @@
       "member": "林 瑠奈",
       "price": 1222,
       "title": "乃木坂46 林瑠奈 2026.December-Ⅲ 生写真 コンプ ダリア",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m28636298762",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "森平 麗心",
-      "price": 3111,
-      "title": "3乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　森平麗心",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -3580,14 +4716,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m29518541736",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 4200,
-      "title": "乃木坂46 瀬戸口心月 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m29535959966",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "海邉 朱莉",
@@ -3628,14 +4756,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m30750771602",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 888,
-      "title": "乃木坂46 川端晃菜 生写真 6期生全国ツアー ブレザー Tシャツ 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m30822455725",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "小津 玲奈",
@@ -3649,14 +4769,6 @@
       "member": "柴田 柚菜",
       "price": 1222,
       "title": "柴田柚菜 ビックリボン 生写真 コンプ 大感謝祭",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m30979779532",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 1666,
-      "title": "乃木坂46 海邉朱莉 6期生全国ツアーライブt,ブレザー 生写真 コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -3676,27 +4788,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m31092239669",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1666,
-      "title": "矢田萌華 乃木坂46 6期生全国ツアーTシャツ ブレザー 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m31114753859",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "小津 玲奈",
       "price": 550,
       "title": "乃木坂46 小津玲奈 生写真 6期生全国ツアー2026 ブレザー 制服 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m31116294934",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 1055,
-      "title": "小津玲奈 生写真 6期生全国ツアー2026 ブレザー ライブT コンプ 6種",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -3708,35 +4804,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m31154921065",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 4111,
-      "title": "瀬戸口心月6期生全国ツアー Tシャツ ブレザー 乃木坂46 生写真 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m31213409562",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 1300,
-      "title": "乃木坂46 小津玲奈 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m31352997857",
       "seriesId": "mercari-2026-bigribbon-comp",
       "member": "鈴木 佑捺",
       "price": 2222,
       "title": "鈴木佑捺 ビックリボン 生写真 コンプ 大感謝祭",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m31440329743",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1555,
-      "title": "4乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　矢田萌華",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -3753,22 +4825,6 @@
       "member": "池田 瑛紗",
       "price": 3777,
       "title": "乃木坂46 生写真 池田瑛紗 ダリア　3種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m32868248986",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 4900,
-      "title": "乃木坂46 瀬戸口心月 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m32930035492",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 2400,
-      "title": "乃木坂46 海邉朱莉 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -3884,14 +4940,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m36012690851",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 777,
-      "title": "乃木坂46 小津玲奈 6期生全国ツアーライブT ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m36119754286",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "鈴木 佑捺",
@@ -3964,14 +5012,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m37277670729",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 1222,
-      "title": "乃木坂46 愛宕心響 6期生全国ツアー2026ライブt,ブレザー 生写真 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m37362684805",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "矢田 萌華",
@@ -4012,14 +5052,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m38152779733",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 666,
-      "title": "2乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　小津玲奈",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m38325271399",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "長嶋 凛桜",
@@ -4057,14 +5089,6 @@
       "member": "瀬戸口 心月",
       "price": 3333,
       "title": "乃木坂46 瀬戸口心月 6期生全国ツアー 生写真 3種コンプ ブレザー",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m38733832725",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1666,
-      "title": "乃木坂46 増田三莉音 6期生全国ツアーライブT ブレザー 6種コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -4124,14 +5148,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m39992801063",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "大越 ひなの",
-      "price": 4400,
-      "title": "乃木坂46 大越ひなの 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m40192530314",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "柴田 柚菜",
@@ -4156,14 +5172,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m41019822296",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1555,
-      "title": "乃木坂46 矢田萌華 6期生全国ツアーライブt,ブレザー 生写真 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m41021897100",
       "seriesId": "mercari-2026-bigribbon-comp",
       "member": "五百城 茉央",
@@ -4180,35 +5188,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m41155619684",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 777,
-      "title": "乃木坂46 長嶋凛桜 6期生全国ツアーライブT ブレザー 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m41302562077",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 1555,
-      "title": "2乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　鈴木佑捺",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m42073724108",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "海邉 朱莉",
       "price": 2333,
       "title": "海邉朱莉　乃木坂46　生写真　コンプ　6期生　全国ツアー　ブレザー",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m42698689056",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 777,
-      "title": "3乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　小津玲奈",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -4276,14 +5260,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m43915325106",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 2222,
-      "title": "乃木坂46 鈴木佑捺 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m44116450381",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "海邉 朱莉",
@@ -4321,14 +5297,6 @@
       "member": "愛宕 心響",
       "price": 2199,
       "title": "乃木坂46 愛宕心響 生写真 大感謝祭 ダリア コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m44577537086",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 1111,
-      "title": "小津玲奈 乃木坂46 生写真 6期生全国ツアーTシャツ ブレザー 6種コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -4436,14 +5404,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m47290065091",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 777,
-      "title": "乃木坂46 長嶋凛桜 6期生全国ツアー ブレザー ライブT 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m47816488003",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "小川 彩",
@@ -4484,14 +5444,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m48986204348",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 599,
-      "title": "川端晃菜 ブレザー ライブT コンプ 6期生ライブ2026 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m49004601696",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "大越 ひなの",
@@ -4505,14 +5457,6 @@
       "member": "大越 ひなの",
       "price": 2555,
       "title": "乃木坂46 大越ひなの 生写真ダリアコンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m49201975320",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 2444,
-      "title": "乃木坂46 愛宕心響 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -4532,14 +5476,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m49884987680",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "大越 ひなの",
-      "price": 3777,
-      "title": "乃木坂46 大越ひなの 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m49898476556",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "小津 玲奈",
@@ -4556,14 +5492,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m49959570533",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 4433,
-      "title": "乃木坂46 生写真 コンプ 瀬戸口心月 6期生全国ツアー ブレザー ライブT",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m50058430114",
       "seriesId": "mercari-2026-bigribbon-comp",
       "member": "増田 三莉音",
@@ -4577,22 +5505,6 @@
       "member": "瀬戸口 心月",
       "price": 3200,
       "title": "硬質ケース発送】 瀬戸口心月 生写真 ブレザー コンプ 6期生全国ツアー2026",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m50558719523",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 2444,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　増田三莉音",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m50883168369",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 888,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　川端晃菜",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -4636,22 +5548,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m52294177278",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "森平 麗心",
-      "price": 4100,
-      "title": "乃木坂46 森平麗心 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m52405866520",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 777,
-      "title": "乃木坂46 小津玲奈 6期生全国ツアーライブt,ブレザー 生写真 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m52412872705",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "遠藤 さくら",
@@ -4668,27 +5564,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m53248057657",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 4100,
-      "title": "瀬戸口心月 コンプ ブレザー ライブT 6期生全国ツアー 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m54012518091",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "鈴木 佑捺",
       "price": 1888,
       "title": "乃木坂46 鈴木佑捺 ダリア 生写真 コンプ 大感謝祭",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m54133796447",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 666,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　川端晃菜",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -4716,35 +5596,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m56224785973",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 2599,
-      "title": "増田三莉音　乃木坂46　生写真　コンプ　6期生　全国ツアー　ブレザー　Tシャツ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m56472530778",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "筒井 あやめ",
       "price": 3300,
       "title": "乃木坂46 筒井あやめ 生写真 ダリア ビックリボン 大感謝祭 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m56574975986",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 1777,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　海邉朱莉",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m56903729204",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 2000,
-      "title": "乃木坂46 増田三莉音 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -4812,22 +5668,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m58643806571",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 699,
-      "title": "小津玲奈 コンプ ブレザー ライブT 6期生全国ツアー 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m58645713959",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 555,
-      "title": "乃木坂46 長嶋凛桜 生写真 6期生ライブTシャツ、ブレザーコンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m58803987756",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "愛宕 心響",
@@ -4889,14 +5729,6 @@
       "member": "岩本 蓮加",
       "price": 3555,
       "title": "乃木坂46 岩本蓮加 生写真 大感謝祭2026 ビックリボン ダリア 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m59637173078",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 2111,
-      "title": "乃木坂46 鈴木佑捺 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -4996,43 +5828,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m61402167775",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 2222,
-      "title": "増田三莉音 生写真 ６期生全国ツアー2026 ブレザー 制服 ライブＴ コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m61595924096",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "池田 瑛紗",
       "price": 9200,
       "title": "乃木坂46 池田瑛紗 生写真 ダリア ビックリボン 大感謝祭 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m61699160554",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1777,
-      "title": "乃木坂46 生写真 増田三莉音 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m61826338860",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "森平 麗心",
-      "price": 2999,
-      "title": "乃木坂46 森平麗心 6期生全国ツアー2026ライブt,ブレザー 生写真 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m61922628930",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 2999,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　矢田萌華",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5049,14 +5849,6 @@
       "member": "鈴木 佑捺",
       "price": 2500,
       "title": "乃木坂46 鈴木佑捺 生写真 ビックリボン 大感謝祭 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m62078151949",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1777,
-      "title": "乃木坂46 生写真 矢田萌華 6期生全国ツアー Tシャツ ブレザー コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5092,14 +5884,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m63631424562",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 1100,
-      "title": "乃木坂46 長嶋凛桜 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m63739346553",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "小津 玲奈",
@@ -5116,27 +5900,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m64191270838",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1666,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　増田三莉音",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m64307532554",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "瀬戸口 心月",
       "price": 5000,
       "title": "乃木坂46 生写真 3種コンプ 　ダリア　瀬戸口心月 大感謝祭",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m64449199815",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 2444,
-      "title": "海邉朱莉 6期生全国ツアー Tシャツ ブレザー 乃木坂46 生写真 2種コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5185,22 +5953,6 @@
       "member": "菅原 咲月",
       "price": 6500,
       "title": "乃木坂46 菅原咲月 生写真 大感謝祭2026 ビックリボン ダリア 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m65567065874",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 1222,
-      "title": "乃木坂46 鈴木佑捺 生写真 6期生ライブTシャツ、ブレザーコンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m65653089269",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1888,
-      "title": "乃木坂46 生写真 コンプ 矢田萌華 6期生全国ツアー ブレザー ライブT",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5268,22 +6020,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m67555576829",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1700,
-      "title": "矢田萌華 乃木坂46 6期生全国ツアーTシャツ ブレザー 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m67804492809",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 1200,
-      "title": "乃木坂46 小津玲奈 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m67845498310",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "増田 三莉音",
@@ -5308,27 +6044,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m68580743016",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 2600,
-      "title": "乃木坂46 鈴木佑捺 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m68657377623",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "弓木 奈於",
       "price": 888,
       "title": "乃木坂46 生写真 弓木奈於 ダリア 3種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m68775073389",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 1999,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　鈴木佑捺",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5345,14 +6065,6 @@
       "member": "森平 麗心",
       "price": 2777,
       "title": "乃木坂46 森平麗心 生写真ビッグリボンコンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m69555091820",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 1999,
-      "title": "愛宕心響 6期生全国ツアー Tシャツ ブレザー 乃木坂46 生写真 2種コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5452,14 +6164,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m72333320380",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 1666,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　海邉朱莉",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m72395310987",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "遠藤 さくら",
@@ -5473,14 +6177,6 @@
       "member": "鈴木 佑捺",
       "price": 1000,
       "title": "乃木坂46 生写真6期生全国ツアー2026 ブレザー 鈴木佑捺 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m72926691511",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 1777,
-      "title": "乃木坂46 鈴木佑捺 6期生全国ツアーライブt,ブレザー 生写真 コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5564,14 +6260,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m75363263128",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 777,
-      "title": "乃木坂46 川端晃菜 6期生全国ツアーライブT ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m75379775342",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "矢田 萌華",
@@ -5596,14 +6284,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m75828017828",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 4666,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　瀬戸口心月",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m75919732055",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "愛宕 心響",
@@ -5617,30 +6297,6 @@
       "member": "菅原 咲月",
       "price": 2999,
       "title": "乃木坂46 菅原咲月 生写真 コンプ ダリア",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m76023868962",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 1666,
-      "title": "乃木坂46 生写真 愛宕心響 6期生全国ツアー Tシャツ ブレザー 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m76063916775",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 2500,
-      "title": "乃木坂46 増田三莉音 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m76230784258",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 1666,
-      "title": "海邉朱莉 乃木坂46 生写真 6期生全国ツアーTシャツ ブレザー 6種コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5668,22 +6324,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m76621796805",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 700,
-      "title": "乃木坂46 川端晃菜 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m76835903643",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 2500,
-      "title": "乃木坂46 矢田萌華 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m76900751751",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "鈴木 佑捺",
@@ -5697,14 +6337,6 @@
       "member": "黒見 明香",
       "price": 444,
       "title": "黒見明香 ビックリボン 大感謝祭 生写真 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m76952329284",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "大越 ひなの",
-      "price": 4200,
-      "title": "大越ひなの コンプ ブレザー ライブT 6期生全国ツアー 生写真 乃木坂46",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5748,27 +6380,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m78199578233",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "森平 麗心",
-      "price": 3111,
-      "title": "乃木坂46 生写真 コンプ 森平麗心 6期生全国ツアー ブレザー ライブT",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m78223824543",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "瀬戸口 心月",
       "price": 12000,
       "title": "乃木坂46 瀬戸口心月 生写真 ダリア ビックリボン 大感謝祭 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m78226387952",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 1666,
-      "title": "乃木坂46 鈴木佑捺 6期生全国ツアーライブT ブレザー 6種コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5793,14 +6409,6 @@
       "member": "金川 紗耶",
       "price": 2599,
       "title": "乃木坂46 金川紗耶 生写真 大感謝祭 ビックリボン ダリア 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m79181964075",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 3222,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　鈴木佑捺",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -5900,14 +6508,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m80837970128",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "大越 ひなの",
-      "price": 4100,
-      "title": "乃木坂46 大越ひなの 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m80882070192",
       "seriesId": "mercari-2026-bigribbon-comp",
       "member": "川端 晃菜",
@@ -5932,14 +6532,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m81566620640",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1500,
-      "title": "乃木坂46 矢田萌華 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m81742091812",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "岡本 姫奈",
@@ -5948,35 +6540,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m81892167799",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 2000,
-      "title": "乃木坂46 鈴木佑捺 生写真 6期生全国ツアー ライブT ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m82006705172",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "田村 真佑",
       "price": 2666,
       "title": "田村真佑 乃木坂46 生写真 ビックリボン ダリア 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m82026983957",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 777,
-      "title": "乃木坂46 川端晃菜 6期生全国ツアーライブT ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m82066595332",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 2777,
-      "title": "乃木坂46 海邉朱莉 6期生全国ツアーライブT ブレザー コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -6036,14 +6604,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m84496392792",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1800,
-      "title": "乃木坂46 矢田萌華 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m84586036257",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "小津 玲奈",
@@ -6076,14 +6636,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m84945733780",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "森平 麗心",
-      "price": 2999,
-      "title": "森平麗心 コンプ ブレザー ライブT 6期生全国ツアー 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m85077557218",
       "seriesId": "mercari-2026-bigribbon-comp",
       "member": "増田 三莉音",
@@ -6108,14 +6660,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m85488083997",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 666,
-      "title": "乃木坂46 長嶋凛桜 6期生全国ツアーライブt,ブレザー 生写真 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m85623825984",
       "seriesId": "mercari-2026-dahlia-comp",
       "member": "矢田 萌華",
@@ -6129,22 +6673,6 @@
       "member": "岩本 蓮加",
       "price": 1999,
       "title": "乃木坂46 岩本蓮加 ビックリボン　コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m86198588112",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "森平 麗心",
-      "price": 2999,
-      "title": "乃木坂46 森平麗心 6期生全国ツアー2026ライブt,ブレザー 生写真 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m86819838447",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 1800,
-      "title": "乃木坂46 鈴木佑捺 生写真 6期生全国ツアー Tシャツ ブレザー 制服 コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -6172,14 +6700,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m87502177051",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1666,
-      "title": "乃木坂46 増田三莉音 6期生全国ツアーライブT ブレザー 6種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m87604928909",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "五百城 茉央",
@@ -6193,14 +6713,6 @@
       "member": "五百城 茉央",
       "price": 2999,
       "title": "乃木坂46 五百城茉央 2026.December-Ⅲ 生写真 コンプ ダリア",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m87852315631",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 1877,
-      "title": "乃木坂46 海邉朱莉 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -6220,14 +6732,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m88615125285",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 2222,
-      "title": "乃木坂46 生写真 増田三莉音6期生全国ツアー ライブTシャツ ブレザー コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m88708560345",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "鈴木 佑捺",
@@ -6244,27 +6748,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m88963235349",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "森平 麗心",
-      "price": 2999,
-      "title": "乃木坂46 6期生ライブ2026 生写真 ブレザーライブTセット森平麗心　コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m89832386458",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "海邉 朱莉",
       "price": 1222,
       "title": "乃木坂　生写真　6期生ツアー　ブレザー 海邉朱莉　コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m90234374699",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1555,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　矢田萌華",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -6297,14 +6785,6 @@
       "member": "弓木 奈於",
       "price": 300,
       "title": "乃木坂46 大感謝祭　生写真　ビックリボン　弓木奈於　コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m91339092735",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 1555,
-      "title": "乃木坂46 愛宕心響 6期生全国ツアー ブレザー ライブT コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -6492,14 +6972,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m95373706119",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1999,
-      "title": "増田三莉音 コンプ ブレザー ライブT 6期生全国ツアー 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m95524621815",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "大越 ひなの",
@@ -6508,27 +6980,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m95707749798",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 666,
-      "title": "乃木坂46 川端晃菜 6期生全国ツアー2026ライブt,ブレザー 生写真 コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m95726818917",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "愛宕 心響",
       "price": 900,
       "title": "イ*ん様 愛宕心響 6期生全国ツアー ブレザー 乃木坂46 生写真 3種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m96167321537",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 777,
-      "title": "乃木坂46 小津玲奈 生写真 6期生全国ツアー Tシャツ ブレザー コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -6545,14 +7001,6 @@
       "member": "奥田 いろは",
       "price": 888,
       "title": "乃木坂46 奥田いろは 生写真 ビッグリボン 3種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m96580652035",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 699,
-      "title": "川端晃菜　乃木坂46　生写真　コンプ　6期生　全国ツアー　ブレザー　Tシャツ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
@@ -6596,22 +7044,6 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m97705491836",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "大越 ひなの",
-      "price": 4444,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　大越ひなの",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m98120945586",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 1888,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　鈴木佑捺",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m98173059739",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "遠藤 さくら",
@@ -6628,35 +7060,11 @@
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {
-      "id": "m98459211369",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1999,
-      "title": "乃木坂46 生写真　6期生全国ツアー　Tシャツ　ブレザー　6種コンプ　増田三莉音",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m98540536393",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 500,
-      "title": "乃木坂46 生写真 川端晃菜 6期生全国ツアー ブレザー Tシャツ コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
       "id": "m99064822491",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "長嶋 凛桜",
       "price": 300,
       "title": "乃木坂46 長嶋凛桜　6期生全国ツアー ブレザー 生写真 3種コンプ",
-      "firstSeenAt": "2026-12-20T03:14:24.566Z"
-    },
-    {
-      "id": "m99210304425",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "小津 玲奈",
-      "price": 999,
-      "title": "乃木坂46 生写真 小津玲奈 6期生全国ツアー Tシャツ ブレザー コンプ",
       "firstSeenAt": "2026-12-20T03:14:24.566Z"
     },
     {

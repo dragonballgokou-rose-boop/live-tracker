@@ -1,13 +1,13 @@
 {
-  "startedAt": "2026-12-21T12:34:40.550Z",
+  "startedAt": "2026-12-21T14:20:36.645Z",
   "dryRun": false,
   "pages": [
     {
       "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
       "page": 0,
       "status": 200,
-      "items": 115,
-      "sold": 115
+      "items": 116,
+      "sold": 116
     },
     {
       "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
@@ -27,8 +27,8 @@
       "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
       "page": 0,
       "status": 200,
-      "items": 60,
-      "sold": 60
+      "items": 61,
+      "sold": 61
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
@@ -41,8 +41,8 @@
       "q": "乃木坂 生写真 ダリア ビックリボン",
       "page": 0,
       "status": 200,
-      "items": 113,
-      "sold": 113
+      "items": 114,
+      "sold": 114
     },
     {
       "q": "乃木坂 生写真 ダリア ビックリボン",
@@ -55,8 +55,8 @@
       "q": "乃木坂 生写真 ダリア ビックリボン",
       "page": 2,
       "status": 200,
-      "items": 77,
-      "sold": 77
+      "items": 79,
+      "sold": 79
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン",
@@ -83,8 +83,8 @@
       "q": "乃木坂 生写真 ダリア コンプ",
       "page": 1,
       "status": 200,
-      "items": 119,
-      "sold": 119
+      "items": 117,
+      "sold": 117
     },
     {
       "q": "乃木坂 生写真 ダリア コンプ",
@@ -148,14 +148,147 @@
       "status": 200,
       "items": 106,
       "sold": 106
+    },
+    {
+      "q": "乃木坂 生写真 6期生全国ツアー2026 ブレザー コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 113,
+      "sold": 113
+    },
+    {
+      "q": "乃木坂 生写真 6期生全国ツアー2026 ブレザー コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 101,
+      "sold": 101
+    },
+    {
+      "q": "乃木坂 生写真 6期生全国ツアー2026 ブレザー コンプ",
+      "page": 2,
+      "status": 200,
+      "items": 107,
+      "sold": 107
+    },
+    {
+      "q": "乃木坂 生写真 フォーマルコーデ ライブTシャツ 6種",
+      "page": 0,
+      "status": 200,
+      "items": 23,
+      "sold": 23
+    },
+    {
+      "q": "乃木坂 生写真 6期生全国ツアー FINAL 6種コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 116,
+      "sold": 116
+    },
+    {
+      "q": "乃木坂 生写真 6期生全国ツアー FINAL 6種コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 23,
+      "sold": 23
+    },
+    {
+      "q": "乃木坂 生写真 6期生全国ツアー FINAL ライブT コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 57,
+      "sold": 57
+    },
+    {
+      "q": "乃木坂 生写真 6期生全国ツアー FINAL ライブT コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 0,
+      "sold": 0
+    },
+    {
+      "q": "乃木坂 生写真 6期生全国ツアー2026 Final 3種コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 65,
+      "sold": 65
+    },
+    {
+      "q": "乃木坂 生写真 6期生全国ツアー2026 Final 3種コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 0,
+      "sold": 0
+    },
+    {
+      "q": "乃木坂 生写真 フォーマルコーデ コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 116,
+      "sold": 116
+    },
+    {
+      "q": "乃木坂 生写真 フォーマルコーデ コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 37,
+      "sold": 37
+    },
+    {
+      "q": "乃木坂 生写真 フォーマルコーデ コンプ",
+      "page": 2,
+      "status": 200,
+      "items": 0,
+      "sold": 0
+    },
+    {
+      "q": "乃木坂 生写真 6期生 フォーマルコーデ 3種",
+      "page": 0,
+      "status": 200,
+      "items": 54,
+      "sold": 54
+    },
+    {
+      "q": "乃木坂 生写真 6期生 フォーマルコーデ 3種",
+      "page": 1,
+      "status": 200,
+      "items": 0,
+      "sold": 0
+    },
+    {
+      "q": "乃木坂 生写真 6期生スペシャル3 コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 120,
+      "sold": 120
+    },
+    {
+      "q": "乃木坂 生写真 6期生スペシャル3 コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 117,
+      "sold": 117
+    },
+    {
+      "q": "乃木坂 生写真 6期生スペシャル3 コンプ",
+      "page": 2,
+      "status": 200,
+      "items": 116,
+      "sold": 116
+    },
+    {
+      "q": "乃木坂 生写真 6期生Special3 コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 23,
+      "sold": 23
     }
   ],
   "blocked": false,
   "error": null,
-  "rawItems": 1831,
-  "matched": 740,
-  "finishedAt": "2026-12-21T13:35:20.882Z",
-  "observationsInWindow": 835,
+  "rawItems": 3022,
+  "matched": 791,
+  "finishedAt": "2026-12-21T14:34:18.855Z",
+  "observationsInWindow": 886,
   "series": [
     {
       "id": "mercari-2026-dahlia-bigribbon-comp",
@@ -171,6 +304,22 @@
     },
     {
       "id": "mercari-2026-6th-blazer-comp",
+      "members": 11
+    },
+    {
+      "id": "mercari-2026-6th-final-6set-comp",
+      "members": 10
+    },
+    {
+      "id": "mercari-2026-6th-final-livet-comp",
+      "members": 8
+    },
+    {
+      "id": "mercari-2026-6th-final-formal-comp",
+      "members": 11
+    },
+    {
+      "id": "mercari-2026-6th-special3-comp",
       "members": 11
     }
   ]
