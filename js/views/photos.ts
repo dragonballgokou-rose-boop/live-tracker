@@ -46,6 +46,8 @@ type Rank = 'S+' | 'S' | 'S-' | 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C';
 
 // ── State ──────────────────────────────────────────────────────
 let activeSeriesFilter: string | null = null;
+/** activeSeriesFilter がイベント単位の絞り込みであることを示す接頭辞 */
+const EVENT_PREFIX = 'event:';
 let watchlistOnly = false;
 let editMode = false;
 let officialMembersCache: OfficialMember[] = [];
@@ -205,9 +207,17 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
     })),
   );
 
+  // シリーズ → イベント（プルダウンのまとまり / イベント単位の絞り込み用）
+  const eventById = new Map(data.series.map(s => [s.id, s.event || s.label]));
+  const eventOf = (seriesId: string): string => eventById.get(seriesId) || '';
+
   // フィルタ適用（直近2年はスクレイパ側で強制しているのでここでは触らない）
   const filtered = flat.filter(r => {
-    if (activeSeriesFilter && r.seriesId !== activeSeriesFilter) return false;
+    if (activeSeriesFilter) {
+      if (activeSeriesFilter.startsWith(EVENT_PREFIX)) {
+        if (eventOf(r.seriesId) !== activeSeriesFilter.slice(EVENT_PREFIX.length)) return false;
+      } else if (r.seriesId !== activeSeriesFilter) return false;
+    }
     if (watchlistOnly && !watchlist.has(watchKey(r.seriesId, r.memberName))) return false;
     return true;
   });
@@ -221,22 +231,43 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
     return a.memberName.localeCompare(b.memberName, 'ja');
   });
 
-  const chips = data.series
-    .map(s => {
-      const d = effectiveSaleDate(s);
-      const tag = /^\d{4}-\d{2}$/.test(d) ? ` <span style="opacity:0.5;">${d.replace('-', '/')}</span>` : '';
-      return `<button class="history-chip ${activeSeriesFilter === s.id ? 'history-chip-active' : ''}" data-series="${escapeHtml(s.id)}">${escapeHtml(s.label)}${tag}</button>`;
-    })
-    .join('');
+  // シリーズ選択: バッジを横に並べると増えるほど探しにくいので、
+  // イベントごとにまとめたプルダウン（iPhone では標準のピッカー）にする。
+  const groups = new Map<string, { saleDate: string; series: SeriesEntry[] }>();
+  for (const sr of data.series) {
+    const ev = sr.event || sr.label;
+    const g = groups.get(ev) || { saleDate: '0000-00', series: [] };
+    g.series.push(sr);
+    const d = effectiveSaleDate(sr);
+    if (d > g.saleDate) g.saleDate = d;
+    groups.set(ev, g);
+  }
+  const groupList = [...groups.entries()].sort((a, b) => b[1].saleDate.localeCompare(a[1].saleDate));
+  const countBy = (pred: (seriesId: string) => boolean) =>
+    flat.filter(r => pred(r.seriesId)).length;
+  const opt = (value: string, label: string) =>
+    `<option value="${escapeHtml(value)}" ${activeSeriesFilter === value || (value === '' && activeSeriesFilter === null) ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+  const seriesOptions = [
+    opt('', `すべてのシリーズ（${flat.length}）`),
+    ...groupList.map(([ev, g]) => {
+      const date = /^\d{4}-\d{2}$/.test(g.saleDate) ? `・${g.saleDate.replace('-', '/')}` : '';
+      const inner = g.series.map(sr => opt(sr.id, `${sr.label}（${sr.rates.length}）`)).join('');
+      const all = g.series.length > 1
+        ? opt(`${EVENT_PREFIX}${ev}`, `${ev} すべて（${countBy(id => eventOf(id) === ev)}）`)
+        : '';
+      return `<optgroup label="${escapeHtml(ev + date)}">${all}${inner}</optgroup>`;
+    }),
+  ].join('');
 
   const watchCount = watchlist.size;
 
   body.innerHTML = `
     ${renderOfficialBanner(data)}
-    <div class="history-filter" id="photos-series-filter" style="margin-bottom:10px;">
-      <button class="history-chip ${activeSeriesFilter === null ? 'history-chip-active' : ''}" data-series="">すべて</button>
-      ${chips}
-    </div>
+    <label class="photos-series-select" style="display:block;margin-bottom:10px;">
+      <select id="photos-series-select" aria-label="シリーズ" class="form-input" style="width:100%;font-size:15px;font-weight:600;">
+        ${seriesOptions}
+      </select>
+    </label>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding:0 2px;flex-wrap:wrap;">
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button id="photos-watch-toggle" class="btn btn-sm ${watchlistOnly ? 'btn-primary' : 'btn-secondary'}">
@@ -272,12 +303,10 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
   `;
 
   // Events
-  body.querySelectorAll<HTMLButtonElement>('#photos-series-filter .history-chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.series || '';
-      activeSeriesFilter = id === '' ? null : id;
-      renderBody(data, body);
-    });
+  body.querySelector<HTMLSelectElement>('#photos-series-select')?.addEventListener('change', e => {
+    const v = (e.target as HTMLSelectElement).value;
+    activeSeriesFilter = v === '' ? null : v;
+    renderBody(data, body);
   });
 
   body.querySelector<HTMLButtonElement>('#photos-watch-toggle')?.addEventListener('click', () => {
