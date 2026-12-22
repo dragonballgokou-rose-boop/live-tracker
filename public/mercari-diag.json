@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-22T05:30:06.452Z",
+  "startedAt": "2026-12-22T12:30:06.698Z",
   "dryRun": false,
   "pages": [
     {
@@ -13,22 +13,22 @@
       "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
       "page": 1,
       "status": 200,
-      "items": 118,
-      "sold": 118
+      "items": 117,
+      "sold": 117
     },
     {
       "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
       "page": 2,
       "status": 200,
-      "items": 42,
-      "sold": 42
+      "items": 53,
+      "sold": 53
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
       "page": 0,
       "status": 200,
-      "items": 65,
-      "sold": 65
+      "items": 71,
+      "sold": 71
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
@@ -41,29 +41,29 @@
       "q": "乃木坂 生写真 ダリア ビックリボン",
       "page": 0,
       "status": 200,
-      "items": 115,
-      "sold": 115
+      "items": 116,
+      "sold": 116
     },
     {
       "q": "乃木坂 生写真 ダリア ビックリボン",
       "page": 1,
       "status": 200,
-      "items": 114,
-      "sold": 114
+      "items": 111,
+      "sold": 111
     },
     {
       "q": "乃木坂 生写真 ダリア ビックリボン",
       "page": 2,
       "status": 200,
-      "items": 106,
-      "sold": 106
+      "items": 109,
+      "sold": 109
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン",
       "page": 0,
       "status": 200,
-      "items": 76,
-      "sold": 76
+      "items": 82,
+      "sold": 82
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン",
@@ -76,8 +76,8 @@
       "q": "乃木坂 生写真 ダリア コンプ",
       "page": 0,
       "status": 200,
-      "items": 119,
-      "sold": 119
+      "items": 120,
+      "sold": 120
     },
     {
       "q": "乃木坂 生写真 ダリア コンプ",
@@ -97,15 +97,15 @@
       "q": "乃木坂 生写真 ビックリボン コンプ",
       "page": 0,
       "status": 200,
-      "items": 116,
-      "sold": 116
+      "items": 114,
+      "sold": 114
     },
     {
       "q": "乃木坂 生写真 ビックリボン コンプ",
       "page": 1,
       "status": 200,
-      "items": 116,
-      "sold": 116
+      "items": 114,
+      "sold": 114
     },
     {
       "q": "乃木坂 生写真 ビックリボン コンプ",
@@ -118,8 +118,8 @@
       "q": "乃木坂 生写真 ビッグリボン コンプ",
       "page": 0,
       "status": 200,
-      "items": 102,
-      "sold": 102
+      "items": 110,
+      "sold": 110
     },
     {
       "q": "乃木坂 生写真 ビッグリボン コンプ",
@@ -139,8 +139,8 @@
       "q": "乃木坂 生写真 6期 ブレザー コンプ",
       "page": 1,
       "status": 200,
-      "items": 112,
-      "sold": 112
+      "items": 113,
+      "sold": 113
     },
     {
       "q": "乃木坂 生写真 6期 ブレザー コンプ",
@@ -188,15 +188,15 @@
       "q": "乃木坂 生写真 6期生全国ツアー FINAL 6種コンプ",
       "page": 1,
       "status": 200,
-      "items": 28,
-      "sold": 28
+      "items": 29,
+      "sold": 29
     },
     {
       "q": "乃木坂 生写真 6期生全国ツアー FINAL ライブT コンプ",
       "page": 0,
       "status": 200,
-      "items": 57,
-      "sold": 57
+      "items": 58,
+      "sold": 58
     },
     {
       "q": "乃木坂 生写真 6期生全国ツアー FINAL ライブT コンプ",
@@ -209,8 +209,8 @@
       "q": "乃木坂 生写真 6期生全国ツアー2026 Final 3種コンプ",
       "page": 0,
       "status": 200,
-      "items": 67,
-      "sold": 67
+      "items": 68,
+      "sold": 68
     },
     {
       "q": "乃木坂 生写真 6期生全国ツアー2026 Final 3種コンプ",
@@ -230,8 +230,8 @@
       "q": "乃木坂 生写真 フォーマルコーデ コンプ",
       "page": 1,
       "status": 200,
-      "items": 41,
-      "sold": 41
+      "items": 44,
+      "sold": 44
     },
     {
       "q": "乃木坂 生写真 フォーマルコーデ コンプ",
@@ -285,10 +285,10 @@
   ],
   "blocked": false,
   "error": null,
-  "rawItems": 3087,
-  "matched": 815,
-  "finishedAt": "2026-12-22T05:44:19.169Z",
-  "observationsInWindow": 937,
+  "rawItems": 3122,
+  "matched": 822,
+  "finishedAt": "2026-12-22T12:44:06.815Z",
+  "observationsInWindow": 968,
   "series": [
     {
       "id": "mercari-2026-dahlia-bigribbon-comp",
@@ -312,7 +312,7 @@
     },
     {
       "id": "mercari-2026-6th-final-livet-comp",
-      "members": 8
+      "members": 9
     },
     {
       "id": "mercari-2026-6th-final-formal-comp",
