@@ -1,8 +1,200 @@
 {
-  "updatedAt": "2026-12-21T23:44:32.944Z",
+  "updatedAt": "2026-12-22T05:44:19.169Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m13335184817",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "弓木 奈於",
+      "price": 355,
+      "title": "弓木奈於 ビックリボン コンプ 生写真 乃木坂46",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m23008640511",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "森平 麗心",
+      "price": 1111,
+      "title": "乃木坂46 生写真 大感謝祭 ビックリボン コンプ 森平麗心",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m24294604379",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "川端 晃菜",
+      "price": 888,
+      "title": "乃木坂46 生写真 大感謝祭 ダリア ビックリボン コンプ 川端晃菜",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m24804231062",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "小津 玲奈",
+      "price": 333,
+      "title": "小津玲奈 ビックリボン コンプ 生写真 乃木坂46",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m24933002925",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "五百城 茉央",
+      "price": 3200,
+      "title": "G*n様 乃木坂46 五百城茉央　生写真 ダリア 大感謝祭 コンプ",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m26790420571",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "愛宕 心響",
+      "price": 999,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ビックリボン　愛宕心響",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m41702390886",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "中西 アルノ",
+      "price": 3100,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ダリア　中西アルノ",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m45306704693",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "大越 ひなの",
+      "price": 3111,
+      "title": "むむむのむ様専用乃木坂46 大越ひなの ダリア 大感謝祭 生写真 3種コンプ",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m47768724204",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "森平 麗心",
+      "price": 2999,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ダリア　森平麗心",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m47819700499",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "大越 ひなの",
+      "price": 3888,
+      "title": "大越ひなの 乃木坂46 生写真 ビックリボン コンプ 感謝祭",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m58542729235",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "矢田 萌華",
+      "price": 2999,
+      "title": "乃木坂46 生写真 矢田萌華　ダリア　ビックリボン",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m61493002385",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "長嶋 凛桜",
+      "price": 555,
+      "title": "乃木坂46 生写真　長嶋凛桜　ブレザー　フォーマルコーデ　コンプ",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m61726921305",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "筒井 あやめ",
+      "price": 1199,
+      "title": "乃木坂46 大感謝祭　生写真　ダリア　筒井あやめ　コンプ",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m62047501578",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "川端 晃菜",
+      "price": 333,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ビックリボン　川端晃菜",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m64707821273",
+      "seriesId": "mercari-2026-6th-final-6set-comp",
+      "member": "矢田 萌華",
+      "price": 2444,
+      "title": "乃木坂46 生写真　ライブT フォーマルコーデ　6種コンプ　矢田萌華",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m66598552619",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "小津 玲奈",
+      "price": 415,
+      "title": "小津玲奈 乃木坂46 大感謝祭 生写真 ビックリボン コンプ",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m69064581020",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "大越 ひなの",
+      "price": 3333,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ダリア　大越ひなの",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m71537719862",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "長嶋 凛桜",
+      "price": 888,
+      "title": "乃木坂46 生写真 大感謝祭 ダリア ビックリボン コンプ 長嶋凛桜",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m80224534400",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "長嶋 凛桜",
+      "price": 333,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ビックリボン　長嶋凛桜",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m80424174099",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "菅原 咲月",
+      "price": 2000,
+      "title": "乃木坂46 菅原咲月 ビックリボン コンプ 生写真",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m81817324701",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "筒井 あやめ",
+      "price": 1111,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ダリア　筒井あやめ",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m93876917524",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "岩本 蓮加",
+      "price": 1222,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ビックリボン　岩本蓮加",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m94049571419",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "海邉 朱莉",
+      "price": 2799,
+      "title": "乃木坂46 海邉朱莉 生写真 大感謝祭　ビックリボン　コンプ",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
+    {
+      "id": "m97918387485",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "小津 玲奈",
+      "price": 333,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ビックリボン　小津玲奈",
+      "firstSeenAt": "2026-12-22T05:44:19.169Z"
+    },
     {
       "id": "m11068177796",
       "seriesId": "mercari-2026-bigribbon-comp",
