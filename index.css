@@ -2452,8 +2452,8 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   --tabbar-ink: rgba(255, 255, 255, 0.92);  /* 非選択の色 */
   --tabbar-height: 62px;
   --tabbar-inset: 20px;                     /* 画面の左右・下端からの距離 */
-  --tabbar-glass-top: rgba(48, 48, 58, 0.42);
-  --tabbar-glass-bottom: rgba(24, 24, 30, 0.52);
+  --tabbar-glass: rgba(56, 55, 68, 0.58);   /* バーのガラスの色 */
+  --tabbar-page: #0a091c;                   /* レンズの端に映る、バーの外の色 */
 }
 
 .bottom-nav {
@@ -2476,30 +2476,25 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   -webkit-transform: translate3d(0, 0, 0);
 }
 
-/* バー本体: 透けるガラス。縁に光が回り込む */
+/* バー本体: 後ろが透けるガラス。縁の線は .bottom-nav-rim に分ける */
 .bottom-nav-bg {
   position: absolute;
   inset: 0;
   border-radius: calc(var(--tabbar-height) / 2);
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--tabbar-glass-top), var(--tabbar-glass-bottom));
-  backdrop-filter: blur(16px) saturate(200%) brightness(1.08);
-  -webkit-backdrop-filter: blur(16px) saturate(200%) brightness(1.08);
-  border: 0.5px solid rgba(255, 255, 255, 0.20);
-  box-shadow:
-    inset 0 1.2px 0 rgba(255, 255, 255, 0.42),
-    inset 1.2px 0 0 rgba(255, 255, 255, 0.16),
-    inset -1px 0 0 rgba(255, 255, 255, 0.06),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.10),
-    0 12px 34px rgba(0, 0, 0, 0.42),
-    0 2px 6px rgba(0, 0, 0, 0.25);
+  background: var(--tabbar-glass);
+  backdrop-filter: blur(8px) saturate(180%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.30);
 }
-.bottom-nav-bg::after {                 /* 上端のハイライト線 */
-  content: "";
+.bottom-nav-rim {                       /* ごく細い縁の光 */
   position: absolute;
-  top: 0; left: 10%; right: 10%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.7) 30%, rgba(255,255,255,.9) 50%, rgba(255,255,255,.7) 70%, transparent);
+  inset: 0;
+  border-radius: calc(var(--tabbar-height) / 2);
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    inset 0 0.7px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -0.7px 0 rgba(255, 255, 255, 0.12);
 }
 
 .bottom-nav-row {
@@ -2507,7 +2502,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   inset: 0;
   display: flex;
   align-items: center;
-  padding: 0 4px;
+  padding: 0 12px;              /* 端のタブでも、レンズとバーのすき間が4pxになる */
 }
 
 .bottom-nav-item {
@@ -2527,6 +2522,8 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   border-radius: 999px;
 }
 .bottom-nav-item.active { color: var(--tabbar-accent); }
+/* 動いている間、色が付くのはレンズの中だけ（中は canvas が描く） */
+.bottom-nav.is-moving .bottom-nav-item.active { color: var(--tabbar-ink); }
 
 .item-inner {
   display: flex;
@@ -2558,31 +2555,20 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   white-space: nowrap;
 }
 
-/* 選択中のレンズ。位置・大きさ・光り方は BottomTabBar.ts が毎フレーム書き込む */
+/* 選択中の暗い形。位置・大きさ・濃さは BottomTabBar.ts が毎フレーム書き込む */
 .tab-lens {
   position: absolute;
   left: 0; top: 0; width: 0; height: 0;
   border-radius: 999px;
-  overflow: hidden;
   pointer-events: none;
-  z-index: 2;
-  backdrop-filter: blur(10px) saturate(170%);
-  -webkit-backdrop-filter: blur(10px) saturate(170%);
-  will-change: left, top, width, height;
 }
-.tab-lens-fill,
-.tab-lens-rim {
+/* 動いている間のレンズ（屈折と縁の光） */
+.tab-lens-gl {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
   pointer-events: none;
+  visibility: hidden;
 }
-.tab-lens-row {
-  inset: auto;
-  left: 0;
-  top: 0;
-  transform-origin: 0 0;
-}
+.bottom-nav.is-moving .tab-lens-gl { visibility: visible; }
 
 /* content padding adjustment because nav is fixed at bottom */
 .page-content {
