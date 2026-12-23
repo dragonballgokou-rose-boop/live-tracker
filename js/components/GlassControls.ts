@@ -354,12 +354,6 @@ class Move {
       ctx.textBaseline = 'alphabetic';
       for (const [level, color] of [[0, ink], [1, lit]] as const) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, level * (c.height / 2));
-        // 札が1枚ずつ離れている並びは、札の下地も絵に入れる
-        if (chips) for (const b of this.slots) {
-          ctx.fillStyle = getComputedStyle(this.root).getPropertyValue('--control-track').trim();
-          roundRect(ctx, b.l, b.y - b.h / 2, b.r - b.l, b.h, b.h / 2);
-          ctx.fill();
-        }
         // メニューは印の付いた行が何行もあるので、上の段は1行ずつ今の色のまま描く
         for (const el of this.items) await paintItem(ctx, el, this.isMenu && !level ? getComputedStyle(el).color : color, box.left - this.root.scrollLeft, box.top);
       }

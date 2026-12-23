@@ -901,7 +901,7 @@ function openTourModal(tour = null) {
             </div>
             <div class="avatar-upload-actions" style="display:flex;flex-direction:column;gap:6px;">
               <button type="button" class="btn btn-secondary btn-sm" id="live-icon-upload-btn">画像を選択</button>
-              ${tour?.iconImg ? `<button type="button" class="btn btn-sm" id="live-icon-remove-btn" style="color:var(--accent-red);background:rgba(239,68,68,0.08);">削除</button>` : ''}
+              ${tour?.iconImg ? `<button type="button" class="btn btn-sm btn-danger" id="live-icon-remove-btn">削除</button>` : ''}
             </div>
           </div>
           <input type="file" id="live-icon-file-input" accept="image/*" style="display:none;" />
@@ -942,7 +942,7 @@ function openTourModal(tour = null) {
       <input type="hidden" id="live-venue" value="${isEdit ? escapeAttr(tour.venue || '') : ''}" />
       <div class="form-actions">
         <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-close').click()">キャンセル</button>
-        ${isEdit ? `<button type="button" class="btn btn-secondary" id="tour-to-live-btn" style="color:var(--accent-amber);border-color:rgba(251,191,36,0.30);background:rgba(251,191,36,0.08);">ライブに戻す</button>` : ''}
+        ${isEdit ? `<button type="button" class="btn btn-secondary" id="tour-to-live-btn" style="color:var(--accent-amber);">ライブに戻す</button>` : ''}
         <button type="submit" class="btn btn-primary">${isEdit ? '更新' : 'ツアーを作成'}</button>
       </div>
     </form>
@@ -1031,7 +1031,7 @@ function setupIconColorPickers(existingItem = null) {
       if (!document.getElementById('live-icon-remove-btn')) {
         const btn = document.createElement('button');
         btn.type = 'button'; btn.id = 'live-icon-remove-btn'; btn.className = 'btn btn-sm';
-        btn.style.cssText = 'color:var(--accent-red);background:rgba(239,68,68,0.08);';
+        btn.style.cssText = 'color:#ff8f8f;';
         btn.textContent = '削除';
         btn.addEventListener('click', removeLiveIconFn);
         document.querySelector('.avatar-upload-actions').appendChild(btn);
@@ -1161,7 +1161,7 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
             </div>
             <div class="avatar-upload-actions" style="display:flex;flex-direction:column;gap:6px;">
               <button type="button" class="btn btn-secondary btn-sm" id="live-icon-upload-btn">画像を選択</button>
-              ${live?.iconImg ? `<button type="button" class="btn btn-sm" id="live-icon-remove-btn" style="color:var(--accent-red);background:rgba(239,68,68,0.08);">削除</button>` : ''}
+              ${live?.iconImg ? `<button type="button" class="btn btn-sm btn-danger" id="live-icon-remove-btn">削除</button>` : ''}
             </div>
           </div>
           <input type="file" id="live-icon-file-input" accept="image/*" style="display:none;" />

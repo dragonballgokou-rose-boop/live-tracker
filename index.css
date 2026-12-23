@@ -413,7 +413,6 @@ textarea {
   background: rgba(10, 10, 26, 0.72);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
   z-index: 50;
 }
@@ -467,7 +466,6 @@ textarea {
   transition: all var(--transition-fast);
   font-family: inherit;
   box-shadow:
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.25),
     0 1px 2px rgba(0, 0, 0, 0.20);
 }
 
@@ -523,8 +521,7 @@ textarea {
   padding: var(--space-lg);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.30),
-    0 6px 16px rgba(0, 0, 0, 0.22),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+    0 6px 16px rgba(0, 0, 0, 0.22);
   transition: background var(--transition-fast),
               border-color var(--transition-fast),
               transform var(--transition-base),
@@ -537,8 +534,7 @@ textarea {
   transform: translateY(-1px);
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.32),
-    0 10px 24px rgba(0, 0, 0, 0.28),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.10);
+    0 10px 24px rgba(0, 0, 0, 0.28);
 }
 
 .card:active {
@@ -574,7 +570,6 @@ a.stat-card:hover {
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.32),
     0 12px 28px rgba(0, 0, 0, 0.30),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.12),
     0 0 20px color-mix(in srgb, var(--stat-color, #8B5CF6) 22%, transparent);
 }
 
@@ -651,12 +646,12 @@ a.stat-card:active {
 .btn-primary {
   background: var(--gradient-primary);
   color: white;
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35), 0 1px 0 rgba(255,255,255,0.15) inset;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 28px rgba(139, 92, 246, 0.5), 0 1px 0 rgba(255,255,255,0.15) inset;
+  box-shadow: 0 8px 28px rgba(139, 92, 246, 0.5);
 }
 
 .btn-primary:active {
@@ -778,8 +773,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   background: rgba(255, 255, 255, 0.04);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.30),
-    0 6px 16px rgba(0, 0, 0, 0.22),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+    0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
 .data-table {
@@ -828,8 +822,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   overflow: hidden;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.30),
-    0 6px 16px rgba(0, 0, 0, 0.22),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+    0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
 .tally-card-past {
@@ -1010,8 +1003,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   background: rgba(255, 255, 255, 0.04);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.30),
-    0 6px 16px rgba(0, 0, 0, 0.22),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+    0 6px 16px rgba(0, 0, 0, 0.22);
   position: relative;
 }
 
@@ -1058,14 +1050,12 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   font-size: var(--font-size-xs);
   color: var(--text-secondary);
   background: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
   white-space: nowrap;
   position: sticky;
   top: 0;
   z-index: 10;
-  outline: 1px solid var(--border-color);
   outline-offset: -1px;
 }
 
@@ -1074,7 +1064,6 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   left: 0;
   z-index: 20;
   background: var(--bg-secondary);
-  border-left: 1px solid var(--border-color);
   min-width: 200px;
 }
 
@@ -1091,7 +1080,6 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   position: sticky;
   left: 0;
   background: var(--bg-secondary);
-  border-left: 1px solid rgba(255, 255, 255, 0.04);
   z-index: 5;
   min-width: 200px;
 }
@@ -1356,9 +1344,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   justify-content: center;
   color: var(--text-primary);
   background: var(--modal-fill);
-  box-shadow:
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
-    inset 0 0.8px 0.5px rgba(255, 255, 255, 0.28);
+  box-shadow: none;
   transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms;
 }
 /* 押すと、ガラスが少し膨らんで光る */
@@ -1500,8 +1486,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   background: rgba(20, 20, 36, 0.82);
   border-radius: var(--radius-lg);
   box-shadow:
-    0 12px 36px rgba(0, 0, 0, 0.48),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+    0 12px 36px rgba(0, 0, 0, 0.48);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   color: var(--text-primary);
@@ -1644,7 +1629,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   flex-direction: column;
   gap: 4px;
   align-items: center;
-  border-left: 1px solid var(--border-color);
 }
 
 /* Live name row (name + badge inline) */
@@ -1754,16 +1738,14 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-fast);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.30),
-    0 6px 16px rgba(0, 0, 0, 0.22),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+    0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
 .member-card:hover {
   transform: translateY(-2px);
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.32),
-    0 12px 24px rgba(0, 0, 0, 0.28),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+    0 12px 24px rgba(0, 0, 0, 0.28);
 }
 
 /* ── 推しメン chip (member card) ── */
@@ -2078,7 +2060,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   padding: 0;
   cursor: pointer;
   background: none;
-  outline: 2px solid var(--border-color);
 }
 
 /* ---- ライブアイコンピッカー ---- */
@@ -3355,7 +3336,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .cal-day {
   min-height: 54px;
   padding: 4px 3px;
-  background: rgba(255, 255, 255, 0.045);
+  background: transparent;
   border: 1px solid transparent;      /* 今日と参戦日だけ色が付く */
   border-radius: 8px;
   overflow: hidden;
@@ -3768,8 +3749,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   overflow: hidden;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.30),
-    0 6px 16px rgba(0, 0, 0, 0.22),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+    0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
 .tour-group-past {
@@ -4537,8 +4517,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.30),
-    0 6px 16px rgba(0, 0, 0, 0.22),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+    0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
 /* 開いた行と根拠は、同じ明るさの1枚に見せる（奥にへこんで見えないように） */
@@ -4609,7 +4588,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .view-mode-btn   { width: 42px; height: 34px; }
 .event-type-tab  { flex: 1; min-height: 40px; padding: 0 8px; font-size: 14px; }
 .os-tab          { flex: 1; min-height: 38px; padding: 0 8px; font-size: 13px; }
-.history-chip    { flex-shrink: 0; gap: 5px; min-height: 32px; padding: 0 13px; font-size: 12.5px; background: var(--control-track); }
+.history-chip    { flex-shrink: 0; gap: 5px; min-height: 32px; padding: 0 13px; font-size: 12.5px; }
 
 :is(.live-filter-btn, .view-mode-btn, .event-type-tab, .os-tab).active,
 .history-chip.history-chip-active {
@@ -4617,22 +4596,20 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   color: var(--tabbar-accent);
 }
 .is-held > :is(.active, .history-chip-active) { background: transparent !important; }
-.history-filter.is-held > .history-chip-active { background: var(--control-track) !important; }
 .is-lensing > button { opacity: 0; }
 /* 何人でも選べるメンバーの札は、レンズが動かないので押した所だけ膨らむ */
 .history-chip[data-member] { transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 .history-chip[data-member]:active { transform: scale(1.08); }
 
 :is(.filter-count, .os-badge) {
-  padding: 0 6px;
+  padding: 0 1px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   line-height: 17px;
-  background: rgba(255, 255, 255, 0.10);
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.62);
 }
-.active > :is(.filter-count, .os-badge) { background: rgba(167, 139, 250, 0.20); color: var(--tabbar-accent); }
+.active > :is(.filter-count, .os-badge) { color: var(--tabbar-accent); }
 
 /* 描く準備ができるまで（と、WebGL の無い端末）の簡易レンズ */
 .glass-lens {
@@ -4718,7 +4695,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .qr-member-btn {
   border: 0 !important;
   border-radius: 16px;
-  background: var(--control-track);
+  background: transparent;
   transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 :is(.att-toggle-btn, .qr-member-btn):active { transform: scale(1.07); }
@@ -4727,7 +4704,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .att-toggle-btn:is([data-status="not-going"], [data-status="not_going"]) { background: rgba(248, 113, 113, 0.18); }
 .qr-member-btn-selected { background: color-mix(in srgb, var(--qr-color, #8b5cf6) 34%, transparent); }
 /* アイコンの選択肢も枠なし。選んだ物だけ色の面にする */
-:is(.live-icon-option, .svg-icon-option) { border: 0; background: var(--control-track); box-shadow: none; }
+:is(.live-icon-option, .svg-icon-option) { border: 0; background: transparent; backdrop-filter: none; box-shadow: none; }
 :is(.live-icon-option, .svg-icon-option).selected { background: rgba(139, 92, 246, 0.55); color: #fff; box-shadow: none; }
 #photos-watch-toggle,
 #photos-edit-toggle { border: 0; }
@@ -4735,6 +4712,53 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .glass-switch i { transition: none; }
   :is(.att-toggle-btn, .qr-member-btn, .history-chip):active { transform: none !important; }
+}
+
+/* ================================================================
+   押す物は囲まない
+   止まっている時は紫の文字とアイコンだけ。押している間だけ、水の玉がふくらむ。
+   面を残すのは、その画面の主な操作（.btn-primary と ✓）、並んだ答えを選ぶ確認、
+   入力欄、選んでいる印、だけ。枠や縁の光は付けない。
+   ================================================================ */
+:root { --tap: #c4b2ff; }
+
+:is(.header-action-btn, .btn-secondary, .btn-danger, .btn-icon, .cal-nav-btn, .rate-watch-btn, .oshi-chip, .glass-pick, .modal-round-btn:not(.modal-done)),
+:is(.header-action-btn, .btn-secondary, .btn-danger, .btn-icon, .cal-nav-btn, .rate-watch-btn, .oshi-chip):hover {   /* iPhone では押した後も :hover が残る */
+  background: transparent;
+  box-shadow: none;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms;
+}
+:is(.header-action-btn, .btn-secondary, .cal-nav-btn),
+:is(.header-action-btn, .btn-secondary, .cal-nav-btn):hover { color: var(--tap); transform: none; }
+.btn-danger, .btn-danger:hover { color: #ff8f8f; transform: none; }
+.rate-watch-btn.is-watching { color: #f472b6; }
+
+.header-actions { gap: 0; }
+.header-action-btn { width: 40px; height: 44px; }
+.header-action-btn svg { width: 20px; height: 20px; }
+.cal-nav-btn, .rate-watch-btn { width: 44px; height: 44px; border-radius: 50%; }
+.oshi-chip { padding-left: 0; }
+
+@media (hover: hover) {
+  :is(.header-action-btn, .btn-secondary, .btn-danger, .cal-nav-btn, .rate-watch-btn, .oshi-chip, .glass-pick, .modal-round-btn:not(.modal-done)):hover { background: rgba(150, 148, 190, 0.16); }
+}
+:is(.header-action-btn, .btn-secondary, .btn-danger, .cal-nav-btn, .rate-watch-btn, .modal-round-btn:not(.modal-done)):active {
+  background: rgba(150, 148, 190, 0.34);
+  transform: scale(1.08);
+}
+.oshi-chip:active { background: rgba(150, 148, 190, 0.24); }
+.btn:focus-visible, .header-action-btn:focus-visible, .cal-nav-btn:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: 2px; }
+
+/* 並んだ答えから1つ選ぶ確認は、どこまでが1つの答えか分かるように面を残す */
+.modal[data-kind="alert"] .btn { background: rgba(255, 255, 255, 0.13); }
+.modal[data-kind="alert"] .btn-secondary { color: #fff; }
+.modal[data-kind="alert"] .btn:active { background: rgba(255, 255, 255, 0.28); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.header-action-btn, .btn, .cal-nav-btn, .rate-watch-btn, .modal-round-btn):active { transform: none; }
+}
+@media (prefers-contrast: more) {      /* 「コントラストを上げる」を入れている人には下線で示す */
+  .btn-secondary, .btn-danger { text-decoration: underline; text-underline-offset: 4px; }
 }
 
 /* ================================================================
@@ -4753,11 +4777,10 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   gap: 6px;
   min-width: 0;
   min-height: 52px;
-  padding: 7px 12px 7px 16px;
+  padding: 7px 10px;
   border-radius: 26px;
   text-align: left;
-  background: var(--control-track);
-  color: rgba(255, 255, 255, 0.60);
+  color: var(--tap);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms;
@@ -4856,10 +4879,11 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .member-card { --tint: var(--member-color, var(--accent-purple)); }
 .tour-group  { --tint: var(--tour-color, var(--accent-purple)); }
 .os-item-tour { --tint: #6366f1; }
+.toast-dot { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--tint); }
 .toast.success { --tint: var(--accent-green); }
 .toast.error   { --tint: var(--accent-red); }
 .toast.info    { --tint: var(--accent-cyan); }
-:is(.member-card, .tour-group, .toast, [style*="--tint:"]) {
+:is(.member-card, .tour-group, [style*="--tint:"]) {
   border: 1.5px solid color-mix(in srgb, var(--tint, rgba(255, 255, 255, 0.12)) 62%, transparent) !important;
 }
 /* ツアーの中の公演: 1件ずつ角の丸い枠にする */

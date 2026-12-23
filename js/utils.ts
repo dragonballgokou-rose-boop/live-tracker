@@ -40,9 +40,9 @@ export function showToast(message: string, type: ToastType = 'info'): void {
   toast.className = `toast ${type}`;
 
   const icons: Record<ToastType, string> = {
-    success: '✅',
-    error:   '❌',
-    info:    'ℹ️',
+    success: '<i class="toast-dot"></i>',
+    error:   '<i class="toast-dot"></i>',
+    info:    '<i class="toast-dot"></i>',
   };
 
   toast.innerHTML = `<span>${icons[type] || ''}</span> ${message}`;

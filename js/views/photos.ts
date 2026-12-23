@@ -450,7 +450,7 @@ function renderRateRow(
 
   const rightCell = edit
     ? `<button data-edit-delete data-series-id="${escapeHtml(r.seriesId)}" data-member-name="${escapeHtml(r.memberName)}"
-        style="background:transparent;color:#f87171;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:12px;">×</button>`
+        style="color:#ff8f8f;padding:10px 12px;font-size:16px;" aria-label="削除">×</button>`
     : `<button class="rate-watch-btn ${watching ? 'is-watching' : ''}" data-watch-toggle="${escapeHtml(key)}" aria-label="${watching ? 'ウォッチ解除' : 'ウォッチに追加'}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="${watching ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7z"/></svg>
       </button>`;
@@ -497,7 +497,7 @@ function renderEditPanel(data: RatesFile): string {
           <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">
             ${overridden.map(s => `
               <button data-edit-reset-series="${escapeHtml(s.id)}"
-                style="background:rgba(255,255,255,0.04);color:var(--text-secondary);padding:3px 8px;border-radius:6px;cursor:pointer;font-size:11px;">
+                style="color:var(--tap);padding:8px;font-size:12px;font-weight:600;">
                 ${escapeHtml(s.label)} ↻
               </button>`).join('')}
           </div>

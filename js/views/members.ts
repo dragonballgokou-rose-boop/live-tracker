@@ -428,7 +428,7 @@ async function wireUpPushSection(): Promise<void> {
       ${row('live_prev_day', 'ライブ前日リマインド', '参戦予定ライブの前日に通知')}
       ${row('live_day',      'ライブ当日リマインド', '参戦予定ライブの当日朝に通知')}
     </div>
-    <button id="oshi-push-disable" class="btn btn-sm" style="margin-top:10px;color:var(--accent-red);background:rgba(239,68,68,0.08);">通知をオフにする</button>
+    <button id="oshi-push-disable" class="btn btn-sm btn-danger" style="margin-top:10px;">通知をオフにする</button>
   `);
 
   root.querySelectorAll<HTMLInputElement>('input[data-pref]').forEach(cb => {
@@ -491,7 +491,7 @@ function openMemberModal(member = null) {
           ${avatarPreviewHtml}
           <div class="avatar-upload-actions">
             <button type="button" class="btn btn-secondary btn-sm" id="avatar-upload-btn">画像を選択</button>
-            ${member?.avatar ? `<button type="button" class="btn btn-sm" id="avatar-remove-btn" style="color:var(--accent-red);background:rgba(239,68,68,0.08);">削除</button>` : ''}
+            ${member?.avatar ? `<button type="button" class="btn btn-sm btn-danger" id="avatar-remove-btn">削除</button>` : ''}
           </div>
         </div>
         <input type="file" id="avatar-file-input" accept="image/*" style="display:none;" />
@@ -615,7 +615,7 @@ function openMemberModal(member = null) {
         removeBtn.type = 'button';
         removeBtn.id = 'avatar-remove-btn';
         removeBtn.className = 'btn btn-sm';
-        removeBtn.style.cssText = 'color:var(--accent-red);background:rgba(239,68,68,0.08);';
+        removeBtn.style.cssText = 'color:#ff8f8f;';
         removeBtn.textContent = '削除';
         document.querySelector('.avatar-upload-actions').appendChild(removeBtn);
         removeBtn.addEventListener('click', handleAvatarRemove);
