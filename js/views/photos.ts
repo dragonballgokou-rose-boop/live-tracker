@@ -578,13 +578,13 @@ function renderSoldEvidence(seriesId: string, memberName: string, market: Market
     <a href="https://jp.mercari.com/item/${encodeURIComponent(i.id)}" target="_blank" rel="noopener"
        style="display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border-color);color:var(--text-secondary);text-decoration:none;font-size:11px;${out ? 'opacity:0.5;' : ''}">
       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(i.title)}</span>
-      <span style="flex-shrink:0;font-variant-numeric:tabular-nums;">${out ? '相場から除外・' : ''}¥${i.price.toLocaleString()}・${escapeHtml(fmtDate(i.firstSeenAt))}</span>
+      <span style="flex-shrink:0;font-variant-numeric:tabular-nums;">${out ? '相場から除外・' : ''}¥${i.price.toLocaleString()}・確認日 ${escapeHtml(fmtDate(i.firstSeenAt))}</span>
     </a>`;
   }).join('');
   return `
     <div class="rate-evidence">
       <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
-        メルカリで売り切れ（直近30日・${market.n}件）の中央値。${market.excluded ? `中央値の2.5倍（¥${(market.outlierCutoff ?? 0).toLocaleString()}）以上の高値${market.excluded}件は除いています。` : ''}集計 ${escapeHtml(fmtDate(market.asOf))}
+        メルカリで売り切れ（直近30日・${market.n}件）の中央値。${market.excluded ? `中央値の2.5倍（¥${(market.outlierCutoff ?? 0).toLocaleString()}）以上の高値${market.excluded}件は除いています。` : ''}確認日は売れた日時ではなく、売り切れを初めて確認した日時です。集計 ${escapeHtml(fmtDate(market.asOf))}
       </div>
       ${rows || '<div style="font-size:11px;color:var(--text-tertiary);">根拠データを読み込めませんでした。</div>'}
     </div>`;

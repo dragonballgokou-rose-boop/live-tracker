@@ -131,6 +131,20 @@ assert.equal(looksBlocked({ status: 429, visibleText: '', cellCount: 30 }), true
     { id: 'c', seriesId: 'removed-series', title: 'なんでも' },
   ], config.series, config.globalExclude);
   assert.deepEqual(kept.map(o => o.id), ['a']);
+
+  // スペシャル3: 2テーマ分の 6枚コンプは 3枚コンプに入れず、6枚の枠へ移す
+  assert.ok(!fits('mercari-2026-6th-special3-comp', '乃木坂46 生写真 鈴木佑捺 6期生スペシャル3 コンプ 6枚'));
+  assert.ok(fits('mercari-2026-6th-special3-6set-comp', '乃木坂46 生写真 鈴木佑捺 6期生スペシャル3 コンプ 6枚'));
+  assert.ok(fits('mercari-2026-6th-special3-6set-comp', '乃木坂　生写真　海邉朱莉　6期生スペシャル3 フルコンプ'));
+  assert.ok(!fits('mercari-2026-6th-special3-6set-comp', '乃木坂46 小津玲奈 6期生スペシャル3 市営ダンスホール コンプ'));
+  const moved = dropUnfitObservations([
+    { id: 's1', seriesId: 'mercari-2026-6th-special3-comp', price: 3999, title: '乃木坂46 生写真 鈴木佑捺 6期生スペシャル3 6枚コンプ' },
+    { id: 's2', seriesId: 'mercari-2026-6th-special3-comp', price: 3333, title: '乃木坂46 鈴木佑捺 6期生スペシャル3 コンプ' },
+  ], config.series, config.globalExclude);
+  assert.deepEqual(moved.map(o => [o.id, o.seriesId]), [
+    ['s1', 'mercari-2026-6th-special3-6set-comp'],
+    ['s2', 'mercari-2026-6th-special3-comp'],
+  ]);
 }
 
 // --- 外れた高値を相場から外す ---

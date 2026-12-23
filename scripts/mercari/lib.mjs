@@ -110,16 +110,28 @@ export function classifyItems(items, seriesDefs, matchers, { globalExclude = [],
 }
 
 /**
- * 貯まっている観測のうち、今の設定のシリーズ条件に合わなくなったものを外す。
+ * 貯まっている観測のうち、今の設定のシリーズ条件に合わなくなったものを、合う別シリーズへ移すか外す。
  * 条件を直した時（例: 3種シリーズから 6種の出品を外した時）に、古い観測が
  * 最大 windowDays 日残り続けて相場をゆがめないようにする。設定から消えたシリーズの観測も外す。
  */
 export function dropUnfitObservations(observations, seriesDefs, globalExclude = []) {
-  const byId = new Map((seriesDefs || []).map(s => [s.id, s]));
-  return (observations || []).filter(o => {
+  const defs = seriesDefs || [];
+  const byId = new Map(defs.map(s => [s.id, s]));
+  const fits = (o, s) => {
+    if (!titleFitsSeries(o.title, s, globalExclude)) return false;
+    const [lo, hi] = s.priceRange || [1, Infinity];
+    return o.price >= lo && o.price <= hi;
+  };
+  const out = [];
+  for (const o of observations || []) {
     const s = byId.get(o.seriesId);
-    return !!s && titleFitsSeries(o.title, s, globalExclude);
-  });
+    if (s && titleFitsSeries(o.title, s, globalExclude)) { out.push(o); continue; }
+    // 条件を直して元のシリーズに合わなくなった観測は、合う別のシリーズがあればそちらへ移す
+    // （例: 「6期生スペシャル3」の 6枚コンプを専用シリーズへ）。どれにも合わなければ外す。
+    const to = defs.find(d => d.id !== o.seriesId && fits(o, d));
+    if (to) out.push({ ...o, seriesId: to.id });
+  }
+  return out;
 }
 
 /**
