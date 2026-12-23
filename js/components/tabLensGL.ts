@@ -1,9 +1,11 @@
 // ============================================
-// tabLensGL — 移動中のレンズの中身を WebGL で描く
+// tabLensGL — 動いている間のタブの中身（並び・縁の線・レンズ）を WebGL で描く
 //
 //   iOS の Safari は backdrop-filter に SVG の屈折フィルタを使えない。
 //   そこで、タブの並び（アイコンと文字）を一度テクスチャに描いておき、
 //   レンズの中だけ「拡大・縁の屈折・虹色のにじみ」を付けて描き直す。
+//   レンズの外の並びもここで描くので、動いている間は DOM を書き換えずに済む
+//   （clip-path や位置を毎フレーム変えると、iPhone で描き直しが重くなる）。
 //   ページ本体の中身は屈折させられないので、バーの外の部分は page 色の帯で表す。
 //
 //   座標はすべてタブバー左上を原点にした CSS px。
@@ -19,6 +21,9 @@ uniform vec2 uHalf;      // レンズの半分の大きさ
 uniform float uDpr;
 uniform float uLift;     // 0: 収まっている / 1: 浮いている
 uniform float uMagnify;
+uniform float uBarScale; // 浮いている間、バーが大きくなる率
+uniform float uDark;     // 収まっている時の暗い形の濃さ
+uniform vec4 uInk;       // レンズの外の文字の色
 uniform vec3 uAccent;
 uniform vec3 uPage;
 uniform sampler2D uRow;
@@ -39,18 +44,35 @@ float row(vec2 p) {                       // タブの並びの濃さ
   return texture2D(uRow, uv).a;
 }
 
+float cover(float d, float px) { return smoothstep(-0.5 * px, 0.5 * px, d); }
+float over(float under, float a) { return a + under * (1.0 - a); }
+
 float line(float d, float at, float w) {  // d = at に引く細い線
   return smoothstep(w, 0.0, abs(d - at));
 }
 
 void main() {
   vec2 pos = vec2(gl_FragCoord.x, uSize.y * uDpr - gl_FragCoord.y) / uDpr - uMargin;
+  pos = (pos - uBar * 0.5) / uBarScale + uBar * 0.5;
   vec2 p = pos - uCenter;
   vec2 n, bn;
   float px = 1.0 / uDpr;
   float depth = -pill(p, uHalf, mix(2.0, 2.5, uLift), n);
   float inside = smoothstep(-0.5 * px, 0.5 * px, depth);
-  if (inside <= 0.0) { gl_FragColor = vec4(0.0); return; }
+
+  // ── レンズの外: 縁の細い線と、いつもの色の並び（index.css の .bottom-nav-rim と同じ形）
+  vec4 base = vec4(0.0);
+  if (inside < 1.0) {
+    vec2 bh = uBar * 0.5, bp = pos - bh;
+    float bar  = cover(-pill(bp, bh, 2.0, bn), px);
+    float ring = bar - cover(-pill(bp, bh, 2.0, bn) - 0.5, px);
+    float topL = bar - bar * cover(-pill(bp - vec2(0.0, 0.7), bh, 2.0, bn), px);
+    float botL = bar - bar * cover(-pill(bp + vec2(0.0, 0.7), bh, 2.0, bn), px);
+    base = vec4(over(over(ring * 0.14, topL * 0.20), botL * 0.12));
+    float c = texture2D(uRow, pos / uBar).a * uInk.a * step(0.0, pos.x) * step(pos.x, uBar.x) * step(0.0, pos.y) * step(pos.y, uBar.y);
+    base = vec4(uInk.rgb * c, c) + base * (1.0 - c);
+  }
+  if (inside <= 0.0) { gl_FragColor = base; return; }
 
   float L = clamp(uLift, 0.0, 1.2);
 
@@ -65,9 +87,9 @@ void main() {
   }
   float outBar = smoothstep(-0.5, 0.5, edge.g);
   vec3 rgb = vec3(0.0);
-  float a = 0.0;
+  float a = uDark;                        // 収まりかけの暗い形
   float band = outBar * 0.72 * L;
-  rgb = uPage * band; a = band;
+  rgb = uPage * band; a = band + a * (1.0 - band);
   vec3 rim = vec3(line(edge.r, 0.0, 0.8), line(edge.g, 0.0, 0.8), line(edge.b, 0.0, 0.8));
   rgb += rim * 0.26 * L;
 
@@ -94,7 +116,7 @@ void main() {
   float dark = line(depth, 0.25, 0.6) * 0.6 * L;
   rgb *= 1.0 - dark; a = a + dark * (1.0 - a);
 
-  gl_FragColor = vec4(min(rgb, vec3(1.0)), min(a, 1.0)) * inside;
+  gl_FragColor = mix(base, vec4(min(rgb, vec3(1.0)), min(a, 1.0)), inside);
 }`;
 
 const VERT = `attribute vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`;
@@ -102,9 +124,11 @@ const VERT = `attribute vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1
 export interface LensFrame {
   cx: number; cy: number; w: number; h: number;
   lift: number; magnify: number;
+  barScale: number; dark: number;
 }
 
-export type RGB = [number, number, number];
+export type RGBA = [number, number, number, number];
+interface Colors { accent: RGBA; page: RGBA; ink: RGBA }
 
 export default class TabLensGL {
   readonly canvas = document.createElement('canvas');
@@ -113,7 +137,7 @@ export default class TabLensGL {
   private source: HTMLCanvasElement | null = null;
   private bar = { w: 0, h: 0 };
   private dpr = 1;
-  private colors: { accent: RGB; page: RGB } | null = null;
+  private colors: Colors | null = null;
   /** 描ける状態か（WebGL が使え、並びのテクスチャもできている） */
   ready = false;
 
@@ -146,7 +170,7 @@ export default class TabLensGL {
     const at = gl.getAttribLocation(program, 'aPos');
     gl.enableVertexAttribArray(at);
     gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ['uSize', 'uMargin', 'uBar', 'uCenter', 'uHalf', 'uDpr', 'uLift', 'uMagnify', 'uAccent', 'uPage', 'uRow'])
+    for (const n of ['uSize', 'uMargin', 'uBar', 'uCenter', 'uHalf', 'uDpr', 'uLift', 'uMagnify', 'uBarScale', 'uDark', 'uInk', 'uAccent', 'uPage', 'uRow'])
       this.loc[n] = gl.getUniformLocation(program, n);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -173,13 +197,14 @@ export default class TabLensGL {
     gl.uniform2f(this.loc.uBar, barW, barH);
     gl.uniform1f(this.loc.uDpr, dpr);
     gl.uniform1i(this.loc.uRow, 0);
-    if (this.colors) this.setColors(this.colors.accent, this.colors.page);
+    if (this.colors) this.setColors(this.colors);
   }
 
-  setColors(accent: RGB, page: RGB): void {
-    this.colors = { accent, page };
-    this.gl?.uniform3f(this.loc.uAccent, ...accent);
-    this.gl?.uniform3f(this.loc.uPage, ...page);
+  setColors(c: Colors): void {
+    this.colors = c;
+    this.gl?.uniform3f(this.loc.uAccent, c.accent[0], c.accent[1], c.accent[2]);
+    this.gl?.uniform3f(this.loc.uPage, c.page[0], c.page[1], c.page[2]);
+    this.gl?.uniform4f(this.loc.uInk, ...c.ink);
   }
 
   draw(f: LensFrame): void {
@@ -189,6 +214,8 @@ export default class TabLensGL {
     gl.uniform2f(this.loc.uHalf, f.w / 2, f.h / 2);
     gl.uniform1f(this.loc.uLift, f.lift);
     gl.uniform1f(this.loc.uMagnify, f.magnify);
+    gl.uniform1f(this.loc.uBarScale, f.barScale);
+    gl.uniform1f(this.loc.uDark, f.dark);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 }
