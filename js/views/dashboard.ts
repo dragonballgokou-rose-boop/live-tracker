@@ -5,6 +5,7 @@
 import { getLives, getMembers, getStats, getDayAttendanceStatus, getDatesForLive, buildAttendanceLookup, lookupDayAttendance } from '../store.js';
 import { formatDateRange, getLiveIconHtml, getEventTypeBadgeExport } from './lives.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
+import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 import { isJapaneseHoliday, memberAvatarHtml, resolveDefaultArtistFilter } from '../utils.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
 
@@ -41,7 +42,7 @@ export function renderDashboard() {
     .filter(l => new Date(l.dateEnd || l.dateStart || l.date) >= now)
     .slice(0, 5);
 
-  // アーティストフィルターチップ（絞り込み中は必ず出して「すべて」に戻せるようにする）
+  // アーティストの絞り込み（絞り込み中は必ず出して「すべて」に戻せるようにする）
   const artistCounts = new Map();
   allLives.forEach(l => {
     const a = (l.artist || '').trim();
@@ -49,18 +50,13 @@ export function renderDashboard() {
     artistCounts.set(a, (artistCounts.get(a) || 0) + 1);
   });
   const artists = [...artistCounts.entries()].sort((a, b) => b[1] - a[1]);
-  const showArtistChips = artists.length > 1 || (activeArtistFilter !== '' && artists.length >= 1);
-  const artistFilterHtml = showArtistChips ? `
-    <div class="history-filter" style="gap:6px;margin-bottom:4px;">
-      <span style="font-size:11px;color:var(--text-tertiary);align-self:center;flex-shrink:0;">アーティスト:</span>
-      <button class="history-chip${!activeArtistFilter ? ' history-chip-active' : ''}" data-artist-filter="">すべて</button>
-      ${artists.map(([name, count]) => `
-        <button class="history-chip${activeArtistFilter === name ? ' history-chip-active' : ''}" data-artist-filter="${escapeAttr(name)}">
-          ${escapeHtml(name)} <span style="opacity:0.6;font-size:10px;">${count}</span>
-        </button>
-      `).join('')}
-    </div>
-  ` : '';
+  const artistPick: Pick | null = artists.length > 1 || (activeArtistFilter !== '' && artists.length >= 1) ? {
+    id: 'pick-artist', label: 'アーティスト', allLabel: 'すべて',
+    options: artists.map(([name, count]) => ({ value: name, label: name, note: `${count}件` })),
+    selected: activeArtistFilter ? [activeArtistFilter] : [],
+    onChange: ([v]) => { activeArtistFilter = v || ''; renderDashboard(); },
+  } : null;
+  const artistFilterHtml = artistPick ? `<div class="glass-picks">${glassPickHtml(artistPick)}</div>` : '';
 
   const viewToggleHtml = `
     <div class="view-mode-toggle">
@@ -163,12 +159,7 @@ export function renderDashboard() {
     </div>
   `;
 
-  content.querySelectorAll('.history-chip[data-artist-filter]').forEach(chip => {
-    chip.addEventListener('click', () => {
-      activeArtistFilter = chip.dataset.artistFilter || '';
-      renderDashboard();
-    });
-  });
+  if (artistPick) bindGlassPick(artistPick);
 
   if (lives.length > 0 && members.length > 0) {
     // View toggle

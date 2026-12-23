@@ -20,6 +20,7 @@ const GROUPS: Record<string, string> = {
   '.event-type-tabs':    '.event-type-tab',
   '.official-sync-tabs': '.os-tab',
   '.history-filter':     '.history-chip:not([data-member])',
+  '.glass-menu-list':    '.glass-menu-item',
 };
 const ROOTS = Object.keys(GROUPS).join(',');
 const isActive = (el: Element) => el.classList.contains('active') || el.classList.contains('history-chip-active');
@@ -224,6 +225,7 @@ async function paintItem(ctx: CanvasRenderingContext2D, item: HTMLElement, color
     const st = getComputedStyle(el);
     if (el !== item) {
       const b = el.getBoundingClientRect(), x = b.left - ox, y = b.top - oy;
+      if (st.visibility === 'hidden') return;
       if (el instanceof SVGElement) { ctx.drawImage(await loadIcon(el, color), x, y, b.width, b.height); return; }
       if (el instanceof HTMLImageElement) {
         if (el.complete && el.naturalWidth) {
@@ -293,10 +295,13 @@ class Move {
   private held = true;
   private moved = false;
   private commitTo: number | null = null;
+  /** 縦のメニュー: レンズは押した行に浮き、上下になぞれる */
+  readonly isMenu: boolean;
   private rest: RGBA;
   private done = false;
 
   constructor(readonly root: HTMLElement, readonly isSwitch: boolean, private downX: number, target: Element) {
+    this.isMenu = root.matches('.glass-menu-list');
     const box = root.getBoundingClientRect();
     this.w = root.scrollWidth > root.clientWidth + 1 ? root.scrollWidth : box.width;
     this.h = box.height;
@@ -317,7 +322,7 @@ class Move {
       this.from = this.items.findIndex(isActive);
       const hit = this.items.findIndex(el => el.contains(target));
       this.index = hit >= 0 ? hit : this.from;
-      if (this.from < 0) this.from = this.index;
+      if (this.from < 0 || this.isMenu) this.from = this.index;
     }
     this.rest = isSwitch ? [1, 1, 1, 1] : parseColor(getComputedStyle(root).getPropertyValue('--lens-rest'), [0, 0, 0, 0.45]);
 
@@ -334,8 +339,8 @@ class Move {
   }
 
   private async paint(box: DOMRect): Promise<void> {
-    if (this.w > MAX_WIDTH) return;
-    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    if (this.w > MAX_WIDTH || this.h > MAX_WIDTH) return;
+    const dpr = Math.min(3, window.devicePixelRatio || 1, 4000 / (this.h * 2));
     const c = document.createElement('canvas');
     c.width = Math.round(this.w * dpr);
     c.height = Math.round(this.h * dpr) * 2;
@@ -355,12 +360,13 @@ class Move {
           roundRect(ctx, b.l, b.y - b.h / 2, b.r - b.l, b.h, b.h / 2);
           ctx.fill();
         }
-        for (const el of this.items) await paintItem(ctx, el, color, box.left - this.root.scrollLeft, box.top);
+        // メニューは印の付いた行が何行もあるので、上の段は1行ずつ今の色のまま描く
+        for (const el of this.items) await paintItem(ctx, el, this.isMenu && !level ? getComputedStyle(el).color : color, box.left - this.root.scrollLeft, box.top);
       }
       if (this.done) return;
       const css = getComputedStyle(this.root);
       const page = parseColor(css.getPropertyValue(this.root.closest('.modal') ? '--modal-solid' : '--tabbar-page').trim(), [0.04, 0.035, 0.11, 1]);
-      if (!lens.prepare(c, this.w, this.h, chips ? 12 : this.h / 2, dpr, page)) return;
+      if (!lens.prepare(c, this.w, this.h, chips ? 12 : this.isMenu ? 26 : this.h / 2, dpr, page)) return;
       this.root.appendChild(lens.canvas!);
       this.gl = true;
       this.draw();
@@ -372,8 +378,16 @@ class Move {
 
   get sliding(): boolean { return this.moved; }
 
-  move(x: number): void {
+  move(x: number, y: number): void {
     if (!this.held) return;
+    if (this.isMenu) {
+      const top = y - this.root.getBoundingClientRect().top;
+      let near = 0;
+      this.slots.forEach((b, n) => { if (Math.abs(top - b.y) < Math.abs(top - this.slots[near].y)) near = n; });
+      if (near !== this.index) this.moved = true;
+      this.index = near;
+      return;
+    }
     if (!this.moved && Math.abs(x - this.downX) < 6) return;
     this.moved = true;
     const at = x - this.root.getBoundingClientRect().left + this.root.scrollLeft;
@@ -395,7 +409,7 @@ class Move {
     if (this.isSwitch && !this.moved) this.index = 1 - this.from;
     this.aim(this.index);
     if (this.isSwitch) this.root.dataset.on = String(this.index);
-    this.commitTo = this.index !== this.from || !(this.moved || this.isSwitch) ? this.index : null;
+    this.commitTo = this.isMenu || this.index !== this.from || !(this.moved || this.isSwitch) ? this.index : null;
   }
 
   /** スクロールに取られた: 元の場所へ戻す */
@@ -433,7 +447,7 @@ class Move {
       s.vL += (kL.k * (s.tL - s.L) - kL.c * s.vL) * dt; s.L += s.vL * dt;
       s.vR += (kR.k * (s.tR - s.R) - kR.c * s.vR) * dt; s.R += s.vR * dt;
       s.vy += (T.lead.k * (to.y - s.y) - 2 * Math.sqrt(T.lead.k) * s.vy) * dt; s.y += s.vy * dt;
-      const speed = Math.abs(s.vL + s.vR) / 2;
+      const speed = Math.max(Math.abs(s.vL + s.vR) / 2, Math.abs(s.vy));
       const want = Math.max(s.press, Math.min(1, speed / (T.liftSpeed * 0.5)));
       s.vLift += (T.lift.k * (want - s.lift) - T.lift.c * s.vLift) * dt; s.lift += s.vLift * dt;
     }
@@ -448,7 +462,7 @@ class Move {
     const s = this.s, lift = Math.max(0, s.lift);
     const base = this.slots[this.index];
     const stretch = Math.min(1, Math.max(0, (s.R - s.L) - (base.r - base.l)) / 70);
-    const gx = Math.min(TUNING.liftGrowX, 8 + s.h * 0.3) * lift;
+    const gx = (this.isMenu ? 10 : Math.min(TUNING.liftGrowX, 8 + s.h * 0.3)) * lift;
     const h = s.h + Math.min(TUNING.liftGrowY, s.h * 0.42) * lift - s.h * 0.1 * stretch;
     const w = Math.max(h * 0.8, s.R - s.L) + gx;
     const cx = (s.L + s.R) / 2;
@@ -524,9 +538,10 @@ export function initGlassControls(): void {
     if (e.pointerId !== pointer || !current) return;
     const dx = Math.abs(e.clientX - downX), dy = Math.abs(e.clientY - downY);
     // 縦に動いたら、ページのスクロールかモーダルの引き下げ。切り替えない
-    if (!current.sliding && dy > 10 && dy > dx) { pointer = null; current.cancel(); return; }
+    const long = current.isMenu && !!current.root.closest('.is-long');
+    if (!current.sliding && dy > 10 && dy > dx && (!current.isMenu || long)) { pointer = null; current.cancel(); return; }
     // 横に長い並びは、なぞるとスクロールになる
-    if (!(current.root.scrollWidth > current.root.clientWidth + 1)) current.move(e.clientX);
+    if (!(current.root.scrollWidth > current.root.clientWidth + 1)) current.move(e.clientX, e.clientY);
   });
   document.addEventListener('pointerup', e => {
     if (e.pointerId !== pointer) return;

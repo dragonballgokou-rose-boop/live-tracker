@@ -1,0 +1,174 @@
+// ============================================
+// GlassMenu — 押すとその場から開く、リキッドグラスの選択メニュー（iOS のプルダウン）
+//
+//   横に並べた札をスクロールして探す代わりに、縦の一覧から選ぶ。
+//   - 1つだけ選ぶ物 … 選ぶと閉じる
+//   - 何人でも選ぶ物（multi）… 開いたまま続けて選べる。外側を押すと閉じる
+//   - 押した行に水のレンズが浮き、そのまま上下になぞっても選べる（レンズは GlassControls.ts）
+//
+//   使い方: glassPickHtml() でボタンを作り、画面に入れた後で bindGlassPick() を呼ぶ。
+//   見た目は index.css の「Liquid Glass menu」節。
+// ============================================
+
+export interface PickOption {
+  value: string;
+  label: string;
+  /** 右に小さく出す数など */
+  note?: string;
+  /** 名前の前に付ける色の点 */
+  color?: string;
+}
+
+export interface Pick {
+  /** ボタンの id（画面を作り直しても同じ物を指すように） */
+  id: string;
+  label: string;
+  options: PickOption[];
+  /** 何も選んでいない時の言葉（すべて・全員） */
+  allLabel: string;
+  /** 選ばれている値。空なら「すべて」 */
+  selected: string[];
+  multi?: boolean;
+  onChange: (selected: string[]) => void;
+}
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+const CHECK = `<svg class="glass-menu-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.6 4.7L19 7"/></svg>`;
+
+function summary(p: Pick, selected: string[]): string {
+  const names = p.options.filter(o => selected.includes(o.value)).map(o => o.label);
+  if (!names.length) return p.allLabel;
+  return names.length > 2 ? `${names[0]} ほか${names.length - 1}` : names.join('、');
+}
+
+export function glassPickHtml(p: Pick): string {
+  return `
+    <button type="button" class="glass-pick${p.selected.length ? ' is-set' : ''}" id="${p.id}" aria-haspopup="listbox" aria-expanded="false">
+      <span class="glass-pick-text">
+        <span class="glass-pick-label">${esc(p.label)}</span>
+        <span class="glass-pick-value">${esc(summary(p, p.selected))}</span>
+      </span>
+      <svg width="12" height="16" viewBox="0 0 12 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l4-4 4 4M2 11l4 4 4-4"/></svg>
+    </button>`;
+}
+
+let close: (() => void) | null = null;
+
+/** 開いているメニューを閉じる */
+export function closeGlassMenu(): void { close?.(); }
+
+export function bindGlassPick(p: Pick): void {
+  document.getElementById(p.id)?.addEventListener('click', () => open(p));
+}
+
+function open(p: Pick): void {
+  close?.();
+  const anchor = document.getElementById(p.id);
+  if (!anchor) return;
+  let selected = [...p.selected];
+
+  const layer = document.createElement('div');
+  layer.className = 'glass-menu-layer';
+  layer.innerHTML = `
+    <div class="glass-menu">
+      <div class="glass-menu-glass" aria-hidden="true"></div>
+      <div class="glass-menu-scroll">
+        <div class="glass-menu-list" role="listbox" aria-label="${esc(p.label)}"${p.multi ? ' aria-multiselectable="true"' : ''}>
+          ${[{ value: '', label: p.allLabel }, ...p.options].map((o: PickOption) => `
+            <button type="button" class="glass-menu-item" role="option" data-value="${esc(o.value)}">
+              ${CHECK}
+              ${o.color ? `<span class="glass-menu-dot" style="background:${esc(o.color)};"></span>` : ''}
+              <span class="glass-menu-name">${esc(o.label)}</span>
+              ${o.note ? `<span class="glass-menu-note">${esc(o.note)}</span>` : ''}
+            </button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  const menu = layer.querySelector<HTMLElement>('.glass-menu')!;
+  const scroll = layer.querySelector<HTMLElement>('.glass-menu-scroll')!;
+  const items = Array.from(layer.querySelectorAll<HTMLButtonElement>('.glass-menu-item'));
+
+  const mark = () => items.forEach(el => {
+    const on = el.dataset.value ? selected.includes(el.dataset.value) : !selected.length;
+    el.classList.toggle('active', on);
+    el.setAttribute('aria-selected', String(on));
+  });
+  mark();
+  document.body.appendChild(layer);
+  anchor.setAttribute('aria-expanded', 'true');
+
+  // ── 置き場所: ボタンの下。入りきらなければ広い方へ ──
+  const a = anchor.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight, edge = 12;
+  const below = vh - a.bottom - 8 - edge, above = a.top - 8 - edge;
+  const down = below >= Math.min(menu.offsetHeight, 320) || below >= above;
+  const width = menu.offsetWidth;
+  const left = Math.max(edge, Math.min(vw - width - edge, a.left));
+  menu.style.left = `${left}px`;
+  menu.style.maxHeight = `${Math.max(140, down ? below : above)}px`;
+  if (down) menu.style.top = `${a.bottom + 8}px`;
+  else menu.style.bottom = `${vh - a.top + 8}px`;
+  menu.style.transformOrigin = `${Math.max(20, Math.min(width - 20, a.left + a.width / 2 - left))}px ${down ? '-8px' : 'calc(100% + 8px)'}`;
+  // 指でなぞって選べるのは、一覧がスクロールしない時だけ
+  scroll.classList.toggle('is-long', scroll.scrollHeight > scroll.clientHeight + 1);
+  const first = items.find(el => el.classList.contains('active'));
+  if (first) scroll.scrollTop = first.offsetTop - scroll.clientHeight / 2;
+
+  // ── 水がふくらむように、ボタンの所から出る ──
+  // ガラスの親は半透明にしない（ぼかしが消える）ので、濃さは層ごとに変える
+  if (menu.animate && !calm()) {
+    menu.animate([
+      { transform: 'scale(.24, .12)', easing: 'cubic-bezier(.2,.9,.3,1)' },
+      { transform: 'scale(1.03, 1.035)', offset: 0.62, easing: 'ease-in-out' },
+      { transform: 'none' },
+    ], { duration: 340 });
+    scroll.animate([{ opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1 }], { duration: 260 });
+  }
+
+  const shut = () => {
+    if (close !== shut) return;
+    close = null;
+    document.removeEventListener('keydown', onKey, true);
+    window.removeEventListener('resize', shut);
+    layer.classList.add('is-closing');
+    const now = document.getElementById(p.id);      // 画面が作り直されていれば、新しいボタン
+    now?.setAttribute('aria-expanded', 'false');
+    now?.focus({ preventScroll: true });
+    if (!menu.animate || calm()) { layer.remove(); return; }
+    menu.animate([{ transform: 'none' }, { transform: 'scale(.5, .3)' }], { duration: 180, easing: 'cubic-bezier(.4,0,.8,.4)', fill: 'forwards' });
+    menu.querySelectorAll('.glass-menu-glass, .glass-menu-scroll').forEach(el =>
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' }));
+    setTimeout(() => layer.remove(), 180);
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); shut(); return; }
+    const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const i = items.indexOf(document.activeElement as HTMLButtonElement);
+    items[(i + step + items.length) % items.length].focus();
+  };
+
+  items.forEach(el => el.addEventListener('click', () => {
+    const v = el.dataset.value!;
+    if (!v) selected = [];
+    else if (!p.multi) selected = [v];
+    else selected = selected.includes(v) ? selected.filter(x => x !== v) : [...selected, v];
+    mark();
+    if (!p.multi) shut();
+    p.onChange([...selected]);
+  }));
+  layer.addEventListener('click', e => { if (e.target === layer) shut(); });
+  // 後ろのページを動かさない・引っ張って更新に渡さない
+  for (const t of ['touchstart', 'touchmove', 'touchend'] as const) {
+    layer.addEventListener(t, e => {
+      e.stopPropagation();
+      if (t === 'touchmove' && e.cancelable && !(scroll.classList.contains('is-long') && scroll.contains(e.target as Node))) e.preventDefault();
+    }, { passive: false });
+  }
+  document.addEventListener('keydown', onKey, true);
+  window.addEventListener('resize', shut);
+  close = shut;
+  (items.find(el => el.classList.contains('active')) ?? items[0]).focus({ preventScroll: true });
+}

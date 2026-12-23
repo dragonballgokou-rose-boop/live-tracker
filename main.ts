@@ -6,6 +6,7 @@ import { Router } from './js/router.js';
 import BottomTabBar from './js/components/BottomTabBar.js';
 import { initLiquidGlass } from './js/liquidGlass.js';
 import { initGlassControls } from './js/components/GlassControls.js';
+import { closeGlassMenu } from './js/components/GlassMenu.js';
 import { renderDashboard } from './js/views/dashboard.js';
 import { renderTally } from './js/views/tally.js';
 import { renderLives } from './js/views/lives.js';
@@ -16,7 +17,7 @@ import { showToast, showModal, closeModal } from './js/utils.js';
 import { supabase } from './js/supabase.js';
 import { setPassphrase, isInvalidPassphraseError, PASSPHRASE_REQUIRED_EVENT } from './js/passphrase.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './js/views/details.js';
-import { showOfficialSyncModal, refreshOfficialSyncBadge } from './js/views/officialSync.js';
+import { showOfficialSyncModal, refreshOfficialSyncBadge, autoFillFromOfficial } from './js/views/officialSync.js';
 
 // 既存のインラインHTML (onclick="...Modal(...)") 互換のため window にぶら下げる
 declare global {
@@ -43,6 +44,7 @@ let bottomTabBar: BottomTabBar | null = null;
 
 // ---------- Navigation ----------
 function updateNav(path: string): void {
+    closeGlassMenu();
     bottomTabBar?.setActiveByPath(path);
 
     const titleEl = document.getElementById('page-title');
@@ -269,8 +271,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Supabase から最新データを取得
+    let cloudLoaded = false;
     try {
-        await fetchFromSupabase();
+        cloudLoaded = await fetchFromSupabase();
     } catch (e) {
         console.warn('Initial sync failed', e);
     }
@@ -280,8 +283,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         appLoader.classList.add('hidden');
     }
 
-    // 公式データの更新件数をヘッダーバッジに表示（失敗しても無視）
-    refreshOfficialSyncBadge();
+    // 空いている会場や時刻を公式データで埋めてから、確認が要る件数をバッジに出す（失敗しても無視）
+    // クラウドを読めなかった時は書かない（古い内容で上書きしないように）
+    (cloudLoaded ? autoFillFromOfficial() : Promise.resolve()).then(refreshOfficialSyncBadge);
 
     // Sidebar toggle
     document.getElementById('menu-toggle')?.addEventListener('click', openSidebar);

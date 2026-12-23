@@ -443,14 +443,14 @@ function renderRateRow(
 
   const rankCell = edit
     ? `<select data-edit-rank data-series-id="${escapeHtml(r.seriesId)}" data-member-name="${escapeHtml(r.memberName)}"
-         style="background:rgba(255,255,255,0.06);border:1px solid var(--border-color);color:var(--text-primary);border-radius:6px;padding:4px 6px;font-size:12px;">
+         style="background:rgba(255,255,255,0.06);color:var(--text-primary);border-radius:6px;padding:4px 6px;font-size:12px;">
          ${ALL_RANKS.map(rk => `<option value="${rk}" ${rk===r.rank?'selected':''}>${rk}</option>`).join('')}
        </select>`
     : `<span class="rate-rank-badge ${rankClass(r.rank)}">${escapeHtml(r.rank)}</span>`;
 
   const rightCell = edit
     ? `<button data-edit-delete data-series-id="${escapeHtml(r.seriesId)}" data-member-name="${escapeHtml(r.memberName)}"
-        style="background:transparent;border:1px solid var(--border-color);color:#f87171;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:12px;">×</button>`
+        style="background:transparent;color:#f87171;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:12px;">×</button>`
     : `<button class="rate-watch-btn ${watching ? 'is-watching' : ''}" data-watch-toggle="${escapeHtml(key)}" aria-label="${watching ? 'ウォッチ解除' : 'ウォッチに追加'}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="${watching ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7z"/></svg>
       </button>`;
@@ -483,7 +483,7 @@ function renderEditPanel(data: RatesFile): string {
   // 編集済みシリーズ（_userOverridden）には reset ボタンを出す
   const overridden = data.series.filter(s => s._userOverridden);
   return `
-    <div class="card" style="padding:12px 14px;margin-bottom:10px;background:rgba(167,139,250,0.06);border-color:rgba(167,139,250,0.3);">
+    <div class="card" style="padding:12px 14px;margin-bottom:10px;background:rgba(167,139,250,0.10);">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
         <strong style="font-size:13px;">編集モード</strong>
         <span style="font-size:11px;color:var(--text-tertiary);">変更は端末内に保存されます</span>
@@ -497,7 +497,7 @@ function renderEditPanel(data: RatesFile): string {
           <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">
             ${overridden.map(s => `
               <button data-edit-reset-series="${escapeHtml(s.id)}"
-                style="background:rgba(255,255,255,0.04);border:1px solid var(--border-color);color:var(--text-secondary);padding:3px 8px;border-radius:6px;cursor:pointer;font-size:11px;">
+                style="background:rgba(255,255,255,0.04);color:var(--text-secondary);padding:3px 8px;border-radius:6px;cursor:pointer;font-size:11px;">
                 ${escapeHtml(s.label)} ↻
               </button>`).join('')}
           </div>

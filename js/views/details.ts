@@ -69,24 +69,24 @@ async function fillMemberRateTrend(memberName) {
         currentContainer.innerHTML = `<p style="color:var(--text-tertiary);font-size:12px;margin:0;">直近2年の生写真レートデータはありません。</p>`;
         return;
     }
-    // 横スクロール可能な rail: 古い→新しい
+    // 古い→新しい
     const prices = data.rankPriceYen;
     const items = points.map(p => {
         const price = prices[p.rank];
         const priceText = price ? `¥${price.low.toLocaleString()}〜` : '—';
         return `
-            <div style="flex:0 0 auto;min-width:120px;padding:8px 10px;background:rgba(255,255,255,0.04);border:1px solid var(--border-color);border-radius:8px;">
+            <div style="min-width:0;padding:8px 10px;background:rgba(255,255,255,0.04);border-radius:8px;">
                 <div style="font-size:10px;color:var(--text-tertiary);margin-bottom:4px;">${escapeHtml(formatSaleDate(p.saleDate))}</div>
                 <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
                     <span class="rate-rank-badge ${photoRankClass(p.rank)}" style="min-width:32px;">${escapeHtml(p.rank)}</span>
                     <span style="font-size:11px;color:var(--text-secondary);font-variant-numeric:tabular-nums;">${priceText}</span>
                 </div>
-                <div style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px;">${escapeHtml(p.seriesLabel)}</div>
+                <div style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.seriesLabel)}</div>
             </div>
         `;
     }).join('');
     currentContainer.innerHTML = `
-        <div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch;">${items}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;">${items}</div>
     `;
 }
 
@@ -117,7 +117,7 @@ export function showLiveDetailsModal(liveId) {
 
     // ── メタ情報 ──
     const metaBorderStyle = live.color ? `--tint:${live.color};` : '';
-    html += `<div style="background:rgba(0,0,0,0.2);border:1px solid var(--border-color);${metaBorderStyle}border-radius:10px;padding:14px;margin-bottom:20px;display:flex;flex-direction:column;gap:8px;">`;
+    html += `<div style="background:rgba(0,0,0,0.2);${metaBorderStyle}border-radius:10px;padding:14px;margin-bottom:20px;display:flex;flex-direction:column;gap:8px;">`;
     const iconHtmlStr = liveIconHtml(live, 28);
     if (iconHtmlStr) html += `<div style="display:flex;align-items:center;gap:8px;">${iconHtmlStr}<span style="font-weight:600;font-size:15px;">${escapeHtml(live.name)}</span></div>`;
     if (live.artist) html += `<div style="display:flex;align-items:center;gap:8px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span style="color:var(--text-secondary);">${escapeHtml(live.artist)}</span></div>`;
@@ -231,14 +231,14 @@ export function showLiveDetailsModal(liveId) {
                 else undecided.push(m);
             });
 
-            html += `<div style="margin-bottom:12px;padding:12px;background:rgba(0,0,0,0.2);border:1px solid var(--border-color);border-radius:8px;">`;
+            html += `<div style="margin-bottom:12px;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;">`;
             html += `<div style="font-weight:700;font-size:13px;color:var(--accent-purple-light);margin-bottom:10px;">${dayLabel}　<span style="font-weight:400;font-size:12px;color:var(--text-tertiary);">参戦確定 ${going.length}人　参戦予定 ${planned.length}人</span>${venueStr}</div>`;
 
             // 参戦確定 ○
             if (going.length > 0) {
                 html += `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">`;
                 going.forEach(m => {
-                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:${m.color}18;border:1px solid ${m.color}55;color:${m.color};border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;">
+                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:${m.color}18;color:${m.color};border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;">
                         <span style="width:6px;height:6px;border-radius:50%;background:${m.color};flex-shrink:0;"></span>${escapeHtml(m.nickname || m.name)}</span>`;
                 });
                 html += `</div>`;
@@ -248,7 +248,7 @@ export function showLiveDetailsModal(liveId) {
             if (planned.length > 0) {
                 html += `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">`;
                 planned.forEach(m => {
-                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;border-radius:20px;padding:3px 10px;font-size:12px;">
+                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(56,189,248,0.10);color:#38bdf8;border-radius:20px;padding:3px 10px;font-size:12px;">
                         <span style="font-size:11px;">◯</span>${escapeHtml(m.nickname || m.name)}</span>`;
                 });
                 html += `</div>`;
@@ -258,7 +258,7 @@ export function showLiveDetailsModal(liveId) {
             if (notGoing.length > 0) {
                 html += `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">`;
                 notGoing.forEach(m => {
-                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);color:var(--text-tertiary);border-radius:20px;padding:3px 10px;font-size:12px;">
+                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(239,68,68,0.08);color:var(--text-tertiary);border-radius:20px;padding:3px 10px;font-size:12px;">
                         <span style="font-size:11px;color:var(--accent-red);">✕</span>${escapeHtml(m.nickname || m.name)}</span>`;
                 });
                 html += `</div>`;
@@ -268,7 +268,7 @@ export function showLiveDetailsModal(liveId) {
             if (undecided.length > 0) {
                 html += `<div style="display:flex;flex-wrap:wrap;gap:5px;">`;
                 undecided.forEach(m => {
-                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.04);border:1px solid var(--border-color);color:var(--text-tertiary);border-radius:20px;padding:3px 10px;font-size:12px;">
+                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.04);color:var(--text-tertiary);border-radius:20px;padding:3px 10px;font-size:12px;">
                         <span style="font-size:11px;">？</span>${escapeHtml(m.nickname || m.name)}</span>`;
                 });
                 html += `</div>`;
@@ -421,11 +421,11 @@ export function showMemberDetailsModal(memberId) {
     // 統計
     html += `
         <div style="display:flex;gap:12px;margin-bottom:24px;">
-            <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border-color);border-radius:8px;padding:12px;flex:1;text-align:center;">
+            <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:12px;flex:1;text-align:center;">
                 <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">参戦日数</div>
                 <div style="font-size:20px;font-weight:bold;color:var(--accent-purple-light);">${goingDaysCount} <span style="font-size:12px;font-weight:normal;color:var(--text-tertiary);">/ ${totalDays}回</span></div>
             </div>
-            <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border-color);border-radius:8px;padding:12px;flex:1;text-align:center;">
+            <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:12px;flex:1;text-align:center;">
                 <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">参戦率（過去）</div>
                 <div style="font-size:20px;font-weight:bold;color:var(--accent-blue);">${rate}%</div>
                 ${totalPastDays > 0 ? `<div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">${pastGoingDaysCount} / ${totalPastDays}回</div>` : ''}
@@ -469,7 +469,7 @@ export function showMemberDetailsModal(memberId) {
         const datesDisplay = goingDates.map(d => fmtDate(d)).join('・');
         const cardBorder = live.color ? `--tint:${live.color};` : '';
         return `
-            <div style="padding:12px;background:rgba(0,0,0,0.2);border:1px solid var(--border-color);${cardBorder}border-radius:8px;">
+            <div style="padding:12px;background:rgba(0,0,0,0.2);${cardBorder}border-radius:8px;">
                 <div style="font-weight:600;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px;">${liveIconHtml(live, 18)}${escapeHtml(live.name)}</div>
                 <div style="font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <span>

@@ -278,6 +278,19 @@ export interface DiffUpdateItem {
   canAbsorbVenue?: boolean;
   /** 既存のローカル子公演で、公式 child と重なるが会場/時刻/dateEnd が足りないもの */
   childUpdates?: ChildReconcileItem[];
+  /** 種別が公式と違う（ツアー化の候補、会場の取り込みを含む） */
+  typeMismatch?: boolean;
+}
+
+/** 差分を「確認が要る物」と「要らない物」に分けた結果 */
+export interface ReviewResult {
+  toAdd: DiffAddItem[];
+  toUpdate: DiffUpdateItem[];
+  /** 記録していない、終わった公演 */
+  past: DiffAddItem[];
+  skippedAdd: DiffAddItem[];
+  skippedUpdate: DiffUpdateItem[];
+  toSkip: DiffSkipItem[];
 }
 
 export interface DiffSkipItem {

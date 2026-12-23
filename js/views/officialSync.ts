@@ -14,14 +14,20 @@ import {
   applyUpdate,
   mergeIntoExisting,
   findCandidateTourParent,
+  fillBlanksFromOfficial,
+  reviewDiff,
+  setDismissed,
+  addKey,
+  diffKey,
+  updateKeys,
 } from '../officialLives.js';
 import type {
   Live, OfficialLive, OfficialLivesFile, DiffResult,
-  DiffAddItem, DiffUpdateItem, DiffSkipItem,
+  DiffAddItem, DiffUpdateItem, DiffSkipItem, ReviewResult,
 } from '../types.js';
 
 type ArtistFilter = 'all' | string;
-type ActiveTab = 'add' | 'update' | 'skip';
+type ActiveTab = 'add' | 'update' | 'later' | 'skip';
 
 interface ModalState {
   data: OfficialLivesFile;
@@ -40,7 +46,7 @@ function errMsg(e: unknown): string {
 // ---------- ヘッダーボタンのバッジ更新 ----------
 /**
  * 公式データとローカルを比較し、ヘッダー同期ボタンに
- * 「新規+差分」の件数バッジを表示する。
+ * 確認が要る件数のバッジを表示する。
  * 非同期だが失敗しても何もしない（静かに飲み込む）。
  */
 export async function refreshOfficialSyncBadge(): Promise<void> {
@@ -48,8 +54,10 @@ export async function refreshOfficialSyncBadge(): Promise<void> {
   if (!btn) return;
   try {
     const data = await fetchOfficialLives({ noCache: false });
-    const diff = computeDiff(data.lives || [], getLives());
-    const pending = diff.toAdd.length + diff.toUpdate.length;
+    const review = reviewDiff(computeDiff(data.lives || [], getLives()), todayIso());
+    // 同期の画面で選んでいるグループの、まだ答えていない物だけを数える
+    const group = savedGroup();
+    const pending = filterByArtist(review.toAdd, group).length + filterByArtist(review.toUpdate, group).length;
     let badge = btn.querySelector<HTMLSpanElement>('.os-header-badge');
     if (pending > 0) {
       if (!badge) {
@@ -64,6 +72,29 @@ export async function refreshOfficialSyncBadge(): Promise<void> {
   } catch {
     /* silent */
   }
+}
+
+/**
+ * 起動時、クラウドを読み終えた後に呼ぶ。空いている会場や時刻を公式データで埋める。
+ * 失敗しても何もしない（次の起動でまた試す）。
+ */
+export async function autoFillFromOfficial(): Promise<void> {
+  try {
+    const data = await fetchOfficialLives();
+    const n = fillBlanksFromOfficial(data.lives || []);
+    if (n > 0) showToast(`公式データで、空いていた会場や時刻を${n}件入れました`, 'info');
+  } catch {
+    /* silent */
+  }
+}
+
+const GROUP_KEY = 'livetracker_official_group';
+const savedGroup = (): ArtistFilter => localStorage.getItem(GROUP_KEY) || DEFAULT_ARTIST;
+
+/** 端末の日付で今日（YYYY-MM-DD） */
+function todayIso(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 // ---------- 表示用ヘルパー ----------
@@ -161,11 +192,17 @@ export async function showOfficialSyncModal(): Promise<void> {
   const localLives = getLives();
   const diff = computeDiff(data.lives || [], localLives);
 
-  // グループ絞り込みは既定で乃木坂46。該当データが無い場合のみ「すべて」に落とす。
-  const hasDefaultArtist = [...diff.toAdd, ...diff.toUpdate, ...diff.toSkip]
-    .some(it => (it.official?.artist || '') === DEFAULT_ARTIST);
+  // グループは前に選んだ物（既定は乃木坂46）。該当データが無い場合のみ「すべて」に落とす。
+  const group = savedGroup();
+  const hasGroup = [...diff.toAdd, ...diff.toUpdate, ...diff.toSkip]
+    .some(it => (it.official?.artist || '') === group);
 
-  _state = { data, diff, filter: hasDefaultArtist ? DEFAULT_ARTIST : 'all', activeTab: 'add' };
+  _state = { data, diff, filter: hasGroup ? group : 'all', activeTab: 'add' };
+  // 新規が無くて変更だけある時は、変更の方を開く
+  const review = reviewDiff(diff, todayIso());
+  if (!filterByArtist(review.toAdd, _state.filter).length && filterByArtist(review.toUpdate, _state.filter).length) {
+    _state.activeTab = 'update';
+  }
   renderModal();
 }
 
@@ -176,9 +213,15 @@ function renderModal(): void {
     ? new Date(data.updatedAt).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' })
     : '不明';
 
-  const toAdd    = filterByArtist(diff.toAdd,    filter);
-  const toUpdate = filterByArtist(diff.toUpdate, filter);
-  const toSkip   = filterByArtist(diff.toSkip,   filter);
+  const review: ReviewResult = reviewDiff(diff, todayIso());
+  const toAdd      = filterByArtist(review.toAdd,         filter);
+  const toUpdate   = filterByArtist(review.toUpdate,      filter);
+  const skippedAdd = filterByArtist(review.skippedAdd,    filter);
+  const skippedUpd = filterByArtist(review.skippedUpdate, filter);
+  const past       = filterByArtist(review.past,          filter);
+  const toSkip     = filterByArtist(review.toSkip,        filter);
+  const pending = toAdd.length + toUpdate.length;
+  const later = skippedAdd.length + skippedUpd.length + past.length;
 
   const artistOptions = ARTIST_OPTIONS.map(o => {
     const sel = o.value === filter ? ' selected' : '';
@@ -188,10 +231,11 @@ function renderModal(): void {
   const html = `
     <div class="official-sync">
       <div class="official-sync-meta">
-        <div>公式データ更新: <strong>${escapeHtml(updatedAt)}</strong></div>
+        <div class="os-headline">${pending ? `確認するものが${pending}件あります` : '確認するものはありません'}</div>
         <div class="official-sync-note">
-          ローカルのライブは自動で削除・上書きされません。各項目を個別に確認してください。
+          空いている会場や時刻は、自動で入ります。入力済みの内容は、確認なしに変わりません。
         </div>
+        <div class="official-sync-note">公式データの更新 ${escapeHtml(updatedAt)}</div>
       </div>
 
       <div class="os-filter-row">
@@ -210,7 +254,10 @@ function renderModal(): void {
           新規 <span class="os-badge">${toAdd.length}</span>
         </button>
         <button type="button" class="os-tab${activeTab === 'update' ? ' active' : ''}" data-tab="update">
-          差分あり <span class="os-badge">${toUpdate.length}</span>
+          変更 <span class="os-badge">${toUpdate.length}</span>
+        </button>
+        <button type="button" class="os-tab${activeTab === 'later' ? ' active' : ''}" data-tab="later">
+          見送り <span class="os-badge">${later}</span>
         </button>
         <button type="button" class="os-tab${activeTab === 'skip' ? ' active' : ''}" data-tab="skip">
           一致 <span class="os-badge">${toSkip.length}</span>
@@ -219,16 +266,15 @@ function renderModal(): void {
 
       <div class="os-panel${activeTab === 'add' ? '' : ' hidden'}" data-panel="add">
         ${toAdd.length === 0
-          ? `<div class="os-empty">新規の公式ライブはありません。</div>`
+          ? `<div class="os-empty">新しく発表された公演はありません。</div>`
           : `
             <div class="os-bulk-head">
               <label class="os-check-all-label">
                 <input type="checkbox" id="os-check-all" />
                 <span>すべて選択</span>
               </label>
-              <button type="button" class="btn btn-primary btn-sm" id="os-add-checked" disabled>
-                選択した0件を追加
-              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="os-dismiss-checked" disabled>見送る</button>
+              <button type="button" class="btn btn-primary btn-sm" id="os-add-checked" disabled>追加</button>
             </div>
             ${toAdd.map(renderAddItem).join('')}
           `}
@@ -236,8 +282,17 @@ function renderModal(): void {
 
       <div class="os-panel${activeTab === 'update' ? '' : ' hidden'}" data-panel="update">
         ${toUpdate.length === 0
-          ? `<div class="os-empty">差分のある公式ライブはありません。</div>`
+          ? `<div class="os-empty">記録と違うところはありません。</div>`
           : toUpdate.map(renderUpdateItem).join('')}
+      </div>
+
+      <div class="os-panel${activeTab === 'later' ? '' : ' hidden'}" data-panel="later">
+        ${later === 0 ? `<div class="os-empty">見送った公演はありません。</div>` : ''}
+        ${skippedAdd.length + skippedUpd.length ? `<div class="os-later-head">見送ったもの</div>` : ''}
+        ${skippedAdd.map((it, i) => renderLaterItem(it.official, toAdd.length + i, 'add')).join('')}
+        ${skippedUpd.map((it, i) => renderLaterItem(it.official, toUpdate.length + i, 'update')).join('')}
+        ${past.length ? `<div class="os-later-head">記録していない、終わった公演</div>` : ''}
+        ${past.map((it, i) => renderLaterItem(it.official, toAdd.length + skippedAdd.length + i, 'past')).join('')}
       </div>
 
       <div class="os-panel${activeTab === 'skip' ? '' : ' hidden'}" data-panel="skip">
@@ -249,7 +304,7 @@ function renderModal(): void {
   `;
 
   showModal('公式ライブ情報の同期', html, { detent: 'large' });
-  attachHandlers({ toAdd, toUpdate });
+  attachHandlers({ toAdd: [...toAdd, ...skippedAdd, ...past], toUpdate: [...toUpdate, ...skippedUpd] });
 }
 
 /**
@@ -271,7 +326,31 @@ function attachHandlers({ toAdd, toUpdate }: HandlerCtx): void {
   document.getElementById('os-artist-select')?.addEventListener('change', e => {
     if (!_state) return;
     _state.filter = (e.target as HTMLSelectElement).value;
+    localStorage.setItem(GROUP_KEY, _state.filter);
+    refreshOfficialSyncBadge();
     renderModal();
+  });
+
+  // 見送る・今のままにする・確認に戻す（端末に覚える。ライブの記録は変えない）
+  const dismiss = (keys: string[], on: boolean, message: string) => {
+    setDismissed(keys, on);
+    showToast(message, 'info');
+    refreshOfficialSyncBadge();
+    renderModal();
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-dismiss]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.index);
+      const on = btn.dataset.on === '1';
+      const isAdd = btn.dataset.dismiss === 'add';
+      const keys = isAdd ? [addKey(toAdd[i].official)] : updateKeys(toUpdate[i]);
+      dismiss(keys, on, !on ? '確認に戻しました' : isAdd ? '見送りました' : '今のままにしました');
+    });
+  });
+  document.getElementById('os-dismiss-checked')?.addEventListener('click', () => {
+    const keys = [...document.querySelectorAll<HTMLInputElement>('.os-item-check:checked')]
+      .map(cb => addKey(toAdd[Number(cb.dataset.index)].official));
+    if (keys.length) dismiss(keys, true, `${keys.length}件を見送りました`);
   });
 
   // 再チェック（公式データを再取得 + 差分再計算）
@@ -475,8 +554,10 @@ function attachHandlers({ toAdd, toUpdate }: HandlerCtx): void {
     const addBtn   = document.getElementById('os-add-checked') as HTMLButtonElement | null;
     if (addBtn) {
       addBtn.disabled = checked.length === 0;
-      addBtn.textContent = `選択した${checked.length}件を追加`;
+      addBtn.textContent = checked.length ? `${checked.length}件を追加` : '追加';
     }
+    const dismissBtn = document.getElementById('os-dismiss-checked') as HTMLButtonElement | null;
+    if (dismissBtn) dismissBtn.disabled = checked.length === 0;
     if (checkAll) {
       const selectable = boxes.filter(b => !b.disabled);
       checkAll.checked = selectable.length > 0 && checked.length === selectable.length;
@@ -611,6 +692,8 @@ function attachHandlers({ toAdd, toUpdate }: HandlerCtx): void {
       }
       try {
         applyUpdate(item.local, item.official, checkedFields);
+        // チェックを外した項目は「今のまま」という答えなので、次からは出さない
+        setDismissed(item.diffs.filter(d => !checkedFields.includes(d.field)).map(d => diffKey(item, d)), true);
       } catch (err: unknown) {
         console.error('applyUpdate failed', err);
         showToast(`反映失敗: ${errMsg(err)}`, 'error');
@@ -695,8 +778,7 @@ function renderSourceLine(official: OfficialLive): string {
   // ニュース欄からの推定データは正確性が落ちるため明示する
   const provisionalNote = official.provisional
     ? `<div class="os-provisional-note">
-         公式のライブ一覧にはまだ掲載されていない告知（ニュース欄）から推定した日程です。
-         会場・日付が不正確な場合があります。正式掲載後は自動で置き換わります。
+         ニュースの告知から読み取った日程です。会場や日付が違うことがあります。
        </div>`
     : '';
   return `${provisionalNote}<div class="os-source-line">${src} ${scrapedAt}</div>`;
@@ -712,7 +794,7 @@ function renderAddItem(item: DiffAddItem, i: number): string {
   const similar = Array.isArray(item.similar) ? item.similar : [];
   const similarWarning = similar.length > 0 ? `
     <div class="os-similar-warn">
-      ⚠ 既存に似たライブがあります（${similar.length}件）。重複を避けたい場合は「既存と統合」を使ってください:
+      既存に似たライブがあります（${similar.length}件）。重複を避けたい場合は「既存と統合」を使ってください:
       <ul class="os-similar-list">
         ${similar.slice(0, 3).map((s, sIdx: number) => `
           <li>
@@ -781,8 +863,6 @@ function renderAddItem(item: DiffAddItem, i: number): string {
           <span class="os-artist">${escapeHtml(o.artist || '')}${isTour ? ' <span class="os-tour-tag">ツアー</span>' : ''}${provisionalTag(o)}</span>
           <span class="os-name">${escapeHtml(o.name || '')}</span>
         </div>
-        <button type="button" class="btn btn-primary btn-sm"
-                data-action="add" data-index="${i}">追加</button>
       </div>
       <div class="os-item-body">
         ${similarWarning}
@@ -795,6 +875,12 @@ function renderAddItem(item: DiffAddItem, i: number): string {
         </div>
         ${pickerHtml}
         ${renderSourceLine(o)}
+      </div>
+      <div class="os-actions">
+        <button type="button" class="btn btn-secondary btn-sm"
+                data-dismiss="add" data-on="1" data-index="${i}">見送る</button>
+        <button type="button" class="btn btn-primary btn-sm"
+                data-action="add" data-index="${i}">追加</button>
       </div>
     </div>
   `;
@@ -863,7 +949,7 @@ function renderUpdateItem(item: DiffUpdateItem, i: number): string {
   const newChildrenBlock = newChildren.length > 0 ? `
     <div class="os-new-children">
       <div class="os-new-children-head">
-        <span>🆕 このツアーに新しい公演 ${newChildren.length} 件が追加されています</span>
+        <span>このツアーに新しい公演 ${newChildren.length} 件が追加されています</span>
         <button type="button" class="btn btn-primary btn-sm"
                 data-action="add-new-children" data-index="${i}">
           ${newChildren.length}件まとめて追加
@@ -882,9 +968,9 @@ function renderUpdateItem(item: DiffUpdateItem, i: number): string {
   ` : '';
 
   const childUpdatesBlock = childUpdates.length > 0 ? `
-    <div class="os-new-children" style="border-color:rgba(74,222,128,0.35);background:rgba(74,222,128,0.06);">
+    <div class="os-new-children" style="background:rgba(74,222,128,0.10);">
       <div class="os-new-children-head">
-        <span>🔧 既存の子公演で情報が不足している ${childUpdates.length} 件を公式データで補完できます</span>
+        <span>既存の子公演で情報が不足している ${childUpdates.length} 件を公式データで補完できます</span>
         <button type="button" class="btn btn-primary btn-sm"
                 data-action="reconcile-children" data-index="${i}">
           ${childUpdates.length}件まとめて補完
@@ -906,15 +992,16 @@ function renderUpdateItem(item: DiffUpdateItem, i: number): string {
     </div>
   ` : '';
 
-  // 種別変更できるように反映ボタンは常に表示
   const applyBtnHtml = `
-    <button type="button" class="btn btn-primary btn-sm"
-            data-action="apply-diff" data-index="${i}">選択を反映</button>
+    <button type="button" class="btn btn-secondary btn-sm"
+            data-dismiss="update" data-on="1" data-index="${i}">今のまま</button>
+    ${diffs.length > 0 ? `<button type="button" class="btn btn-primary btn-sm"
+            data-action="apply-diff" data-index="${i}">反映</button>` : ''}
   `;
 
   const diffBlock = diffs.length > 0 ? `
     <div class="os-diffs">
-      <div class="os-diffs-head">差分（チェックを外せば反映しない）</div>
+      <div class="os-diffs-head">記録 → 公式（チェックを外した項目は今のまま）</div>
       ${diffRows}
     </div>
   ` : '';
@@ -925,15 +1012,14 @@ function renderUpdateItem(item: DiffUpdateItem, i: number): string {
   // バッジはローカルの実際の種別を表示（公式とは別物だと分かるように）
   const badgeHtml =
     currentType === 'tour'  ? ' <span class="os-tour-tag">ツアー</span>' :
-    currentType === 'stage' ? ' <span class="os-tour-tag" style="background:rgba(251,191,36,0.15);color:#FCD34D;border-color:rgba(251,191,36,0.35);">舞台</span>' :
-    currentType === 'event' ? ' <span class="os-tour-tag" style="background:rgba(236,72,153,0.18);color:#F472B6;border-color:rgba(236,72,153,0.35);">イベント</span>' :
+    currentType === 'stage' ? ' <span class="os-tour-tag" style="background:rgba(251,191,36,0.15);color:#FCD34D;">舞台</span>' :
+    currentType === 'event' ? ' <span class="os-tour-tag" style="background:rgba(236,72,153,0.18);color:#F472B6;">イベント</span>' :
     '';
 
   // 舞台などに変換済みだが、親の venue が空で公式 children から埋められる場合
   const absorbVenueBanner = item.canAbsorbVenue ? `
-    <div class="os-type-hint-banner" style="margin-top:8px;padding:10px 12px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.35);border-radius:8px;font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:8px;justify-content:space-between;">
+    <div class="os-type-hint-banner" style="margin-top:8px;padding:10px 12px;background:rgba(56,189,248,0.08);border-radius:8px;font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:8px;justify-content:space-between;">
       <span style="display:flex;align-items:flex-start;gap:8px;">
-        <span style="font-size:16px;line-height:1;">🏟</span>
         <span>会場情報が空のままです。公式データ（${Array.isArray(o.children) ? o.children.length : 0}公演）から <strong>会場・時刻を取り込めます</strong>。</span>
       </span>
       <button type="button" class="btn btn-primary btn-sm"
@@ -943,17 +1029,15 @@ function renderUpdateItem(item: DiffUpdateItem, i: number): string {
 
   // 種別ミスマッチの時は目立つ案内バナーを出して行動を促す
   const officialChildCount = Array.isArray(o.children) ? o.children.length : 0;
-  const typeMismatchBanner =
+  const typeMismatchBanner = !item.typeMismatch ? '' :
     officialType === 'tour' && currentType !== 'tour' ? `
-      <div class="os-type-hint-banner" style="margin-top:8px;padding:10px 12px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.35);border-radius:8px;font-size:12px;color:var(--text-secondary);display:flex;align-items:flex-start;gap:8px;">
-        <span style="font-size:16px;line-height:1;">💡</span>
+      <div class="os-type-hint-banner" style="margin-top:8px;padding:10px 12px;background:rgba(139,92,246,0.08);border-radius:8px;font-size:12px;color:var(--text-secondary);display:flex;align-items:flex-start;gap:8px;">
         <span>公式では <strong style="color:#a78bfa;">ツアー</strong>（${officialChildCount}公演）として登録されています。<br>
         上の「種別」を <strong>ツアー</strong> に変えると即座に <strong>子公演が自動で追加</strong>され各日に会場情報が表示されます。</span>
       </div>
     ` :
     (!!officialType && !!currentType && officialType !== currentType) ? `
-      <div class="os-type-hint-banner" style="margin-top:8px;padding:10px 12px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.35);border-radius:8px;font-size:12px;color:var(--text-secondary);display:flex;align-items:flex-start;gap:8px;">
-        <span style="font-size:16px;line-height:1;">ℹ️</span>
+      <div class="os-type-hint-banner" style="margin-top:8px;padding:10px 12px;background:rgba(251,191,36,0.08);border-radius:8px;font-size:12px;color:var(--text-secondary);display:flex;align-items:flex-start;gap:8px;">
         <span>公式では <strong>${escapeHtml(eventTypeLabel(officialType))}</strong> として登録されていますが、ローカルは <strong>${escapeHtml(eventTypeLabel(currentType))}</strong> です。種別を揃えたい場合のみ上の select を変更してください。</span>
       </div>
     ` : '';
@@ -965,7 +1049,6 @@ function renderUpdateItem(item: DiffUpdateItem, i: number): string {
           <span class="os-artist">${escapeHtml(o.artist || '')}${badgeHtml}${provisionalTag(o)}</span>
           <span class="os-name">${escapeHtml(o.name || '')}</span>
         </div>
-        ${applyBtnHtml}
       </div>
       <div class="os-item-body">
         <div class="os-row"><span class="os-label">日程</span> ${escapeHtml(formatDateRange(l.dateStart, l.dateEnd))}</div>
@@ -981,6 +1064,23 @@ function renderUpdateItem(item: DiffUpdateItem, i: number): string {
         ${diffBlock}
         ${renderSourceLine(o)}
       </div>
+      <div class="os-actions">${applyBtnHtml}</div>
+    </div>
+  `;
+}
+
+/** 見送った物・終わった公演の1行。後からでも追加や確認に戻せる */
+function renderLaterItem(o: OfficialLive, i: number, kind: 'add' | 'update' | 'past'): string {
+  return `
+    <div class="os-item os-later">
+      <div class="os-item-title">
+        <span class="os-name">${escapeHtml(o.name || '')}</span>
+        <span class="os-later-date">${escapeHtml(formatDateRange(o.dateStart, o.dateEnd))}</span>
+      </div>
+      ${kind === 'past' ? '' : `<button type="button" class="btn btn-secondary btn-sm"
+              data-dismiss="${kind}" data-on="0" data-index="${i}">戻す</button>`}
+      ${kind === 'update' ? '' : `<button type="button" class="btn btn-secondary btn-sm"
+              data-action="add" data-index="${i}">追加</button>`}
     </div>
   `;
 }

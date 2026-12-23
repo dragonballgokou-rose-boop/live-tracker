@@ -13,7 +13,7 @@ import type {
   Live, OfficialLive, OfficialLivesFile, OfficialChildPerformance,
   DiffFieldName, FieldDiff, DiffResult, DiffAddItem,
   DiffUpdateItem, DiffSkipItem, SimilarLocalLive,
-  ChildReconcileItem, ChildReconcileField,
+  ChildReconcileItem, ChildReconcileField, ReviewResult,
 } from './types.js';
 
 const OFFICIAL_URL = './official-lives.json';
@@ -52,7 +52,13 @@ function fieldsDiffer(field: DiffFieldName, a: unknown, b: unknown): boolean {
   const bStr = String(b ?? '').trim();
   // ローカルに値があるのに公式が空 → 上書き提案しない
   if (aStr && !bStr) return false;
-  return aStr !== bStr;
+  if (field === 'venue') return normalizeVenue(aStr) !== normalizeVenue(bStr);
+  return aStr.normalize('NFKC') !== bStr.normalize('NFKC');
+}
+
+/** 会場名の書き方の違い（⽇/日 などの字形、空白、頭の「東京・」）は差分にしない */
+function normalizeVenue(v: string): string {
+  return normalize(v.normalize('NFKC').replace(/^[^・\s]{2,3}・/, ''));
 }
 
 /** 開始日の差分（同じライブだと確実に言える時だけ返す） */
@@ -78,7 +84,9 @@ export async function fetchOfficialLives(
   const url = `${OFFICIAL_URL}?v=${Date.now()}`; // cache-bust
   const res = await fetch(url);
   if (!res.ok) throw new Error(`公式データの取得に失敗しました (${res.status})`);
-  const data = await res.json() as OfficialLivesFile;
+  // 公式サイトには「⽇本武道館」のように、見た目が同じで別の文字（部首の字形）が混じる。普通の漢字に直す
+  const text = (await res.text()).replace(/[\u2E80-\u2FDF]/g, c => c.normalize('NFKC'));
+  const data = JSON.parse(text) as OfficialLivesFile;
   _cached = data;
   return data;
 }
@@ -90,6 +98,7 @@ const ARTIST_PREFIX_RE = /^(?:乃木坂46|櫻坂46|欅坂46|日向坂46|sakuraza
 function normalize(str: unknown): string {
   if (!str) return '';
   return String(str)
+    .normalize('NFKC')
     .trim()
     .toLowerCase()
     .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
@@ -101,7 +110,7 @@ function normalize(str: unknown): string {
 
 function normalizeName(name: unknown): string {
   if (!name) return '';
-  const stripped = String(name).trim().replace(ARTIST_PREFIX_RE, '');
+  const stripped = String(name).normalize('NFKC').trim().replace(ARTIST_PREFIX_RE, '');
   return normalize(stripped);
 }
 
@@ -195,6 +204,22 @@ function isSameLive(localLive: Live, officialLive: OfficialLive): boolean {
   );
 }
 
+/**
+ * 公式ライブに対応するローカルのライブを1つ選ぶ。
+ * ツアーの子公演は親と名前も初日も同じなので、並び順しだいで子が先に当たり、
+ * 何も変わっていないツアーが毎回「差分あり」に出ていた。ツアーの相手は親だけにする。
+ */
+function findSameLive(official: OfficialLive, localLives: Live[]): Live | undefined {
+  const same = localLives.filter(l =>
+    isSameLive(l, official) && !(official.eventType === 'tour' && l.parentId));
+  const start = (official.dateStart || '').slice(0, 10);
+  const rank = (l: Live) =>
+    (l.officialId && l.officialId === official.officialId ? 4 : 0) +
+    (normalizeName(l.name) === normalizeName(official.name) ? 2 : 0) +
+    ((l.dateStart || l.date || '').slice(0, 10) === start ? 1 : 0);
+  return same.sort((a, b) => rank(b) - rank(a))[0];
+}
+
 // ---------- diff ----------
 
 /**
@@ -277,7 +302,9 @@ function findChildrenToReconcile(
     const le = (localChild.dateEnd   || localChild.dateStart || localChild.date || '').slice(0, 10);
     if (e && le) {
       const diffDays = (+new Date(le) - +new Date(e)) / 86400000;
-      if (le < e || (isFinite(diffDays) && diffDays > 30)) {
+      // 1日ずつ分けて登録している時は、残りの日を持つ別の子がいるので足りている
+      const covered = overlapping.some(l => (l.dateEnd || l.dateStart || l.date || '').slice(0, 10) >= e);
+      if ((le < e && !covered) || (isFinite(diffDays) && diffDays > 30)) {
         fieldsToFill.push('dateEnd');
       }
     } else if (e && !le) {
@@ -326,7 +353,7 @@ export function computeDiff(
   const toSkip: DiffSkipItem[] = [];
 
   for (const official of officialLives) {
-    const local = localLives.find(l => isSameLive(l, official));
+    const local = findSameLive(official, localLives);
     if (!local) {
       const similar = findSimilarLocalLives(official, localLives);
       toAdd.push({ official, similar });
@@ -380,11 +407,104 @@ export function computeDiff(
     if (diffs.length === 0 && newChildren.length === 0 && childUpdates.length === 0 && !typeMismatch) {
       toSkip.push({ official, local });
     } else {
-      toUpdate.push({ official, local, diffs, newChildren, canAbsorbVenue, childUpdates });
+      toUpdate.push({ official, local, diffs, newChildren, canAbsorbVenue, childUpdates, typeMismatch });
     }
   }
 
   return { toAdd, toUpdate, toSkip };
+}
+
+// ---------- 確認が要る物だけに絞る ----------
+//
+// 公式の一覧には 2012 年からの全公演があり、記録していない物はずっと「新規」に残る。
+// 毎回同じ一覧を見なくて済むように、確認に出すのは次の物だけにする。
+//   - これからの公演で、まだ答えていない物
+//   - 記録と公式が食い違っていて、まだ答えていない物
+// 答え（見送る・今のままにする）は端末に覚え、公式の内容が変わった時だけ、また出す。
+
+const DISMISSED_KEY = 'livetracker_official_dismissed';
+
+function loadDismissed(): Set<string> {
+  try { return new Set(JSON.parse(localStorage.getItem(DISMISSED_KEY) || '[]')); } catch { return new Set(); }
+}
+export function setDismissed(keys: string[], on: boolean): void {
+  const s = loadDismissed();
+  keys.forEach(k => (on ? s.add(k) : s.delete(k)));
+  localStorage.setItem(DISMISSED_KEY, JSON.stringify([...s]));
+}
+
+/** 追加を見送った印。暫定の告知は日程や ID が何度も変わるので、名前と年で覚える */
+export function addKey(o: OfficialLive): string {
+  return `add|${normalize(o.artist)}|${normalizeName(o.name)}|${(o.dateStart || '').slice(0, 4)}`;
+}
+const fieldKey = (l: Live, field: string, to: unknown) =>
+  `upd|${l.id}|${field}|${field === 'venue' ? normalizeVenue(String(to ?? '')) : String(to ?? '')}`;
+export const diffKey = (item: DiffUpdateItem, d: FieldDiff) => fieldKey(item.local, d.field, d.to);
+const childKey = (l: Live, c: OfficialChildPerformance) => fieldKey(l, 'child', c.dateStart);
+const fillKey = (u: ChildReconcileItem, f: ChildReconcileField) =>
+  fieldKey(u.localChild, f, f === 'dayTimes' ? JSON.stringify(u.officialChild.dayTimes) : (u.officialChild as any)[f]);
+const typeKey = (item: DiffUpdateItem) => fieldKey(item.local, 'type', normalizeEventType(item.official.eventType));
+
+/** 差分1件に含まれる、答えを覚える単位すべて */
+export function updateKeys(item: DiffUpdateItem): string[] {
+  return [
+    ...item.diffs.map(d => diffKey(item, d)),
+    ...(item.newChildren ?? []).map(c => childKey(item.local, c)),
+    ...(item.childUpdates ?? []).flatMap(u => u.fieldsToFill.map(f => fillKey(u, f))),
+    ...(item.typeMismatch ? [typeKey(item)] : []),
+  ];
+}
+
+export function reviewDiff(diff: DiffResult, today: string): ReviewResult {
+  const seen = loadDismissed();
+  const out: ReviewResult = { toAdd: [], toUpdate: [], past: [], skippedAdd: [], skippedUpdate: [], toSkip: diff.toSkip };
+  for (const item of diff.toAdd) {
+    const o = item.official;
+    if (seen.has(addKey(o))) out.skippedAdd.push(item);
+    else if ((o.dateEnd || o.dateStart || '').slice(0, 10) < today) out.past.push(item);
+    else out.toAdd.push(item);
+  }
+  out.past.reverse();
+  for (const item of diff.toUpdate) {
+    const typeMismatch = !!item.typeMismatch && !seen.has(typeKey(item));
+    const rest: DiffUpdateItem = {
+      ...item,
+      typeMismatch,
+      canAbsorbVenue: !!item.canAbsorbVenue && typeMismatch,
+      diffs: item.diffs.filter(d => !seen.has(diffKey(item, d))),
+      newChildren: (item.newChildren ?? []).filter(c => !seen.has(childKey(item.local, c))),
+      childUpdates: (item.childUpdates ?? [])
+        .map(u => ({ ...u, fieldsToFill: u.fieldsToFill.filter(f => !seen.has(fillKey(u, f))) }))
+        .filter(u => u.fieldsToFill.length > 0),
+    };
+    if (updateKeys(rest).length > 0) out.toUpdate.push(rest);
+    else out.skippedUpdate.push(item);
+  }
+  return out;
+}
+
+/**
+ * 空いている欄だけを公式データで埋める。入っている値は変えず、公演も増やさない。
+ * ニュースから推定した暫定データは使わない。クラウドを読み終えた後にだけ呼ぶこと
+ * （読む前に書くと、ほかの端末で入れた値を古い内容で戻してしまう）。
+ * @returns 埋めたライブの数
+ */
+export function fillBlanksFromOfficial(officialLives: OfficialLive[]): number {
+  let n = 0;
+  for (const item of computeDiff(officialLives, getLives()).toUpdate) {
+    if (item.official.provisional) continue;
+    const updates: Partial<Live> = {};
+    for (const d of item.diffs) {
+      if (d.field !== 'venue' && d.field !== 'prefecture') continue;
+      if (!String(d.from ?? '').trim() && d.to) (updates as any)[d.field] = d.to;
+    }
+    if (item.local.eventType !== 'tour' && Object.keys(updates).length > 0 && updateLive(item.local.id, updates)) n++;
+    for (const u of item.childUpdates ?? []) {
+      const blank = u.fieldsToFill.filter(f => f !== 'dateStart' && f !== 'dateEnd');
+      if (blank.length > 0 && applyChildReconciliation({ ...u, fieldsToFill: blank })) n++;
+    }
+  }
+  return n;
 }
 
 // ---------- 反映 ----------

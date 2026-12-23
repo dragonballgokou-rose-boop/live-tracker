@@ -5,6 +5,7 @@
 import { getLives, addLive, updateLive, deleteLive, getMembers, getDayAttendanceStatus, setDayAttendance, getDatesForLive } from '../store.js';
 import { showModal, closeModal, showToast, showConfirm, isJapaneseHoliday, resizeImageToBase64, DEFAULT_ARTIST, resolveDefaultArtistFilter } from '../utils.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
+import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -543,24 +544,7 @@ export function renderLives() {
     `;
   }).join('');
 
-  // ツアーフィルターチップ
-  const tours = allLives.filter(l => l.eventType === 'tour');
-  const tourFilterHtml = tours.length > 0 ? `
-    <div class="history-filter" style="gap:6px;margin-bottom:4px;">
-      <span style="font-size:11px;color:var(--text-tertiary);align-self:center;flex-shrink:0;">ツアー:</span>
-      <button class="history-chip${!activeTourFilterId ? ' history-chip-active' : ''}" data-tour-filter="">すべて</button>
-      ${tours.map(t => {
-        const isActive = activeTourFilterId === t.id;
-        const tc = t.color || '#8B5CF6';
-        return `<button class="history-chip${isActive ? ' history-chip-active' : ''}" data-tour-filter="${t.id}"
-          ${isActive ? `style="background:${tc}22;border-color:${tc};color:${tc};"` : ''}>
-          ${getLiveIconHtml(t, 12)}${escapeHtml(t.name)}
-        </button>`;
-      }).join('')}
-    </div>
-  ` : '';
-
-  // アーティストフィルターチップ
+  // 絞り込み: アーティスト・ツアー・メンバー。横に並べず、押すと縦の一覧が開く
   const artistCounts = new Map();
   allLives.forEach(l => {
     const a = (l.artist || '').trim();
@@ -568,35 +552,29 @@ export function renderLives() {
     artistCounts.set(a, (artistCounts.get(a) || 0) + 1);
   });
   const artists = [...artistCounts.entries()].sort((a, b) => b[1] - a[1]);
-  // 絞り込み中は必ずチップを出す（既定で絞られた状態から「すべて」に戻せるように）
-  const showArtistChips = artists.length > 1 || (activeArtistFilter !== '' && artists.length >= 1);
-  const artistFilterHtml = showArtistChips ? `
-    <div class="history-filter" style="gap:6px;margin-bottom:4px;">
-      <span style="font-size:11px;color:var(--text-tertiary);align-self:center;flex-shrink:0;">アーティスト:</span>
-      <button class="history-chip${!activeArtistFilter ? ' history-chip-active' : ''}" data-artist-filter="">すべて</button>
-      ${artists.map(([name, count]) => `
-        <button class="history-chip${activeArtistFilter === name ? ' history-chip-active' : ''}" data-artist-filter="${escapeAttr(name)}">
-          ${escapeHtml(name)} <span style="opacity:0.6;font-size:10px;">${count}</span>
-        </button>
-      `).join('')}
-    </div>
-  ` : '';
-
-  // メンバーフィルターチップ
-  const memberFilterHtml = members.length > 0 ? `
-    <div class="history-filter">
-      <button class="history-chip${activeFilterMemberIds.size === 0 ? ' history-chip-active' : ''}" data-member="">全員</button>
-      ${members.map(m => {
-        const isActive = activeFilterMemberIds.has(m.id);
-        return `<button class="history-chip${isActive ? ' history-chip-active' : ''}"
-          data-member="${m.id}"
-          ${isActive ? `style="background:${escapeHtml(m.color)}22;border-color:${escapeHtml(m.color)};color:${escapeHtml(m.color)};"` : ''}>
-          <span style="width:8px;height:8px;border-radius:50%;background:${escapeHtml(m.color)};display:inline-block;flex-shrink:0;"></span>
-          ${escapeHtml(m.nickname || m.name)}
-        </button>`;
-      }).join('')}
-    </div>
-  ` : '';
+  // 絞り込み中は必ず出す（既定で絞られた状態から「すべて」に戻せるように）
+  const showArtistPick = artists.length > 1 || (activeArtistFilter !== '' && artists.length >= 1);
+  const tours = allLives.filter(l => l.eventType === 'tour');
+  const picks: Pick[] = [];
+  if (showArtistPick) picks.push({
+    id: 'pick-artist', label: 'アーティスト', allLabel: 'すべて',
+    options: artists.map(([name, count]) => ({ value: name, label: name, note: `${count}件` })),
+    selected: activeArtistFilter ? [activeArtistFilter] : [],
+    onChange: ([v]) => { activeArtistFilter = v || ''; renderLives(); },
+  });
+  if (tours.length > 0) picks.push({
+    id: 'pick-tour', label: 'ツアー', allLabel: 'すべて',
+    options: tours.map(t => ({ value: t.id, label: t.name, color: t.color || '#8B5CF6' })),
+    selected: activeTourFilterId ? [activeTourFilterId] : [],
+    onChange: ([v]) => { activeTourFilterId = v || null; renderLives(); },
+  });
+  if (members.length > 0) picks.push({
+    id: 'pick-member', label: 'メンバー', allLabel: '全員', multi: true,
+    options: members.map(m => ({ value: m.id, label: m.nickname || m.name, color: m.color })),
+    selected: [...activeFilterMemberIds],
+    onChange: ids => { activeFilterMemberIds = new Set(ids); renderLives(); },
+  });
+  const picksHtml = picks.length ? `<div class="glass-picks">${picks.map(glassPickHtml).join('')}</div>` : '';
 
   const viewToggleHtml = `
     <div class="view-mode-toggle">
@@ -671,9 +649,7 @@ export function renderLives() {
       </div>
     </div>
 
-    ${artistFilterHtml}
-    ${tourFilterHtml}
-    ${memberFilterHtml}
+    ${picksHtml}
 
     ${livesViewMode === 'calendar'
       ? `<div class="card" style="padding:var(--space-md);"><div id="cal-container"></div></div>`
@@ -719,37 +695,7 @@ export function renderLives() {
     renderLivesCalendar(filtered, members, now, content);
   }
 
-  // ツアーフィルターチップ
-  content.querySelectorAll('[data-tour-filter]').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const tourId = chip.dataset.tourFilter;
-      activeTourFilterId = tourId || null;
-      renderLives();
-    });
-  });
-
-  // アーティストフィルターチップ
-  content.querySelectorAll('[data-artist-filter]').forEach(chip => {
-    chip.addEventListener('click', () => {
-      activeArtistFilter = chip.dataset.artistFilter || '';
-      renderLives();
-    });
-  });
-
-  // メンバーフィルターチップ（複数選択 AND）
-  content.querySelectorAll('.history-chip[data-member]').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const memberId = chip.dataset.member;
-      if (!memberId) {
-        activeFilterMemberIds.clear();
-      } else if (activeFilterMemberIds.has(memberId)) {
-        activeFilterMemberIds.delete(memberId);
-      } else {
-        activeFilterMemberIds.add(memberId);
-      }
-      renderLives();
-    });
-  });
+  picks.forEach(bindGlassPick);
 
   document.getElementById('add-record-btn')?.addEventListener('click', () => openQuickRecordModal(members));
   document.getElementById('add-tour-btn')?.addEventListener('click', () => openTourModal());
@@ -954,8 +900,8 @@ function openTourModal(tour = null) {
               ${previewContent}
             </div>
             <div class="avatar-upload-actions" style="display:flex;flex-direction:column;gap:6px;">
-              <button type="button" class="btn btn-secondary btn-sm" id="live-icon-upload-btn">📁 画像を選択</button>
-              ${tour?.iconImg ? `<button type="button" class="btn btn-sm" id="live-icon-remove-btn" style="color:var(--accent-red);background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);">削除</button>` : ''}
+              <button type="button" class="btn btn-secondary btn-sm" id="live-icon-upload-btn">画像を選択</button>
+              ${tour?.iconImg ? `<button type="button" class="btn btn-sm" id="live-icon-remove-btn" style="color:var(--accent-red);background:rgba(239,68,68,0.08);">削除</button>` : ''}
             </div>
           </div>
           <input type="file" id="live-icon-file-input" accept="image/*" style="display:none;" />
@@ -1085,7 +1031,7 @@ function setupIconColorPickers(existingItem = null) {
       if (!document.getElementById('live-icon-remove-btn')) {
         const btn = document.createElement('button');
         btn.type = 'button'; btn.id = 'live-icon-remove-btn'; btn.className = 'btn btn-sm';
-        btn.style.cssText = 'color:var(--accent-red);background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);';
+        btn.style.cssText = 'color:var(--accent-red);background:rgba(239,68,68,0.08);';
         btn.textContent = '削除';
         btn.addEventListener('click', removeLiveIconFn);
         document.querySelector('.avatar-upload-actions').appendChild(btn);
@@ -1214,8 +1160,8 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
               ${previewContent}
             </div>
             <div class="avatar-upload-actions" style="display:flex;flex-direction:column;gap:6px;">
-              <button type="button" class="btn btn-secondary btn-sm" id="live-icon-upload-btn">📁 画像を選択</button>
-              ${live?.iconImg ? `<button type="button" class="btn btn-sm" id="live-icon-remove-btn" style="color:var(--accent-red);background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);">削除</button>` : ''}
+              <button type="button" class="btn btn-secondary btn-sm" id="live-icon-upload-btn">画像を選択</button>
+              ${live?.iconImg ? `<button type="button" class="btn btn-sm" id="live-icon-remove-btn" style="color:var(--accent-red);background:rgba(239,68,68,0.08);">削除</button>` : ''}
             </div>
           </div>
           <input type="file" id="live-icon-file-input" accept="image/*" style="display:none;" />
