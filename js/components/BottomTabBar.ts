@@ -353,7 +353,8 @@ export default class BottomTabBar {
     return {
       cx: s.L - extraW / 2 + w / 2, cy: this.barH / 2, w, h, lift,
       magnify: TUNING.magnify,
-      barScale: 1 + TUNING.barGrow * lift,
+      // 並びと縁の線も一緒に大きくできるのは、canvas で描いている時だけ
+      barScale: this.gl.ready ? 1 + TUNING.barGrow * lift : 1,
       // 収まると暗くなり、浮くと消えて透明なガラスになる
       // （WebGL が使えない時は透明にすると消えてしまうので、薄く残す）
       dark: TUNING.restDark * Math.max(this.gl.ready ? 0 : 0.4, 1 - lift / 0.6),
