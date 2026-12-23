@@ -432,7 +432,7 @@ function renderRateRow(
       <div style="text-align:right;min-width:110px;">
         ${r.market ? `
           <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">¥${r.market.median.toLocaleString()}</div>
-          <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">売れた${r.market.n}件${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}</div>
+          <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">売れた${r.market.n}件${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}${r.market.excluded ? `（高値${r.market.excluded}件除く）` : ''}</div>
         ` : `
           <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">${formatRankPrice(r.rank, rankPrices)}</div>
         `}
@@ -538,16 +538,20 @@ function renderSoldEvidence(seriesId: string, memberName: string, market: Market
   const items = (soldItemsCache || [])
     .filter(i => i.seriesId === seriesId && normalizeName(i.member) === normalizeName(memberName))
     .slice(0, 8);
-  const rows = items.map(i => `
+  const cutoff = market.outlierCutoff ?? Infinity;
+  const rows = items.map(i => {
+    const out = i.price >= cutoff;
+    return `
     <a href="https://jp.mercari.com/item/${encodeURIComponent(i.id)}" target="_blank" rel="noopener"
-       style="display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border-color);color:var(--text-secondary);text-decoration:none;font-size:11px;">
+       style="display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border-color);color:var(--text-secondary);text-decoration:none;font-size:11px;${out ? 'opacity:0.5;' : ''}">
       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(i.title)}</span>
-      <span style="flex-shrink:0;font-variant-numeric:tabular-nums;">¥${i.price.toLocaleString()}・${escapeHtml(fmtDate(i.firstSeenAt))}</span>
-    </a>`).join('');
+      <span style="flex-shrink:0;font-variant-numeric:tabular-nums;">${out ? '相場から除外・' : ''}¥${i.price.toLocaleString()}・${escapeHtml(fmtDate(i.firstSeenAt))}</span>
+    </a>`;
+  }).join('');
   return `
     <div style="padding:8px 14px 12px 70px;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border-color);">
       <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
-        メルカリで売り切れ（直近30日・${market.n}件）の中央値。集計 ${escapeHtml(fmtDate(market.asOf))}
+        メルカリで売り切れ（直近30日・${market.n}件）の中央値。${market.excluded ? `中央値の2.5倍（¥${(market.outlierCutoff ?? 0).toLocaleString()}）以上の高値${market.excluded}件は除いています。` : ''}集計 ${escapeHtml(fmtDate(market.asOf))}
       </div>
       ${rows || '<div style="font-size:11px;color:var(--text-tertiary);">根拠データを読み込めませんでした。</div>'}
     </div>`;
