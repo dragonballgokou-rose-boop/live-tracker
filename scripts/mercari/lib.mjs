@@ -173,16 +173,18 @@ export function priceToRank(perPhotoYen, rankPriceYen) {
  * market: { median, low, high, n, asOf, perPhoto }
  */
 /**
- * 真ん中の値よりこの倍率以上高い売れ値は、相場（中央値・幅）から外す。
- * 「6期生スペシャル3 コンプ」に全テーマ揃いらしい 1〜2 万円の出品が混ざり、
- * 値段の幅が ¥3,222〜¥19,999 のように見えていたため。
+ * 真ん中の値よりこの倍率以上高い売れ値を、相場（中央値・幅）から外すための倍率。
+ * 2026-12-23 に「買われてるなら入れて良い」との判断で、既定では外さない（null）。
+ * 売り切れを確認できた出品は、高値でもすべて件数・幅・中央値に入れる。
+ * 外したくなったら数値（例: 2.5）を渡す。
  */
-export const OUTLIER_RATIO = 2.5;
+export const OUTLIER_RATIO = null;
 
-/** 外れた高値を除いた売れ値と、除いた件数・境目の値を返す */
+/** 外れた高値を除いた売れ値と、除いた件数・境目の値を返す（ratio が null なら何も外さない） */
 export function trimHighOutliers(prices, ratio = OUTLIER_RATIO) {
   const m0 = median(prices);
   if (m0 == null) return { kept: [], excluded: 0, cutoff: null };
+  if (ratio == null) return { kept: [...prices], excluded: 0, cutoff: null };
   const cutoff = Math.round(m0 * ratio);
   const kept = prices.filter(p => p < cutoff);
   return { kept, excluded: prices.length - kept.length, cutoff };
