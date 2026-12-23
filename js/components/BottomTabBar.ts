@@ -195,7 +195,8 @@ export default class BottomTabBar {
     this.bindPointer();
 
     requestAnimationFrame(() => { this.snap(); this.draw(); });
-    window.addEventListener('resize', () => { this.snap(); this.draw(); void this.buildLens(); });
+    // 画面の回転やスクロールバーの出入りでバーの幅が変わったら、位置を合わせ直す
+    new ResizeObserver(() => { this.snap(); this.draw(); void this.buildLens(); }).observe(nav);
     // 文字の形が決まってから、レンズに映す並びを描く
     void this.buildLens();
     void document.fonts?.ready.then(() => this.buildLens());
