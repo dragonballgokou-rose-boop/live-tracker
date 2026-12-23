@@ -1,21 +1,13 @@
 {
-  "startedAt": "2026-12-23T02:46:42.438Z",
+  "startedAt": "2026-12-23T05:33:41.822Z",
   "dryRun": false,
-  "pages": [
-    {
-      "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
-      "page": 0,
-      "status": 200,
-      "items": 117,
-      "sold": 117
-    }
-  ],
+  "pages": [],
   "blocked": false,
-  "error": "page.goto: net::ERR_INTERNET_DISCONNECTED at https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%80%E3%83%AA%E3%82%A2+%E3%83%93%E3%83%83%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%B3+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc&page_token=v1%3A1\nCall log:\n\u001b[2m  - navigating to \"https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%80%E3%83%AA%E3%82%A2+%E3%83%93%E3%83%83%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%B3+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc&page_token=v1%3A1\", waiting until \"domcontentloaded\"\u001b[22m\n",
-  "rawItems": 117,
-  "matched": 88,
-  "finishedAt": "2026-12-23T02:53:32.325Z",
-  "observationsInWindow": 974,
+  "error": "page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%80%E3%83%AA%E3%82%A2+%E3%83%93%E3%83%83%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%B3+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc\", waiting until \"domcontentloaded\"\n",
+  "rawItems": 0,
+  "matched": 0,
+  "finishedAt": "2026-12-23T05:47:16.179Z",
+  "observationsInWindow": 968,
   "series": [
     {
       "id": "mercari-2026-dahlia-bigribbon-comp",
