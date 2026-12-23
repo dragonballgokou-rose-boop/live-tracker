@@ -248,7 +248,7 @@ function renderModal(): void {
     </div>
   `;
 
-  showModal('公式ライブ情報の同期', html);
+  showModal('公式ライブ情報の同期', html, { detent: 'large' });
   attachHandlers({ toAdd, toUpdate });
 }
 

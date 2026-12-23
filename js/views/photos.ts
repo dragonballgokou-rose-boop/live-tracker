@@ -8,7 +8,7 @@
 // 入力 → 即時反映 / メンバー詳細モーダル・ダッシュボード sparkline にも伝播。
 
 import { getMembers } from '../store.js';
-import { showToast } from '../utils.js';
+import { showToast, showModal, closeModal, showConfirm } from '../utils.js';
 import { fetchPhotoRates, getPhotoRatesSeedSync } from '../photoRates.js';
 import {
   setUserSeries, clearUserSeries, isUserOverridden,
@@ -371,12 +371,13 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
     btn.addEventListener('click', () => {
       const seriesId = btn.dataset.seriesId!;
       const memberName = btn.dataset.memberName!;
-      if (!confirm(`${memberName} を削除しますか？`)) return;
-      const seed = getPhotoRatesSeedSync();
-      if (!seed) return;
-      upsertRate(seed, seriesId, memberName, null);
-      showToast(`${memberName} を削除しました`, 'info');
-      rerender();
+      showConfirm('メンバーを削除', `${escapeHtml(memberName)} を削除しますか？`, () => {
+        const seed = getPhotoRatesSeedSync();
+        if (!seed) return;
+        upsertRate(seed, seriesId, memberName, null);
+        showToast(`${memberName} を削除しました`, 'info');
+        rerender();
+      });
     });
   });
 
@@ -384,10 +385,11 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
   body.querySelectorAll<HTMLButtonElement>('[data-edit-reset-series]').forEach(btn => {
     btn.addEventListener('click', () => {
       const seriesId = btn.dataset.editResetSeries!;
-      if (!confirm('このシリーズの編集を破棄して初期状態に戻しますか？')) return;
-      clearUserSeries(seriesId);
-      showToast('編集を破棄しました', 'info');
-      rerender();
+      showConfirm('編集を破棄', 'このシリーズの編集を破棄して初期状態に戻しますか？', () => {
+        clearUserSeries(seriesId);
+        showToast('編集を破棄しました', 'info');
+        rerender();
+      }, '破棄する');
     });
   });
 }
@@ -506,15 +508,35 @@ function renderEditPanel(data: RatesFile): string {
 
 // ── 編集 actions ────────────────────────────────────────────
 function handleAddSeries(): void {
-  const label = prompt('新しいシリーズ名を入力（例: 38thシングル個別生写真）');
-  if (!label) return;
-  const sd = prompt('発売年月（YYYY-MM 形式、例: 2025-08）');
-  const saleDate = sd && /^\d{4}-\d{2}$/.test(sd) ? sd : undefined;
-  // id は label をベースに簡易生成（衝突したら数字を付ける）
-  const baseId = `user-${Date.now().toString(36)}`;
-  createSeries({ id: baseId, label, saleDate, group: 'nogi' });
-  showToast(`シリーズ「${label}」を追加`, 'success');
-  rerender();
+  showModal('シリーズを追加', `
+    <form id="series-form">
+      <div class="form-group">
+        <label class="form-label" for="series-label">シリーズ名 <span style="color:var(--accent-red)">*</span></label>
+        <input type="text" id="series-label" class="form-input" placeholder="例: 38thシングル個別生写真" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="series-date">発売年月</label>
+        <input type="month" id="series-date" class="form-input" placeholder="例: 2025-08" />
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-close').click()">キャンセル</button>
+        <button type="submit" class="btn btn-primary">追加</button>
+      </div>
+    </form>
+  `);
+  document.getElementById('series-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const label = (document.getElementById('series-label') as HTMLInputElement).value.trim();
+    if (!label) return;
+    const sd = (document.getElementById('series-date') as HTMLInputElement).value;
+    const saleDate = /^\d{4}-\d{2}$/.test(sd) ? sd : undefined;
+    // id は label をベースに簡易生成（衝突したら数字を付ける）
+    const baseId = `user-${Date.now().toString(36)}`;
+    createSeries({ id: baseId, label, saleDate, group: 'nogi' });
+    closeModal();
+    showToast(`シリーズ「${label}」を追加`, 'success');
+    rerender();
+  });
 }
 
 function handleAddRate(data: RatesFile): void {
@@ -522,20 +544,43 @@ function handleAddRate(data: RatesFile): void {
     showToast('シリーズが無いので先に「+ シリーズ」で作成してください', 'info');
     return;
   }
-  // 簡易フォーム: window.prompt + select は無いので、シリーズ → メンバー → ランクを順に
-  const seriesOpts = data.series.map((s, i) => `${i+1}. ${s.label}${s.saleDate ? ' ('+s.saleDate+')' : ''}`).join('\n');
-  const seriesIdxStr = prompt(`シリーズ番号を入力:\n${seriesOpts}`);
-  if (!seriesIdxStr) return;
-  const seriesIdx = parseInt(seriesIdxStr, 10) - 1;
-  if (isNaN(seriesIdx) || !data.series[seriesIdx]) { showToast('番号が不正です', 'error'); return; }
-  const series = data.series[seriesIdx];
+  showModal('メンバーをシリーズに追加', `
+    <form id="rate-form">
+      <div class="form-group">
+        <label class="form-label" for="rate-series">シリーズ</label>
+        <select id="rate-series" class="form-input" required>
+          ${data.series.map((s, i) => `<option value="${i}">${escapeHtml(s.label)}${s.saleDate ? `（${escapeHtml(s.saleDate)}）` : ''}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="rate-member">メンバー名 <span style="color:var(--accent-red)">*</span></label>
+        <input type="text" id="rate-member" class="form-input" placeholder="例: 鈴木 佑捺" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="rate-rank">ランク <span style="color:var(--accent-red)">*</span></label>
+        <select id="rate-rank" class="form-input" required>
+          <option value="">選んでください</option>
+          ${ALL_RANKS.map(rk => `<option value="${rk}">${rk}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-close').click()">キャンセル</button>
+        <button type="submit" class="btn btn-primary">追加</button>
+      </div>
+    </form>
+  `);
+  document.getElementById('rate-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+    const series = data.series[Number(val('rate-series'))];
+    const memberName = val('rate-member'), rank = val('rate-rank');
+    if (!series || !memberName || !ALL_RANKS.includes(rank as Rank)) return;
+    closeModal();
+    addRate(series, memberName, rank as Rank);
+  });
+}
 
-  const memberName = prompt('メンバー名を入力（例: 鈴木 佑捺）');
-  if (!memberName) return;
-
-  const rank = prompt(`ランクを入力 (${ALL_RANKS.join(' / ')})`);
-  if (!rank || !ALL_RANKS.includes(rank as Rank)) { showToast('ランクが不正です', 'error'); return; }
-
+function addRate(series: RatesFile['series'][number], memberName: string, rank: Rank): void {
   const seed = getPhotoRatesSeedSync();
   if (!seed) return;
   // seed に無いシリーズへの upsertRate も動くように、まず upsertRate に渡す

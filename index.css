@@ -1228,87 +1228,297 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
 }
 
 
-/* ---------- Modal ---------- */
+/* ================================================================
+   Liquid Glass modal（iOS 26 風）— 全モーダル共通
+   動きと JS 側の調整値は js/components/GlassModal.ts の MODAL_TUNING。
+   色はここの変数だけ差し替える。ボトムタブと同じガラスの仲間。
+   ================================================================ */
+:root {
+  --modal-accent: #8b5cf6;                 /* ✓ の色（アプリのブランド紫） */
+  --modal-glass: rgba(46, 45, 60, 0.66);   /* 浮いている時のガラスの色 */
+  --modal-solid: #1a1929;                  /* 端まで広がった時の色 */
+  --modal-dim: rgba(2, 2, 12, 0.52);       /* 後ろの画面を落とす暗さ */
+  --modal-fill: rgba(255, 255, 255, 0.12); /* ガラスの上の丸ボタン・入力欄 */
+}
+
 .modal-container {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-lg);
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 0 0;   /* 広げた時に上へ残すすき間。JS もここを読む */
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
-
-.modal-container.hidden {
-  display: none;
-}
+.modal-container.hidden { display: none; }
+.modal-container.is-closing { pointer-events: none; }
 
 .modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(4, 4, 16, 0.45);
-  backdrop-filter: blur(18px) saturate(140%) brightness(0.88);
-  -webkit-backdrop-filter: blur(18px) saturate(140%) brightness(0.88);
-  animation: fadeIn var(--transition-fast) ease-out;
+  position: fixed;
+  inset: -120px 0;               /* アドレスバーやキーボードの出入りで端が見えないように */
+  background: var(--modal-dim);
+  touch-action: none;
 }
 
 .modal {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-  max-height: 90vh;
-  overflow-y: auto;
-  background: rgba(22, 22, 38, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: var(--radius-xl);
+  position: absolute;
+  border-radius: 38px;
+  color: var(--text-primary);
+  outline: none;
+  /* ガラスの上では、薄い文字を一段明るくして読めるようにする */
+  --text-secondary: #c6ccf5;
+  --text-tertiary: #a6afd6;
+  --border-color: rgba(255, 255, 255, 0.13);
+}
+
+/* ガラス・縁の光・中身は別の層。ガラスの親は半透明にしない（ぼかしが消える） */
+.modal-glass,
+.modal-rim,
+.modal-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.modal-glass {
+  background: var(--modal-glass);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  box-shadow: 0 12px 44px rgba(0, 0, 0, 0.42);
+}
+.modal-solid {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--modal-solid);
+  opacity: 0;
+}
+/* 広げて止まっている間は後ろが見えないので、ぼかしの計算を止める */
+.modal.is-solid .modal-glass { backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* 開いている間は、背景の光をその場で止める（動くたびにガラスを描き直さない） */
+body.modal-open::before,
+body.modal-open::after,
+body.modal-open #app::before,
+body.modal-open .liquid-bg-source::before,
+body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
+
+.modal-rim {
+  pointer-events: none;
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.55),
-    0 4px 10px rgba(0, 0, 0, 0.32),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(40px) saturate(180%);
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
-  animation: modalIn var(--transition-base) ease-out;
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.30),
+    inset 0 -0.7px 0.5px rgba(255, 255, 255, 0.14),
+    inset 0 0 26px rgba(255, 255, 255, 0.045);
 }
+.modal-clip { overflow: hidden; }
 
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+/* 幅を固定して中央に置く。広げる途中でガラスだけが広がり、中の文字は組み直さない */
+.modal-inner {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  contain: layout;
 }
+.modal-scroll {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* 中身は見出しの下へ、溶けるように消える */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 54px, #000 82px);
+  mask-image: linear-gradient(to bottom, transparent 54px, #000 82px);
+}
+.modal-body {
+  padding: 84px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+.modal-container.has-keyboard .modal-body { padding-bottom: 24px; }
 
 .modal-header {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 76px;
+  padding: 18px 16px 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  align-content: start;
+  gap: 10px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.modal-grabber {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 96px;
+  height: 20px;
+  margin-left: -48px;
+}
+.modal-grabber::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 30px;
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.34);
+}
+.modal-round-btn { grid-row: 1; grid-column: 1; }
+.modal-title {
+  grid-row: 1;
+  grid-column: 2;
+  min-height: 44px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--space-lg);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.modal-title {
-  font-size: var(--font-size-lg);
+  justify-content: center;
+  text-align: center;
+  font-size: 17px;
   font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
+.modal-title.is-long { font-size: 15px; }
 
-.modal-close-btn {
-  padding: var(--space-xs);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  transition: all var(--transition-fast);
-}
-
-.modal-close-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+.modal-round-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--text-primary);
+  background: var(--modal-fill);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    inset 0 0.8px 0.5px rgba(255, 255, 255, 0.28);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms;
 }
+/* 押すと、ガラスが少し膨らんで光る */
+.modal-round-btn:active { transform: scale(1.14); background-color: rgba(255, 255, 255, 0.24); }
+.modal-round-btn:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+.modal-round-btn[hidden] { display: none; }
+.modal-done.modal-round-btn { grid-column: 3; color: #fff; background: var(--modal-accent); }
+.modal-done.modal-round-btn:active { background-color: #a27dfa; }
 
-.modal-body {
-  padding: var(--space-lg);
+/* 左上の × と右上の ✓ にまとめたボタン */
+.modal .is-lifted { display: none; }
+
+/* ガラスの上にガラスを重ねない: 入力欄は、ぼかしの無い淡い面にする */
+.modal .form-input {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.10);
+  border-radius: 16px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+.modal .form-input:focus {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(167, 139, 250, 0.75);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.24);
+}
+/* 角の丸いシートの中で、中のカードの角がきつく見えないようにする */
+.modal-body :is([style*="border-radius:8px"], [style*="border-radius:10px"]) { border-radius: 16px !important; }
+.modal .btn:not(.btn-sm):not(.btn-icon) { min-height: 46px; }
+.modal .form-actions:has(> .is-lifted) { margin-top: var(--space-md); }
+
+/* 途中で払った時の問いかけ。× の所から出る */
+.modal-ask {
+  position: absolute;
+  top: 66px;
+  left: 14px;
+  width: 252px;
+  padding: 16px;
+  z-index: 3;
+  border-radius: 28px;
+  transform-origin: 24px 0;
+  background: rgba(66, 65, 82, 0.97);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.18),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.28);
+}
+.modal-ask p { font-size: 15px; font-weight: 600; line-height: 1.45; padding: 0 4px 12px; }
+.modal-ask button,
+.modal[data-kind="alert"] .btn {
+  flex: 1;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+  transition: background-color 120ms;
+}
+.modal-ask button:active,
+.modal[data-kind="alert"] .btn:active { background: rgba(255, 255, 255, 0.26); }
+.modal-ask button,
+.modal[data-kind="alert"] .btn-danger { color: #ff8a8a; }
+
+/* ── アラート（確認）と、広い画面のカード: 中央に出る ── */
+.modal-container:is([data-kind="alert"], [data-kind="card"]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.modal-container.hidden:is([data-kind="alert"], [data-kind="card"]) { display: none; }
+.modal:is([data-kind="alert"], [data-kind="card"]) { position: relative; width: 100%; }
+.modal.is-ghost:is([data-kind="alert"], [data-kind="card"]) { position: absolute; margin: 0; }
+.modal[data-kind="alert"] { max-width: 312px; border-radius: 36px; }
+.modal[data-kind="card"]  { max-width: 560px; border-radius: 34px; }
+.modal:is([data-kind="alert"], [data-kind="card"]) :is(.modal-clip, .modal-inner) {
+  position: relative;
+  inset: auto;
+  transform: none;
+}
+.modal:is([data-kind="alert"], [data-kind="card"]) .modal-scroll { height: auto; max-height: min(86vh, 860px); }
+.modal:is([data-kind="alert"], [data-kind="card"]) .modal-grabber { display: none; }
+
+.modal[data-kind="alert"] .modal-header {
+  position: static;
+  display: block;
+  height: auto;
+  padding: 22px 24px 0;
+}
+.modal[data-kind="alert"] .modal-round-btn { display: none; }
+.modal[data-kind="alert"] .modal-title {
+  min-height: 0;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 18px;
+}
+.modal[data-kind="alert"] .modal-scroll { max-height: 62vh; -webkit-mask-image: none; mask-image: none; }
+.modal[data-kind="alert"] .modal-body { padding: 8px 16px 16px; }
+.modal[data-kind="alert"] .confirm-delete { padding: 0; text-align: left; }
+.modal[data-kind="alert"] .confirm-delete p {
+  margin: 0;
+  padding: 0 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.modal[data-kind="alert"] .form-actions { margin-top: 20px; gap: 10px; }
+
+/* 透けを減らす設定・ぼかしの使えない環境では、不透明にする */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .modal-glass { background: var(--modal-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .modal-glass { background: var(--modal-solid); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-round-btn { transition: none; }
+  .modal-round-btn:active { transform: none; }
 }
 
 /* ---------- Toast ---------- */
@@ -2292,17 +2502,6 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
 
   .form-row {
     grid-template-columns: 1fr;
-  }
-
-  .modal-container {
-    padding: var(--space-md);
-  }
-
-  .modal {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    border-radius: var(--radius-lg);
   }
 
   .toast-container {

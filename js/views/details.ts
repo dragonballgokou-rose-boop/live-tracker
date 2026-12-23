@@ -393,7 +393,7 @@ export function showMemberDetailsModal(memberId) {
     });
 
     // 参戦したライブを 予定 / 結果 に分割
-    const goingLives = lives.filter(l => liveStatusMap[l.id].goingDates.length > 0);
+    const goingLives = lives.filter(l => liveStatusMap[l.id]?.goingDates.length > 0);
 
     const upcomingGoingLives = goingLives
         .filter(l => { const d = new Date(l.dateEnd || l.dateStart || l.date); d.setHours(0,0,0,0); return d >= now; })

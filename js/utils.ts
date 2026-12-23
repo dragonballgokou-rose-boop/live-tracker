@@ -28,39 +28,8 @@ export function resolveDefaultArtistFilter(
 }
 
 // ---------- Modal ----------
-export function showModal(title: string, bodyHtml: string): void {
-  const container = document.getElementById('modal-container');
-  const titleEl   = document.getElementById('modal-title');
-  const bodyEl    = document.getElementById('modal-body');
-  if (!container || !titleEl || !bodyEl) return;
-
-  titleEl.textContent = title;
-  bodyEl.innerHTML    = bodyHtml;
-  container.classList.remove('hidden');
-
-  const closeBtn = document.getElementById('modal-close');
-  const backdrop = container.querySelector<HTMLElement>('.modal-backdrop');
-
-  const close = () => {
-    container.classList.add('hidden');
-    closeBtn?.removeEventListener('click', close);
-    backdrop?.removeEventListener('click', close);
-  };
-
-  closeBtn?.addEventListener('click', close);
-  backdrop?.addEventListener('click', close);
-
-  setTimeout(() => {
-    const firstInput = bodyEl.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
-      'input, textarea, select',
-    );
-    firstInput?.focus();
-  }, 100);
-}
-
-export function closeModal(): void {
-  document.getElementById('modal-container')?.classList.add('hidden');
-}
+// 見た目と動きは components/GlassModal.ts にまとめてある
+export { showModal, closeModal, showConfirm } from './components/GlassModal.js';
 
 // ---------- Toast ----------
 export function showToast(message: string, type: ToastType = 'info'): void {
@@ -146,22 +115,4 @@ export function resizeImageToBase64(
     img.src = e.target?.result as string;
   };
   reader.readAsDataURL(file);
-}
-
-export function showConfirm(title: string, message: string, onConfirm: () => void): void {
-  showModal(title, `
-    <div class="confirm-delete">
-      <p>${message.replace(/\n/g, '<br>')}</p>
-      <div class="form-actions">
-        <button type="button" class="btn btn-secondary" id="confirm-cancel">キャンセル</button>
-        <button type="button" class="btn btn-danger" id="confirm-ok">削除する</button>
-      </div>
-    </div>
-  `);
-
-  document.getElementById('confirm-cancel')?.addEventListener('click', () => closeModal());
-  document.getElementById('confirm-ok')?.addEventListener('click', () => {
-    closeModal();
-    onConfirm();
-  });
 }

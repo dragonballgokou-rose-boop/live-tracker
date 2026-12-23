@@ -775,6 +775,7 @@ export function renderLives() {
         showToast(`${orphans.length} 件をライブに戻しました`, 'success');
         renderLives();
       },
+      '戻す',
     );
   });
 
@@ -1065,7 +1066,7 @@ function openTourModal(tour = null) {
       closeModal();
       showToast(`ライブに戻しました${children.length ? `（子公演 ${children.length} 件を吸収）` : ''}`, 'success');
       renderLives();
-    });
+    }, '戻す');
   });
 }
 
