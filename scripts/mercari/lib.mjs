@@ -79,12 +79,36 @@ export function looksBlocked({ status, visibleText, cellCount }) {
 }
 
 /**
+ * config.json の itemSeries（商品 id → シリーズ id、または { seriesId, note }）から、
+ * その出品を入れるシリーズ id を返す。指定がない、または設定にないシリーズなら null。
+ */
+export function overrideSeriesId(id, itemSeries, defIds) {
+  if (!id || !itemSeries) return null;
+  const v = itemSeries[id];
+  const to = typeof v === 'string' ? v : v && v.seriesId;
+  return to && defIds.has(to) ? to : null;
+}
+
+/**
  * 取得した生の商品一覧（{id,title,price,sold}）を、シリーズ・メンバーに振り分けた観測に変える。
  * 同じ商品 id は最初に当たったシリーズにだけ入れる。
  */
-export function classifyItems(items, seriesDefs, matchers, { globalExclude = [], seenAt }) {
+export function classifyItems(items, seriesDefs, matchers, { globalExclude = [], seenAt, itemSeries = {} }) {
   const out = [];
   const used = new Set();
+  // 題名では判定できず、人が商品ページを見て枠を決めた出品（config.json の itemSeries）を先に入れる
+  const defIds = new Set((seriesDefs || []).map(s => s.id));
+  for (const it of items) {
+    const to = overrideSeriesId(it && it.id, itemSeries, defIds);
+    if (!to || used.has(it.id) || !it.sold || !it.price) continue;
+    const member = matchSingleMember(it.title, matchers);
+    if (!member) continue;
+    used.add(it.id);
+    out.push({
+      id: it.id, seriesId: to, member, price: it.price,
+      title: String(it.title).slice(0, 120), firstSeenAt: seenAt,
+    });
+  }
   for (const series of seriesDefs) {
     for (const it of items) {
       if (!it || !it.id || used.has(it.id)) continue;
@@ -114,9 +138,10 @@ export function classifyItems(items, seriesDefs, matchers, { globalExclude = [],
  * 条件を直した時（例: 3種シリーズから 6種の出品を外した時）に、古い観測が
  * 最大 windowDays 日残り続けて相場をゆがめないようにする。設定から消えたシリーズの観測も外す。
  */
-export function dropUnfitObservations(observations, seriesDefs, globalExclude = []) {
+export function dropUnfitObservations(observations, seriesDefs, globalExclude = [], itemSeries = {}) {
   const defs = seriesDefs || [];
   const byId = new Map(defs.map(s => [s.id, s]));
+  const defIds = new Set(byId.keys());
   const fits = (o, s) => {
     if (!titleFitsSeries(o.title, s, globalExclude)) return false;
     const [lo, hi] = s.priceRange || [1, Infinity];
@@ -124,6 +149,9 @@ export function dropUnfitObservations(observations, seriesDefs, globalExclude = 
   };
   const out = [];
   for (const o of observations || []) {
+    // 人が枠を決めた出品は、題名の条件より優先する
+    const forced = overrideSeriesId(o.id, itemSeries, defIds);
+    if (forced) { out.push(forced === o.seriesId ? o : { ...o, seriesId: forced }); continue; }
     const s = byId.get(o.seriesId);
     if (s && titleFitsSeries(o.title, s, globalExclude)) { out.push(o); continue; }
     // 条件を直して元のシリーズに合わなくなった観測は、合う別のシリーズがあればそちらへ移す

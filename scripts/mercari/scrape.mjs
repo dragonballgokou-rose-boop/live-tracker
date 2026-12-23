@@ -147,6 +147,7 @@ async function main() {
   const fresh = classifyItems(rawItems, config.series, matchers, {
     globalExclude: config.globalExclude || [],
     seenAt: now,
+    itemSeries: config.itemSeries || {},
   });
   diag.rawItems = rawItems.length;
   diag.matched = fresh.length;
@@ -154,7 +155,7 @@ async function main() {
   const evidence = await readJson(P.evidence, { items: [] });
   const merged = dropUnfitObservations(
     mergeObservations(evidence.items, fresh, { now, windowDays: config.windowDays ?? 30 }),
-    config.series, config.globalExclude || [],
+    config.series, config.globalExclude || [], config.itemSeries || {},
   );
 
   const ratesFile = await readJson(P.rates, null);

@@ -145,6 +145,23 @@ assert.equal(looksBlocked({ status: 429, visibleText: '', cellCount: 30 }), true
     ['s1', 'mercari-2026-6th-special3-6set-comp'],
     ['s2', 'mercari-2026-6th-special3-comp'],
   ]);
+
+  // 商品ページを見て枠を決めた出品（itemSeries）は、題名の条件より優先し、取得し直しても戻らない
+  const forcedId = 'm75681464836';
+  assert.equal(config.itemSeries[forcedId].seriesId, 'mercari-2026-6th-special3-6set-comp');
+  const forcedTitle = '乃木坂46 瀬戸口心月 生写真 コンプ 6期生スペシャル3';
+  const stays = dropUnfitObservations([
+    { id: forcedId, seriesId: 'mercari-2026-6th-special3-comp', price: 19999, title: forcedTitle },
+  ], config.series, config.globalExclude, config.itemSeries);
+  assert.deepEqual(stays.map(o => o.seriesId), ['mercari-2026-6th-special3-6set-comp']);
+  const again = classifyItems([{ id: forcedId, title: forcedTitle, price: 19999, sold: true }],
+    config.series, members, { globalExclude: g, seenAt: now, itemSeries: config.itemSeries });
+  assert.deepEqual(again.map(o => [o.seriesId, o.member]), [['mercari-2026-6th-special3-6set-comp', '瀬戸口 心月']]);
+  // 設定にないシリーズを指したものは無視して、ふだんの振り分けにする
+  const ignored = dropUnfitObservations([
+    { id: 'x9', seriesId: 'mercari-2026-6th-special3-comp', price: 3333, title: '乃木坂46 鈴木佑捺 6期生スペシャル3 コンプ' },
+  ], config.series, config.globalExclude, { x9: 'no-such-series' });
+  assert.deepEqual(ignored.map(o => o.seriesId), ['mercari-2026-6th-special3-comp']);
 }
 
 // --- 外れた高値を相場から外す ---
