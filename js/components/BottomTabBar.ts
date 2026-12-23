@@ -9,7 +9,7 @@
 //   - 押すとレンズが浮き、そのままなぞると指について動く。離したタブを選ぶ
 //   - 見た目は index.css の「Liquid Glass tab bar」節。調整値は TUNING
 // ============================================
-import TabLensGL, { type RGB } from './tabLensGL.js';
+import TabLensGL, { type RGBA } from './tabLensGL.js';
 
 const SVG        = `class="tab-icon-outline" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"`;
 const SVG_FILLED = `class="tab-icon-filled" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"`;
@@ -106,12 +106,17 @@ export default class BottomTabBar {
   private onTabChange: ((tabId: string) => void) | null;
 
   private nav!: HTMLElement;
-  private row!: HTMLElement;
-  private rim!: HTMLElement;
+  private bg!: HTMLElement;
   private lens!: HTMLElement;
   private gl = new TabLensGL(GL_MARGIN_X, GL_MARGIN_Y);
   private items: HTMLAnchorElement[] = [];
   private index = 0;
+  /** 測っておいた位置（動いている間に測り直すと、毎フレーム余計な計算が走る） */
+  private slots: { l: number; r: number }[] = [];
+  private barH = 62;
+  private moving = false;
+  /** 動きが着いてから切り替える画面 */
+  private pendingPath: string | null = null;
 
   // ばねの状態（左右の端・浮き上がり）
   private s = { L: 0, R: 0, vL: 0, vR: 0, tL: 0, tR: 0, lift: 0, vLift: 0, press: 0 };
@@ -189,14 +194,14 @@ export default class BottomTabBar {
 
     nav.appendChild(this.gl.canvas);
 
-    this.nav = nav; this.row = row; this.rim = rim; this.lens = lens;
+    this.nav = nav; this.bg = bg; this.lens = lens;
     this.container.appendChild(nav);
     this.markActive();
     this.bindPointer();
 
-    requestAnimationFrame(() => { this.snap(); this.draw(); });
+    requestAnimationFrame(() => { this.measure(); this.snap(); this.draw(); });
     // 画面の回転やスクロールバーの出入りでバーの幅が変わったら、位置を合わせ直す
-    new ResizeObserver(() => { this.snap(); this.draw(); void this.buildLens(); }).observe(nav);
+    new ResizeObserver(() => { this.measure(); this.snap(); this.draw(); void this.buildLens(); }).observe(nav);
     // 文字の形が決まってから、レンズに映す並びを描く
     void this.buildLens();
     void document.fonts?.ready.then(() => this.buildLens());
@@ -217,10 +222,9 @@ export default class BottomTabBar {
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'center';
     const nav = this.nav.getBoundingClientRect();
-    const scale = nav.width / w || 1;
     const at = (el: Element) => {
       const b = el.getBoundingClientRect();
-      return { x: (b.left - nav.left) / scale, y: (b.top - nav.top) / scale, w: b.width / scale, h: b.height / scale };
+      return { x: b.left - nav.left, y: b.top - nav.top, w: b.width, h: b.height };
     };
     this.items.forEach((item, i) => {
       const ic = at(item.querySelector('.tab-icon')!);
@@ -235,10 +239,13 @@ export default class BottomTabBar {
     });
     this.gl.setRow(c, w, h, dpr);
     const css = getComputedStyle(this.nav);
-    this.gl.setColors(
-      parseColor(css.getPropertyValue('--tabbar-accent'), [0.655, 0.545, 0.98]),
-      parseColor(css.getPropertyValue('--tabbar-page'), [0.04, 0.035, 0.11]),
-    );
+    this.gl.setColors({
+      accent: parseColor(css.getPropertyValue('--tabbar-accent'), [0.655, 0.545, 0.98, 1]),
+      page:   parseColor(css.getPropertyValue('--tabbar-page'),   [0.04, 0.035, 0.11, 1]),
+      ink:    parseColor(css.getPropertyValue('--tabbar-ink'),    [1, 1, 1, 0.92]),
+    });
+    // 最初の1回は準備に時間がかかるので、見えないうちに1枚描いておく
+    if (!this.moving) this.gl.draw(this.frame());
   }
 
   private markActive(): void {
@@ -249,10 +256,14 @@ export default class BottomTabBar {
     });
   }
 
-  private slot(i: number): { l: number; r: number } {
-    const el = this.items[i];
+  private measure(): void {
     const o = TUNING.overhang;
-    return { l: el.offsetLeft - o, r: el.offsetLeft + el.offsetWidth + o };
+    this.barH = this.nav.clientHeight || 62;
+    this.slots = this.items.map(el => ({ l: el.offsetLeft - o, r: el.offsetLeft + el.offsetWidth + o }));
+  }
+
+  private slot(i: number): { l: number; r: number } {
+    return this.slots[i] ?? { l: 0, r: 0 };
   }
 
   private snap(): void {
@@ -277,7 +288,15 @@ export default class BottomTabBar {
     const changed = TABS[i].id !== this.activeTab;
     this.select(i, true);
     if (changed) this.onTabChange?.(TABS[i].id);
-    if (window.location.hash !== `#${TABS[i].path}`) window.location.hash = TABS[i].path;
+    // 次の画面を作る間は描画が止まる。レンズが着いてから切り替える（step から呼ぶ）
+    this.pendingPath = TABS[i].path;
+    if (!this.running) this.navigate();
+  }
+
+  private navigate(): void {
+    const path = this.pendingPath;
+    this.pendingPath = null;
+    if (path !== null && window.location.hash !== `#${path}`) window.location.hash = path;
   }
 
   // ── ばね ────────────────────────────────────────────────────────────────
@@ -291,12 +310,13 @@ export default class BottomTabBar {
 
   private step(now: number): void {
     const s = this.s;
-    let dt = Math.max(0, Math.min(0.032, (now - this.last) / 1000));
+    // コマが落ちても動きの速さは変えない（長く止まった時だけ打ち切る）
+    const elapsed = Math.max(0, Math.min(0.064, (now - this.last) / 1000));
     this.last = now;
     const movingRight = (s.tL + s.tR) > (s.L + s.R);
     const kL: Spring = movingRight ? TUNING.trail : TUNING.lead;
     const kR: Spring = movingRight ? TUNING.lead : TUNING.trail;
-    const n = 4; dt /= n;   // 細かく刻んで積分する（硬いばねでも暴れない）
+    const n = Math.max(1, Math.ceil(elapsed / 0.004)), dt = elapsed / n;   // 細かく刻んで積分する（硬いばねでも暴れない）
     for (let i = 0; i < n; i++) {
       s.vL += (kL.k * (s.tL - s.L) - kL.c * s.vL) * dt; s.L += s.vL * dt;
       s.vR += (kR.k * (s.tR - s.R) - kR.c * s.vR) * dt; s.R += s.vR * dt;
@@ -306,6 +326,8 @@ export default class BottomTabBar {
       s.lift += s.vLift * dt;
     }
     this.draw();
+    const landed = Math.abs(s.tL - s.L) < 3 && Math.abs(s.tR - s.R) < 3 && s.lift < 0.5;
+    if (landed && !this.dragging && this.pendingPath !== null) this.navigate();
     const settled = Math.abs(s.tL - s.L) < 0.3 && Math.abs(s.tR - s.R) < 0.3
       && Math.abs(s.vL) + Math.abs(s.vR) < 4
       && Math.abs(s.lift - s.press) < 0.004 && Math.abs(s.vLift) < 0.02;
@@ -318,42 +340,41 @@ export default class BottomTabBar {
     requestAnimationFrame(t => this.step(t));
   }
 
-  private draw(): void {
+  /** いまのばねの状態から、レンズの大きさと濃さを決める */
+  private frame() {
     const s = this.s;
-    const barH = this.nav.clientHeight || 62;
-    const baseH = TUNING.lensHeight;
     const lift = Math.max(0, s.lift);
     const cur = this.slot(this.index);
-    const w = Math.max(baseH, s.R - s.L);
     // 横に伸びている時は少し潰れる（水滴のような弾性）
     const stretch = Math.min(1, Math.max(0, (s.R - s.L) - (cur.r - cur.l)) / 90);
-    const h = baseH + TUNING.liftGrowY * lift - 6 * stretch;
+    const h = TUNING.lensHeight + TUNING.liftGrowY * lift - 6 * stretch;
     const extraW = TUNING.liftGrowX * lift;
-    const left = s.L - extraW / 2;
-    const width = w + extraW;
-    const top = (barH - h) / 2;
+    const w = Math.max(TUNING.lensHeight, s.R - s.L) + extraW;
+    return {
+      cx: s.L - extraW / 2 + w / 2, cy: this.barH / 2, w, h, lift,
+      magnify: TUNING.magnify,
+      barScale: 1 + TUNING.barGrow * lift,
+      // 収まると暗くなり、浮くと消えて透明なガラスになる
+      // （WebGL が使えない時は透明にすると消えてしまうので、薄く残す）
+      dark: TUNING.restDark * Math.max(this.gl.ready ? 0 : 0.4, 1 - lift / 0.6),
+    };
+  }
 
-    // 浮くほどバーも少し大きくなる
-    this.nav.style.transform = `translate3d(0,0,0) scale(${1 + TUNING.barGrow * lift})`;
-
-    const st = this.lens.style;
-    st.left = `${left}px`; st.top = `${top}px`;
-    st.width = `${width}px`; st.height = `${h}px`;
-    // 収まると暗くなり、浮くと消えて透明なガラスになる
-    // （WebGL が使えない時は透明にすると消えてしまうので、薄く残す）
-    const dark = TUNING.restDark * Math.max(this.gl.ready ? 0 : 0.4, 1 - lift / 0.6);
-    st.backgroundColor = `rgba(0,0,0,${dark.toFixed(3)})`;
-
-    // 動いている間だけ、レンズの下のアイコンと縁の線を切り抜き、屈折した絵に差し替える
+  private draw(): void {
+    const f = this.frame();
+    // 動いている間は中身を canvas にまかせ、DOM はバーの拡大だけにする
     const moving = this.gl.ready && (this.running || this.dragging);
-    this.nav.classList.toggle('is-moving', moving);
-    if (moving) {
-      const hole = lensHole(left, top, width, h);
-      this.row.style.clipPath = this.rim.style.clipPath = hole;
-      this.gl.draw({ cx: left + width / 2, cy: top + h / 2, w: width, h, lift, magnify: TUNING.magnify });
-    } else {
-      this.row.style.clipPath = this.rim.style.clipPath = '';
+    if (moving) this.gl.draw(f);
+    if (moving !== this.moving) {
+      this.moving = moving;
+      this.nav.classList.toggle('is-moving', moving);
     }
+    this.bg.style.transform = f.barScale > 1.0005 ? `scale(${f.barScale})` : '';
+    if (moving) return;
+    const st = this.lens.style;
+    st.left = `${f.cx - f.w / 2}px`; st.top = `${f.cy - f.h / 2}px`;
+    st.width = `${f.w}px`; st.height = `${f.h}px`;
+    st.backgroundColor = `rgba(0,0,0,${f.dark.toFixed(3)})`;
   }
 
   // ── 押す・なぞる ─────────────────────────────────────────────────────────
@@ -369,10 +390,7 @@ export default class BottomTabBar {
 
   private bindPointer(): void {
     const nav = this.nav;
-    const localX = (e: PointerEvent) => {
-      const b = nav.getBoundingClientRect();   // 浮いている間は拡大しているので割り戻す
-      return (e.clientX - b.left) * (nav.clientWidth / b.width || 1);
-    };
+    const localX = (e: PointerEvent) => e.clientX - nav.getBoundingClientRect().left;
 
     nav.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
@@ -437,17 +455,10 @@ function loadIcon(svg: string): Promise<HTMLImageElement> {
   });
 }
 
-function parseColor(v: string, fallback: RGB): RGB {
-  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(v.trim());
-  return m ? [1, 2, 3].map(i => parseInt(m[i], 16) / 255) as RGB : fallback;
-}
-
-/** レンズの形に穴をあける clip-path。角は tabLensGL の形（連続曲線）に合わせる */
-function lensHole(x: number, y: number, w: number, h: number): string {
-  const r = Math.min(w, h) / 2, c = r * (1 - 0.688);
-  const R = x + w, B = y + h;
-  return `path(evenodd, "M-60 -60H2000V200H-60Z`
-    + `M${x + r} ${y}H${R - r}C${R - c} ${y} ${R} ${y + c} ${R} ${y + r}V${B - r}`
-    + `C${R} ${B - c} ${R - c} ${B} ${R - r} ${B}H${x + r}`
-    + `C${x + c} ${B} ${x} ${B - c} ${x} ${B - r}V${y + r}C${x} ${y + c} ${x + c} ${y} ${x + r} ${y}Z")`;
+/** #rrggbb と rgba(r, g, b, a) だけを読む */
+function parseColor(v: string, fallback: RGBA): RGBA {
+  const hex = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(v.trim());
+  if (hex) return [parseInt(hex[1], 16) / 255, parseInt(hex[2], 16) / 255, parseInt(hex[3], 16) / 255, 1];
+  const m = /^rgba\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\)$/i.exec(v.trim());
+  return m ? [+m[1] / 255, +m[2] / 255, +m[3] / 255, +m[4]] : fallback;
 }

@@ -2485,6 +2485,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   backdrop-filter: blur(8px) saturate(180%);
   -webkit-backdrop-filter: blur(8px) saturate(180%);
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.30);
+  will-change: transform;
 }
 .bottom-nav-rim {                       /* ごく細い縁の光 */
   position: absolute;
@@ -2522,8 +2523,6 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   border-radius: 999px;
 }
 .bottom-nav-item.active { color: var(--tabbar-accent); }
-/* 動いている間、色が付くのはレンズの中だけ（中は canvas が描く） */
-.bottom-nav.is-moving .bottom-nav-item.active { color: var(--tabbar-ink); }
 
 .item-inner {
   display: flex;
@@ -2568,7 +2567,9 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   pointer-events: none;
   visibility: hidden;
 }
+/* 動いている間は、並び・縁の線・レンズをまとめて canvas が描く */
 .bottom-nav.is-moving .tab-lens-gl { visibility: visible; }
+.bottom-nav.is-moving :is(.bottom-nav-row, .bottom-nav-rim, .tab-lens) { opacity: 0; }
 
 /* content padding adjustment because nav is fixed at bottom */
 .page-content {
