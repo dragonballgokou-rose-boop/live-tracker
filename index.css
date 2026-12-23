@@ -4649,3 +4649,28 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   color: #f472b6;
 }
 .photo-rate-row:last-child { border-bottom: 0 !important; }
+
+/* 一覧全体が1枚の .card なので、押すと縮む・浮く動きを付けると長い一覧ほど大きくずれる。
+   ここでは動かさない */
+.photos-list-card:hover,
+.photos-list-card:active {
+  transform: none;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.30),
+    0 6px 16px rgba(0, 0, 0, 0.22),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 開いた行と根拠は、同じ明るさの1枚に見せる（奥にへこんで見えないように） */
+.photo-rate-row.is-open {
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom-color: transparent !important;
+}
+.rate-evidence {
+  overflow: hidden;
+  padding: 0 14px 12px 70px;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-color);
+}

@@ -289,7 +289,7 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
         ${watchlistOnly ? 'ウォッチリストは空です。♥ ボタンで推しを追加してください。' : '該当するレートがありません。'}
       </div>
     ` : `
-      <div class="card" style="padding:0;overflow:hidden;">
+      <div class="card photos-list-card" style="padding:0;overflow:hidden;">
         <div id="photos-rate-list">
           ${filtered.map(r => renderRateRow(r, watchlist, data.rankPriceYen, memberNicknameByName, editMode)).join('')}
         </div>
@@ -349,9 +349,7 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
     row.addEventListener('click', (e) => {
       if (editMode) return;
       if ((e.target as HTMLElement).closest('button, select, a')) return;
-      const key = row.dataset.rowKey!;
-      expandedRowKey = expandedRowKey === key ? null : key;
-      renderBody(data, body);
+      toggleEvidence(row, flat);
     });
   });
 
@@ -394,6 +392,41 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
   });
 }
 
+type RowData = { seriesId: string; memberName: string; market?: MarketStats };
+
+/** 根拠を開閉する。一覧は作り直さず、押した行の画面上の位置も動かさない */
+function toggleEvidence(row: HTMLElement, rows: RowData[]): void {
+  const key = row.dataset.rowKey!;
+  const top = row.getBoundingClientRect().top;
+  const list = row.parentElement!;
+  list.querySelector('.rate-evidence')?.remove();
+  list.querySelector('.photo-rate-row.is-open')?.classList.remove('is-open');
+
+  const r = expandedRowKey === key ? undefined : rows.find(x => watchKey(x.seriesId, x.memberName) === key);
+  expandedRowKey = r?.market ? key : null;
+  if (r?.market) {
+    row.classList.add('is-open');
+    row.insertAdjacentHTML('afterend', renderSoldEvidence(r.seriesId, r.memberName, r.market));
+  }
+  // 上で開いていた行が閉じても、押した行がその場に残るようにする
+  window.scrollBy({ top: row.getBoundingClientRect().top - top, behavior: 'instant' });
+  if (!r?.market) return;
+
+  const ev = row.nextElementSibling as HTMLElement;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) {
+    ev.animate(
+      [{ height: '0px', opacity: 0 }, { height: `${ev.offsetHeight}px`, opacity: 1 }],
+      { duration: 240, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+    );
+  }
+  // 開いた中身がタブバーの下に隠れる時だけ、見える所まで送る
+  const bar = document.getElementById('bottom-nav')?.getBoundingClientRect().top ?? window.innerHeight;
+  const hidden = top + row.offsetHeight + ev.scrollHeight + 12 - bar;
+  const room = top - 120;
+  if (hidden > 0 && room > 0) window.scrollBy({ top: Math.min(hidden, room), behavior: calm ? 'instant' : 'smooth' });
+}
+
 function renderRateRow(
   r: { seriesId: string; seriesLabel: string; memberName: string; rank: Rank; market?: MarketStats },
   watchlist: Set<string>,
@@ -421,7 +454,7 @@ function renderRateRow(
       </button>`;
 
   return `
-    <div class="photo-rate-row" data-row-key="${escapeHtml(key)}" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border-color);${r.market ? 'cursor:pointer;' : ''}">
+    <div class="photo-rate-row${r.market && expandedRowKey === key ? ' is-open' : ''}" data-row-key="${escapeHtml(key)}" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border-color);${r.market ? 'cursor:pointer;' : ''}">
       <div style="min-width:46px;text-align:center;">${rankCell}</div>
       <div style="min-width:0;flex:1;">
         <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
@@ -549,7 +582,7 @@ function renderSoldEvidence(seriesId: string, memberName: string, market: Market
     </a>`;
   }).join('');
   return `
-    <div style="padding:8px 14px 12px 70px;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border-color);">
+    <div class="rate-evidence">
       <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
         メルカリで売り切れ（直近30日・${market.n}件）の中央値。${market.excluded ? `中央値の2.5倍（¥${(market.outlierCutoff ?? 0).toLocaleString()}）以上の高値${market.excluded}件は除いています。` : ''}集計 ${escapeHtml(fmtDate(market.asOf))}
       </div>
