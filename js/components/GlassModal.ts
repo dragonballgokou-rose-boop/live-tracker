@@ -239,12 +239,12 @@ class GlassModal {
 
     // 入力や選択があったら「途中」とみなす
     const touch = (e: Event) => {
-      if (!e.isTrusted || !(e.target as Element).closest?.('form')) return;
+      if ((!e.isTrusted && e.type !== 'glass-change') || !(e.target as Element).closest?.('form')) return;
       if (e.type === 'click' && (!(e.target as Element).closest('button, [role="button"], [data-color]')
         || (e.target as Element).closest('.form-actions'))) return;
       this.dirty = true;
     };
-    for (const t of ['input', 'change', 'click']) this.body.addEventListener(t, touch);
+    for (const t of ['input', 'change', 'click', 'glass-change']) this.body.addEventListener(t, touch);
 
     this.bindTouch();
     document.addEventListener('keydown', e => this.onKey(e));

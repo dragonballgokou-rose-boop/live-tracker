@@ -414,11 +414,11 @@ async function wireUpPushSection(): Promise<void> {
   const prefs = status.prefs || DEFAULT_PREFS;
   const row = (key: keyof typeof prefs, label: string, desc: string) => `
     <label class="push-pref-row">
-      <input type="checkbox" data-pref="${key}" ${prefs[key] ? 'checked' : ''} />
       <span class="push-pref-label">
         <span class="push-pref-title">${label}</span>
         <span class="push-pref-desc">${desc}</span>
       </span>
+      <span class="glass-switch"><input type="checkbox" data-pref="${key}" ${prefs[key] ? 'checked' : ''} /><i></i></span>
     </label>
   `;
   render(`

@@ -49,9 +49,9 @@ function renderDayTimesSection(dateStart, dateEnd, existingDayTimes, applyAllChe
     const commonStart = firstExisting.startTime || '';
     html += `
       <div style="margin-bottom:8px;">
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--text-secondary);user-select:none;">
-          <input type="checkbox" id="day-times-apply-all" ${applyAllChecked ? 'checked' : ''} style="cursor:pointer;width:14px;height:14px;" />
-          全日程に同じ時間を設定
+        <label style="display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:14px;color:var(--text-primary);user-select:none;-webkit-user-select:none;">
+          <span style="flex:1;">全日程に同じ時間を設定</span>
+          <span class="glass-switch"><input type="checkbox" id="day-times-apply-all" ${applyAllChecked ? 'checked' : ''} /><i></i></span>
         </label>
       </div>
       <div id="day-times-common-row" style="${applyAllChecked ? '' : 'display:none;'}padding:10px 0;border-bottom:${applyAllChecked ? 'none' : '1px solid var(--border-color)'};">
@@ -354,7 +354,7 @@ export function renderLives() {
 
     if (isChild) {
       return `
-        <div class="tour-child-entry${isPast ? ' history-entry-past' : ''}" style="border-left:3px solid ${liveColor}40;" data-id="${live.id}">
+        <div class="tour-child-entry${isPast ? ' history-entry-past' : ''}" style="--tint:${liveColor};" data-id="${live.id}">
           <div class="history-entry-date" style="min-width:36px;">
             ${startD ? `<span class="history-date-num" style="font-size:14px;">${startD.getDate()}</span>` : ''}
             ${startD ? `<span class="history-date-wd${isWeekend ? ' weekend' : ''}" style="font-size:10px;">${WEEKDAYS[startD.getDay()]}</span>` : ''}
@@ -384,7 +384,7 @@ export function renderLives() {
     }
 
     return `
-      <div class="history-entry${isPast ? ' history-entry-past' : ''}" style="border-left:3px solid ${liveColor};">
+      <div class="history-entry${isPast ? ' history-entry-past' : ''}" style="--tint:${liveColor};">
         ${hasDate ? `<div class="history-entry-date">
           <span class="history-date-num">${startD.getDate()}</span>
           <span class="history-date-wd${isWeekend ? ' weekend' : ''}">${WEEKDAYS[startD.getDay()]}</span>
@@ -1196,8 +1196,8 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
       <div class="form-group" style="margin-bottom:12px;">
         <label class="form-label" style="margin-bottom:6px;">種別</label>
         <div class="event-type-tabs" id="event-type-tabs">
-          <button type="button" class="event-type-tab${selEventType !== 'event' ? ' active' : ''}" data-type="live">🎵 ライブ</button>
-          <button type="button" class="event-type-tab${selEventType === 'event' ? ' active' : ''}" data-type="event">🎪 イベント</button>
+          <button type="button" class="event-type-tab${selEventType !== 'event' ? ' active' : ''}" data-type="live"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>ライブ</button>
+          <button type="button" class="event-type-tab${selEventType === 'event' ? ' active' : ''}" data-type="event"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>イベント</button>
         </div>
         <input type="hidden" id="live-event-type" value="${selEventType === 'event' ? 'event' : 'live'}" />
       </div>
@@ -1726,7 +1726,7 @@ function renderLivesCalendar(filteredLives, members, now, content) {
       } else if (eff.icon) {
         evIconHtml = `<span style="font-size:9px;margin-right:1px;">${eff.icon}</span>`;
       }
-      return `<div class="cal-event${isPast ? ' cal-event-past' : ''}" onclick="window.showLiveDetailsModal('${live.id}')" title="${escapeAttr(live.name)}" style="background:${evBg};border-left:2px solid ${evColor};">
+      return `<div class="cal-event${isPast ? ' cal-event-past' : ''}" onclick="window.showLiveDetailsModal('${live.id}')" title="${escapeAttr(live.name)}" style="background:${evBg};--tint:${evColor};">
         <span class="cal-event-name" style="display:flex;align-items:center;">${evIconHtml}${escapeHtml(live.name)}</span>
         ${goingDots ? `<div class="cal-member-dots">${goingDots}</div>` : ''}
       </div>`;

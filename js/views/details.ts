@@ -116,7 +116,7 @@ export function showLiveDetailsModal(liveId) {
     let html = `<div style="font-size:14px;">`;
 
     // ── メタ情報 ──
-    const metaBorderStyle = live.color ? `border-left:3px solid ${live.color};` : '';
+    const metaBorderStyle = live.color ? `--tint:${live.color};` : '';
     html += `<div style="background:rgba(0,0,0,0.2);border:1px solid var(--border-color);${metaBorderStyle}border-radius:10px;padding:14px;margin-bottom:20px;display:flex;flex-direction:column;gap:8px;">`;
     const iconHtmlStr = liveIconHtml(live, 28);
     if (iconHtmlStr) html += `<div style="display:flex;align-items:center;gap:8px;">${iconHtmlStr}<span style="font-weight:600;font-size:15px;">${escapeHtml(live.name)}</span></div>`;
@@ -324,8 +324,8 @@ function buildMemberCalHtml(memberId, year, month) {
             lastD.setHours(0, 0, 0, 0);
             const isPast = lastD < now;
             const isGoing = getDayAttendanceStatus(live.id, ds, memberId) === 'going';
-            // 参戦ライブは左に黄色ボーダーで強調
-            const goingStyle = isGoing ? 'border-left:2px solid #facc15;padding-left:2px;' : (live.color ? `border-left:2px solid ${live.color};padding-left:2px;` : '');
+            // 参戦ライブは黄色の枠で強調
+            const goingStyle = isGoing ? '--tint:#facc15;' : (live.color ? `--tint:${live.color};` : '');
             return `<div class="cal-event${isPast ? ' cal-event-past' : ''}" data-live-id="${live.id}" style="${goingStyle}${live.color && !isGoing ? `background:${live.color}20;` : ''}">
                 <span class="cal-event-name" style="display:flex;align-items:center;gap:2px;">${liveIconHtml(live, 10)}${escapeHtml(live.name)}</span>
             </div>`;
@@ -467,7 +467,7 @@ export function showMemberDetailsModal(memberId) {
     function liveCard(live) {
         const goingDates = liveStatusMap[live.id].goingDates;
         const datesDisplay = goingDates.map(d => fmtDate(d)).join('・');
-        const cardBorder = live.color ? `border-left:3px solid ${live.color};` : '';
+        const cardBorder = live.color ? `--tint:${live.color};` : '';
         return `
             <div style="padding:12px;background:rgba(0,0,0,0.2);border:1px solid var(--border-color);${cardBorder}border-radius:8px;">
                 <div style="font-weight:600;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px;">${liveIconHtml(live, 18)}${escapeHtml(live.name)}</div>

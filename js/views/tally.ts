@@ -405,7 +405,7 @@ function buildTallyCards(lives, members) {
       : (pref ? `（${pref}）` : '');
 
     const liveColor = row.live.color || '';
-    const cardBorderStyle = liveColor ? `border-left:3px solid ${liveColor};` : '';
+    const cardBorderStyle = liveColor ? `--tint:${liveColor};` : '';
     return `
       <div class="tally-card ${isPast ? 'tally-card-past' : ''}"
         data-live-name="${escapeAttr(row.live.name)}"

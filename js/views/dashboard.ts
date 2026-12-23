@@ -277,7 +277,7 @@ function renderDateSchedule(month, lives, members, now) {
             const goingMembers = members.filter(m => lookupDayAttendance(attMap, live.id, dateStr, m.id) === 'going');
             return `
               <div class="date-event">
-                <div class="date-event-info" style="cursor:pointer;${live.color ? `border-left:2px solid ${live.color};padding-left:6px;` : ''}" onclick="window.showLiveDetailsModal('${live.id}')">
+                <div class="date-event-info" style="cursor:pointer;${live.color ? `--tint:${live.color};` : ''}" onclick="window.showLiveDetailsModal('${live.id}')">
                   <span class="date-event-name" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">${liveIconHtml(live, 14)}<span style="flex:1;min-width:0;">${escapeHtml(live.name)}</span>${getEventTypeBadgeExport(live)}${dayLabel ? ` <span class="date-event-day-label">${dayLabel}</span>` : ''}</span>
                   <span class="date-event-meta">${escapeHtml(live.artist || '')} · ${escapeHtml(live.venue || '')}</span>
                 </div>
@@ -351,7 +351,7 @@ function renderDashboardCalendar(month, lives, members, now) {
           ? `<img src="${m.avatar}" style="width:6px;height:6px;border-radius:50%;object-fit:cover;" />`
           : `<span style="width:5px;height:5px;border-radius:50%;background:${m.color};display:inline-block;flex-shrink:0;"></span>`)
         .join('');
-      const evBg = live.color ? `background:${live.color}28;border-left:2px solid ${live.color};` : '';
+      const evBg = live.color ? `background:${live.color}28;--tint:${live.color};` : '';
       return `<div class="cal-event${isPast ? ' cal-event-past' : ''}" onclick="window.showLiveDetailsModal('${live.id}')" title="${escapeAttr(live.name)}" style="${evBg}">
         <span class="cal-event-name" style="display:flex;align-items:center;gap:2px;">${liveIconHtml(live, 10)}${escapeHtml(live.name)}</span>
         ${goingDots ? `<div class="cal-member-dots">${goingDots}</div>` : ''}

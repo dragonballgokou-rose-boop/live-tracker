@@ -671,7 +671,7 @@ a.stat-card:active {
 
 .btn-secondary {
   background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 0;
   color: var(--text-secondary);
   box-shadow:
     inset 0 0.5px 0 rgba(255, 255, 255, 0.22),
@@ -1552,18 +1552,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   min-width: 250px;
 }
 
-.toast.success {
-  border-left: 3px solid var(--accent-green);
-}
-
-.toast.error {
-  border-left: 3px solid var(--accent-red);
-}
-
-.toast.info {
-  border-left: 3px solid var(--accent-cyan);
-}
-
 @keyframes toastIn {
   from {
     opacity: 0;
@@ -1801,22 +1789,19 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   justify-content: space-between;
   gap: var(--space-sm);
   padding: var(--space-md);
-  border-left: 3px solid var(--member-color, var(--accent-purple));
   transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-fast);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.30),
     0 6px 16px rgba(0, 0, 0, 0.22),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.08),
-    -4px 0 14px -6px color-mix(in srgb, var(--member-color, #8B5CF6) 28%, transparent);
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
 }
 
 .member-card:hover {
-  transform: translateY(-2px) translateX(1px);
+  transform: translateY(-2px);
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.32),
     0 12px 24px rgba(0, 0, 0, 0.28),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.12),
-    -6px 0 18px -4px color-mix(in srgb, var(--member-color, #8B5CF6) 40%, transparent);
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* ── 推しメン chip (member card) ── */
@@ -1938,15 +1923,10 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 /* ── 通知設定 (push) ── */
 .push-pref-list { display: flex; flex-direction: column; gap: 6px; }
 .push-pref-row {
-  display: flex; gap: 10px; align-items: flex-start;
-  padding: 10px 12px; border-radius: 10px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
-  cursor: pointer;
-}
-.push-pref-row input[type="checkbox"] {
-  margin-top: 2px; accent-color: #a78bfa;
-  width: 16px; height: 16px; flex-shrink: 0;
+  display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  min-height: 56px; padding: 10px 14px; border-radius: 18px;
+  background: rgba(255,255,255,0.05);
+  cursor: pointer; user-select: none; -webkit-user-select: none;
 }
 .push-pref-label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .push-pref-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
@@ -2290,7 +2270,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 
 .date-row-today {
   background: rgba(52, 211, 153, 0.04) !important;
-  border-left: 3px solid var(--accent-green);
 }
 
 .date-row-past {
@@ -2803,32 +2782,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 
 .history-filter::-webkit-scrollbar { display: none; }
 
-.history-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-  border-radius: var(--radius-full);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all var(--transition-base);
-  font-family: inherit;
-  flex-shrink: 0;
-}
-
-.history-chip:active { transform: scale(0.95); }
-
-.history-chip-active {
-  background: rgba(139, 92, 246, 0.12);
-  border-color: var(--accent-purple);
-  color: var(--accent-purple-light);
-}
-
 .history-timeline {
   display: flex;
   flex-direction: column;
@@ -2974,13 +2927,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   font-family: inherit;
 }
 
-.qr-member-btn:active { transform: scale(0.95); }
-
-.qr-member-btn-selected {
-  border-color: var(--qr-color, var(--accent-purple));
-  background: color-mix(in srgb, var(--qr-color, var(--accent-purple)) 15%, transparent);
-}
-
 .qr-member-avatar {
   width: 24px;
   height: 24px;
@@ -3107,54 +3053,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .qr-day-label:first-child { margin-top: 0; }
 
 /* ---- ライブ管理フィルターバー ---- */
-.live-filter-bar {
-  display: flex;
-  gap: 2px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
-  padding: 3px;
-}
-
-.live-filter-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 18px;
-  border-radius: calc(var(--radius-full) - 1px);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  font-family: inherit;
-  white-space: nowrap;
-}
-
-.live-filter-btn:active { transform: scale(0.96); }
-
-.live-filter-btn.active {
-  background: var(--bg-card);
-  color: var(--text-primary);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-}
-
-.filter-count {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--text-tertiary);
-}
-
-.live-filter-btn.active .filter-count {
-  background: rgba(139, 92, 246, 0.22);
-  color: var(--accent-purple-light);
-}
-
 .live-type-btn {
   display: inline-flex;
   align-items: center;
@@ -3242,14 +3140,9 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   padding: 6px 8px;
   min-width: 48px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
-  transition: all var(--transition-fast);
   font-family: inherit;
 }
-
-.att-toggle-btn:active { transform: scale(0.9); }
 
 .att-toggle-avatar {
   width: 24px;
@@ -3471,40 +3364,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 }
 
 /* ---- ビューモード切替（TL ↔ カレンダー）---- */
-.view-mode-toggle {
-  display: flex;
-  gap: 2px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-full);
-  padding: 3px;
-  backdrop-filter: blur(12px);
-  box-shadow: var(--glass-inset);
-  flex-shrink: 0;
-}
-
-.view-mode-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 28px;
-  border-radius: calc(var(--radius-full) - 1px);
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  color: var(--text-tertiary);
-  transition: all var(--transition-fast);
-}
-
-.view-mode-btn:hover { color: var(--text-secondary); }
-
-.view-mode-btn.active {
-  background: var(--glass-bg-strong);
-  color: var(--text-primary);
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4), var(--glass-inset);
-}
-
 /* ---- カレンダービュー ---- */
 .cal-nav {
   display: flex;
@@ -3901,39 +3760,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 /* ============================================================ */
 
 /* ---- イベントタイプタブ ---- */
-.event-type-tabs {
-  display: flex;
-  gap: 6px;
-}
-
-.event-type-tab {
-  flex: 1;
-  padding: 6px 4px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  color: var(--text-secondary);
-  font-size: 13px;
-  cursor: pointer;
-  transition: all var(--transition-base);
-  text-align: center;
-}
-
-.event-type-tab:hover {
-  background: var(--glass-bg-medium);
-  border-color: var(--glass-border-hover);
-  color: var(--text-primary);
-}
-
-.event-type-tab.active {
-  border-color: rgba(139,92,246,0.5);
-  background: rgba(139,92,246,0.16);
-  color: var(--accent-purple-light);
-  font-weight: 600;
-  box-shadow: 0 0 12px rgba(139,92,246,0.2), var(--glass-inset);
-}
-
 /* ---- イベントタイプバッジ ---- */
 .badge-event-type {
   display: inline-block;
@@ -4008,7 +3834,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 /* ---- ツアーグループ ---- */
 .tour-group {
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 3px solid var(--tour-color, var(--accent-purple));
   border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.05);
   margin-bottom: 10px;
@@ -4163,56 +3988,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   color: var(--text-tertiary);
 }
 
-.official-sync-tabs {
-  display: flex;
-  gap: 4px;
-  padding: 3px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-full);
-}
-
-.os-tab {
-  flex: 1;
-  padding: 8px 10px;
-  border-radius: var(--radius-full);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.os-tab.active {
-  background: rgba(139, 92, 246, 0.20);
-  color: var(--accent-purple-light);
-  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.15);
-}
-
-.os-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 16px;
-  padding: 0 5px;
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--text-primary);
-  border-radius: 8px;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.os-tab.active .os-badge {
-  background: rgba(139, 92, 246, 0.40);
-}
-
 .os-panel {
   display: flex;
   flex-direction: column;
@@ -4351,11 +4126,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   cursor: pointer;
   line-height: 1.4;
   flex-wrap: wrap;
-}
-
-.os-diff-row input[type=checkbox] {
-  margin: 0;
-  accent-color: var(--accent-purple);
 }
 
 .os-diff-label {
@@ -4503,27 +4273,12 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   cursor: pointer;
 }
 
-.os-check-all-label input[type=checkbox] {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--accent-purple);
-  cursor: pointer;
-}
-
 .os-item-check-wrap {
   display: inline-flex;
   align-items: center;
   padding: 0 6px 0 2px;
   cursor: pointer;
   flex-shrink: 0;
-}
-
-.os-item-check {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent-purple);
-  cursor: pointer;
-  margin: 0;
 }
 
 /* ---------- Official Sync: similar-live warning banner ---------- */
@@ -4737,10 +4492,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   border-radius: var(--radius-md);
 }
 
-.os-item-tour {
-  border-left: 3px solid rgba(99, 102, 241, 0.55);
-}
-
 /* ---------- Official Sync: ツアー追加公演の提案バナー ---------- */
 .os-tour-link-suggest {
   display: flex;
@@ -4874,3 +4625,211 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   background: rgba(255, 255, 255, 0.06);
   border-bottom: 1px solid var(--border-color);
 }
+
+/* ================================================================
+   Liquid Glass controls — 画面の中のタブと切り替えスイッチ
+   止まっている時の形はここだけで描く。動く時のレンズは js/components/GlassControls.ts。
+   枠線は付けない。ボトムタブと同じで、選んだ所が少し暗く沈み、文字が紫になる。
+   ================================================================ */
+:root {
+  --control-track: rgba(128, 126, 160, 0.17);  /* 並びの下地 */
+  --lens-rest: rgba(0, 0, 0, 0.46);            /* 選んでいる所の形（ボトムタブと同じ暗さ） */
+}
+
+.live-filter-bar,
+.view-mode-toggle,
+.event-type-tabs,
+.official-sync-tabs {
+  display: flex;
+  gap: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--control-track);
+}
+:is(.live-filter-bar, .view-mode-toggle, .event-type-tabs, .official-sync-tabs, .history-filter) {
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.view-mode-toggle { flex-shrink: 0; }
+/* 動く間のレンズが上下にはみ出せるように、横に長い並びは余白を持たせる */
+.history-filter { padding-block: 10px; margin-block: -6px 0; touch-action: pan-x pan-y; }
+.history-filter[style*="wrap"] { overflow: visible; }
+
+:is(.live-filter-btn, .view-mode-btn, .event-type-tab, .os-tab, .history-chip) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: none;
+}
+.live-filter-btn { min-height: 34px; padding: 0 14px; font-size: 13px; }
+.view-mode-btn   { width: 42px; height: 34px; }
+.event-type-tab  { flex: 1; min-height: 40px; padding: 0 8px; font-size: 14px; }
+.os-tab          { flex: 1; min-height: 38px; padding: 0 8px; font-size: 13px; }
+.history-chip    { flex-shrink: 0; gap: 5px; min-height: 32px; padding: 0 13px; font-size: 12.5px; background: var(--control-track); }
+
+:is(.live-filter-btn, .view-mode-btn, .event-type-tab, .os-tab).active,
+.history-chip.history-chip-active {
+  background: var(--lens-rest);
+  color: var(--tabbar-accent);
+}
+.is-held > :is(.active, .history-chip-active) { background: transparent !important; }
+.history-filter.is-held > .history-chip-active { background: var(--control-track) !important; }
+.is-lensing > button { opacity: 0; }
+/* 何人でも選べるメンバーの札は、レンズが動かないので押した所だけ膨らむ */
+.history-chip[data-member] { transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.history-chip[data-member]:active { transform: scale(1.08); }
+
+:is(.filter-count, .os-badge) {
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.72);
+}
+.active > :is(.filter-count, .os-badge) { background: rgba(167, 139, 250, 0.20); color: var(--tabbar-accent); }
+
+/* 描く準備ができるまで（と、WebGL の無い端末）の簡易レンズ */
+.glass-lens {
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 0.7px rgba(255, 255, 255, calc(0.30 * var(--lift, 0))),
+    inset 0 1px 1px rgba(255, 255, 255, calc(0.45 * var(--lift, 0)));
+}
+.is-lensing > .glass-lens { visibility: hidden; }
+.glass-lens-gl { position: absolute; z-index: 1; pointer-events: none; }
+
+/* ── 切り替えスイッチ ── */
+.glass-switch {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: inline-block;
+  width: 64px;
+  height: 28px;
+  border-radius: 999px;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.glass-switch::before {                 /* 下地。入ると紫になる */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: rgba(130, 128, 160, 0.34);
+  transition: background-color 220ms;
+}
+.glass-switch:not([data-on]):has(input:checked)::before,
+.glass-switch[data-on="1"]::before { background: #8b5cf6; }
+.glass-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.glass-switch i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 39px;
+  height: 24px;
+  border-radius: 999px;
+  background: #fff;
+  pointer-events: none;
+}
+.glass-switch input:checked + i { left: 23px; }
+.glass-switch.is-held i { visibility: hidden; }
+.glass-switch > .glass-lens { box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.5); }
+.glass-switch:has(input:focus-visible) { outline: 2px solid var(--tabbar-accent); outline-offset: 3px; }
+
+/* 複数選ぶ印（公式ライブの取り込みなど）: 枠なしの丸 */
+:is(.os-item-check, .os-check-all-label input[type=checkbox], .os-diff-row input[type=checkbox]) {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border-radius: 50%;
+  background: rgba(130, 128, 160, 0.34) center / 15px no-repeat;
+  cursor: pointer;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+:is(.os-item-check, .os-check-all-label input[type=checkbox], .os-diff-row input[type=checkbox]):checked {
+  background-color: #8b5cf6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.8l4.6 4.7L19 7'/%3E%3C/svg%3E");
+}
+:is(.os-item-check, .os-check-all-label input[type=checkbox], .os-diff-row input[type=checkbox]):active { transform: scale(1.18); }
+
+/* 押すたびに変わる札（参戦の ○△×、参戦メンバー）: 枠をやめ、色の面で見せる */
+.att-toggle-btn,
+.qr-member-btn {
+  border: 0 !important;
+  border-radius: 16px;
+  background: var(--control-track);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+:is(.att-toggle-btn, .qr-member-btn):active { transform: scale(1.07); }
+.att-toggle-btn[data-status="going"]   { background: rgba(52, 211, 153, 0.20); }
+.att-toggle-btn[data-status="planned"] { background: rgba(56, 189, 248, 0.20); }
+.att-toggle-btn:is([data-status="not-going"], [data-status="not_going"]) { background: rgba(248, 113, 113, 0.18); }
+.qr-member-btn-selected { background: color-mix(in srgb, var(--qr-color, #8b5cf6) 34%, transparent); }
+/* アイコンの選択肢も枠なし。選んだ物だけ色の面にする */
+:is(.live-icon-option, .svg-icon-option) { border: 0; background: var(--control-track); box-shadow: none; }
+:is(.live-icon-option, .svg-icon-option).selected { background: rgba(139, 92, 246, 0.55); color: #fff; box-shadow: none; }
+#photos-watch-toggle,
+#photos-edit-toggle { border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-switch i { transition: none; }
+  :is(.att-toggle-btn, .qr-member-btn, .history-chip):active { transform: none !important; }
+}
+
+/* ================================================================
+   色の付いたカード — 左だけでなく、枠全体をその色にする
+   使い方: 要素に --tint: 色 を渡す（ライブの色、メンバーの色など）
+   ================================================================ */
+.member-card { --tint: var(--member-color, var(--accent-purple)); }
+.tour-group  { --tint: var(--tour-color, var(--accent-purple)); }
+.os-item-tour { --tint: #6366f1; }
+.toast.success { --tint: var(--accent-green); }
+.toast.error   { --tint: var(--accent-red); }
+.toast.info    { --tint: var(--accent-cyan); }
+:is(.member-card, .tour-group, .os-item-tour, .toast, [style*="--tint:"]) {
+  border: 1.5px solid color-mix(in srgb, var(--tint, rgba(255, 255, 255, 0.12)) 62%, transparent) !important;
+}
+/* ツアーの中の公演: 1件ずつ角の丸い枠にする */
+.tour-children .tour-child-entry {
+  margin: 8px 10px;
+  padding: 6px 4px 6px 10px;
+  border-radius: 14px;
+}
+.date-event-info[style*="--tint:"] { padding: 8px 12px; border-radius: 14px; }
+.cal-event[style*="--tint:"] { border-width: 1px !important; border-radius: 5px; }
+.date-row-today { border-radius: 16px; box-shadow: inset 0 0 0 1.5px rgba(52, 211, 153, 0.6); }
+
