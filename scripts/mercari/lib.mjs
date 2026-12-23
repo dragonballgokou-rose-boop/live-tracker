@@ -160,7 +160,23 @@ export function priceToRank(perPhotoYen, rankPriceYen) {
  * 観測をシリーズ×メンバーで集計して、photo-rates.json の series 形に直す。
  * market: { median, low, high, n, asOf, perPhoto }
  */
-export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minCount = 1 }) {
+/**
+ * 真ん中の値よりこの倍率以上高い売れ値は、相場（中央値・幅）から外す。
+ * 「6期生スペシャル3 コンプ」に全テーマ揃いらしい 1〜2 万円の出品が混ざり、
+ * 値段の幅が ¥3,222〜¥19,999 のように見えていたため。
+ */
+export const OUTLIER_RATIO = 2.5;
+
+/** 外れた高値を除いた売れ値と、除いた件数・境目の値を返す */
+export function trimHighOutliers(prices, ratio = OUTLIER_RATIO) {
+  const m0 = median(prices);
+  if (m0 == null) return { kept: [], excluded: 0, cutoff: null };
+  const cutoff = Math.round(m0 * ratio);
+  const kept = prices.filter(p => p < cutoff);
+  return { kept, excluded: prices.length - kept.length, cutoff };
+}
+
+export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minCount = 1, outlierRatio = OUTLIER_RATIO }) {
   const result = [];
   for (const def of seriesDefs) {
     const byMember = new Map();
@@ -170,8 +186,9 @@ export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minC
       byMember.get(o.member).push(o.price);
     }
     const rates = [];
-    for (const [memberName, prices] of byMember) {
-      if (prices.length < minCount) continue;
+    for (const [memberName, allPrices] of byMember) {
+      if (allPrices.length < minCount) continue;
+      const { kept: prices, excluded, cutoff } = trimHighOutliers(allPrices, outlierRatio);
       const med = median(prices);
       const perPhoto = Math.round(med / Math.max(1, def.cutsPerSet || 1));
       rates.push({
@@ -184,6 +201,7 @@ export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minC
           n: prices.length,
           perPhoto,
           asOf,
+          ...(excluded > 0 ? { excluded, outlierCutoff: cutoff } : {}),
         },
       });
     }

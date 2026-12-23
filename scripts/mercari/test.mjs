@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
   normalizeText, buildMemberMatchers, matchSingleMember, titleFitsSeries, parsePrice,
-  classifyItems, mergeObservations, dropUnfitObservations, buildSeries, priceToRank, applyToRatesFile, looksBlocked,
+  classifyItems, mergeObservations, dropUnfitObservations, trimHighOutliers, buildSeries, priceToRank, applyToRatesFile, looksBlocked,
 } from './lib.mjs';
 
 const config = JSON.parse(await readFile(new URL('./config.json', import.meta.url), 'utf8'));
@@ -131,6 +131,23 @@ assert.equal(looksBlocked({ status: 429, visibleText: '', cellCount: 30 }), true
     { id: 'c', seriesId: 'removed-series', title: 'なんでも' },
   ], config.series, config.globalExclude);
   assert.deepEqual(kept.map(o => o.id), ['a']);
+}
+
+// --- 外れた高値を相場から外す ---
+{
+  const t = trimHighOutliers([3222, 3500, 3999, 4500, 4925, 5222, 8500, 19999]);
+  assert.equal(t.excluded, 1);                 // 19,999 だけ外れる（中央値 4,712 の 2.5 倍 = 11,781 以上）
+  assert.ok(!t.kept.includes(19999));
+  assert.deepEqual(trimHighOutliers([3000, 33333]).excluded, 0); // 2 件では外さない（中央値の 2 倍未満）
+  assert.equal(trimHighOutliers([1000]).excluded, 0);
+  const built = buildSeries(
+    [5000, 5200, 5400, 30000].map((price, i) => ({ id: 'x' + i, seriesId: 's', member: 'A', price })),
+    [{ id: 's', label: 'S', cutsPerSet: 3 }],
+    { 'S+': 99999, S: 5000, 'S-': 4000, 'A+': 3000, A: 2000, 'A-': 1500, 'B+': 1000, B: 600, 'B-': 300, C: 0 },
+    { asOf: 'now' },
+  );
+  const m = built[0].rates[0].market;
+  assert.equal(m.n, 3); assert.equal(m.high, 5400); assert.equal(m.excluded, 1); assert.equal(m.median, 5200);
 }
 
 console.log('mercari lib: all tests passed');

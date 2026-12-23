@@ -9,7 +9,11 @@ import { mergeSeedWithOverrides } from './photoRatesUser.js';
 
 export type Rank = 'S+' | 'S' | 'S-' | 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C';
 
-export interface MarketStats { median: number; low: number; high: number; n: number; perPhoto?: number; asOf: string; }
+export interface MarketStats {
+  median: number; low: number; high: number; n: number; perPhoto?: number; asOf: string;
+  /** 中央値から大きく外れた高値として相場から外した件数と、その境目の値 */
+  excluded?: number; outlierCutoff?: number;
+}
 export interface RateEntry { memberName: string; rank: Rank; market?: MarketStats; }
 export interface SeriesEntry {
   id: string;
