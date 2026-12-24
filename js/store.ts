@@ -4,6 +4,7 @@
 
 import { supabase } from './supabase.js';
 import { requirePassphrase, handlePassphraseFailure } from './passphrase.js';
+import { collapseCopies, type CollapsedLives } from './liveCopies.js';
 import type {
   Live, Member, Attendance, AttendanceStatus,
   LiveRow, MemberRow, AttendanceRow, SyncResult,
@@ -414,14 +415,47 @@ function getById<T extends { id: string }>(key: StorageKey, id: string): T | nul
 
 // ---------- Lives ----------
 
+let collapsed: (CollapsedLives & { from: string }) | null = null;
+
+/** 同期の不具合でできた写しを1つにまとめた見え方。保存してあるデータは変えない */
+function collapsedLives(): CollapsedLives {
+  const lives = localStorage.getItem(STORAGE_KEYS.LIVES) || '';
+  const from = `${lives}\n${localStorage.getItem(STORAGE_KEYS.ATTENDANCE) || ''}`;
+  if (collapsed?.from !== from) {
+    const view = collapseCopies(getAll<Live>(STORAGE_KEYS.LIVES), getAll<Attendance>(STORAGE_KEYS.ATTENDANCE));
+    view.lives.sort((a, b) => +new Date(a.dateStart || a.date || 0) - +new Date(b.dateStart || b.date || 0));
+    collapsed = { ...view, from };
+  }
+  return collapsed;
+}
+
 export function getLives(): Live[] {
-  return getAll<Live>(STORAGE_KEYS.LIVES).sort((a, b) => {
-    return +new Date(a.dateStart || a.date || 0) - +new Date(b.dateStart || b.date || 0);
-  });
+  return collapsedLives().lives.map(l => ({ ...l }));
 }
 
 export function getLiveById(id: string): Live | null {
-  return getById<Live>(STORAGE_KEYS.LIVES, id);
+  return getLives().find(l => l.id === id) ?? getById<Live>(STORAGE_KEYS.LIVES, id);
+}
+
+/** そのツアー（公演は含まない）か公演にまとめて隠している写しの id */
+function copiesOf(id: string): string[] {
+  return collapsedLives().hiddenBy.get(id) ?? [];
+}
+
+/**
+ * ツアーを消す・ライブに戻す前に、隠している写しも一緒に片付ける。
+ * 残すと、まとめる先が無くなって写しが画面に出てくる。記録の付いた物は写しに含まれない。
+ */
+export function dropTourCopies(tourId: string): void {
+  const ids = new Set(copiesOf(tourId));
+  for (const l of getLives()) if (l.parentId === tourId) copiesOf(l.id).forEach(id => ids.add(id));
+  // 写しのツアーの下で見せていた公演は、見えているツアーへ付け替えてから消す
+  const shown = new Map(getLives().map(l => [l.id, l]));
+  const next = getAll<Live>(STORAGE_KEYS.LIVES).filter(l => !ids.has(l.id) || shown.has(l.id)).map(l => {
+    const v = shown.get(l.id);
+    return v && v.parentId === tourId ? { ...l, parentId: tourId, eventType: v.eventType, venue: v.venue, prefecture: v.prefecture } : l;
+  });
+  if (ids.size > 0) saveAll(STORAGE_KEYS.LIVES, next);
 }
 
 export function addLive(live: Partial<Live>): Live {
@@ -429,10 +463,19 @@ export function addLive(live: Partial<Live>): Live {
 }
 
 export function updateLive(id: string, updates: Partial<Live>): Live | null {
+  // 名前や日程を直したら、隠している写しにも同じ直しをする（違ってしまうと写しが出てくる）
+  const tour = getLiveById(id)?.eventType === 'tour';
+  const same = (tour ? ['name', 'artist'] as const : ['name', 'artist', 'venue', 'dateStart', 'dateEnd', 'date', 'startTime'] as const)
+    .filter(f => f in updates).map(f => [f, updates[f]]);
+  if (same.length > 0) {
+    for (const copy of copiesOf(id)) updateItem<Live>(STORAGE_KEYS.LIVES, copy, Object.fromEntries(same));
+  }
   return updateItem<Live>(STORAGE_KEYS.LIVES, id, updates);
 }
 
 export function deleteLive(id: string): boolean {
+  const visible = new Set(getLives().map(l => l.id));
+  for (const copy of copiesOf(id)) if (!visible.has(copy)) deleteItem<Live>(STORAGE_KEYS.LIVES, copy);
   const attendance = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
   const filtered = attendance.filter(a => a.liveId !== id);
   saveAll(STORAGE_KEYS.ATTENDANCE, filtered);
@@ -573,7 +616,7 @@ export interface DateInfo {
 export function getEffectiveDatesForLive(live: Live): DateInfo[] {
   // ツアー親の場合 → 子ライブを集める
   if (live.eventType === 'tour') {
-    const children = getAll<Live>(STORAGE_KEYS.LIVES).filter(l => l.parentId === live.id);
+    const children = getLives().filter(l => l.parentId === live.id);
     if (children.length > 0) {
       const dates: DateInfo[] = [];
       let dayCounter = 0;
@@ -701,8 +744,11 @@ export function getStats(): Stats {
   const now = new Date();
   now.setHours(0, 0, 0, 0);
 
-  const upcomingLives = lives.filter(l => new Date(l.dateEnd || l.dateStart || l.date || 0) >= now);
-  const pastLives     = lives.filter(l => new Date(l.dateEnd || l.dateStart || l.date || 0) < now);
+  // 公演に分かれているツアーは、公演の方だけを数える
+  const parents = new Set(lives.map(l => l.parentId).filter(Boolean));
+  const shows = lives.filter(l => l.eventType !== 'tour' || !parents.has(l.id));
+  const upcomingLives = shows.filter(l => new Date(l.dateEnd || l.dateStart || l.date || 0) >= now);
+  const pastLives     = shows.filter(l => new Date(l.dateEnd || l.dateStart || l.date || 0) < now);
 
   // 性能: N×M 回の localStorage 読み出しを避けるため 1 回だけ Map 化する
   const attMap = buildAttendanceLookup();
@@ -712,7 +758,7 @@ export function getStats(): Stats {
 
   lives.forEach(live => {
     const dates = getDatesForLive(live);
-    totalPossibleSchedules += dates.length;
+    if (live.eventType !== 'tour' || !parents.has(live.id)) totalPossibleSchedules += dates.length;
     dates.forEach(d => {
       members.forEach(m => {
         if (lookupDayAttendance(attMap, live.id, d.dateStr, m.id) === 'going') {
@@ -723,7 +769,7 @@ export function getStats(): Stats {
   });
 
   return {
-    totalLives: lives.length,
+    totalLives: shows.length,
     upcomingLives: upcomingLives.length,
     pastLives: pastLives.length,
     totalMembers: members.length,

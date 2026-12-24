@@ -27,6 +27,16 @@ export function resolveDefaultArtistFilter(
   return hasDefault ? DEFAULT_ARTIST : emptyValue;
 }
 
+/**
+ * 名前の頭のグループ名を外す（「乃木坂46 真夏の全国ツアー2026」→「真夏の全国ツアー2026」）。
+ * グループ名がすぐ近くに出ている所で使う。違いが先に読めるようにするため。
+ */
+export function shortLiveName(name: string | null | undefined, artist: string | null | undefined): string {
+  const n = (name || '').trim(), a = (artist || '').trim();
+  if (!a || !n.startsWith(a)) return n;
+  return n.slice(a.length).replace(/^[\s　・:：]+/, '') || n;
+}
+
 // ---------- Modal ----------
 // 見た目と動きは components/GlassModal.ts にまとめてある
 export { showModal, closeModal, showConfirm } from './components/GlassModal.js';

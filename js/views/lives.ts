@@ -2,8 +2,8 @@
 // ============================================
 // Lives Management View
 // ============================================
-import { getLives, addLive, updateLive, deleteLive, getMembers, getDayAttendanceStatus, setDayAttendance, getDatesForLive } from '../store.js';
-import { showModal, closeModal, showToast, showConfirm, isJapaneseHoliday, resizeImageToBase64, DEFAULT_ARTIST, resolveDefaultArtistFilter } from '../utils.js';
+import { getLives, addLive, updateLive, deleteLive, dropTourCopies, getMembers, getDayAttendanceStatus, setDayAttendance, getDatesForLive } from '../store.js';
+import { showModal, closeModal, showToast, showConfirm, isJapaneseHoliday, resizeImageToBase64, DEFAULT_ARTIST, resolveDefaultArtistFilter, shortLiveName } from '../utils.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 
@@ -245,6 +245,20 @@ export function renderLives() {
   const upcomingCount = countScopedLives.filter(l => countLives(l) && (() => { const e = new Date(l.dateEnd || l.dateStart || l.date || 0); e.setHours(0,0,0,0); return e >= now; })()).length;
   const pastCount    = countScopedLives.filter(l => countLives(l) && (() => { const e = new Date(l.dateEnd || l.dateStart || l.date || 0); e.setHours(0,0,0,0); return e < now; })()).length;
 
+  /** ツアーの日程と場所を1行で（例: 7/3〜9/5・北海道、宮城 ほか5） */
+  function tourSummary(tour) {
+    const shows = childrenByTour.get(tour.id) || [];
+    const s = effectiveStart(tour), e = shows.length ? new Date(Math.max(...shows.map(l => +effectiveEnd(l)))) : effectiveEnd(tour);
+    const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
+    const parts = [];
+    if (+s > 0) parts.push(md(s) === md(e) ? md(s) : `${md(s)}〜${s.getFullYear() === e.getFullYear() ? '' : `${e.getFullYear()}/`}${md(e)}`);
+    const places = [...new Set(shows.map(l => (l.prefecture || extractPrefecture(l.venue || '') || '').replace(/[都府県]$/, '')).filter(Boolean))];
+    const venues = [...new Set(shows.map(l => (l.venue || '').trim()).filter(Boolean))];
+    if (places.length > 0) parts.push(places.length > 3 ? `${places.slice(0, 2).join('、')} ほか${places.length - 2}` : places.join('、'));
+    else if (venues.length > 0) parts.push(venues.length > 2 ? `${venues[0]} ほか${venues.length - 1}` : venues.join('、'));
+    return parts.join('・');
+  }
+
   // ---- エントリHTMLビルダー ----
   function buildEntryHtml(live, isChild = false) {
     if (!live.dateStart && !live.date && live.eventType !== 'tour') return '';
@@ -253,6 +267,7 @@ export function renderLives() {
     if (startD) startD.setHours(0, 0, 0, 0);
     const endD = live.dateEnd ? new Date(live.dateEnd) : null;
     if (endD) endD.setHours(0, 0, 0, 0);
+    const lastDay = endD && startD && +endD > +startD ? endD : null;   // 1日だけの公演に「〜17」を付けない
     const lastD = endD || startD || new Date(0);
     const isPast = lastD < now;
     const isOngoing = startD && startD <= now && lastD >= now;
@@ -359,7 +374,7 @@ export function renderLives() {
           <div class="history-entry-date" style="min-width:36px;">
             ${startD ? `<span class="history-date-num" style="font-size:14px;">${startD.getDate()}</span>` : ''}
             ${startD ? `<span class="history-date-wd${isWeekend ? ' weekend' : ''}" style="font-size:10px;">${WEEKDAYS[startD.getDay()]}</span>` : ''}
-            ${endD ? `<span class="history-date-end" style="font-size:10px;">〜${endD.getDate()}</span>` : ''}
+            ${lastDay ? `<span class="history-date-end" style="font-size:10px;">〜${lastDay.getDate()}</span>` : ''}
           </div>
           <div class="history-entry-body" style="padding:6px 8px;">
             <div class="history-entry-title" onclick="showLiveDetailsModal('${live.id}')" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:13px;">
@@ -389,7 +404,7 @@ export function renderLives() {
         ${hasDate ? `<div class="history-entry-date">
           <span class="history-date-num">${startD.getDate()}</span>
           <span class="history-date-wd${isWeekend ? ' weekend' : ''}">${WEEKDAYS[startD.getDay()]}</span>
-          ${endD ? `<span class="history-date-end">〜${endD.getDate()}</span>` : ''}
+          ${lastDay ? `<span class="history-date-end">〜${lastDay.getDate()}</span>` : ''}
         </div>` : `<div class="history-entry-date" style="min-width:36px;"></div>`}
         <div class="history-entry-body">
           <div class="history-entry-title" onclick="showLiveDetailsModal('${live.id}')" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
@@ -554,19 +569,38 @@ export function renderLives() {
   const artists = [...artistCounts.entries()].sort((a, b) => b[1] - a[1]);
   // 絞り込み中は必ず出す（既定で絞られた状態から「すべて」に戻せるように）
   const showArtistPick = artists.length > 1 || (activeArtistFilter !== '' && artists.length >= 1);
-  const tours = allLives.filter(l => l.eventType === 'tour');
+  // ツアーは、選んでいるアーティストの分だけを新しい順に。名前が似ていても日程と場所で見分けられるようにする
+  const tours = allLives
+    .filter(l => l.eventType === 'tour' && (!activeArtistFilter || (l.artist || '').trim() === activeArtistFilter))
+    .sort((a, b) => effectiveStart(b) - effectiveStart(a));
   const picks: Pick[] = [];
   if (showArtistPick) picks.push({
     id: 'pick-artist', label: 'アーティスト', allLabel: 'すべて',
     options: artists.map(([name, count]) => ({ value: name, label: name, note: `${count}件` })),
     selected: activeArtistFilter ? [activeArtistFilter] : [],
-    onChange: ([v]) => { activeArtistFilter = v || ''; renderLives(); },
+    onChange: ([v]) => {
+      activeArtistFilter = v || '';
+      const tour = allLives.find(l => l.id === activeTourFilterId);
+      if (tour && activeArtistFilter && (tour.artist || '').trim() !== activeArtistFilter) activeTourFilterId = null;
+      renderLives();
+    },
   });
   if (tours.length > 0) picks.push({
     id: 'pick-tour', label: 'ツアー', allLabel: 'すべて',
-    options: tours.map(t => ({ value: t.id, label: t.name, color: t.color || '#8B5CF6' })),
+    options: tours.map(t => ({
+      value: t.id,
+      label: activeArtistFilter ? shortLiveName(t.name, t.artist) : t.name,
+      sub: tourSummary(t),
+      group: +effectiveStart(t) > 0 ? `${effectiveStart(t).getFullYear()}年` : '日程未定',
+    })),
     selected: activeTourFilterId ? [activeTourFilterId] : [],
-    onChange: ([v]) => { activeTourFilterId = v || null; renderLives(); },
+    onChange: ([v]) => {
+      activeTourFilterId = v || null;
+      // 「予定」を見ている時に終わったツアーを選ぶと空になるので、「全て」に切り替える
+      const shows = childrenByTour.get(activeTourFilterId) || [];
+      if (shows.length > 0 && livesFilter !== 'all' && !shows.some(l => (effectiveEnd(l) >= now) === (livesFilter === 'upcoming'))) livesFilter = 'all';
+      renderLives();
+    },
   });
   if (members.length > 0) picks.push({
     id: 'pick-member', label: 'メンバー', allLabel: '全員', multi: true,
@@ -746,6 +780,7 @@ export function renderLives() {
         : 'このライブと関連する参戦記録を削除しますか？\nこの操作は取り消せません。';
       showConfirm(isTour ? 'ツアーを削除' : 'ライブを削除', msg, () => {
         if (isTour) {
+          dropTourCopies(btn.dataset.id);
           // 子livesの parentId をクリア
           getLives().filter(l => l.parentId === btn.dataset.id).forEach(l => updateLive(l.id, { parentId: null }));
         }
@@ -1002,6 +1037,7 @@ function openTourModal(tour = null) {
       if (!tour.dateStart  && dates.length > 0)  updates.dateStart  = dates[0];
       if (!tour.dateEnd    && dates.length > 0)  updates.dateEnd    = dates[dates.length - 1];
 
+      dropTourCopies(tour.id);
       updateLive(tour.id, updates);
 
       // 子公演は削除（親が同じ日程を持つようになったので重複を避ける）
@@ -1113,6 +1149,11 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
   const allLives = getLives();
   const tours = allLives.filter(l => l.eventType === 'tour' && l.id !== live?.id);
 
+  // 毎年ある名前や似た名前を見分けるため、名前に年が無いツアーには年を添える
+  const tourYear = t => {
+    const y = (t.dateStart || allLives.find(l => l.parentId === t.id)?.dateStart || '').slice(0, 4);
+    return y && !t.name.includes(y) ? `（${y}年）` : '';
+  };
   const isSvgIcon = selIcon.startsWith('svg:');
   const svgDef = isSvgIcon ? EVENT_SVG_ICONS.find(i => i.id === selIcon.slice(4)) : null;
   const previewContent = live?.iconImg
@@ -1129,7 +1170,7 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
   const tourOptions = tours.length > 0
     ? `<select id="live-parent-id" class="form-input">
         <option value="">─ ツアーなし（単独） ─</option>
-        ${tours.map(t => `<option value="${escapeAttr(t.id)}"${selParentId === t.id ? ' selected' : ''}>${escapeHtml(t.name)}</option>`).join('')}
+        ${tours.map(t => `<option value="${escapeAttr(t.id)}"${selParentId === t.id ? ' selected' : ''}>${escapeHtml(t.name)}${tourYear(t)}</option>`).join('')}
       </select>`
     : `<div style="color:var(--text-tertiary);font-size:13px;padding:6px 0;">
         ツアーがまだありません。<button type="button" id="create-tour-link" class="btn btn-sm btn-secondary" style="margin-left:6px;">ツアーを作成</button>
@@ -1742,6 +1783,7 @@ export function formatDateRange(live) {
   const startStr = `${start.getMonth() + 1}/${start.getDate()}`;
   if (live.dateEnd) {
     const end = new Date(live.dateEnd);
+    if (start.toDateString() === end.toDateString()) return startStr;
     const endStr = (start.getMonth() === end.getMonth())
       ? `${end.getDate()}`
       : `${end.getMonth() + 1}/${end.getDate()}`;

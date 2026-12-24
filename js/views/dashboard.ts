@@ -6,7 +6,7 @@ import { getLives, getMembers, getStats, getDayAttendanceStatus, getDatesForLive
 import { formatDateRange, getLiveIconHtml, getEventTypeBadgeExport } from './lives.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
-import { isJapaneseHoliday, memberAvatarHtml, resolveDefaultArtistFilter } from '../utils.js';
+import { isJapaneseHoliday, memberAvatarHtml, resolveDefaultArtistFilter, shortLiveName } from '../utils.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
 
 let dashboardViewMode = 'tl';      // 'tl' | 'calendar'
@@ -16,7 +16,10 @@ let artistFilterInitialized = false;
 
 export function renderDashboard() {
   const stats = getStats();
-  const allLives = getLives();
+  // ツアー全体と中の公演が両方並ぶと同じ物に見えるので、公演に分かれているツアーは公演の方だけ出す
+  const saved = getLives();
+  const parentIds = new Set(saved.map(l => l.parentId).filter(Boolean));
+  const allLives = saved.filter(l => l.eventType !== 'tour' || !parentIds.has(l.id));
   const members = getMembers();
 
   // 初回のみ既定アーティスト（乃木坂46）で絞り込む。以降はユーザーの選択を尊重する。
@@ -437,11 +440,11 @@ function renderLiveCard(live) {
       <div class="live-date-badge">
         <span class="month">${months[startDate.getMonth()]}</span>
         <span class="day">${startDate.getDate()}</span>
-        ${endDate ? `<span style="font-size:9px;color:rgba(255,255,255,0.7);margin-top:2px;">〜${endDate.getMonth() + 1}/${endDate.getDate()}</span>` : ''}
+        ${eDate > sDate ? `<span style="font-size:9px;color:rgba(255,255,255,0.7);margin-top:2px;">〜${endDate.getMonth() + 1}/${endDate.getDate()}</span>` : ''}
       </div>
       <div class="live-info">
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;min-width:0;">
-          <div class="live-name" style="text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);flex:1;min-width:0;display:flex;align-items:center;gap:6px;">${liveIconHtml(live, 18)}${escapeHtml(live.name)}${getEventTypeBadgeExport(live)}</div>
+          <div class="live-name" style="text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);flex:1;min-width:0;display:flex;align-items:center;gap:6px;">${liveIconHtml(live, 18)}<span class="live-name-text">${escapeHtml(live.artist ? shortLiveName(live.name, live.artist) : live.name)}</span>${getEventTypeBadgeExport(live)}</div>
           <span class="badge ${badgeClass}" style="flex-shrink:0;">${badgeText}</span>
         </div>
         <div class="live-meta">

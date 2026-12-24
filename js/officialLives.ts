@@ -685,6 +685,8 @@ export function applyUpdate(
   localLive: Live, official: OfficialLive, fieldsToApply: string[],
   eventTypeOverride?: string | null,
 ): Live | null {
+  // ツアーの中の公演をツアーに変えると、下に全公演の写しができて増えていく
+  if (eventTypeOverride === 'tour' && localLive.parentId) return null;
   const updates: Partial<Live> = {};
   for (const field of fieldsToApply) {
     (updates as any)[field] = (official as any)[field] ?? null;

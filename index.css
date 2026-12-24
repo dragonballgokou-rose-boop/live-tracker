@@ -1732,6 +1732,19 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   text-overflow: ellipsis;
 }
 
+/* 長い名前は2行まで。途中で切ると、似た名前の公演を見分けられない */
+.live-name-text {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
 .live-meta {
   font-size: 11px;
   color: var(--text-tertiary);
@@ -4900,6 +4913,8 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .active > .glass-menu-check { visibility: visible; }
 .glass-menu-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
 .glass-menu-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.glass-menu-sub { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 500; line-height: 1.35; color: rgba(255, 255, 255, 0.64); }
+.glass-menu-group { padding: 14px 16px 4px 40px; font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.64); }
 .glass-menu-note { flex: none; font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.62); }
 /* 画面の中のタブの決まり（.is-held で下地を消す）は、メニューの行には要らない */
 .glass-menu-list.is-held > .active { background: transparent !important; }

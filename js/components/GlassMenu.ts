@@ -15,6 +15,10 @@ export interface PickOption {
   label: string;
   /** 右に小さく出す数など */
   note?: string;
+  /** 名前の下に小さく出す説明（日程や場所） */
+  sub?: string;
+  /** 見出し（年など）。前の行と違う時だけ、その行の上に出す */
+  group?: string;
   /** 名前の前に付ける色の点 */
   color?: string;
 }
@@ -75,11 +79,11 @@ function open(p: Pick): void {
       <div class="glass-menu-glass" aria-hidden="true"></div>
       <div class="glass-menu-scroll">
         <div class="glass-menu-list" role="listbox" aria-label="${esc(p.label)}"${p.multi ? ' aria-multiselectable="true"' : ''}>
-          ${[{ value: '', label: p.allLabel }, ...p.options].map((o: PickOption) => `
-            <button type="button" class="glass-menu-item" role="option" data-value="${esc(o.value)}">
+          ${[{ value: '', label: p.allLabel }, ...p.options].map((o: PickOption, i, all) => `
+            ${o.group && o.group !== all[i - 1]?.group ? `<div class="glass-menu-group" role="presentation">${esc(o.group)}</div>` : ''}<button type="button" class="glass-menu-item" role="option" data-value="${esc(o.value)}">
               ${CHECK}
               ${o.color ? `<span class="glass-menu-dot" style="background:${esc(o.color)};"></span>` : ''}
-              <span class="glass-menu-name">${esc(o.label)}</span>
+              <span class="glass-menu-name">${esc(o.label)}${o.sub ? `<span class="glass-menu-sub">${esc(o.sub)}</span>` : ''}</span>
               ${o.note ? `<span class="glass-menu-note">${esc(o.note)}</span>` : ''}
             </button>`).join('')}
         </div>
