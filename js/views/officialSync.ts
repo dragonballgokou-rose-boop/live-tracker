@@ -3,7 +3,7 @@
 // ============================================
 
 import { getLives, flushSyncNow } from '../store.js';
-import { showModal, closeModal, showToast, DEFAULT_ARTIST } from '../utils.js';
+import { showModal, closeModal, showToast, DEFAULT_ARTIST, nearestFirst } from '../utils.js';
 import {
   fetchOfficialLives,
   computeDiff,
@@ -893,12 +893,14 @@ function renderAddItem(item: DiffAddItem, i: number): string {
 function renderMergePickerList(addIndex: number, query: string): string {
   const localLives = getLives();
   const q = (query || '').trim().toLowerCase();
+  const day = (l: Live) => +new Date(l.dateStart || l.date || 0);
+  const near = nearestFirst(localLives, day, l => +new Date(l.dateEnd || l.dateStart || l.date || 0), new Date().setHours(0, 0, 0, 0));
   const filtered = q
-    ? localLives.filter(l => {
+    ? near.filter(l => {
         const hay = `${l.name || ''} ${l.artist || ''} ${l.venue || ''} ${l.dateStart || ''}`.toLowerCase();
         return hay.includes(q);
       })
-    : localLives.slice(0, 30); // 初期は先頭30件
+    : near.slice(0, 30); // 初めは今日に近い30件
 
   if (filtered.length === 0) {
     return `<div class="os-merge-empty">該当する既存ライブがありません</div>`;

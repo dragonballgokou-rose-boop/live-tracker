@@ -2098,37 +2098,6 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   background: none;
 }
 
-/* ---- ライブアイコンピッカー ---- */
-.live-icon-picker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.live-icon-option {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-md);
-  background: var(--glass-bg);
-  backdrop-filter: blur(8px);
-  font-size: 18px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--transition-fast);
-  line-height: 1;
-}
-
-.live-icon-option:hover {
-  background: var(--glass-bg-medium);
-}
-
-.live-icon-option.selected {
-  background: rgba(139,92,246,0.18);
-  box-shadow: 0 0 0 2px rgba(139,92,246,0.4), var(--glass-inset);
-}
-
 /* ---- トップ プログレスバー ---- */
 #top-progress-bar {
   position: absolute;
@@ -3755,14 +3724,15 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 
 /* ---- SVGアイコンピッカー ---- */
 .svg-icon-picker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 4px 2px;
+  justify-items: center;
 }
 
 .svg-icon-option {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-md);
   background: var(--glass-bg);
   backdrop-filter: blur(8px);
@@ -3776,8 +3746,8 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 }
 
 .svg-icon-option svg {
-  width: 18px;
-  height: 18px;
+  width: 21px;
+  height: 21px;
 }
 
 .svg-icon-option:hover {
@@ -4754,8 +4724,8 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .att-toggle-btn:is([data-status="not-going"], [data-status="not_going"]) { background: rgba(248, 113, 113, 0.18); }
 .qr-member-btn-selected { background: color-mix(in srgb, var(--qr-color, #8b5cf6) 34%, transparent); }
 /* アイコンの選択肢も枠なし。選んだ物だけ色の面にする */
-:is(.live-icon-option, .svg-icon-option) { border: 0; background: transparent; backdrop-filter: none; box-shadow: none; }
-:is(.live-icon-option, .svg-icon-option).selected { background: rgba(139, 92, 246, 0.55); color: #fff; box-shadow: none; }
+.svg-icon-option { border: 0; background: transparent; backdrop-filter: none; box-shadow: none; }
+.svg-icon-option.selected { background: rgba(139, 92, 246, 0.55); color: #fff; box-shadow: none; }
 #photos-watch-toggle,
 #photos-edit-toggle { border: 0; }
 

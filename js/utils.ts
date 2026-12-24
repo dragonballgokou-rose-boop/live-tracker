@@ -37,6 +37,15 @@ export function shortLiveName(name: string | null | undefined, artist: string | 
   return n.slice(a.length).replace(/^[\s　・:：]+/, '') || n;
 }
 
+/**
+ * 今日に近い物が上に来る並び。これから（開催中も）を近い順、その下に終わった物を新しい順、
+ * 日程の無い物は最後。
+ */
+export function nearestFirst<T>(items: T[], start: (x: T) => number, end: (x: T) => number, today: number): T[] {
+  const rank = (x: T) => (!(start(x) > 0) ? 2 : end(x) >= today ? 0 : 1);
+  return [...items].sort((a, b) => rank(a) - rank(b) || (rank(a) === 0 ? start(a) - start(b) : end(b) - end(a)));
+}
+
 // ---------- Modal ----------
 // 見た目と動きは components/GlassModal.ts にまとめてある
 export { showModal, closeModal, showConfirm } from './components/GlassModal.js';

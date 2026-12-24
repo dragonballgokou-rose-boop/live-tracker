@@ -3,7 +3,8 @@
 // Lives Management View
 // ============================================
 import { getLives, addLive, updateLive, deleteLive, dropTourCopies, getMembers, getDayAttendanceStatus, setDayAttendance, getDatesForLive } from '../store.js';
-import { showModal, closeModal, showToast, showConfirm, isJapaneseHoliday, resizeImageToBase64, DEFAULT_ARTIST, resolveDefaultArtistFilter, shortLiveName } from '../utils.js';
+import { showModal, closeModal, showToast, showConfirm, isJapaneseHoliday, resizeImageToBase64, DEFAULT_ARTIST, resolveDefaultArtistFilter, shortLiveName, nearestFirst } from '../utils.js';
+import { LIVE_ICONS, DEFAULT_LIVE_ICON, liveIconId, liveIconSvg } from '../liveIcons.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 
@@ -569,10 +570,10 @@ export function renderLives() {
   const artists = [...artistCounts.entries()].sort((a, b) => b[1] - a[1]);
   // 絞り込み中は必ず出す（既定で絞られた状態から「すべて」に戻せるように）
   const showArtistPick = artists.length > 1 || (activeArtistFilter !== '' && artists.length >= 1);
-  // ツアーは、選んでいるアーティストの分だけを新しい順に。名前が似ていても日程と場所で見分けられるようにする
+  // ツアーは、選んでいるアーティストの分だけを今日に近い順に。名前が似ていても日程と場所で見分けられるようにする
   const tours = allLives
-    .filter(l => l.eventType === 'tour' && (!activeArtistFilter || (l.artist || '').trim() === activeArtistFilter))
-    .sort((a, b) => effectiveStart(b) - effectiveStart(a));
+    .filter(l => l.eventType === 'tour' && (!activeArtistFilter || (l.artist || '').trim() === activeArtistFilter));
+  const nearTours = nearestFirst(tours, l => +effectiveStart(l), l => +effectiveEnd(l), +now);
   const picks: Pick[] = [];
   if (showArtistPick) picks.push({
     id: 'pick-artist', label: 'アーティスト', allLabel: 'すべて',
@@ -587,11 +588,11 @@ export function renderLives() {
   });
   if (tours.length > 0) picks.push({
     id: 'pick-tour', label: 'ツアー', allLabel: 'すべて',
-    options: tours.map(t => ({
+    options: nearTours.map(t => ({
       value: t.id,
       label: activeArtistFilter ? shortLiveName(t.name, t.artist) : t.name,
       sub: tourSummary(t),
-      group: +effectiveStart(t) > 0 ? `${effectiveStart(t).getFullYear()}年` : '日程未定',
+      group: +effectiveStart(t) <= 0 ? '日程未定' : +effectiveEnd(t) >= +now ? 'これから' : `${effectiveStart(t).getFullYear()}年`,
     })),
     selected: activeTourFilterId ? [activeTourFilterId] : [],
     onChange: ([v]) => {
@@ -630,7 +631,7 @@ export function renderLives() {
   const orphanBannerHtml = orphanTours.length > 0 ? `
     <div class="orphan-tour-banner">
       <div class="orphan-tour-banner-text">
-        ⚠ 公演が 0 件のツアーが ${orphanTours.length} 件あります。<br>
+        公演が 0 件のツアーが ${orphanTours.length} 件あります。<br>
         <span style="color:var(--text-tertiary);font-size:11px;">誤ってツアー化されて参戦記録・会場が見えなくなっている可能性があります。</span>
       </div>
       <button type="button" id="revert-orphan-tours-btn" class="btn btn-secondary btn-sm">
@@ -825,14 +826,7 @@ export function renderLives() {
   });
 }
 
-// ---- ライブアイコン & カラー ----
-const LIVE_ICONS = [
-  '🎵', '🎶', '🎸', '🎹', '🎺', '🎻', '🥁', '🎤',
-  '🎼', '🎧', '🎭', '🎪', '🏟', '✨', '⭐', '🌟',
-  '💫', '🔥', '💎', '👑', '🎊', '🎉', '🌸', '🌺',
-  '🌙', '☀️', '🌈', '❤️', '💜', '💙', '🤍', '🖤',
-];
-
+// ---- ライブのカラー（アイコンは liveIcons.ts） ----
 // パステルカラーパレット（ライブの雰囲気に合わせやすい柔らかいトーン）
 const LIVE_COLORS = [
   '#FFB3C1', '#FFCBA4', '#FFE5A0', '#B5EAD7', '#AED6F1',
@@ -843,23 +837,7 @@ const LIVE_COLORS = [
   '#F0B8D4', '#B8DCF0', '#D4B8F0', '#F0D4B8', '#B8F0D4',
 ];
 
-// ---- SVGイベントアイコン ----
-const EVENT_SVG_ICONS = [
-  { id: 'camera',    label: '撮影会',   svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>` },
-  { id: 'handshake', label: '握手会',   svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>` },
-  { id: 'star',      label: '記念',     svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>` },
-  { id: 'gift',      label: 'バースデー', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>` },
-  { id: 'award',     label: '授賞式',   svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>` },
-  { id: 'mic',       label: 'トーク',   svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>` },
-  { id: 'heart',     label: '応援',     svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>` },
-  { id: 'flag',      label: 'イベント', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>` },
-  { id: 'film',      label: '映画',     svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>` },
-  { id: 'tv',        label: '出演',     svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>` },
-  { id: 'calendar',  label: '記念日',   svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>` },
-  { id: 'map-pin',   label: '公演',     svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>` },
-];
-
-// アイコンHTML生成（絵文字 / SVG / 画像 を統一的に扱う）
+// アイコンHTML生成（SVG / 画像。前の版の絵文字も SVG で見せる）
 // 子ライブで iconImg 未設定のときは 親ツアーの iconImg を優先的に継承する
 // （子が 'svg:flag' 等のデフォルトアイコンを持っていても親の画像があればそちらを使う）
 export function getLiveIconHtml(live, size = 22) {
@@ -875,15 +853,9 @@ export function getLiveIconHtml(live, size = 22) {
   if (eff.iconImg) {
     return `<img src="${eff.iconImg}" class="live-icon-img" data-live-logo="${eff.iconImg}" style="width:${size}px;height:${size}px;border-radius:5px;object-fit:cover;flex-shrink:0;margin-right:5px;vertical-align:middle;cursor:zoom-in;" />`;
   }
-  if (eff.icon && eff.icon.startsWith('svg:')) {
-    const def = EVENT_SVG_ICONS.find(i => i.id === eff.icon.slice(4));
-    if (def) {
-      const color = eff.color || 'currentColor';
-      const svgWithSize = def.svg.replace('<svg ', `<svg width="${size}" height="${size}" `);
-      return `<span style="width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:5px;color:${color};">${svgWithSize}</span>`;
-    }
+  if (eff.icon) {
+    return `<span style="width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:5px;color:${eff.color || 'currentColor'};">${liveIconSvg(eff.icon, size)}</span>`;
   }
-  if (eff.icon) return `<span style="margin-right:4px;">${eff.icon}</span>`;
   return '';
 }
 
@@ -908,18 +880,24 @@ function getEventTypeBadge(live) {
 
 export function getEventTypeBadgeExport(live) { return getEventTypeBadge(live); }
 
+// ---- アイコン選び（ツアーとライブの編集で共通） ----
+function iconPreviewHtml(icon, color) {
+  return `<span id="live-icon-preview-emoji" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:${color};">${liveIconSvg(icon, 32)}</span>`;
+}
+
+function iconOptionsHtml(selected) {
+  const now = liveIconId(selected);
+  return LIVE_ICONS.map(ic => `<button type="button" class="svg-icon-option${ic.id === now ? ' selected' : ''}" data-svg-icon="${ic.id}" title="${ic.label}" aria-label="${ic.label}">${liveIconSvg('svg:' + ic.id, 20)}</button>`).join('');
+}
+
 // ---- ツアー追加・編集モーダル ----
 function openTourModal(tour = null) {
   const isEdit = !!tour;
   const selIcon  = tour?.icon || 'svg:map-pin';
   const selColor = tour?.color || '#C9B8F7';
-  const isSvgIcon = selIcon.startsWith('svg:');
-  const svgDef = isSvgIcon ? EVENT_SVG_ICONS.find(i => i.id === selIcon.slice(4)) : null;
   const previewContent = tour?.iconImg
     ? `<img id="live-icon-preview-img" src="${tour.iconImg}" style="width:100%;height:100%;object-fit:cover;" />`
-    : isSvgIcon && svgDef
-      ? `<span id="live-icon-preview-emoji" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:${selColor};">${svgDef.svg.replace('<svg ', '<svg width="32" height="32" ')}</span>`
-      : `<span id="live-icon-preview-emoji" style="font-size:28px;">${selIcon}</span>`;
+    : iconPreviewHtml(selIcon, selColor);
 
   showModal(isEdit ? 'ツアーを編集' : 'ツアーを作成', `
     <form id="live-form">
@@ -943,14 +921,9 @@ function openTourModal(tour = null) {
           <input type="hidden" id="live-iconImg" value="${tour?.iconImg ? escapeAttr(tour.iconImg) : ''}" />
         </div>
         <div style="flex:1;min-width:0;">
-          <div class="form-group" style="margin-bottom:6px;">
-            <div class="live-icon-picker" id="live-icon-picker" style="max-height:74px;overflow-y:auto;">
-              ${LIVE_ICONS.map(ic => `<button type="button" class="live-icon-option${ic === selIcon ? ' selected' : ''}" data-icon="${ic}">${ic}</button>`).join('')}
-            </div>
-          </div>
           <div class="form-group" style="margin-bottom:8px;">
             <div class="svg-icon-picker" id="svg-icon-picker">
-              ${EVENT_SVG_ICONS.map(ic => `<button type="button" class="svg-icon-option${selIcon === 'svg:'+ic.id ? ' selected' : ''}" data-svg-icon="${ic.id}" title="${ic.label}">${ic.svg.replace('<svg ', `<svg width="18" height="18" `)}</button>`).join('')}
+              ${iconOptionsHtml(selIcon)}
             </div>
           </div>
           <input type="hidden" id="live-icon" value="${escapeAttr(selIcon)}" />
@@ -1076,49 +1049,21 @@ function setupIconColorPickers(existingItem = null) {
   });
   function removeLiveIconFn() {
     document.getElementById('live-iconImg').value = '';
-    const icon = document.getElementById('live-icon').value;
-    const isSvg = icon.startsWith('svg:');
-    if (isSvg) {
-      const def = EVENT_SVG_ICONS.find(i => i.id === icon.slice(4));
-      const color = document.getElementById('live-color').value || '#C9B8F7';
-      document.getElementById('live-icon-preview').innerHTML = def
-        ? `<span id="live-icon-preview-emoji" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:${color};">${def.svg.replace('<svg ', `<svg width="32" height="32" `)}</span>`
-        : `<span id="live-icon-preview-emoji" style="font-size:28px;">${icon}</span>`;
-    } else {
-      document.getElementById('live-icon-preview').innerHTML = `<span id="live-icon-preview-emoji" style="font-size:28px;">${icon}</span>`;
-    }
+    document.getElementById('live-icon-preview').innerHTML = iconPreviewHtml(document.getElementById('live-icon').value, document.getElementById('live-color').value || '#C9B8F7');
     document.getElementById('live-icon-remove-btn')?.remove();
   }
   document.getElementById('live-icon-remove-btn')?.addEventListener('click', removeLiveIconFn);
   document.getElementById('live-icon-preview')?.addEventListener('click', () => {
     document.getElementById('live-icon-file-input').click();
   });
-  document.querySelectorAll('.live-icon-option').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.live-icon-option').forEach(b => b.classList.remove('selected'));
-      document.querySelectorAll('.svg-icon-option').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      document.getElementById('live-icon').value = btn.dataset.icon;
-      if (!document.getElementById('live-iconImg').value) {
-        const el = document.getElementById('live-icon-preview-emoji');
-        if (el) { el.textContent = btn.dataset.icon; el.style.color = ''; }
-        else document.getElementById('live-icon-preview').innerHTML = `<span id="live-icon-preview-emoji" style="font-size:28px;">${btn.dataset.icon}</span>`;
-      }
-    });
-  });
   document.querySelectorAll('.svg-icon-option').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.live-icon-option').forEach(b => b.classList.remove('selected'));
       document.querySelectorAll('.svg-icon-option').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      const svgId = btn.dataset.svgIcon;
-      document.getElementById('live-icon').value = 'svg:' + svgId;
+      const icon = 'svg:' + btn.dataset.svgIcon;
+      document.getElementById('live-icon').value = icon;
       if (!document.getElementById('live-iconImg').value) {
-        const color = document.getElementById('live-color').value || '#C9B8F7';
-        const def = EVENT_SVG_ICONS.find(i => i.id === svgId);
-        if (def) {
-          document.getElementById('live-icon-preview').innerHTML = `<span id="live-icon-preview-emoji" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:${color};">${def.svg.replace('<svg ', `<svg width="32" height="32" `)}</span>`;
-        }
+        document.getElementById('live-icon-preview').innerHTML = iconPreviewHtml(icon, document.getElementById('live-color').value || '#C9B8F7');
       }
     });
   });
@@ -1128,8 +1073,7 @@ function setupIconColorPickers(existingItem = null) {
       opt.classList.add('selected');
       document.getElementById('live-color').value = opt.dataset.color;
       document.getElementById('live-icon-preview').style.borderColor = opt.dataset.color;
-      const iconVal = document.getElementById('live-icon').value;
-      if (iconVal.startsWith('svg:') && !document.getElementById('live-iconImg').value) {
+      if (!document.getElementById('live-iconImg').value) {
         const el = document.getElementById('live-icon-preview-emoji');
         if (el) el.style.color = opt.dataset.color;
       }
@@ -1141,26 +1085,29 @@ function setupIconColorPickers(existingItem = null) {
 function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
   const isEdit = !!live;
   const selEventType = live?.eventType || 'live';
-  const selIcon  = live?.icon || (selEventType === 'event' ? 'svg:flag' : '🎵');
+  const selIcon  = live?.icon || (selEventType === 'event' ? 'svg:flag' : DEFAULT_LIVE_ICON);
   const selColor = live?.color || (parentTour?.color || '#C9B8F7');
   const selParentId = live?.parentId || defaultParentId || '';
 
   // 既存ツアー一覧（自分以外）
   const allLives = getLives();
-  const tours = allLives.filter(l => l.eventType === 'tour' && l.id !== live?.id);
+  const legs = t => allLives.filter(l => l.parentId === t.id && l.dateStart);
+  const at = v => +new Date(v || 0);
+  const tours = nearestFirst(
+    allLives.filter(l => l.eventType === 'tour' && l.id !== live?.id),
+    t => at(t.dateStart || legs(t)[0]?.dateStart),
+    t => Math.max(at(t.dateEnd || t.dateStart), ...legs(t).map(l => at(l.dateEnd || l.dateStart))),
+    new Date().setHours(0, 0, 0, 0),
+  );
 
   // 毎年ある名前や似た名前を見分けるため、名前に年が無いツアーには年を添える
   const tourYear = t => {
     const y = (t.dateStart || allLives.find(l => l.parentId === t.id)?.dateStart || '').slice(0, 4);
     return y && !t.name.includes(y) ? `（${y}年）` : '';
   };
-  const isSvgIcon = selIcon.startsWith('svg:');
-  const svgDef = isSvgIcon ? EVENT_SVG_ICONS.find(i => i.id === selIcon.slice(4)) : null;
   const previewContent = live?.iconImg
     ? `<img id="live-icon-preview-img" src="${live.iconImg}" style="width:100%;height:100%;object-fit:cover;" />`
-    : isSvgIcon && svgDef
-      ? `<span id="live-icon-preview-emoji" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:${selColor};">${svgDef.svg.replace('<svg ', '<svg width="32" height="32" ')}</span>`
-      : `<span id="live-icon-preview-emoji" style="font-size:28px;">${selIcon}</span>`;
+    : iconPreviewHtml(selIcon, selColor);
 
   const title = isEdit
     ? (selEventType === 'event' ? 'イベントを編集' : 'ライブを編集')
@@ -1209,14 +1156,9 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
           <input type="hidden" id="live-iconImg" value="${live?.iconImg ? escapeAttr(live.iconImg) : ''}" />
         </div>
         <div style="flex:1;min-width:0;">
-          <div class="form-group" style="margin-bottom:6px;">
-            <div class="live-icon-picker" id="live-icon-picker" style="max-height:74px;overflow-y:auto;">
-              ${LIVE_ICONS.map(ic => `<button type="button" class="live-icon-option${ic === selIcon ? ' selected' : ''}" data-icon="${ic}">${ic}</button>`).join('')}
-            </div>
-          </div>
           <div class="form-group" style="margin-bottom:8px;">
             <div class="svg-icon-picker" id="svg-icon-picker">
-              ${EVENT_SVG_ICONS.map(ic => `<button type="button" class="svg-icon-option${selIcon === 'svg:'+ic.id ? ' selected' : ''}" data-svg-icon="${ic.id}" title="${ic.label}">${ic.svg.replace('<svg ', `<svg width="18" height="18" `)}</button>`).join('')}
+              ${iconOptionsHtml(selIcon)}
             </div>
           </div>
           <input type="hidden" id="live-icon" value="${escapeAttr(selIcon)}" />
@@ -1390,7 +1332,7 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
       startTime: firstDay.startTime || '',
       dayTimes: dayTimesData,
       memo: document.getElementById('live-memo').value.trim(),
-      icon: document.getElementById('live-icon').value || '🎵',
+      icon: document.getElementById('live-icon').value || DEFAULT_LIVE_ICON,
       iconImg: document.getElementById('live-iconImg').value || '',
       color: document.getElementById('live-color').value || '#C9B8F7',
       eventType,
@@ -1704,14 +1646,8 @@ function renderLivesCalendar(filteredLives, members, now, content) {
       let evIconHtml = '';
       if (eff.iconImg) {
         evIconHtml = `<img src="${eff.iconImg}" style="width:10px;height:10px;border-radius:2px;object-fit:cover;flex-shrink:0;vertical-align:middle;margin-right:2px;" />`;
-      } else if (eff.icon && eff.icon.startsWith('svg:')) {
-        const def = EVENT_SVG_ICONS.find(i => i.id === eff.icon.slice(4));
-        if (def) {
-          const svgSmall = def.svg.replace('<svg ', '<svg width="10" height="10" ');
-          evIconHtml = `<span style="display:inline-flex;flex-shrink:0;margin-right:2px;color:${eff.color || 'currentColor'};">${svgSmall}</span>`;
-        }
       } else if (eff.icon) {
-        evIconHtml = `<span style="font-size:9px;margin-right:1px;">${eff.icon}</span>`;
+        evIconHtml = `<span style="display:inline-flex;flex-shrink:0;margin-right:2px;color:${eff.color || 'currentColor'};">${liveIconSvg(eff.icon, 10)}</span>`;
       }
       return `<div class="cal-event${isPast ? ' cal-event-past' : ''}" onclick="window.showLiveDetailsModal('${live.id}')" title="${escapeAttr(live.name)}" style="background:${evBg};--tint:${evColor};">
         <span class="cal-event-name" style="display:flex;align-items:center;">${evIconHtml}${escapeHtml(live.name)}</span>

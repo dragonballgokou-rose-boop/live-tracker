@@ -102,11 +102,12 @@ function open(p: Pick): void {
   document.body.appendChild(layer);
   anchor.setAttribute('aria-expanded', 'true');
 
-  // ── 置き場所: ボタンの下。入りきらなければ広い方へ ──
+  // ── 置き場所: ボタンの下。4行ほどの高さも取れない時だけ、上へ。上は見出しの帯にかぶせない ──
   const a = anchor.getBoundingClientRect();
   const vw = document.documentElement.clientWidth, vh = window.innerHeight, edge = 12;
-  const below = vh - a.bottom - 8 - edge, above = a.top - 8 - edge;
-  const down = below >= Math.min(menu.offsetHeight, 320) || below >= above;
+  const head = Math.max(0, document.querySelector('.main-header')?.getBoundingClientRect().bottom ?? 0);
+  const below = vh - a.bottom - 8 - edge, above = a.top - 8 - head - 8;
+  const down = below >= Math.min(menu.offsetHeight, 240) || below >= above;
   const width = menu.offsetWidth;
   const left = Math.max(edge, Math.min(vw - width - edge, a.left));
   menu.style.left = `${left}px`;
