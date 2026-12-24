@@ -91,32 +91,31 @@ function hideTopProgress(): void {
     setTimeout(() => { if (fill) fill.style.width = '0%'; }, 200);
 }
 
-// ---------- Sync Indicator (Header) ----------
-function showSyncIndicator(text: string = '同期中...'): void {
-    const indicator = document.getElementById('sync-indicator');
-    if (!indicator) return;
-    const textEl = indicator.querySelector<HTMLElement>('.sync-text');
-    if (textEl) textEl.textContent = text;
-    indicator.classList.remove('hidden');
-}
-
-function hideSyncIndicator(): void {
-    document.getElementById('sync-indicator')?.classList.add('hidden');
+// ---------- 同期の状態（ヘッダーの雲の中に出す） ----------
+// 文字の札を並べると見出しが押されて「…」になるので、幅の変わらないアイコンだけで示す。
+let syncStateTimer: ReturnType<typeof setTimeout> | undefined;
+function setSyncState(state: 'busy' | 'done' | 'error' | null, spoken = ''): void {
+    clearTimeout(syncStateTimer);
+    const btn = document.getElementById('official-sync-btn');
+    if (state) btn?.setAttribute('data-sync', state);
+    else btn?.removeAttribute('data-sync');
+    const status = document.getElementById('sync-indicator');
+    if (status) status.textContent = spoken;
 }
 
 window.addEventListener('livetracker:sync-start', () => {
-    showSyncIndicator('同期中...');
+    setSyncState('busy', '同期中');
     showTopProgress();
 });
 window.addEventListener('livetracker:sync-success', () => {
-    showSyncIndicator('同期完了');
+    setSyncState('done', '同期完了');
     hideTopProgress();
-    setTimeout(hideSyncIndicator, 2000);
+    syncStateTimer = setTimeout(() => setSyncState(null), 2000);
 });
 window.addEventListener('livetracker:sync-error', () => {
-    showSyncIndicator('同期エラー');
+    // 失敗の印は、次に同期するまで残す
+    setSyncState('error', '同期エラー');
     hideTopProgress();
-    setTimeout(hideSyncIndicator, 3000);
 });
 
 // ---------- 合言葉の入力（クラウド同期用） ----------

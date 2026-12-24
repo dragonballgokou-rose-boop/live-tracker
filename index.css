@@ -483,10 +483,7 @@ textarea {
   font-size: var(--font-size-lg);
   font-weight: 700;
   letter-spacing: -0.02em;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex: 1 0 auto;      /* 見出しは縮めない・省略しない */
   white-space: nowrap;
 }
 
@@ -2352,10 +2349,17 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   }
 }
 
+/* 幅 320px（SE や、表示を拡大している iPhone）ではロゴより見出しを優先する */
+@media (max-width: 350px) {
+  .header-logo { display: none; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
   .main-header {
-    padding: env(safe-area-inset-top, 0px) var(--space-md) 0;
+    /* いちばん長い「ダッシュボード」（約124px）が、幅 360px でも入るように詰める */
+    padding: env(safe-area-inset-top, 0px) 6px 0 var(--space-md);
+    gap: 8px;
     height: calc(56px + env(safe-area-inset-top, 0px));
   }
 
@@ -3202,19 +3206,26 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   font-weight: 500;
 }
 
-.sync-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: 4px 12px;
-  background: rgba(139, 92, 246, 0.1);
-  border-radius: var(--radius-full);
-  color: var(--accent-purple-light);
-  font-size: var(--font-size-xs);
-  font-weight: 600;
-  transition: opacity var(--transition-base);
-  margin-left: auto;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
+
+/* 同期の状態。雲の中だけが入れ替わる */
+.cloud-sync > :is(.cs-idle, .cs-busy, .cs-done, .cs-error) { opacity: 0; transition: opacity 180ms; }
+.header-action-btn:not([data-sync]) .cs-idle,
+[data-sync="busy"] .cs-busy,
+[data-sync="done"] .cs-done,
+[data-sync="error"] .cs-error { opacity: 1; }
+.cs-busy { transform-origin: 11.5px 12.4px; }
+[data-sync="busy"] .cs-busy { animation: spin 0.9s linear infinite; }
+[data-sync="done"] .cs-done { stroke: #6ee7b7; }
+[data-sync="error"] .cs-error { stroke: #ff8f8f; stroke-width: 2.6; }
 
 .animate-spin {
   animation: spin 2s linear infinite;
@@ -4736,6 +4747,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .header-actions { gap: 0; }
 .header-action-btn { width: 40px; height: 44px; }
 .header-action-btn svg { width: 20px; height: 20px; }
+.header-action-btn .cloud-sync { width: 23px; height: 23px; }
 .cal-nav-btn, .rate-watch-btn { width: 44px; height: 44px; border-radius: 50%; }
 .oshi-chip { padding-left: 0; }
 
