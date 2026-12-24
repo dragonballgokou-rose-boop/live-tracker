@@ -7,7 +7,7 @@
 //   列ごとの番号を確かめた会場は、全体 → ブロック → 席 と寄っていける
 // ============================================
 
-import { getLiveById, getMembers, getDayAttendanceStatus, getEffectiveDatesForLive, copiesOf } from '../store.js';
+import { getLiveById, getMembers, getDayAttendanceStatus, getEffectiveDatesForLive, homeLiveId } from '../store.js';
 import { showModal, showConfirm, showToast } from '../utils.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 import { getSeats, saveSeat, removeSeats, lastSeatMember, seatsShared, type Seat } from '../seats.js';
@@ -31,10 +31,18 @@ const CHEVRON = `<svg width="8" height="14" viewBox="0 0 8 14" fill="none" strok
 
 // ---------- 記録を探す ----------
 
-/** まとめて隠している写しに付いた席も、見えている公演の物として扱う */
+/** 席の記録。まとめて隠している写しに付いた席も、見えている公演の物として扱う（同じ人の物が2つあれば新しい方） */
+function shownSeats(): Seat[] {
+  const map = new Map<string, Seat>();
+  for (const s of getSeats()) {
+    const liveId = homeLiveId(s.liveId, s.date), k = `${liveId}|${s.date}|${s.memberId}`, old = map.get(k);
+    if (!old || old.updatedAt < s.updatedAt) map.set(k, { ...s, id: k, liveId });
+  }
+  return [...map.values()];
+}
 const seatsAt = (liveId: string, date: string): Seat[] => {
-  const ids = [liveId, ...copiesOf(liveId)];
-  return getSeats().filter(s => ids.includes(s.liveId) && s.date === date);
+  const home = homeLiveId(liveId, date);
+  return shownSeats().filter(s => s.liveId === home && s.date === date);
 };
 
 // ---------- 図 ----------
@@ -260,7 +268,7 @@ function showSeat(place: SeatPlace, s: Seat): void {
   const members = getMembers(), who = members.find(m => m.id === s.memberId);
   const v = findVenue(live.venue), spot = v && locate(v, s.seat);
   // 同じ会場で、同じ人が座った席（新しい順）
-  const others = v ? getSeats()
+  const others = v ? shownSeats()
     .filter(o => o.id !== s.id && o.memberId === s.memberId && getLiveById(o.liveId) && findVenue(venueOf(o.liveId))?.id === v.id)
     .sort((a, b) => b.date.localeCompare(a.date)) : [];
   const past = v ? others.map(o => locate(v, o.seat!)).filter((x): x is SeatSpot => !!x) : [];
@@ -294,7 +302,7 @@ function showSeat(place: SeatPlace, s: Seat): void {
   root.querySelector('#seat-back')!.addEventListener('click', () => window.showLiveDetailsModal(place.back ?? place.liveId));
   root.querySelector('#seat-delete')!.addEventListener('click', () => showConfirm(
     '席の記録を消す', `${esc(dayText(s.date))}の${esc(nick(who))}の席（${esc(seatText(s.seat!))}）を消しますか？`,
-    () => { removeSeats(x => x.id === s.id); showToast('席の記録を消しました', 'info'); refresh(place); }, '消す'));
+    () => { removeSeats(x => x.memberId === s.memberId && x.date === s.date && homeLiveId(x.liveId, x.date) === s.liveId); showToast('席の記録を消しました', 'info'); refresh(place); }, '消す'));
   root.querySelectorAll<HTMLElement>('[data-other]').forEach(b => b.addEventListener('click', () => {
     const o = others[+b.dataset.other!]!;
     showSeat({ liveId: o.liveId, date: o.date }, o);

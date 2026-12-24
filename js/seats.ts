@@ -64,6 +64,19 @@ export function removeSeats(match: (s: Seat) => boolean): void {
   write(getSeats().filter(match).map(gone));
 }
 
+/** 公演の写しを消す前に、付いている席を残る公演へ移す。両方にある時は新しい方を残す */
+export function moveSeats(to: (s: Seat) => string): void {
+  const now = new Map(allSeats().map(s => [s.id, s])), out = new Map<string, Seat>();
+  for (const s of getSeats()) {
+    const liveId = to(s);
+    if (liveId === s.liveId) continue;
+    const id = seatId(liveId, s.date, s.memberId), there = out.get(id) ?? now.get(id);
+    if (!there || there.deleted || there.updatedAt < s.updatedAt) out.set(id, { ...s, id, liveId, updatedAt: new Date().toISOString() });
+    out.set(s.id, gone(s));
+  }
+  write([...out.values()]);
+}
+
 /** 書き出したファイルから戻す。同じ席は新しい方を残す */
 export function importSeats(list: unknown): void {
   if (!Array.isArray(list)) return;

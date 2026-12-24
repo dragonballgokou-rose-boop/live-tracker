@@ -5,7 +5,7 @@
 import { supabase } from './supabase.js';
 import { requirePassphrase, handlePassphraseFailure } from './passphrase.js';
 import { collapseCopies, type CollapsedLives } from './liveCopies.js';
-import { getSeats, importSeats, removeSeats } from './seats.js';
+import { getSeats, importSeats, removeSeats, moveSeats } from './seats.js';
 import type {
   Live, Member, Attendance, AttendanceStatus,
   LiveRow, MemberRow, AttendanceRow, SyncResult,
@@ -439,8 +439,13 @@ export function getLiveById(id: string): Live | null {
 }
 
 /** そのツアー（公演は含まない）か公演にまとめて隠している写しの id */
-export function copiesOf(id: string): string[] {
+function copiesOf(id: string): string[] {
   return collapsedLives().hiddenBy.get(id) ?? [];
+}
+
+/** その公演の写しに付いた席や記録を、どの公演の物として見せるか */
+export function homeLiveId(liveId: string, date: string): string {
+  return collapsedLives().homeOf(`${liveId}_${date}`).slice(0, -date.length - 1);
 }
 
 /**
@@ -462,6 +467,8 @@ export function dropTourCopies(tourId: string): void {
       ...collapsedLives().attendance.filter(a => family.has(base(a.liveId))),
     ]);
   }
+
+  moveSeats(s => (family.has(s.liveId) ? homeLiveId(s.liveId, s.date) : s.liveId));
 
   // 写しのツアーの下で見せていた公演は、見えているツアーへ付け替えてから消す
   const next = getAll<Live>(STORAGE_KEYS.LIVES).filter(l => !family.has(l.id) || shown.has(l.id)).map(l => {
@@ -488,8 +495,7 @@ export function updateLive(id: string, updates: Partial<Live>): Live | null {
 
 export function deleteLive(id: string): boolean {
   const visible = new Set(getLives().map(l => l.id));
-  const ids = [id, ...copiesOf(id).filter(copy => !visible.has(copy))];
-  removeSeats(s => ids.includes(s.liveId));
+  removeSeats(s => homeLiveId(s.liveId, s.date) === id);
   for (const copy of copiesOf(id)) if (!visible.has(copy)) deleteItem<Live>(STORAGE_KEYS.LIVES, copy);
   const attendance = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
   const { homeOf } = collapsedLives();
