@@ -4759,6 +4759,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   transform: scale(1.08);
 }
 .oshi-chip:active { background: rgba(150, 148, 190, 0.24); }
+.btn:disabled { opacity: 0.38; box-shadow: none; cursor: default; }
 .btn:focus-visible, .header-action-btn:focus-visible, .cal-nav-btn:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: 2px; }
 
 /* 並んだ答えから1つ選ぶ確認は、どこまでが1つの答えか分かるように面を残す */

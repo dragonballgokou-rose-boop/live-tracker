@@ -278,7 +278,7 @@ class GlassModal {
     // 開く動きが落ち着いてから。途中でキーボードが出ると動きが引っかかる
     this.focusTimer = window.setTimeout(() => {
       if (this.state !== 'open') return;
-      const first = this.body.querySelector<HTMLElement>('input, textarea, select');
+      const first = this.body.querySelector<HTMLElement>('input:not([type=checkbox]):not([type=hidden]):not([type=file]):not(.os-merge-search), textarea');
       (first ?? this.sheet).focus({ preventScroll: true });
     }, 420);
   }
