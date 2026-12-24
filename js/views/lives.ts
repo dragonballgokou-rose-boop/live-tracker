@@ -189,7 +189,8 @@ export function renderLives() {
   // ツアーフィルター適用時は子livesを直接表示
   let filtered;
   if (activeTourFilterId) {
-    const tourChildren = childrenByTour.get(activeTourFilterId) || [];
+    // 単発のライブを選んだ時は、その1件だけ
+    const tourChildren = childrenByTour.get(activeTourFilterId) || allLives.filter(l => l.id === activeTourFilterId);
     filtered = tourChildren.filter(l => {
       const e = effectiveEnd(l); e.setHours(0,0,0,0);
       if (livesFilter === 'upcoming') return e >= now;
@@ -248,7 +249,7 @@ export function renderLives() {
 
   /** ツアーの日程と場所を1行で（例: 7/3〜9/5・北海道、宮城 ほか5） */
   function tourSummary(tour) {
-    const shows = childrenByTour.get(tour.id) || [];
+    const shows = childrenByTour.get(tour.id) || [tour];
     const s = effectiveStart(tour), e = shows.length ? new Date(Math.max(...shows.map(l => +effectiveEnd(l)))) : effectiveEnd(tour);
     const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
     const parts = [];
@@ -548,7 +549,7 @@ export function renderLives() {
     const [year, mon] = key.split('-');
     const entries = groups[key].map(entry => {
       if (entry.type === 'tour') return buildTourGroupHtml(entry.tour, entry.children);
-      return buildEntryHtml(entry.live, !!activeTourFilterId);
+      return buildEntryHtml(entry.live, !!activeTourFilterId && !!entry.live.parentId);
     }).join('');
     const monthLabel = key === '0000-00' ? '未定' : `${year}年${parseInt(mon)}月`;
 
@@ -570,9 +571,10 @@ export function renderLives() {
   const artists = [...artistCounts.entries()].sort((a, b) => b[1] - a[1]);
   // 絞り込み中は必ず出す（既定で絞られた状態から「すべて」に戻せるように）
   const showArtistPick = artists.length > 1 || (activeArtistFilter !== '' && artists.length >= 1);
-  // ツアーは、選んでいるアーティストの分だけを今日に近い順に。名前が似ていても日程と場所で見分けられるようにする
-  const tours = allLives
-    .filter(l => l.eventType === 'tour' && (!activeArtistFilter || (l.artist || '').trim() === activeArtistFilter));
+  // ツアーと単発のライブを、選んでいるアーティストの分だけ今日に近い順に。似た名前も日程と場所で見分けられるようにする
+  // （握手会などのイベントは数が多いので、上の「イベント」で見る）
+  const tours = topLevel
+    .filter(l => l.eventType !== 'event' && (!activeArtistFilter || (l.artist || '').trim() === activeArtistFilter));
   const nearTours = nearestFirst(tours, l => +effectiveStart(l), l => +effectiveEnd(l), +now);
   const picks: Pick[] = [];
   if (showArtistPick) picks.push({
@@ -587,7 +589,7 @@ export function renderLives() {
     },
   });
   if (tours.length > 0) picks.push({
-    id: 'pick-tour', label: 'ツアー', allLabel: 'すべて',
+    id: 'pick-tour', label: 'ツアー・ライブ', allLabel: 'すべて',
     options: nearTours.map(t => ({
       value: t.id,
       label: activeArtistFilter ? shortLiveName(t.name, t.artist) : t.name,
@@ -598,7 +600,8 @@ export function renderLives() {
     onChange: ([v]) => {
       activeTourFilterId = v || null;
       // 「予定」を見ている時に終わったツアーを選ぶと空になるので、「全て」に切り替える
-      const shows = childrenByTour.get(activeTourFilterId) || [];
+      if (activeTourFilterId) livesTypeFilter = 'all';
+      const shows = childrenByTour.get(activeTourFilterId) || allLives.filter(l => l.id === activeTourFilterId);
       if (shows.length > 0 && livesFilter !== 'all' && !shows.some(l => (effectiveEnd(l) >= now) === (livesFilter === 'upcoming'))) livesFilter = 'all';
       renderLives();
     },

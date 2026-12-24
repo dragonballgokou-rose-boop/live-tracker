@@ -445,18 +445,30 @@ export function copiesOf(id: string): string[] {
 
 /**
  * ツアーを消す・ライブに戻す前に、隠している写しも一緒に片付ける。
- * 残すと、まとめる先が無くなって写しが画面に出てくる。記録の付いた物は写しに含まれない。
+ * 残すと、まとめる先が無くなって写しが画面に出てくる。写しに付いていた記録は、見えている公演へ移してから消す。
  */
 export function dropTourCopies(tourId: string): void {
-  const ids = new Set(copiesOf(tourId));
-  for (const l of getLives()) if (l.parentId === tourId) copiesOf(l.id).forEach(id => ids.add(id));
+  const { homeOf } = collapsedLives();
+  const lives = getLives();
+  const shown = new Map(lives.map(l => [l.id, l]));
+  const family = new Set([tourId, ...copiesOf(tourId)]);
+  for (const l of lives) if (l.parentId === tourId) [l.id, ...copiesOf(l.id)].forEach(id => family.add(id));
+
+  const rows = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
+  const base = (k: unknown) => String(k).replace(/_\d{4}-\d{2}-\d{2}$/, '');
+  if (rows.some(a => family.has(base(a.liveId)) && homeOf(String(a.liveId)) !== a.liveId)) {
+    saveAll(STORAGE_KEYS.ATTENDANCE, [
+      ...rows.filter(a => !family.has(base(a.liveId))),
+      ...collapsedLives().attendance.filter(a => family.has(base(a.liveId))),
+    ]);
+  }
+
   // 写しのツアーの下で見せていた公演は、見えているツアーへ付け替えてから消す
-  const shown = new Map(getLives().map(l => [l.id, l]));
-  const next = getAll<Live>(STORAGE_KEYS.LIVES).filter(l => !ids.has(l.id) || shown.has(l.id)).map(l => {
+  const next = getAll<Live>(STORAGE_KEYS.LIVES).filter(l => !family.has(l.id) || shown.has(l.id)).map(l => {
     const v = shown.get(l.id);
     return v && v.parentId === tourId ? { ...l, parentId: tourId, eventType: v.eventType, venue: v.venue, prefecture: v.prefecture } : l;
   });
-  if (ids.size > 0) saveAll(STORAGE_KEYS.LIVES, next);
+  saveAll(STORAGE_KEYS.LIVES, next);
 }
 
 export function addLive(live: Partial<Live>): Live {
@@ -480,7 +492,8 @@ export function deleteLive(id: string): boolean {
   removeSeats(s => ids.includes(s.liveId));
   for (const copy of copiesOf(id)) if (!visible.has(copy)) deleteItem<Live>(STORAGE_KEYS.LIVES, copy);
   const attendance = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
-  const filtered = attendance.filter(a => a.liveId !== id);
+  const { homeOf } = collapsedLives();
+  const filtered = attendance.filter(a => homeOf(String(a.liveId)).replace(/_\d{4}-\d{2}-\d{2}$/, '') !== id);
   saveAll(STORAGE_KEYS.ATTENDANCE, filtered);
   return deleteItem<Live>(STORAGE_KEYS.LIVES, id);
 }
@@ -566,16 +579,17 @@ export function setOfficialLink(
 
 // ---------- Attendance ----------
 
+/** 参戦の記録。写しに付いている物は、見えている公演の記録として返す */
 export function getAttendance(): Attendance[] {
-  return getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
+  return collapsedLives().attendance;
 }
 
 export function getAttendanceByLive(liveId: string): Attendance[] {
-  return getAll<Attendance>(STORAGE_KEYS.ATTENDANCE).filter(a => a.liveId === liveId);
+  return getAttendance().filter(a => a.liveId === liveId);
 }
 
 export function getAttendanceByMember(memberId: string): Attendance[] {
-  return getAll<Attendance>(STORAGE_KEYS.ATTENDANCE).filter(a => a.memberId === memberId);
+  return getAttendance().filter(a => a.memberId === memberId);
 }
 
 export function setAttendance(liveId: string, memberId: string, status: AttendanceStatus): void {
@@ -599,8 +613,7 @@ export function setAttendance(liveId: string, memberId: string, status: Attendan
 }
 
 export function getAttendanceStatus(liveId: string, memberId: string): AttendanceStatus | null {
-  const attendance = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
-  const record = attendance.find(a => a.liveId === liveId && a.memberId === memberId);
+  const record = getAttendance().find(a => a.liveId === liveId && a.memberId === memberId);
   return record ? record.status : null;
 }
 
@@ -712,7 +725,7 @@ export function getDayAttendanceStatus(liveId: string, dateStr: string, memberId
  * localStorage の読み込み・JSON.parse を 1 回で済ませ Map を返す。
  */
 export function buildAttendanceLookup(): Map<string, AttendanceStatus> {
-  const all = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
+  const all = getAttendance();
   const map = new Map<string, AttendanceStatus>();
   for (const a of all) {
     map.set(`${a.liveId}|${a.memberId}`, a.status);

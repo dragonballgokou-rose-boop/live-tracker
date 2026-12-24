@@ -3,7 +3,7 @@
 // History View - 参戦記録一覧
 // ============================================
 import { getLives, getMembers, getDayAttendanceStatus, getDatesForLive, addLive, setDayAttendance } from '../store.js';
-import { showModal, closeModal, showToast, DEFAULT_ARTIST } from '../utils.js';
+import { showModal, closeModal, showToast, DEFAULT_ARTIST, resolveDefaultArtistFilter } from '../utils.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { extractPrefecture } from './lives.js';
 
