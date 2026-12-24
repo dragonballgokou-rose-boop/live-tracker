@@ -5,6 +5,7 @@
 import { supabase } from './supabase.js';
 import { requirePassphrase, handlePassphraseFailure } from './passphrase.js';
 import { collapseCopies, type CollapsedLives } from './liveCopies.js';
+import { getSeats, importSeats, removeSeats } from './seats.js';
 import type {
   Live, Member, Attendance, AttendanceStatus,
   LiveRow, MemberRow, AttendanceRow, SyncResult,
@@ -438,7 +439,7 @@ export function getLiveById(id: string): Live | null {
 }
 
 /** そのツアー（公演は含まない）か公演にまとめて隠している写しの id */
-function copiesOf(id: string): string[] {
+export function copiesOf(id: string): string[] {
   return collapsedLives().hiddenBy.get(id) ?? [];
 }
 
@@ -475,6 +476,8 @@ export function updateLive(id: string, updates: Partial<Live>): Live | null {
 
 export function deleteLive(id: string): boolean {
   const visible = new Set(getLives().map(l => l.id));
+  const ids = [id, ...copiesOf(id).filter(copy => !visible.has(copy))];
+  removeSeats(s => ids.includes(s.liveId));
   for (const copy of copiesOf(id)) if (!visible.has(copy)) deleteItem<Live>(STORAGE_KEYS.LIVES, copy);
   const attendance = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
   const filtered = attendance.filter(a => a.liveId !== id);
@@ -506,6 +509,7 @@ export function deleteMember(id: string): boolean {
   const attendance = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
   const filtered = attendance.filter(a => a.memberId !== id);
   saveAll(STORAGE_KEYS.ATTENDANCE, filtered);
+  removeSeats(s => s.memberId === id);
   // 紐付けも削除
   const links = getOfficialLinks().filter(l => l.memberId !== id);
   localStorage.setItem(STORAGE_KEYS.OFFICIAL_LINKS, JSON.stringify(links));
@@ -789,6 +793,7 @@ export function exportData(): string {
     lives:      getAll<Live>(STORAGE_KEYS.LIVES),
     members:    getAll<Member>(STORAGE_KEYS.MEMBERS),
     attendance: getAll<Attendance>(STORAGE_KEYS.ATTENDANCE),
+    seats:      getSeats(),
   };
   return JSON.stringify(data, null, 2);
 }
@@ -802,6 +807,7 @@ export function importData(jsonString: string): boolean {
     saveAll(STORAGE_KEYS.LIVES,      data.lives);
     saveAll(STORAGE_KEYS.MEMBERS,    data.members);
     saveAll(STORAGE_KEYS.ATTENDANCE, data.attendance);
+    importSeats(data.seats);
     return true;
   } catch (e) {
     console.error('Import error:', e);

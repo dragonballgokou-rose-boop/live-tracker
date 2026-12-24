@@ -15,6 +15,7 @@ import { renderPhotos } from './js/views/photos.js';
 import { exportData, importData, fetchFromSupabase } from './js/store.js';
 import { showToast, showModal, closeModal } from './js/utils.js';
 import { supabase } from './js/supabase.js';
+import { syncSeats } from './js/seats.js';
 import { setPassphrase, isInvalidPassphraseError, PASSPHRASE_REQUIRED_EVENT } from './js/passphrase.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './js/views/details.js';
 import { showOfficialSyncModal, refreshOfficialSyncBadge, autoFillFromOfficial } from './js/views/officialSync.js';
@@ -110,6 +111,7 @@ window.addEventListener('livetracker:sync-start', () => {
 window.addEventListener('livetracker:sync-success', () => {
     setSyncState('done', '同期完了');
     hideTopProgress();
+    void syncSeats();
     syncStateTimer = setTimeout(() => setSyncState(null), 2000);
 });
 window.addEventListener('livetracker:sync-error', () => {

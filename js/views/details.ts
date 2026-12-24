@@ -2,6 +2,7 @@
 import { getLiveById, getMemberById, getMembers, getLives, getDatesForLive, getEffectiveDatesForLive, getDayAttendanceStatus, buildAttendanceLookup, lookupDayAttendance } from '../store.js';
 import { showModal, memberAvatarHtml, isJapaneseHoliday } from '../utils.js';
 import { formatDateRange, extractPrefecture, getLiveIconHtml } from './lives.js';
+import { seatRowsHtml, bindSeatRows } from './seat.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
@@ -274,6 +275,9 @@ export function showLiveDetailsModal(liveId) {
                 html += `</div>`;
             }
 
+            // 席（ツアーでは、その日の公演に付ける）
+            html += seatRowsHtml({ liveId: childForDay?.id ?? liveId, date: dateStr });
+
             html += `</div>`;
         });
     }
@@ -285,6 +289,7 @@ export function showLiveDetailsModal(liveId) {
         isTour                                                         ? `ツアー詳細：${live.name}` :
         `ライブ詳細：${live.name}`;
     showModal(detailTitle, html);
+    bindSeatRows(liveId);
 }
 
 // ============================================
