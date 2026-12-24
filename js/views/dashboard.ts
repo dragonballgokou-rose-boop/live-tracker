@@ -182,9 +182,9 @@ export function renderDashboard() {
         label.textContent = `${y}年${m}月`;
       }
       if (dashboardViewMode === 'calendar') {
-        renderDashboardCalendar(dashboardCalendarDate, lives, members, now);
+        renderDashboardCalendar(dashboardCalendarDate, lives, members, now, attMap);
       } else {
-        renderDateSchedule(dashboardCalendarDate, lives, members, now);
+        renderDateSchedule(dashboardCalendarDate, lives, members, now, attMap);
       }
     };
 
@@ -215,7 +215,7 @@ function dayClass(dow, dateStr) {
 }
 
 // ---------- TL View (list of dates with events) ----------
-function renderDateSchedule(month, lives, members, now) {
+function renderDateSchedule(month, lives, members, now, attMap) {
   const container = document.getElementById('date-schedule');
   if (!container) return;
 
@@ -245,7 +245,20 @@ function renderDateSchedule(month, lives, members, now) {
   const sortedDates = Object.keys(dateMap).sort();
 
   if (sortedDates.length === 0) {
-    container.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-tertiary);font-size:14px;">この月にはライブの予定がありません</div>`;
+    // ライブのある、いちばん近い前後の月へ移れるようにする
+    const ym = d => d.getFullYear() * 12 + d.getMonth(), cur = year * 12 + mon;
+    const at = lives.flatMap(l => { const s = l.dateStart || l.date; return s ? [ym(new Date(s)), ym(new Date(l.dateEnd || s))] : []; });
+    const prev = Math.max(...at.filter(x => x < cur)), next = Math.min(...at.filter(x => x > cur));
+    const go = (x, text) => (isFinite(x) ? `<button type="button" class="btn btn-secondary btn-sm" data-go-month="${x}">${text(`${Math.floor(x / 12)}年${x % 12 + 1}月`)}</button>` : '');
+    container.innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--text-tertiary);font-size:14px;">この月のライブはありません
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px;">${go(prev, m => `‹ ${m}`)}${go(next, m => `${m} ›`)}</div></div>`;
+    container.querySelectorAll('[data-go-month]').forEach(b => b.addEventListener('click', () => {
+      const x = Number(b.dataset.goMonth);
+      dashboardCalendarDate = new Date(Math.floor(x / 12), x % 12, 1);
+      const label = document.getElementById('cal-month-label');
+      if (label) label.textContent = `${Math.floor(x / 12)}年${x % 12 + 1}月`;
+      renderDateSchedule(dashboardCalendarDate, lives, members, now, attMap);
+    }));
     return;
   }
 
@@ -297,7 +310,7 @@ function renderDateSchedule(month, lives, members, now) {
 }
 
 // ---------- Calendar Grid View ----------
-function renderDashboardCalendar(month, lives, members, now) {
+function renderDashboardCalendar(month, lives, members, now, attMap) {
   const container = document.getElementById('date-schedule');
   if (!container) return;
 

@@ -224,7 +224,9 @@ export function showLiveDetailsModal(liveId) {
             const notGoing = [];
             const undecided = [];
             members.forEach(m => {
-                const status = getDayAttendanceStatus(liveId, dateStr, m.id);
+                // ツアーの場合、記録は中の公演に付いている
+                const onShow = childForDay ? getDayAttendanceStatus(childForDay.id, dateStr, m.id) : 'undecided';
+                const status = onShow !== 'undecided' ? onShow : getDayAttendanceStatus(liveId, dateStr, m.id);
                 if (status === 'going') going.push(m);
                 else if (status === 'planned') planned.push(m);
                 else if (status === 'not-going' || status === 'not_going') notGoing.push(m);
