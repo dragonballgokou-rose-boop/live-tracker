@@ -3,13 +3,16 @@
 //
 //   図は各会場の公式の座席図で番号の並びを確かめ、形だけを単純にして描き直した物。
 //   正確さは会場と階で違うので、必ず一緒に見せる:
-//     seat … 列と番の並びまで公式の図で確認。だいたいの場所を点で示す
+//     seat … 番号の範囲を公式の図で確認。だいたいの場所を点で示す
+//            cols のある区画は、列ごとの番号と通路まで公式の図で確認。1席ずつ描ける（seatRows.ts）
 //     row  … 列まで確認。番の並びは未確認なので、列の帯で示す
 //     area … ブロックまで。ブロック全体を示す
 //   アリーナ（平らな床）の席は公演ごとに並びが変わるので計算しない。本人が印を置く。
 //
 //   角度は、上を 0 として時計回り。番号は区画の start → end の向きに増える。
 // ============================================
+
+import { SEAT_ROWS } from './seatRows.js';
 
 export type Pt = [number, number];
 export type Exact = 'seat' | 'row' | 'area';
@@ -25,7 +28,19 @@ export interface SeatSection {
   nums?: [[number, number], [number, number]];
   /** 形を inner/outer と別に描く時 */
   shape?: Pt[];
+  /** 通路から通路までの席の固まり。ある区画は1席ずつ描ける */
+  cols?: SeatCol[];
+  /** 固まりの置き方。true なら番号そのものの位置、無ければ列ごとに端から詰める */
+  fixed?: boolean;
+  /** 横の通路 [何列目の後ろか, 幅（列いくつ分か）] */
+  gap?: [number, number];
+  /** 後ろの列だけにある固まりの前は、席の無い所として空けておく */
+  hollow?: boolean;
 }
+
+/** 列の番目（0 から）→ [最初の番号, 最後の番号] */
+export interface SeatCol { start: number; rows: Map<number, [number, number]> }
+export interface SeatDot { row: number; num: number; at: Pt }
 
 export interface SeatLevel {
   id: string;
@@ -75,6 +90,8 @@ export interface SeatSpot {
   band?: Pt[];
   /** 番号が図と合わない */
   mismatch?: boolean;
+  /** 1席ずつの図の中の席 */
+  dot?: SeatDot;
 }
 
 // ---------- 形 ----------
@@ -137,6 +154,83 @@ function along(p: Pt[], t: number): Pt {
 }
 
 const at = (s: SeatSection, t: number, r: number): Pt => mix(along(s.inner, t), along(s.outer, t), r);
+
+// ---------- 1席ずつの並び ----------
+
+/** 通路の幅（席いくつ分か）。実際の幅は確かめていない */
+const AISLE = 1.7;
+
+function readCols(text: string, rows: string[]): SeatCol[] {
+  return text.split(';').map(part => {
+    const [start, list] = part.split('|') as [string, string], map = new Map<number, [number, number]>();
+    for (const item of list.split(' ')) {
+      const [r, n] = item.split(':') as [string, string], [r0, r1 = r0] = r.split('-'), [a, b] = n.includes('-') ? n.split('-') : [start, n];
+      for (let k = +r0!; k <= +r1!; k++) { const i = rows.indexOf(String(k)); if (i >= 0) map.set(i, [+a!, +b!]); }
+    }
+    return { start: +start, rows: map };
+  });
+}
+
+/** 出入口で欠けた列でも、固まりの幅は前後の列にそろえる。前に席の無い固まり（角の三角など）は幅 0 */
+function span(c: SeatCol, i: number, hollow = false): [number, number] | null {
+  const keys = [...c.rows.keys()], before = keys.filter(k => k < i), after = keys.filter(k => k > i), own = c.rows.get(i);
+  if (!own && !before.length) return hollow ? c.rows.get(after[0]!)! : null;
+  if (!own && !after.length) return c.rows.get(before.at(-1)!)!;
+  if (!own) {
+    const p = before.at(-1)!, q = after[0]!, a = span(c, p)!, b = span(c, q)!, k = (i - p) / (q - p);
+    return [Math.round(lerp(a[0], b[0], k)), Math.round(lerp(a[1], b[1], k))];
+  }
+  if (!before.length || !after.length) return own;
+  const lo = (ks: number[]) => Math.min(...ks.map(k => c.rows.get(k)![0])), hi = (ks: number[]) => Math.max(...ks.map(k => c.rows.get(k)![1]));
+  return [Math.min(own[0], Math.max(lo(before), lo(after))), Math.max(own[1], Math.min(hi(before), hi(after)))];
+}
+
+/** 列の奥行きの位置。横の通路の分も空ける */
+function depth(s: SeatSection, i: number): number {
+  const [after, wide] = s.gap ?? [0, 0];
+  return (i + 0.5 + (after && i >= after ? wide : 0)) / (s.rows!.length + wide);
+}
+
+const dotCache = new WeakMap<SeatSection, SeatDot[]>();
+/** 区画の全部の席。描く時に1度だけ計算する */
+export function seatDots(s: SeatSection): SeatDot[] {
+  const old = dotCache.get(s);
+  if (old || !s.cols) return old ?? [];
+  const out: SeatDot[] = [];
+  // ほかの列で席が続いている所は、通しの通路ではない（一部の列だけの切れ目）
+  const through = (f: number) => s.cols!.some(c => [...c.rows.values()].some(([a, b]) => a < f && f <= b));
+  const firsts = [...new Set(s.cols.map(c => c.start))].sort((a, b) => a - b).slice(1).filter(f => !through(f));
+  s.rows!.forEach((_, i) => {
+    const r = depth(s, i), put = (n: number, t: number) => { const p = at(s, clamp(t, 0, 1), r); out.push({ row: i, num: n, at: [round(p[0]), round(p[1])] }); };
+    if (s.fixed && s.nums) {
+      const k = (n: number) => firsts.filter(f => f <= n + 0.01).length * AISLE;
+      const own = s.cols!.flatMap(c => c.rows.get(i) ?? []);
+      const a = Math.min(lerp(s.nums[0][0], s.nums[1][0], r), ...own), b = Math.max(lerp(s.nums[0][1], s.nums[1][1], r), ...own), x0 = a - 1 + k(a), x1 = b + k(b);
+      const has = (n: number) => s.cols!.some(c => { const q = c.rows.get(i); return q && n >= q[0] && n <= q[1]; });
+      for (const c of s.cols!) {
+        const q = c.rows.get(i), cut = q && through(q[0]) && has(q[0] - 1) ? AISLE : 0;
+        if (q) for (let n = q[0]; n <= q[1]; n++) put(n, (n - 0.5 + k(n) + cut - x0) / (x1 - x0));
+      }
+      return;
+    }
+    const spans = s.cols!.map(c => span(c, i, s.hollow)), used = spans.filter(Boolean).length;
+    const total = spans.reduce((w, p) => w + (p ? p[1] - p[0] + 1 : 0), 0) + Math.max(0, used - 1) * AISLE;
+    let x = 0;
+    s.cols!.forEach((c, j) => {
+      const full = spans[j], own = c.rows.get(i);
+      if (!full) return;
+      if (own) for (let n = own[0]; n <= own[1]; n++) put(n, (x + n - full[0] + 0.5) / total);
+      x += full[1] - full[0] + 1 + AISLE;
+    });
+  });
+  dotCache.set(s, out);
+  return out;
+}
+
+/** その席のある固まり（通路から通路まで）の番号 */
+export function seatRun(s: SeatSection, d: SeatDot): [number, number] {
+  return s.cols?.map(c => c.rows.get(d.row)).find(p => p && d.num >= p[0] && d.num <= p[1]) ?? [d.num, d.num];
+}
 export const outline = (s: SeatSection): Pt[] => s.shape ?? [...s.inner, ...[...s.outer].reverse()];
 export const middle = (s: SeatSection): Pt => at(s, 0.5, 0.5);
 
@@ -155,7 +249,7 @@ const back = <T>(p: T[]): T[] => [...p].reverse();
 function yokohama(): VenueMap {
   const c: Pt = [500, 370], out: Ring = { w: 476, h: 355, r: 355 }, inn: Ring = { w: 409, h: 290, r: 290 };
   const stand = (id: string, a: number, b: number, n: number): SeatSection =>
-    ({ id, ...wedge(c, inn, out, a, b), rows: seq(1, 10), nums: same(1, n) });
+    ({ id, ...wedge(c, inn, out, a, b), rows: seq(1, 10), nums: same(1, n), fixed: true });
   // 左上の C を描き、残りは裏返す。どのブロックも時計回りに番号が増える
   const ci: Pt[] = [[254, 356], [264, 320], [288, 284], [320, 258], [358, 246]];
   const co: Pt[] = [[104, 356], [128, 258], [176, 184], [248, 128], [336, 98]];
@@ -190,8 +284,8 @@ function osakajo(): VenueMap {
   const n = (id: string): SeatSection['nums'] => 'AGHN'.includes(id) ? [[1, 39], [1, 48]] : [[1, 18], [1, 36]];
   const sections = [
     // 番号は反時計回りに増える
-    ...side.map((id, i): SeatSection => ({ id, inner: arc(c, inn, cut[i + 1]![0], cut[i]![0]), outer: arc(c, out, cut[i + 1]![1], cut[i]![1]), rows, nums: n(id) })),
-    ...left.map((id, i): SeatSection => ({ id, inner: arc(c, inn, -cut[i]![0], -cut[i + 1]![0]), outer: arc(c, out, -cut[i]![1], -cut[i + 1]![1]), rows, nums: n(id) })),
+    ...side.map((id, i): SeatSection => ({ id, inner: arc(c, inn, cut[i + 1]![0], cut[i]![0]), outer: arc(c, out, cut[i + 1]![1], cut[i]![1]), rows, nums: n(id), gap: [12, 2.6], hollow: true })),
+    ...left.map((id, i): SeatSection => ({ id, inner: arc(c, inn, -cut[i]![0], -cut[i + 1]![0]), outer: arc(c, out, -cut[i]![1], -cut[i + 1]![1]), rows, nums: n(id), gap: [12, 2.6], hollow: true })),
   ].sort((a, b) => a.id.localeCompare(b.id));
   return {
     id: 'osakajo-hall', name: '大阪城ホール', match: /大阪城ホール/, w: 1000, h: 700,
@@ -199,7 +293,7 @@ function osakajo(): VenueMap {
     levels: [
       { id: 'アリーナ席', floor: true, exact: 'area', sections: [] },
       { id: 'スタンド席', exact: 'seat', word: 'ブロック', sections },
-      { id: 'BOX席', exact: 'area', sections: [{ id: 'BOX', inner: [[402, 526], [598, 526]], outer: [[402, 588], [598, 588]] }] },
+      { id: 'BOX席', exact: 'seat', sections: [{ id: 'BOX', inner: [[402, 526], [598, 526]], outer: [[402, 588], [598, 588]], rows: seq(1, 3), nums: same(1, 28), fixed: true }] },
     ],
   };
 }
@@ -214,7 +308,7 @@ function pia(): VenueMap {
   const deck = (id: string, d0: number, d1: number, rows: number, n: SeatSection['nums'][]): SeatLevel => {
     const a = u(d0), b = u(d1);
     return { id, exact: 'seat', byNumber: true, sections: ['L側', 'L側の角', '正面', 'R側の角', 'R側'].map((s, i) =>
-      ({ id: s, inner: [a[i]!, a[i + 1]!], outer: [b[i]!, b[i + 1]!], rows: seq(1, rows), nums: n[i] })) };
+      ({ id: s, inner: [a[i]!, a[i + 1]!], outer: [b[i]!, b[i + 1]!], rows: seq(1, rows), nums: n[i], fixed: true })) };
   };
   return {
     id: 'pia-arena-mm', name: 'ぴあアリーナMM', match: /ぴあアリーナ/, w: 1000, h: 750,
@@ -232,11 +326,11 @@ function pia(): VenueMap {
 // ---------- Kアリーナ横浜 ----------
 function kArena(): VenueMap {
   type Q = [Pt, Pt, Pt, Pt];
-  const tier = (id: string, rows: number, midRows: number, wing: Q, mid: Q, n: [SeatSection['nums'], SeatSection['nums'], SeatSection['nums']]): SeatLevel => ({
+  const tier = (id: string, rows: string[], midRows: string[], gap: [number, number] | undefined, wing: Q, mid: Q, n: [SeatSection['nums'], SeatSection['nums'], SeatSection['nums']]): SeatLevel => ({
     id, exact: 'seat', byNumber: true, sections: [
-      { id: '左', inner: [wing[0], wing[1]], outer: [wing[2], wing[3]], rows: seq(1, rows), nums: n[0] },
-      { id: '中央', inner: [mid[0], mid[1]], outer: [mid[2], mid[3]], rows: seq(1, midRows), nums: n[1] },
-      { id: '右', inner: back(flipX([wing[0], wing[1]])), outer: back(flipX([wing[2], wing[3]])), rows: seq(1, rows), nums: n[2] },
+      { id: '左', inner: [wing[0], wing[1]], outer: [wing[2], wing[3]], rows, nums: n[0], fixed: true, gap },
+      { id: '中央', inner: [mid[0], mid[1]], outer: [mid[2], mid[3]], rows: midRows, nums: n[1], fixed: true, gap },
+      { id: '右', inner: back(flipX([wing[0], wing[1]])), outer: back(flipX([wing[2], wing[3]])), rows, nums: n[2], fixed: true, gap },
     ] });
   const front: Pt[] = [[290, 10], [710, 10], [752, 78], [752, 112], [610, 192], [390, 192], [248, 112], [248, 78]];
   return {
@@ -244,12 +338,12 @@ function kArena(): VenueMap {
     floor: [], stage: { at: [500, -22], label: 'ステージ側' }, source: 'Kアリーナ横浜公式のシートマップ',
     note: '階ごとに上から並べた図です。実際は LEVEL 3・5・7 が重なっています。LEVEL 1 は公演で形が変わることがあります。',
     levels: [
-      { id: 'LEVEL 1', exact: 'seat', byNumber: true, sections: [{ id: 'LEVEL 1', inner: [[250, 14], [750, 14]], outer: [[250, 188], [750, 188]], rows: seq(1, 34), nums: same(1, 140), shape: front }] },
-      tier('LEVEL 3', 29, 29, [[211, 124], [384, 235], [128, 242], [325, 366]], [[402, 226], [598, 226], [342, 367], [658, 367]],
+      { id: 'LEVEL 1', exact: 'seat', byNumber: true, sections: [{ id: 'LEVEL 1', inner: [[250, 14], [750, 14]], outer: [[250, 188], [750, 188]], rows: seq(1, 34), nums: same(1, 140), shape: front, fixed: true, gap: [17, 1.2] }] },
+      tier('LEVEL 3', seq(1, 29), seq(1, 29), [11, 0.7], [[211, 124], [384, 235], [128, 242], [325, 366]], [[402, 226], [598, 226], [342, 367], [658, 367]],
         [[[1, 56], [1, 64]], [[71, 146], [64, 153]], [[161, 216], [153, 216]]]),
-      tier('LEVEL 5', 26, 17, [[145, 320], [332, 440], [73, 425], [283, 553]], [[348, 444], [652, 444], [330, 522], [670, 522]],
+      tier('LEVEL 5', seq(1, 26), seq(1, 17), undefined, [[145, 320], [332, 440], [73, 425], [283, 553]], [[348, 444], [652, 444], [330, 522], [670, 522]],
         [[[1, 60], [1, 68]], [[72, 165], [69, 172]], [[181, 240], [173, 240]]]),
-      tier('LEVEL 7', 28, 28, [[88, 505], [301, 638], [20, 608], [264, 761]], [[314, 633], [686, 633], [276, 763], [724, 763]],
+      tier('LEVEL 7', seq(3, 28), seq(1, 28), undefined, [[88, 505], [301, 638], [20, 608], [264, 761]], [[314, 633], [686, 633], [276, 763], [724, 763]],
         [[[1, 70], [2, 80]], [[91, 194], [81, 204]], [[215, 284], [205, 283]]]),
     ],
   };
@@ -447,7 +541,16 @@ function tokyoDome(): VenueMap {
 
 const MAKERS = [ariake, budokan, yokohama, osakajo, jingu, tokyoDome, pia, kArena, saitama, kagawa, sundome];
 let all: VenueMap[] | null = null;
-export function venueMaps(): VenueMap[] { return (all ??= MAKERS.map(f => f())); }
+export function venueMaps(): VenueMap[] {
+  return (all ??= MAKERS.map(f => {
+    const v = f();
+    for (const l of v.levels) for (const s of l.sections) {
+      const text = SEAT_ROWS[v.id]?.[`${l.id}/${s.id}`];
+      if (text && s.rows) s.cols = readCols(text, s.rows);
+    }
+    return v;
+  }));
+}
 
 /** 「東京・有明アリーナ」「⽇本武道館」のような書き方の違いもそろえて探す */
 export function findVenue(venue?: string | null): VenueMap | null {
@@ -471,6 +574,16 @@ function sideways(s: SeatSection, r: number, n: number): number | null {
   return (n - a + 0.5) / (b - a + 1);
 }
 
+/** 番号だけから区画を探す時の、番号の外れ具合（0 なら中） */
+function offset(s: SeatSection, row: string, n: number): number {
+  if (s.cols) {
+    const i = s.rows!.indexOf(row);
+    return s.cols.some(c => (i < 0 ? [...c.rows.values()] : [c.rows.get(i)]).some(p => p && n >= p[0] && n <= p[1])) ? 0 : 9;
+  }
+  const t = sideways(s, rowAt(s, row) ?? 0.5, n);
+  return t === null ? 9 : Math.max(0, -t, t - 1);
+}
+
 export function locate(venue: VenueMap, seat: SeatRecord): SeatSpot | null {
   const level = venue.levels.find(l => l.id === seat.level);
   if (!level) return null;
@@ -479,19 +592,20 @@ export function locate(venue: VenueMap, seat: SeatRecord): SeatSpot | null {
   let section = level.sections.find(s => s.id === seat.section) ?? (level.sections.length === 1 ? level.sections[0] : undefined);
 
   if (!section && level.byNumber && num !== null) {
-    const off = (s: SeatSection) => { const t = sideways(s, rowAt(s, row) ?? 0.5, num); return t === null ? 9 : Math.max(0, -t, t - 1); };
-    const best = [...level.sections].sort((a, b) => off(a) - off(b))[0];
-    if (best && off(best) < 0.2) section = best;
+    const best = [...level.sections].sort((a, b) => offset(a, row, num) - offset(b, row, num))[0];
+    if (best && offset(best, row, num) < 0.2) section = best;
   }
   if (!section) return pin ? { venue, level, exact: 'pin', point: pin } : { venue, level, exact: 'none', mismatch: !!level.byNumber && num !== null };
 
-  const r = rowAt(section, row);
-  const t = num === null || level.exact !== 'seat' ? null : sideways(section, r ?? 0.5, num);
-  const mismatch = (!!row && !!section.rows && r === null) || (t !== null && (t < -0.12 || t > 1.12));
+  const i = section.rows?.indexOf(row) ?? -1, r = section.cols && i >= 0 ? depth(section, i) : rowAt(section, row);
+  const dot = section.cols && i >= 0 && num !== null ? seatDots(section).find(d => d.row === i && d.num === num) : undefined;
+  const t = num === null || level.exact !== 'seat' || section.cols ? null : sideways(section, r ?? 0.5, num);
+  const mismatch = (!!row && !!section.rows && r === null) || (section.cols ? num !== null && !dot && offset(section, row, num) > 0 : t !== null && (t < -0.12 || t > 1.12));
   if (pin) return { venue, level, section, exact: 'pin', point: pin, mismatch };
+  if (dot) return { venue, level, section, exact: 'seat', point: dot.at, dot };
   if (r !== null && t !== null && !mismatch) return { venue, level, section, exact: 'seat', point: at(section, clamp(t, 0.01, 0.99), r) };
   if (r !== null) {
-    const band = Array.from({ length: 13 }, (_, i) => at(section!, i / 12, r));
+    const band = Array.from({ length: 13 }, (_, k) => at(section!, k / 12, r));
     return { venue, level, section, exact: 'row', band, point: at(section, 0.5, r), mismatch };
   }
   return { venue, level, section, exact: 'area', point: middle(section), mismatch };

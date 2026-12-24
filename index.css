@@ -4824,7 +4824,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .glass-pick.is-set .glass-pick-value { color: var(--tabbar-accent); }
 .glass-pick svg { flex: none; }
 
-.glass-menu-layer { position: fixed; inset: 0; z-index: 900; -webkit-tap-highlight-color: transparent; }
+.glass-menu-layer { position: fixed; inset: 0; z-index: 1100;  /* モーダル（1000）の中のボタンからも開く */ -webkit-tap-highlight-color: transparent; }
 .glass-menu-layer.is-closing { pointer-events: none; }
 .glass-menu {
   position: absolute;
@@ -4951,7 +4951,21 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .is-zoomed > .seat-label:is(.is-floor, .is-stage) { font-size: 16px; }
 .seat-mark, .seat-past { pointer-events: none; }
 .seat-halo { fill: color-mix(in srgb, var(--seat) 40%, transparent); }
-.seat-dot { fill: #fff; stroke: var(--seat); stroke-width: 7; }
+.seat-dot { fill: #fff; stroke: var(--seat); }
+/* 1席ずつの点。寄って止まった時だけ出す */
+.seat-dots, .mark-1, .mark-2, .seat-close { display: none; }
+.is-zoomed > .seat-dots { display: inline; pointer-events: none; }
+.is-moving > .seat-dots { display: none; }
+.seat-all, .seat-run { fill: none; stroke-linecap: round; }
+.seat-all { stroke: rgba(255, 255, 255, 0.34); }
+.seat-run { stroke: color-mix(in srgb, var(--seat) 45%, #ffffff); }
+.is-zoomed.has-dots > .seat-block.is-on { fill: color-mix(in srgb, var(--seat) 26%, #1d1838); }
+.is-zoomed.has-dots .mark-0, .is-close .mark-1, .is-zoomed.has-dots > .seat-past { display: none; }
+.is-zoomed.has-dots:not(.is-close) .mark-1, .is-close .mark-2, .is-close .seat-close { display: inline; }
+.seat-num-label, .seat-row-label { text-anchor: middle; dominant-baseline: central; font-weight: 700; pointer-events: none; }
+.seat-num-label { fill: #1b1533; }
+.seat-row-label { fill: rgba(255, 255, 255, 0.6); }
+.seat-row-label.is-me { fill: #fff; font-weight: 800; }
 .seat-pin { fill: none; stroke: #fff; stroke-width: 7; }
 .seat-band { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; }
 .seat-past { fill: rgba(255, 255, 255, 0.5); }

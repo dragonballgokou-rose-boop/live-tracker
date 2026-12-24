@@ -3,14 +3,15 @@
 //
 //   見る … 席表の上に自分の席のあたりを示す。同じ会場で前に座った席も薄く出す
 //   入れる … 席番号を入れるか、図を押して選ぶ
-//   図の正確さは会場と階で違うので、「だいたい」「列まで」「ブロックまで」を必ず言葉で添える（seatMaps.ts）
+//   図の正確さは会場と階で違うので、「1席ずつ」「だいたい」「列まで」「ブロックまで」を必ず言葉で添える（seatMaps.ts）
+//   列ごとの番号を確かめた会場は、全体 → ブロック → 席 と寄っていける
 // ============================================
 
 import { getLiveById, getMembers, getDayAttendanceStatus, getEffectiveDatesForLive, copiesOf } from '../store.js';
 import { showModal, showConfirm, showToast } from '../utils.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 import { getSeats, saveSeat, removeSeats, lastSeatMember, seatsShared, type Seat } from '../seats.js';
-import { findVenue, locate, outline, middle, seatText, type Pt, type SeatRecord, type SeatSection, type SeatSpot, type VenueMap } from '../seatMaps.js';
+import { findVenue, locate, outline, middle, seatText, seatDots, seatRun, type Pt, type SeatRecord, type SeatSection, type SeatSpot, type VenueMap } from '../seatMaps.js';
 import type { Member } from '../types.js';
 
 /** 席を開く場所。back は「公演の詳細」で戻る先（ツアーから開いた時はツアー） */
@@ -72,18 +73,83 @@ function zoomBox(v: VenueMap, at?: Pt): number[] {
   return [keep(x - zw / 2, x0, x0 + w - zw), keep(y - zh / 2, y0, y0 + h - zh), zw, zh];
 }
 
+const fixed = (n: number) => Math.round(n * 100) / 100;
+const gapOf = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+/** 席どうしの間隔（図の長さで）。自分の席があれば、そのまわりの間隔 */
+function pitchOf(spot: SeatSpot): number {
+  const dots = seatDots(spot.section!), i = spot.dot ? dots.indexOf(spot.dot) : dots.length >> 1;
+  const near = [i - 2, i - 1, i, i + 1].flatMap(k => (dots[k] && dots[k + 1] && dots[k]!.row === dots[k + 1]!.row ? gapOf(dots[k]!.at, dots[k + 1]!.at) : []));
+  return Math.min(...near, 9);
+}
+
+/** 選んだブロックがちょうど入る枠。広い階は、席のまわりだけにする */
+function blockBox(v: VenueMap, spot: SeatSpot): number[] {
+  const [x0, y0, w, h] = wholeBox(v) as [number, number, number, number], p = outline(spot.section!);
+  const xs = p.map(q => q[0]), ys = p.map(q => q[1]), l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), b = Math.max(...ys);
+  const zw = Math.min(Math.max(r - l + 16, (b - t + 16) * (w / h)), w * 0.42), zh = zw * (h / w), [px, py] = spot.point ?? middle(spot.section!);
+  // 枠より大きいブロックは席を中心に、入るブロックはブロックを中心に
+  const place = (lo: number, hi: number, z: number, at: number, a: number, len: number) =>
+    Math.max(a, Math.min(a + len - z, hi - lo + 8 > z ? Math.max(lo - 8, Math.min(hi + 8 - z, at - z / 2)) : (lo + hi - z) / 2));
+  return [place(l, r, zw, px, x0, w), place(t, b, zh, py, y0, h), zw, zh];
+}
+
+function seatBox(v: VenueMap, spot: SeatSpot): number[] {
+  const [, , w, h] = wholeBox(v) as [number, number, number, number], zw = pitchOf(spot) * 26, zh = zw * (h / w), [x, y] = spot.dot!.at;
+  return [x - zw / 2, y - zh / 2, zw, zh];
+}
+
+/** 全体 0・ブロック 1・席 2 の枠 */
+function boxFor(v: VenueMap, spot: SeatSpot | null, z: number): number[] {
+  if (!z) return wholeBox(v);
+  if (!spot?.section?.cols) return zoomBox(v, spot?.point);
+  return z === 2 && spot.dot ? seatBox(v, spot) : blockBox(v, spot);
+}
+
+const drawn = new WeakMap<SeatSection, string>();
+/** 選んだブロックの席を1つずつ。点は線の丸い端で描く（席が多くても軽い） */
+function dotsHtml(spot: SeatSpot | null, row?: string): string {
+  const s = spot?.section;
+  if (!spot || !s?.cols) return '';
+  const dots = seatDots(s), line = (list: typeof dots) => list.map(d => `M${d.at[0]} ${d.at[1]}h.01`).join('');
+  if (!drawn.has(s)) drawn.set(s, line(dots));
+  const pitch = pitchOf(spot), all = `<path class="seat-all" d="${drawn.get(s)}" stroke-width="${fixed(pitch * 0.74)}"/>`;
+  const me = spot.dot;
+  if (!me) {
+    const i = s.rows!.indexOf(row ?? '');
+    return all + (i < 0 ? '' : `<path class="seat-run" d="${line(dots.filter(d => d.row === i))}" stroke-width="${fixed(pitch * 0.78)}"/>`);
+  }
+  const [a, b] = seatRun(s, me), run = dots.filter(d => d.row === me.row && d.num >= a && d.num <= b);
+  const text = (cls: string, p: Pt, size: number, t: string | number) => `<text class="${cls}" x="${fixed(p[0])}" y="${fixed(p[1])}" font-size="${fixed(size)}">${esc(String(t))}</text>`;
+  // 番: 固まりの両端と5番ごと。列: 自分の固まりの横の通路に、前後の列も
+  const nums = run.filter(d => d !== me && (d.num === a || d.num === b || (d.num % 5 === 0 && Math.abs(d.num - me.num) > 1))).map(d => text('seat-num-label', d.at, pitch * 0.44, d.num));
+  const col = s.cols.find(c => { const r = c.rows.get(me.row); return r && r[0] === a && r[1] === b; });
+  const rows = !col ? [] : s.rows!.flatMap((name, i) => {
+    const r = col.rows.get(i);
+    if (!r || Math.abs(i - me.row) > 10) return [];
+    const p = dots.find(d => d.row === i && d.num === r[0])!.at, q = dots.find(d => d.row === i && d.num === Math.min(r[1], r[0] + 1))!.at, l = gapOf(p, q) || 1;
+    return text(`seat-row-label${i === me.row ? ' is-me' : ''}`, [p[0] + ((p[0] - q[0]) / l) * pitch * 1.35, p[1] + ((p[1] - q[1]) / l) * pitch * 1.35], pitch * (i === me.row ? 1.25 : 1), name);
+  });
+  return `${all}<path class="seat-run" d="${line(run)}" stroke-width="${fixed(pitch * 0.82)}"/><g class="seat-close">${nums.join('')}${rows.join('')}</g>`;
+}
+
 /** その席の印（点・列の帯・自分で置いた印） */
 function markHtml(spot: SeatSpot | null, faint = false): string {
   if (!spot?.point) return '';
   const [x, y] = spot.point;
   if (faint) return spot.exact === 'none' ? '' : `<circle class="seat-past" cx="${x}" cy="${y}" r="11"/>`;
-  if (spot.exact === 'seat') return `<circle class="seat-halo" cx="${x}" cy="${y}" r="42"/><circle class="seat-dot" cx="${x}" cy="${y}" r="13"/>`;
+  if (spot.dot) {
+    // 寄るほど、図の中では小さい点にする
+    const r = pitchOf(spot), ring = (cls: string, halo: number, dot: number) => `<g class="${cls}"><circle class="seat-halo" cx="${x}" cy="${y}" r="${fixed(halo)}"/><circle class="seat-dot" cx="${x}" cy="${y}" r="${fixed(dot)}" stroke-width="${fixed(dot * 0.5)}"/></g>`;
+    return `${ring('mark-0', 42, 13)}${ring('mark-1', 17, 5)}<g class="mark-2"><circle class="seat-halo" cx="${x}" cy="${y}" r="${fixed(r * 1.75)}"/><circle class="seat-dot" cx="${x}" cy="${y}" r="${fixed(r * 0.72)}" stroke-width="${fixed(r * 0.2)}"/><text class="seat-num-label is-me" x="${x}" y="${y}" font-size="${fixed(r * 0.56)}">${spot.dot.num}</text></g>`;
+  }
+  if (spot.exact === 'seat') return `<circle class="seat-halo" cx="${x}" cy="${y}" r="42"/><circle class="seat-dot" cx="${x}" cy="${y}" r="13" stroke-width="7"/>`;
   if (spot.exact === 'pin') return `<circle class="seat-halo" cx="${x}" cy="${y}" r="42"/><circle class="seat-pin" cx="${x}" cy="${y}" r="15"/>`;
   if (spot.exact === 'row' && spot.band) return `<path class="seat-band" d="${path(spot.band, true)}"/>`;
   return '';
 }
 
-function mapSvg(v: VenueMap, spot: SeatSpot | null, level: string | undefined, past: SeatSpot[], tap: boolean): string {
+function mapSvg(v: VenueMap, spot: SeatSpot | null, level: string | undefined, past: SeatSpot[], tap: boolean, row?: string): string {
   const blocks: string[] = [], labels: string[] = [];
   v.levels.forEach((l, li) => {
     const off = !!level && l.id !== level;
@@ -96,7 +162,7 @@ function mapSvg(v: VenueMap, spot: SeatSpot | null, level: string | undefined, p
       // 印が名前に重なる時は、名前を出さない（席の言葉は図の外にもある）
       const at = spot?.point, near = on && at && spot.exact !== 'area' && Math.abs(at[0] - x) < 52;
       if (near && Math.abs(at[1] - y) < 34) return;
-      const big = on ? labelSize(s, t, 32, 14) : most ? sizes[i]! : 0, small = labelSize(s, t, 16, 8);
+      const big = on ? labelSize(s, t, 32, 14) : most ? sizes[i]! : 0, small = on && s.cols ? 0 : labelSize(s, t, 16, 8);
       const cls = `${off ? ' is-off' : ''}${on ? ' is-on' : ''}`;
       if (big) labels.push(`<text class="seat-label at-whole${cls}" x="${x}" y="${y}" font-size="${big}">${esc(t)}</text>`);
       if (small) labels.push(`<text class="seat-label at-zoom${cls}" x="${x}" y="${y}" font-size="${small}">${esc(t)}</text>`);
@@ -106,34 +172,35 @@ function mapSvg(v: VenueMap, spot: SeatSpot | null, level: string | undefined, p
   const onFloor = !!floor && level === floor.id;
   const mid: Pt = [v.floor.reduce((a, p) => a + p[0], 0) / (v.floor.length || 1), v.floor.reduce((a, p) => a + p[1], 0) / (v.floor.length || 1)];
   const name = spot?.section ? `${spot.level.id} ${spot.section.id}` : '';
-  return `<svg class="seat-map" viewBox="${wholeBox(v).join(' ')}" role="img" aria-label="${esc(`${v.name}の席表${name ? `。${name}のあたり` : ''}`)}"${tap ? ' data-tap' : ''}>
+  return `<svg class="seat-map${spot?.section?.cols ? ' has-dots' : ''}" viewBox="${wholeBox(v).join(' ')}" role="img" aria-label="${esc(`${v.name}の席表${name ? `。${name}のあたり` : ''}`)}"${tap ? ' data-tap' : ''}>
     ${v.floor.length ? `<path class="seat-floor${onFloor ? ' is-on' : ''}" d="${path(v.floor)}"${floor ? ` data-level="${esc(floor.id)}"` : ''}/>` : ''}
     ${blocks.join('')}
     ${floor && v.floor.length ? `<text class="seat-label is-floor" x="${mid[0]}" y="${mid[1]}" font-size="${v.id === 'saitama-super-arena' ? 17 : 30}">${esc(floor.id.replace(/（.*/, ''))}</text>` : ''}
     ${v.stage ? `<text class="seat-label is-stage" x="${v.stage.at[0]}" y="${v.stage.at[1]}" font-size="30">${esc(v.stage.label)}</text>` : ''}
     ${labels.join('')}
+    <g class="seat-dots">${dotsHtml(spot, row)}</g>
     ${past.map(p => markHtml(p, true)).join('')}
     <g class="seat-mark">${markHtml(spot)}</g>
   </svg>`;
 }
 
-const TABS = `<div class="event-type-tabs seat-zoom">
-  <button type="button" class="event-type-tab active" data-zoom="0">全体</button>
-  <button type="button" class="event-type-tab" data-zoom="1">拡大</button>
-</div>`;
+const tabs = (v: VenueMap) => `<div class="event-type-tabs seat-zoom">${
+  (v.levels.some(l => l.sections.some(s => s.cols)) ? ['全体', 'ブロック', '席'] : ['全体', '拡大'])
+    .map((t, i) => `<button type="button" class="event-type-tab${i ? '' : ' active'}" data-zoom="${i}">${t}</button>`).join('')}</div>`;
 
-/** 全体と拡大を、なめらかに行き来する */
+/** 枠をなめらかに動かす。席の点は、止まってから出す */
 function moveTo(svg: SVGSVGElement, to: number[]): void {
   const from = svg.getAttribute('viewBox')!.split(' ').map(Number);
   const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const run = String(Math.random());
   svg.dataset.run = run;
-  const t0 = performance.now(), ms = 420;
+  svg.classList.add('is-moving');
+  const t0 = performance.now(), ms = 460;
   const step = () => {
     if (svg.dataset.run !== run || !svg.isConnected) return;
     const k = calm ? 1 : Math.min(1, (performance.now() - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-    svg.setAttribute('viewBox', from.map((a, i) => (a + (to[i]! - a) * e).toFixed(1)).join(' '));
-    if (k < 1) requestAnimationFrame(step);
+    svg.setAttribute('viewBox', from.map((a, i) => (a + (to[i]! - a) * e).toFixed(2)).join(' '));
+    if (k < 1) requestAnimationFrame(step); else svg.classList.remove('is-moving');
   };
   step();
 }
@@ -149,25 +216,32 @@ function honest(v: VenueMap, spot: SeatSpot | null, edit = false): string {
       : `床の席の並びは公演ごとに変わり、この公演の配置は確かめられていません。${edit ? '図の床を押すと、だいたいの場所に印を置けます。' : '番号だけを残しています。'}`;
   }
   if (spot.exact === 'pin') return `${spot.section ? `${spot.section.id}の中で、` : ''}自分で置いた印です。`;
+  if (spot.dot) return `列と番の並びは、${v.source}で確かめました。図の形と通路の幅は簡単にしてあります。「席」では、通路の数字が列、席の中の数字が番です。`;
   if (spot.exact === 'seat') return `番号から計算した、だいたいの場所です。1席ずつの正確な位置ではありません${src}。`;
+  if (spot.section?.cols && spot.exact === 'row') return '列を示しています。番を入れるか、席を押すと、1席に決まります。';
   if (spot.exact === 'row') return '列までの場所です。番の位置は確かめられていないので、列の帯で示しています。';
   if (spot.exact === 'none') return spot.level.byNumber ? '番号を入れると、場所が出ます。' : `${spot.level.word ?? 'ブロック'}を選ぶか、図を押してください。`;
   return spot.level.exact === 'area'
     ? `ブロックまでの場所です。番号の並びは確かめられていません。${edit ? '図を押した所に印を置けます。' : ''}`
-    : `ブロックの場所です。${edit ? '列と番を入れると、もう少し細かく出ます。' : ''}`;
+    : `ブロックの場所です。${edit ? (spot.section?.cols ? '列と番を入れるか、席を押すと、1席まで出ます。' : '列と番を入れると、もう少し細かく出ます。') : ''}`;
 }
 
-function bindZoom(root: HTMLElement, v: VenueMap, at: () => Pt | undefined): { redraw: () => void } {
-  let zoomed = false;
+interface Zoom { level: () => number; go: (z: number) => void; redraw: () => void }
+
+function bindZoom(root: HTMLElement, v: VenueMap, spot: () => SeatSpot | null): Zoom {
+  let z = 0, box = wholeBox(v);
   const svg = () => root.querySelector<SVGSVGElement>('.seat-map')!;
-  const show = () => { svg().classList.toggle('is-zoomed', zoomed); moveTo(svg(), zoomed ? zoomBox(v, at()) : wholeBox(v)); };
-  root.querySelectorAll<HTMLButtonElement>('.seat-zoom .event-type-tab').forEach(b => b.addEventListener('click', () => {
-    root.querySelectorAll('.seat-zoom .event-type-tab').forEach(x => x.classList.toggle('active', x === b));
-    zoomed = b.dataset.zoom === '1';
-    show();
-  }));
-  // 図を描き直した後も、拡大したままにする
-  return { redraw: () => { if (!zoomed) return; svg().setAttribute('viewBox', zoomBox(v, at()).join(' ')); svg().classList.add('is-zoomed'); } };
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('.seat-zoom .event-type-tab')];
+  const show = () => {
+    const el = svg();
+    el.classList.toggle('is-zoomed', z > 0);
+    el.classList.toggle('is-close', z === 2 && !!spot()?.dot);
+    moveTo(el, (box = boxFor(v, spot(), z)));
+  };
+  const go = (to: number) => { z = Math.min(to, buttons.length - 1); buttons.forEach((x, i) => x.classList.toggle('active', i === z)); show(); };
+  buttons.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  // 図を描き直した後は、前の枠から続けて動かす
+  return { level: () => z, go, redraw: () => { svg().setAttribute('viewBox', box.join(' ')); if (z) show(); } };
 }
 
 // ---------- 見る ----------
@@ -196,7 +270,7 @@ function showSeat(place: SeatPlace, s: Seat): void {
       <p class="seat-sub">${esc(dayText(s.date, true))}　${esc(live.venue || live.name)}</p>
       <p class="seat-number">${esc(seatText(s.seat))}</p>
       <p class="seat-who"><i></i>${esc(nick(who))}<span>${esc(live.name)}</span></p>
-      ${v ? `<div class="seat-canvas">${mapSvg(v, spot, spot?.level.id, past, false)}</div>${spot?.point ? TABS : ''}
+      ${v ? `<div class="seat-canvas">${mapSvg(v, spot, spot?.level.id, past, false)}</div>${spot?.point ? tabs(v) : ''}
         <p class="seat-note">${esc(honest(v, spot))}</p>
         ${v.note ? `<p class="seat-note">${esc(v.note)}</p>` : ''}${v.stage ? '' : '<p class="seat-note">ステージの場所は公演で変わるため、図には入れていません。</p>'}`
       : '<p class="seat-note">この会場の席表はまだありません。番号だけを残しています。</p>'}
@@ -211,7 +285,11 @@ function showSeat(place: SeatPlace, s: Seat): void {
     </div>`, { detent: 'large' });
 
   const root = document.querySelector<HTMLElement>('.seat-view')!;
-  if (v) bindZoom(root, v, () => spot?.point);
+  if (v) {
+    const zoom = bindZoom(root, v, () => spot);
+    // 全体でどのあたりかを見せてから、席まで寄る
+    if (spot?.dot) setTimeout(() => { if (root.isConnected && !zoom.level()) zoom.go(2); }, 900);
+  }
   root.querySelector('#seat-edit')!.addEventListener('click', () => editSeat(place, s.memberId));
   root.querySelector('#seat-back')!.addEventListener('click', () => window.showLiveDetailsModal(place.back ?? place.liveId));
   root.querySelector('#seat-delete')!.addEventListener('click', () => showConfirm(
@@ -249,13 +327,13 @@ function editSeat(place: SeatPlace, memberId?: string): void {
     <form class="seat-view" id="seat-form" autocomplete="off">
       <p class="seat-sub">${esc(live.name)}　${esc(live.venue || '')}</p>
       <div id="seat-who"></div>
-      ${v ? `<div class="seat-canvas" id="seat-canvas"></div>${TABS}
-        <p class="seat-note" id="seat-honest" aria-live="polite"></p>
-        <div id="seat-where"></div>
+      ${v ? `<div id="seat-where"></div>
         <div class="seat-nums">
           <div class="form-group"><label class="form-label" for="seat-row">列</label><input class="form-input" id="seat-row" maxlength="12" autocapitalize="characters" autocorrect="off" enterkeyhint="next" /></div>
           <div class="form-group"><label class="form-label" for="seat-num">番</label><input class="form-input" id="seat-num" maxlength="12" inputmode="numeric" enterkeyhint="done" /></div>
         </div>
+        <div class="seat-canvas" id="seat-canvas"></div>${tabs(v)}
+        <p class="seat-note" id="seat-honest" aria-live="polite"></p>
         ${v.note ? `<p class="seat-note">${esc(v.note)}</p>` : ''}`
       : `<div class="form-group"><label class="form-label" for="seat-text">席番号（チケットに書いてあるとおり）</label><input class="form-input" id="seat-text" maxlength="60" placeholder="例：2階 B列 12番" /></div>
         <p class="seat-note">この会場の席表はまだありません。番号は残せます。</p>`}
@@ -266,13 +344,13 @@ function editSeat(place: SeatPlace, memberId?: string): void {
   const form = document.getElementById('seat-form') as HTMLFormElement;
   const $ = <T extends HTMLElement>(id: string) => form.querySelector<T>(`#${id}`);
   const spot = () => (v ? locate(v, seat) : null);
-  const zoom = v && bindZoom(form, v, () => spot()?.point);
+  const zoom = v && bindZoom(form, v, spot);
   const changed = () => form.dispatchEvent(new CustomEvent('glass-change', { bubbles: true }));
 
   const drawMap = () => {
     if (!v) return;
     const s = spot();
-    $('seat-canvas')!.innerHTML = mapSvg(v, s, seat.level, [], true);
+    $('seat-canvas')!.innerHTML = mapSvg(v, s, seat.level, [], true, s?.dot ? undefined : (seat.row ?? '').normalize('NFKC').replace(/列$/, ''));
     $('seat-honest')!.textContent = honest(v, s, true);
     zoom!.redraw();
   };
@@ -320,7 +398,7 @@ function editSeat(place: SeatPlace, memberId?: string): void {
     if (level && level.sections.length > 1) list.push({
       id: 'seat-pick-section', label: level.word ?? '場所', allLabel: level.byNumber ? '番号から自動' : '選んでください',
       selected: seat.section ? [seat.section] : [], options: level.sections.map(s => ({ value: s.id, label: s.id })),
-      onChange: ([s]) => { seat = { ...seat, section: s, pin: undefined }; changed(); drawWhere(); drawMap(); },
+      onChange: ([s]) => { seat = { ...seat, section: s, pin: undefined }; changed(); drawWhere(); drawMap(); if (spot()?.section?.cols && !zoom!.level()) zoom!.go(1); },
     });
     picks('seat-where', list);
     if (level?.floor) {
@@ -350,9 +428,20 @@ function editSeat(place: SeatPlace, memberId?: string): void {
     const at = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
     const level = v.levels.find(l => l.id === hit.dataset.level)!;
     const pin: Pt | undefined = level.exact === 'area' ? [Math.round((at.x / v.w) * 1000) / 1000, Math.round((at.y / v.h) * 1000) / 1000] : undefined;
+    const here = spot()?.section, was = zoom!.level();
+    if (was && here?.cols && level.id === seat.level && here.id === hit.dataset.section) {
+      // 寄っている時は、押した所の席に決める
+      const best = seatDots(here).reduce((a, d) => (gapOf(d.at, [at.x, at.y]) < gapOf(a.at, [at.x, at.y]) ? d : a));
+      if (gapOf(best.at, [at.x, at.y]) > 14) return;
+      seat = { ...seat, section: here.id, row: here.rows![best.row]!, num: String(best.num), pin: undefined };
+      changed(); drawWhere(); fill(); drawMap(); zoom!.go(2);
+      return;
+    }
     const section = level.floor ? (v.levels.find(l => l.id === seat.level)?.floor ? seat.section : undefined) : hit.dataset.section;
     seat = { ...seat, level: level.id, section, pin };
     changed(); drawWhere(); drawMap();
+    const now = spot()?.section;
+    if (now?.cols && !was) zoom!.go(1); else if (was && !now?.cols) zoom!.go(level.floor ? 0 : 1);
   });
 
   form.addEventListener('submit', e => {

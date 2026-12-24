@@ -63,7 +63,19 @@ let close: (() => void) | null = null;
 export function closeGlassMenu(): void { close?.(); }
 
 export function bindGlassPick(p: Pick): void {
-  document.getElementById(p.id)?.addEventListener('click', () => open(p));
+  document.getElementById(p.id)?.addEventListener('click', () => afterKeyboard(() => open(p)));
+}
+
+/** 入力の途中で押された時は、キーボードがしまわれて画面が落ち着いてから開く（先に開くと、ボタンから離れる） */
+function afterKeyboard(run: () => void): void {
+  const vv = window.visualViewport, field = document.activeElement as HTMLElement | null;
+  if (!vv || !field?.matches('input, textarea, [contenteditable]') || window.innerHeight - vv.height < 120) { run(); return; }
+  let quiet = 0;
+  const done = () => { vv.removeEventListener('resize', wait); clearTimeout(quiet); clearTimeout(limit); run(); };
+  const wait = () => { clearTimeout(quiet); quiet = window.setTimeout(done, 90); };
+  const limit = window.setTimeout(done, 700);
+  vv.addEventListener('resize', wait);
+  field.blur();
 }
 
 function open(p: Pick): void {
@@ -105,7 +117,8 @@ function open(p: Pick): void {
   // ── 置き場所: ボタンの下。4行ほどの高さも取れない時だけ、上へ。上は見出しの帯にかぶせない ──
   const a = anchor.getBoundingClientRect();
   const vw = document.documentElement.clientWidth, vh = window.innerHeight, edge = 12;
-  const head = Math.max(0, document.querySelector('.main-header')?.getBoundingClientRect().bottom ?? 0);
+  const bar = anchor.closest('.modal')?.querySelector('.modal-header') ?? document.querySelector('.main-header');
+  const head = Math.max(0, bar?.getBoundingClientRect().bottom ?? 0);
   const below = vh - a.bottom - 8 - edge, above = a.top - 8 - head - 8;
   const down = below >= Math.min(menu.offsetHeight, 240) || below >= above;
   const width = menu.offsetWidth;
