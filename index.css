@@ -232,6 +232,17 @@ textarea {
   border: 0;
 }
 
+/* 選択欄の矢印。iPhone の標準の矢印は黒で、暗い画面では見えない */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 34px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' fill='none' stroke='%23c4b2ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7l4-4 4 4M2 11l4 4 4-4'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 11px 16px !important;
+}
+
 /* ---------- App Layout ---------- */
 #app {
   display: flex;
@@ -390,6 +401,21 @@ textarea {
 .sidebar-btn:hover {
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-secondary);
+}
+
+/* ホーム画面から開いた時、iOS 26 以降は時計の帯から下へ約36pt、iOS 自身が画面の手前にぼかしを重ねる。
+   ページ側からは消せない（status-bar-style が black-translucent の間は、どんな背景でも消えない）ので、
+   文字とボタンをその下へ逃がす。ふつうのブラウザ、横向き、上の余白が 0 の端末では何も変わらない。 */
+:root { --edge-blur: 0px; --header-row: 56px; --sheet-gap: 10px; }
+@media (display-mode: standalone) {
+  @supports (text-wrap: pretty) and (-webkit-touch-callout: none) {
+    :root {
+      --edge-blur: min(34px, env(safe-area-inset-top, 0px) * 10);
+      --header-row: calc(56px - min(8px, env(safe-area-inset-top, 0px)));
+      --sheet-gap: calc(10px + min(14px, env(safe-area-inset-top, 0px)));
+    }
+    #official-sync-btn .os-header-badge { top: 2px; }
+  }
 }
 
 /* ---------- Main Content ---------- */
@@ -1195,7 +1221,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  padding: calc(env(safe-area-inset-top, 0px) + 10px) 0 0;   /* 広げた時に上へ残すすき間。JS もここを読む */
+  padding: calc(env(safe-area-inset-top, 0px) + var(--sheet-gap)) 0 0;   /* 広げた時に上へ残すすき間。JS もここを読む */
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
 }
@@ -2358,9 +2384,9 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 @media (max-width: 768px) {
   .main-header {
     /* いちばん長い「ダッシュボード」（約124px）が、幅 360px でも入るように詰める */
-    padding: env(safe-area-inset-top, 0px) 6px 0 var(--space-md);
+    padding: calc(env(safe-area-inset-top, 0px) + var(--edge-blur)) 6px 0 var(--space-md);
     gap: 8px;
-    height: calc(56px + env(safe-area-inset-top, 0px));
+    height: calc(var(--header-row) + env(safe-area-inset-top, 0px) + var(--edge-blur));
   }
 
   .header-logo-text {
