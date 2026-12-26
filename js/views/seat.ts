@@ -10,37 +10,41 @@
 import { getLiveById, getMembers, getDayAttendanceStatus, getEffectiveDatesForLive, homeLiveId } from '../store.js';
 import { showModal, showConfirm, showToast } from '../utils.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
-import { getSeats, saveSeat, removeSeats, lastSeatMember, seatsShared, type Seat } from '../seats.js';
+import { getSeats, saveSeat, removeSeats, lastSeatMember, seatBackup, type Seat } from '../seats.js';
 import { findVenue, locate, outline, middle, seatText, seatDots, seatRun, type Pt, type SeatRecord, type SeatSection, type SeatSpot, type VenueMap } from '../seatMaps.js';
+import { bindSeatState, seatMark } from './seatBackup.js';
 import type { Member } from '../types.js';
 
 /** 席を開く場所。back は「公演の詳細」で戻る先（ツアーから開いた時はツアー） */
 export interface SeatPlace { liveId: string; date: string; back?: string }
 
-const esc = (s?: string | null) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (s?: string | null) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const WEEK = '日月火水木金土';
-const dayText = (d: string, year = false) => {
+export const dayText = (d: string, year = false) => {
   const [y, m, dd] = d.split('-').map(Number) as [number, number, number];
   return `${year ? `${y}/` : ''}${m}/${dd}(${WEEK[new Date(y, m - 1, dd).getDay()]})`;
 };
-const nick = (m?: Member | null) => m?.nickname || m?.name || '';
-const color = (m?: Member | null) => (/^#[0-9a-f]{3,8}$/i.test(m?.color || '') ? m!.color! : '#a78bfa');
+export const nick = (m?: Member | null) => m?.nickname || m?.name || '';
+export const color = (m?: Member | null) => (/^#[0-9a-f]{3,8}$/i.test(m?.color || '') ? m!.color! : '#a78bfa');
 
 const SEAT_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6"/><path d="M4 10.5a1.8 1.8 0 0 1 3.5.6V14h9v-2.9a1.8 1.8 0 0 1 3.5-.6V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M7 18v3M17 18v3"/></svg>`;
-const CHEVRON = `<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg>`;
+export const CHEVRON = `<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg>`;
 
 // ---------- 記録を探す ----------
 
+/** src は、記録そのものの id（クラウドに残っているかを調べる時に使う） */
+export interface ShownSeat extends Seat { src: string }
+
 /** 席の記録。まとめて隠している写しに付いた席も、見えている公演の物として扱う（同じ人の物が2つあれば新しい方） */
-function shownSeats(): Seat[] {
-  const map = new Map<string, Seat>();
+export function shownSeats(): ShownSeat[] {
+  const map = new Map<string, ShownSeat>();
   for (const s of getSeats()) {
     const liveId = homeLiveId(s.liveId, s.date), k = `${liveId}|${s.date}|${s.memberId}`, old = map.get(k);
-    if (!old || old.updatedAt < s.updatedAt) map.set(k, { ...s, id: k, liveId });
+    if (!old || old.updatedAt < s.updatedAt) map.set(k, { ...s, id: k, liveId, src: s.id });
   }
   return [...map.values()];
 }
-const seatsAt = (liveId: string, date: string): Seat[] => {
+const seatsAt = (liveId: string, date: string): ShownSeat[] => {
   const home = homeLiveId(liveId, date);
   return shownSeats().filter(s => s.liveId === home && s.date === date);
 };
@@ -262,7 +266,7 @@ export function openSeat(place: SeatPlace, memberId?: string): void {
 
 const venueOf = (liveId: string) => getLiveById(liveId)?.venue || '';
 
-function showSeat(place: SeatPlace, s: Seat): void {
+function showSeat(place: SeatPlace, s: ShownSeat): void {
   const live = getLiveById(place.liveId);
   if (!live || !s.seat) return;
   const members = getMembers(), who = members.find(m => m.id === s.memberId);
@@ -285,6 +289,7 @@ function showSeat(place: SeatPlace, s: Seat): void {
       ${others.length ? `<h4 class="seat-head">この会場で前に座った席</h4>
         <div class="seat-list">${others.map((o, i) => `<button type="button" class="seat-row" data-other="${i}">
           <span><b>${esc(seatText(o.seat!))}</b><small>${esc(dayText(o.date, true))}　${esc(getLiveById(o.liveId)?.name)}</small></span>${CHEVRON}</button>`).join('')}</div>` : ''}
+      <div class="seat-list seat-state"></div>
       <div class="seat-acts">
         <button type="button" class="btn btn-secondary" id="seat-edit">直す</button>
         <button type="button" class="btn btn-secondary" id="seat-back">公演の詳細</button>
@@ -298,6 +303,7 @@ function showSeat(place: SeatPlace, s: Seat): void {
     // 全体でどのあたりかを見せてから、席まで寄る
     if (spot?.dot) setTimeout(() => { if (root.isConnected && !zoom.level()) zoom.go(2); }, 900);
   }
+  bindSeatState(root.querySelector<HTMLElement>('.seat-state')!, s.src, () => openSeat(place, s.memberId));
   root.querySelector('#seat-edit')!.addEventListener('click', () => editSeat(place, s.memberId));
   root.querySelector('#seat-back')!.addEventListener('click', () => window.showLiveDetailsModal(place.back ?? place.liveId));
   root.querySelector('#seat-delete')!.addEventListener('click', () => showConfirm(
@@ -345,7 +351,7 @@ function editSeat(place: SeatPlace, memberId?: string): void {
         ${v.note ? `<p class="seat-note">${esc(v.note)}</p>` : ''}`
       : `<div class="form-group"><label class="form-label" for="seat-text">席番号（チケットに書いてあるとおり）</label><input class="form-input" id="seat-text" maxlength="60" placeholder="例：2階 B列 12番" /></div>
         <p class="seat-note">この会場の席表はまだありません。番号は残せます。</p>`}
-      <p class="seat-note">${seatsShared() ? '同期の合言葉を知っている人にも見えます。' : 'この端末だけに残ります。'}共有ボタンで送る中身には入りません。</p>
+      <p class="seat-note">${seatBackup().ready && seatBackup().choice === 'on' ? 'クラウドにも残り、合言葉を知っている人にも見えます。' : 'この端末だけに残ります。'}共有ボタンで送る中身には入りません。</p>
       <div class="form-actions"><button type="submit" class="btn btn-primary">保存</button></div>
     </form>`, { detent: 'large' });
 
@@ -475,7 +481,7 @@ export function seatRowsHtml(place: SeatPlace): string {
   const rows = members.flatMap(m => found.filter(s => s.memberId === m.id).map(s => ({ m, s })));
   const data = `data-seat-live="${esc(place.liveId)}" data-seat-date="${esc(place.date)}"`;
   return `<div class="seat-rows">${rows.map(({ m, s }) => `<button type="button" class="seat-row" ${data} data-seat-member="${esc(m.id)}" style="--seat:${color(m)};">
-      <span class="seat-row-icon">${SEAT_ICON}</span><span><b>${esc(seatText(s.seat!))}</b><small>${esc(nick(m))}</small></span>${CHEVRON}</button>`).join('')}
+      <span class="seat-row-icon">${SEAT_ICON}</span><span><b>${esc(seatText(s.seat!))}</b><small>${esc(nick(m))}</small></span><span class="seat-marks" data-seat-mark="${esc(s.src)}">${seatMark(s.src)}</span>${CHEVRON}</button>`).join('')}
     <button type="button" class="seat-row is-add" ${data}><span class="seat-row-icon">${SEAT_ICON}</span><span>${rows.length ? 'ほかの人の席を入れる' : '席番号を入れる'}</span></button></div>`;
 }
 

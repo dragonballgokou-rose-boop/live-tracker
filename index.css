@@ -5005,3 +5005,40 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .seat-row-icon { display: grid; place-items: center; flex: none; width: 24px; color: var(--seat, var(--tabbar-accent)); }
 .seat-row.is-add { font-size: 14px; font-weight: 600; color: var(--tabbar-accent); }
 .seat-list { display: grid; gap: 2px; margin: 0 -8px; }
+
+/* ---------- 席番号のバックアップ ---------- */
+.seat-row.is-still { cursor: default; }
+.seat-row.is-still:active { background: transparent; }
+.seat-who-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--seat); }
+.seat-row > span.seat-who-dot { flex: none; margin: 0 7px; }
+.seat-row > span.seat-marks { flex: none; }
+.seat-cloud { display: grid; place-items: center; color: var(--text-tertiary); }
+.seat-cloud.is-waiting { color: var(--tabbar-accent); }
+.seat-cloud.is-conflict, .seat-row.is-conflict .seat-row-icon { color: #ffc46b; }
+.seat-row:is(.is-cloud, .is-waiting, .is-device) .seat-row-icon { color: var(--tabbar-accent); }
+.seat-state { margin-top: 12px; font-size: 14px; font-weight: 600; }
+.seat-state small { font-weight: 500; }
+.seat-entry { width: calc(100% + 16px); margin: 10px -8px 4px; }
+#seat-ask .seat-number, #seat-backup .seat-number { font-size: 20px; line-height: 1.45; text-wrap: balance; }
+#seat-choice { margin: 14px 0 12px; }
+.seat-keeps { display: grid; gap: 10px; margin: 14px 0 12px; }
+.seat-keep {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 24px;
+  background: rgba(128, 126, 160, 0.26);
+  font-family: inherit;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms;
+}
+.seat-keep:active { background: rgba(150, 148, 190, 0.4); }
+.seat-keep:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: 2px; }
+.seat-keep b { font-size: 18px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.seat-keep small { font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }

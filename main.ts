@@ -18,6 +18,7 @@ import { supabase } from './js/supabase.js';
 import { syncSeats } from './js/seats.js';
 import { setPassphrase, isInvalidPassphraseError, PASSPHRASE_REQUIRED_EVENT } from './js/passphrase.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './js/views/details.js';
+import { askSeatBackup } from './js/views/seatBackup.js';
 import { showOfficialSyncModal, refreshOfficialSyncBadge, autoFillFromOfficial } from './js/views/officialSync.js';
 
 // 既存のインラインHTML (onclick="...Modal(...)") 互換のため window にぶら下げる
@@ -111,7 +112,7 @@ window.addEventListener('livetracker:sync-start', () => {
 window.addEventListener('livetracker:sync-success', () => {
     setSyncState('done', '同期完了');
     hideTopProgress();
-    void syncSeats();
+    void syncSeats().then(seatsReady);
     syncStateTimer = setTimeout(() => setSyncState(null), 2000);
 });
 window.addEventListener('livetracker:sync-error', () => {
@@ -119,6 +120,16 @@ window.addEventListener('livetracker:sync-error', () => {
     setSyncState('error', '同期エラー');
     hideTopProgress();
 });
+
+// 席は、圏外で入れた物も、つながった時にすぐ送る
+window.addEventListener('online', () => void syncSeats());
+/** 起動して最初に同期できた時だけ、席を残すかどうかを聞く */
+let seatsAsked = false;
+function seatsReady(): void {
+    if (seatsAsked) return;
+    seatsAsked = true;
+    askSeatBackup();
+}
 
 // ---------- 合言葉の入力（クラウド同期用） ----------
 let passphraseDialogOpen = false;
