@@ -5018,6 +5018,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .seat-row:is(.is-cloud, .is-waiting, .is-device) .seat-row-icon { color: var(--tabbar-accent); }
 .seat-state { margin-top: 12px; font-size: 14px; font-weight: 600; }
 .seat-state small { font-weight: 500; }
+.seat-state .seat-note { margin: 0 8px; font-weight: 400; }
 .seat-entry { width: calc(100% + 16px); margin: 10px -8px 4px; }
 #seat-ask .seat-number, #seat-backup .seat-number { font-size: 20px; line-height: 1.45; text-wrap: balance; }
 #seat-choice { margin: 14px 0 12px; }
