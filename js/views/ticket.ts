@@ -108,7 +108,11 @@ function drawTop(): void {
   box.querySelector('#ticket-off')?.addEventListener('click', () => openTicketSettings());
   box.querySelector('#ticket-all')?.addEventListener('click', () => openAllTickets());
 }
-export function bindTicketSection(): void { drawTop(); void checkPush(); }
+export function bindTicketSection(): void {
+  drawTop();
+  void checkPush();
+  if (ticketCloud() === 'unknown') void syncTickets();
+}
 window.addEventListener(TICKETS_CHANGED, () => drawTop());
 
 export function openAllTickets(): void {

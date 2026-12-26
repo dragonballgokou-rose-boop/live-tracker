@@ -6,6 +6,15 @@
 -- 前提: 20261220_01_passphrase_functions.sql（private.check_pass と push_subscriptions）を実行してあること。
 -- このあと Edge Function「ticket-push」を作り、鍵を渡すまで、通知は届かない。鍵はこのファイルに書かない。
 
+-- 合言葉の仕組みが無い所に、まちがって流した時は、何も作らずに止まる
+do $$
+begin
+  if to_regprocedure('private.check_pass(text)') is null or to_regclass('public.push_subscriptions') is null then
+    raise exception '合言葉の関数が見つかりません。live-tracker の Supabase プロジェクトを開いているか確かめてください。';
+  end if;
+end;
+$$;
+
 create extension if not exists pg_cron with schema pg_catalog;
 create extension if not exists pg_net with schema extensions;
 

@@ -21,6 +21,7 @@ import {
   diffKey,
   updateKeys,
 } from '../officialLives.js';
+import { seatBackupEntry, showSeatBackup } from './seatBackup.js';
 import type {
   Live, OfficialLive, OfficialLivesFile, DiffResult,
   DiffAddItem, DiffUpdateItem, DiffSkipItem, ReviewResult,
@@ -237,6 +238,7 @@ function renderModal(): void {
         </div>
         <div class="official-sync-note">公式データの更新 ${escapeHtml(updatedAt)}</div>
       </div>
+      ${seatBackupEntry()}
 
       <div class="os-filter-row">
         <label for="os-artist-select" class="os-filter-label">グループ</label>
@@ -322,6 +324,7 @@ interface HandlerCtx {
 }
 
 function attachHandlers({ toAdd, toUpdate }: HandlerCtx): void {
+  document.getElementById('seat-backup-open')?.addEventListener('click', showSeatBackup);
   // グループフィルター
   document.getElementById('os-artist-select')?.addEventListener('change', e => {
     if (!_state) return;

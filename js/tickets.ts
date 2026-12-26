@@ -149,6 +149,7 @@ async function run(): Promise<void> {
       }
       return;
     }
+    if (!data) { setCloud('off'); return; }
     const got = data as { rows: TicketRow[]; alive: boolean };
     const map = new Map(all().map(t => [t.id, t])), was = new Map(sent.map(t => [t.id, JSON.stringify(t)]));
     // 送っている間に直した物は、まだ送っていないままにする
