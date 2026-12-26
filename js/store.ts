@@ -7,6 +7,7 @@ import { requirePassphrase, handlePassphraseFailure } from './passphrase.js';
 import { collapseCopies, type CollapsedLives } from './liveCopies.js';
 import { getTickets, importTickets, moveTickets, removeTickets } from './tickets.js';
 import { getSeats, importSeats, removeSeats, moveSeats } from './seats.js';
+import { setlistNotes, importSetlistNotes } from './setlists.js';
 import type {
   Live, Member, Attendance, AttendanceStatus,
   LiveRow, MemberRow, AttendanceRow, SyncResult,
@@ -826,6 +827,7 @@ export function exportData(): string {
     attendance: getAll<Attendance>(STORAGE_KEYS.ATTENDANCE),
     seats:      getSeats(),
     tickets:    getTickets(),
+    setlists:   setlistNotes(),
   };
   return JSON.stringify(data, null, 2);
 }
@@ -841,6 +843,7 @@ export function importData(jsonString: string): boolean {
     saveAll(STORAGE_KEYS.ATTENDANCE, data.attendance);
     importSeats(data.seats);
     importTickets(data.tickets);
+    importSetlistNotes(data.setlists);
     return true;
   } catch (e) {
     console.error('Import error:', e);

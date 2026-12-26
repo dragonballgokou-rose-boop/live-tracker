@@ -1,0 +1,1263 @@
+@ 2023-02-22
+name: 乃木坂46 11th YEAR BIRTHDAY LIVE DAY1
+venue: 横浜アリーナ
+src: https://www.thefirsttimes.jp/?p=249893
+src: https://mdpr.jp/music/detail/3616826
+full: yes
+note: Overture is printed after the opening 乃木坂の詩, without a number
+note: THE FIRST TIMES misnumbers one line (24 twice, no 23); numbers here follow mdpr
+1 乃木坂の詩
+0 Overture
+2 夜明けまで強がらなくてもいい
+3 思い出ファースト
+4 日常
+5 裸足でSummer
+6 ごめんねFingers crossed
+7 ひと夏の長さより・・・
+8 逃げ水
+9 Sing Out!
+10 言霊砲
+11 他人のそら似
+12 絶望の一秒前
+13 Actually…
+14 届かなくたって…
+15 ぐるぐるカーテン
+16 好きというのはロックだぜ！
+17 好きになってみた
+18 パッションフルーツの食べ方
+19 Under's Love
+20 銭湯ラプソディー
+21 甘いエビデンス
+22 悪い成分
+23 ここにはないもの
+24 僕は僕を好きになる
+25 サヨナラの意味
+26 価値あるもの
+27 全部 夢のまま
+28 やさしさとは
+29 僕が手を叩く方へ
+30 I see…
+31 帰り道は遠回りしたくなる
+32 ありがちな恋愛
+33 きっかけ
+= ENCORE
+34 ガールズルール
+35 ダンケシェーン
+36 君の名は希望
+
+@ 2023-02-23
+name: 乃木坂46 11th YEAR BIRTHDAY LIVE DAY2 5期生ライブ
+venue: 横浜アリーナ
+src: https://www.thefirsttimes.jp/?p=250087
+src: https://mdpr.jp/music/detail/3618387
+full: yes
+note: 17 is printed 点描の唄（feat.井上苑子） by mdpr
+0 Overture
+1 絶望の一秒前
+2 ジコチューで行こう！
+3 君に叱られた
+4 Actually…
+5 せっかちなかたつむり
+6 他の星から
+7 孤独兄弟
+8 太陽ノック
+9 Threefold choice
+10 Another Ghost
+11 日常
+12 Sing Out!
+13 Route 246
+14 Wilderness world
+15 好きというのはロックだぜ！
+16 僕だけの光
+17 点描の歌 [Mrs. GREEN APPLE]
+18 First Love [宇多田ヒカル]
+19 Story [AI]
+20 旅立ちの日に… [川嶋あい]
+21 17分間
+22 自惚れビーチ
+23 ロマンスのスタート
+24 ダンケシェーン
+25 バンドエイド剥がすような別れ方
+= ENCORE
+26 指望遠鏡
+27 シャキイズム
+28 心にもないこと
+
+@ 2023-02-24
+name: 乃木坂46 11th YEAR BIRTHDAY LIVE DAY3 4期生ライブ
+venue: 横浜アリーナ
+src: https://www.thefirsttimes.jp/?p=250589
+src: https://mdpr.jp/music/detail/3620406
+full: yes
+0 Overture
+1 夜明けまで強がらなくてもいい
+2 ごめんねFingers crossed
+3 君に叱られた
+4 好きというのはロックだぜ！
+5 君の名は希望
+6 シンクロニシティ
+7 きっかけ
+8 ファンタスティック三色パン
+9 あらかじめ語られるロマンス
+10 風船は生きている
+11 制服のマネキン
+12 アナスターシャ
+13 思い出ファースト
+14 僕のこと、知ってる？
+15 ここにいる理由
+16 Wilderness world
+17 ぐるぐるカーテン
+18 Sing Out!
+19 他人のそら似
+20 4番目の光
+21 Out of the blue
+22 猫舌カモミールティー
+23 図書室の君へ
+24 キスの手裏剣
+25 ジャンピングジョーカーフラッシュ
+26 I see…
+= ENCORE
+27 アトノマツリ
+28 ハウス！
+29 サイコキネシスの可能性
+30 おいでシャンプー
+
+@ 2023-02-25
+name: 乃木坂46 11th YEAR BIRTHDAY LIVE DAY4 3期生ライブ
+venue: 横浜アリーナ
+src: https://news.mynavi.jp/article/20230226-2601772/
+src: https://mdpr.jp/music/detail/3621791
+full: yes
+0 Overture
+1 僕は僕を好きになる（アレンジver.）
+2 空扉（アレンジver.）
+3 三番目の風（アレンジver.）
+4 トキトキメキメキ
+5 自分じゃない感じ
+6 嫉妬の権利
+7 Threefold choice
+8 大人への近道
+9 心のモノローグ
+10 失いたくないから
+11 別れ際、もっと好きになる
+12 錆びたコンパス
+13 命は美しい
+14 裸足でSummer
+15 ガールズルール
+16 設定温度
+17 世界で一番 孤独なLover
+18 欲望のリインカーネーション
+19 大人たちには指示されない
+20 未来の答え
+21 毎日がBrand new day
+22 僕の衝動
+23 僕が手を叩く方へ
+= ENCORE
+24 そんなバカな・・・
+25 転がった鐘を鳴らせ！
+26 思い出ファースト
+27 三番目の風
+
+@ 2023-02-26
+name: 乃木坂46 11th YEAR BIRTHDAY LIVE DAY5 秋元真夏 卒業コンサート
+venue: 横浜アリーナ
+src: https://lp.p.pia.jp/article/news/264408/index.html
+src: https://natalie.mu/music/news/514439
+full: yes
+note: natalie prints the last two songs under two separate アンコール headings; songs and order agree
+0 Overture
+1 ぐるぐるカーテン
+2 おいでシャンプー
+3 走れ！Bicycle
+4 制服のマネキン
+5 ガールズルール
+6 太陽ノック
+7 バンドエイド剥がすような別れ方
+8 ジャンピングジョーカーフラッシュ
+9 僕の衝動
+10 口約束
+11 ごめんね、スムージー
+12 魚たちのLOVE SONG
+13 涙がまだ悲しみだった頃
+14 Against
+15 インフルエンサー
+16 シンクロニシティ
+17 好きというのはロックだぜ！
+18 帰り道は遠回りしたくなる
+19 最後のTight Hug
+20 言霊砲
+21 忘却と美学
+22 大嫌いなはずだった。
+23 ひと夏の長さより・・・
+= ENCORE
+24 僕たちのサヨナラ
+25 2度目のキスから
+26 乃木坂の詩
+= W ENCORE
+27 ハウス！
+28 ガールズルール
+
+@ 2023-03-28
+name: 乃木坂46 鈴木絢音 卒業セレモニー
+venue: LINE CUBE SHIBUYA
+src: https://lp.p.pia.jp/article/news/268009/index.html
+src: https://www.thefirsttimes.jp/?p=262503
+full: yes
+0 Overture
+1 自惚れビーチ
+2 走れ！Bicycle
+3 失いたくないから
+4 キャラバンは眠らない
+5 空扉
+6 Am I Loving?
+7 ボーダー
+8 新しい世界
+9 自由の彼方
+10 ジコチューで行こう！
+11 羽根の記憶
+12 アナスターシャ
+= ENCORE
+13 ゆっくりと咲く花
+14 君の名は希望
+
+@ 2023-04-27
+name: 乃木坂46 32ndSGアンダーライブ
+venue: 東京ガーデンシアター
+src: https://realsound.jp/2023/05/post-1322596_2.html
+src: https://lp.p.pia.jp/article/news/271758/index.html
+full: yes
+note: Overture is printed between 3 and 4, without a number
+1 新しい世界
+2 マシンガンレイン
+3 左胸の勇気
+0 Overture
+4 さざ波は戻らない
+5 ここにいる理由
+6 あの日 僕は咄嗟に嘘をついた
+7 音が出ないギター
+8 命は美しい
+9 ショパンの嘘つき
+10 ごめんねFingers crossed
+11 ありがちな恋愛
+12 狼に口笛を
+13 13日の金曜日
+14 Out of the blue
+15 アトノマツリ
+16 もしも心が透明なら
+17 パッションフルーツの食べ方
+18 自惚れビーチ
+19 口ほどにもないKISS
+20 嫉妬の権利
+21 届かなくたって…
+22 錆びたコンパス
+23 日常
+24 誰よりそばにいたい
+= ENCORE
+25 そんなバカな…
+26 ガールズルール
+27 乃木坂の詩
+= W ENCORE
+28 ロマンスのスタート
+
+@ 2023-05-17
+name: 乃木坂46 齋藤飛鳥 卒業コンサート DAY1
+venue: 東京ドーム
+src: https://realsound.jp/2023/05/post-1333658_3.html
+src: https://www.oricon.co.jp/news/2279193/full/
+full: yes
+0 Overture
+1 ここにはないもの
+2 ありがちな恋愛
+3 制服のマネキン
+4 ハウス！
+5 ダンケシェーン
+6 私、起きる。
+7 のような存在
+8 僕のこと、知ってる？
+9 扇風機
+10 あの日 僕は咄嗟に嘘をついた
+11 Hard to say
+12 Another Ghost
+13 Threefold choice
+14 サヨナラ Stay with me
+15 路面電車の街
+16 他の星から
+17 空扉
+18 全部 夢のまま
+19 Wilderness world
+20 インフルエンサー
+21 深読み
+22 いつかできるから今日できる
+23 あらかじめ語られるロマンス
+24 ジコチューで行こう！
+25 君に叱られた
+26 裸足でSummer
+27 Sing Out!
+= ENCORE
+28 キャラバンは眠らない
+29 他人のそら似
+30 これから
+31 乃木坂の詩
+
+@ 2023-05-18
+name: 乃木坂46 齋藤飛鳥 卒業コンサート DAY2
+venue: 東京ドーム
+src: https://realsound.jp/2023/05/post-1333658_3.html
+src: https://www.thefirsttimes.jp/?p=280704
+full: yes
+0 Overture
+1 ジコチューで行こう！
+2 インフルエンサー
+3 シンクロニシティ
+4 ハウス！
+5 ダンケシェーン
+6 絶望の一秒前
+7 I see…
+8 トキトキメキメキ
+9 扇風機
+10 Against
+11 ファンタスティック3色パン
+12 なぞの落書き
+13 他の星から
+14 制服を脱いでサヨナラを…
+15 あらかじめ語られるロマンス
+16 ロマンティックいか焼き
+17 ガールズルール
+18 Route 246
+19 ありがちな恋愛
+20 地球が丸いなら
+21 人は夢を二度見る
+22 帰り道は遠回りしたくなる
+23 サヨナラの意味
+24 裸足でSummer
+25 Sing Out!
+26 ここにはないもの
+= ENCORE
+27 硬い殻のように抱きしめたい
+28 僕だけの光
+29 ロマンスのスタート
+30 おいでシャンプー
+31 ジコチューで行こう！
+
+@ 2023-08-28
+name: 乃木坂46 真夏の全国ツアー2023
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/538670
+src: https://www.thefirsttimes.jp/report/0000319847/
+full: yes
+0 OVERTURE
+1 裸足でSummer
+2 ジコチューで行こう!
+3 好きというのはロックだぜ!
+4 太陽ノック
+5 ガールズルール
+6 意外BREAK
+7 Am I Loving?
+8 自惚れビーチ
+9 空扉
+10 他人のそら似
+11 君に叱られた
+12 僕は僕を好きになる
+13 夜明けまで強がらなくてもいい
+14 踏んでしまった
+15 錆びたコンパス
+16 Hard to say
+17 Never say never
+18 シンクロニシティ
+19 誰かの肩
+20 絶望の一秒前
+21 4番目の光
+22 三番目の風
+23 設定温度
+24 ごめんねFingers crossed
+25 Actually…
+26 逃げ水
+27 バンドエイド剥がすような別れ方
+28 I see…
+29 僕が手を叩く方へ
+30 おひとりさま天国
+= ENCORE
+31 夏のFree&Easy
+32 ダンケシェーン
+33 僕だけの光
+34 人は夢を二度見る
+35 乃木坂の詩
+
+@ 2023-10-01
+name: 乃木坂46 33rdSGアンダーライブ
+venue: 横浜アリーナ
+src: https://www.thefirsttimes.jp/report/0000332287/
+src: https://www.crank-in.net/news/134663/2
+full: yes
+0 Overture
+1 自由の彼方
+2 あの日 僕は咄嗟に嘘をついた
+3 狼に口笛を
+4 13日の金曜日
+5 悲しみの忘れ方
+6 スカウトマン
+7 不眠症
+8 僕が行かなきゃ誰が行くんだ？
+9 女は一人じゃ眠れない
+10 Route 246
+11 Against
+12 〜Do my best〜じゃ意味はない
+13 命は美しい
+14 ゴルゴンゾーラ
+15 ぐるぐるカーテン
+16 転がった鐘を鳴らせ！
+17 大人たちには指示されない
+18 シークレットグラフィティー
+19 自惚れビーチ
+20 口ほどにもないKISS
+21 日常
+22 ここにいる理由
+23 届かなくたって…
+24 Under’s Love
+25 踏んでしまった
+= ENCORE
+26 ハウス！
+27 帰り道は遠回りしたくなる
+28 左胸の勇気
+= W ENCORE
+29 ダンケシェーン
+
+@ 2023-12-03
+name: 新参者 LIVE at THEATER MILANO-Za（乃木坂46 5期生）
+venue: THEATER MILANO-Za
+src: https://natalie.mu/music/news/551652
+src: https://www.oricon.co.jp/news/2305049/full/
+full: yes
+0 Overture
+1 絶望の一秒前
+2 制服のマネキン
+3 ガールズルール
+4 裸足でSummer
+5 銭湯ラプソディー
+6 革命の馬
+7 無表情
+8 羽根の記憶
+9 マシンガンレイン
+10 いつの日にか、あの歌を…
+11 初恋の人を今でも
+12 君の名は希望
+13 心にもないこと
+14 考えないようにする
+15 インフルエンサー
+16 Actually…
+17 17分間
+18 バンドエイド剥がすような別れ方
+19 おひとりさま天国
+= ENCORE
+20 ロマンスのスタート
+21 Sing Out!
+22 人は夢を二度見る
+23 乃木坂の詩
+= W ENCORE
+24 I see…
+
+@ 2024-01-27
+name: 乃木坂46 34thSGアンダーライブ
+venue: ぴあアリーナMM
+src: https://www.thefirsttimes.jp/report/0000378815/
+src: https://mdpr.jp/music/detail/4168370
+full: yes
+note: Oricon (https://www.oricon.co.jp/news/2312077/full/) leaves 乃木坂の詩 out of the encore; otherwise the same
+0 Overture
+1 マシンガンレイン
+2 自惚れビーチ
+3 口ほどにもないKISS
+4 生まれたままで
+5 錆びたコンパス
+6 さざ波は戻らない
+7 ここにいる理由
+8 全部 夢のまま
+9 大嫌いなはずだった。
+10 遠回りの愛情
+11 ハウス！
+12 三角の空き地
+13 涙がまだ悲しみだった頃
+14 My rule
+15 Hard to say
+16 Under's Love
+17 Actually…
+18 届かなくたって…
+19 踏んでしまった
+20 悪い成分
+21 日常
+22 思い出が止まらなくなる
+= ENCORE
+23 誰よりそばにいたい
+24 ロマンスのスタート
+25 あらかじめ語られるロマンス
+26 乃木坂の詩
+= W ENCORE
+27 思い出が止まらなくなる
+
+@ 2024-03-07
+name: 乃木坂46 12th YEAR BIRTHDAY LIVE DAY1
+venue: さいたまスーパーアリーナ
+src: https://www.oricon.co.jp/news/2317666/full/
+src: https://mdpr.jp/music/detail/4222721
+full: yes
+note: both pages head the list DAY1; 7 March is DAY1 of the four days 7-10 March
+0 OVERTURE
+1 ぐるぐるカーテン
+2 夏のFree&Easy
+3 13日の金曜日
+4 おいでシャンプー
+5 気づいたら片想い
+6 バレッタ
+7 せっかちなかたつむり
+8 孤独兄弟
+9 他の星から
+10 偶然を言い訳にして
+11 生まれたままで
+12 あの日 僕は咄嗟に嘘をついた
+13 指望遠鏡
+14 そんなバカな…
+15 走れ!Bicycle
+16 制服のマネキン
+17 音が出ないギター
+18 世界で一番 孤独なLover
+19 失いたくないから
+20 やさしさとは
+21 何もできずそばにいる
+22 何度目の青空か?
+23 人はなぜ走るのか?
+24 ロマンスのスタート
+25 ロマンティックいか焼き
+26 ガールズルール
+27 乃木坂の詩
+= ENCORE
+28 ハウス!
+29 ダンケシェーン
+30 君の名は希望
+
+@ 2024-03-08
+name: 乃木坂46 12th YEAR BIRTHDAY LIVE DAY2
+venue: さいたまスーパーアリーナ
+src: https://www.oricon.co.jp/news/2317666/full/
+src: https://mdpr.jp/music/detail/4222721
+full: yes
+note: both pages head the list DAY2; mdpr prints 11 as シークレットグラフィティー
+0 OVERTURE
+1 命は美しい
+2 今、話したい誰かがいる
+3 自由の彼方
+4 孤独な青空
+5 僕がいる場所
+6 逃げ水
+7 Threefold choice
+8 あらかじめ語られるロマンス
+9 行くあてのない僕たち
+10 大人への近道
+11 シークレットグラフィティ
+12 風船は生きている
+13 ボーダー
+14 傾斜する
+15 ハルジオンが咲く頃
+16 三番目の風
+17 僕の衝動
+18 設定温度
+19 不眠症
+20 ライブ神
+21 Another Ghost
+22 サヨナラの意味
+23 ひと夏の長さより…
+24 きっかけ
+25 インフルエンサー
+26 太陽ノック
+27 スカイダイビング
+28 裸足でSummer
+29 いつかできるから今日できる
+= ENCORE
+30 オフショアガール
+31 思い出ファースト
+32 悲しみの忘れ方
+
+@ 2024-03-09
+name: 乃木坂46 12th YEAR BIRTHDAY LIVE DAY3
+venue: さいたまスーパーアリーナ
+src: https://www.oricon.co.jp/news/2317666/full/
+src: https://mdpr.jp/music/detail/4222721
+full: yes
+note: both pages head the list DAY3
+0 OVERTURE
+1 シンクロニシティ
+2 空扉
+3 自惚れビーチ
+4 サヨナラ Stay with me
+5 ジコチューで行こう！
+6 平行線
+7 心のモノローグ
+8 言霊砲
+9 告白の順番
+10 ファンタスティック3色パン
+11 ～Do my best～じゃ意味はない
+12 新しい世界
+13 キャラバンは眠らない
+14 毎日がBrand new day
+15 4番目の光
+16 キスの手裏剣
+17 I see…
+18 日常
+19 Against
+20 Route 246
+21 世界中の隣人よ
+22 誰よりそばにいたい
+23 僕のこと、知ってる？
+24 夜明けまで強がらなくてもいい
+25 ありがちな恋愛
+26 あんなに好きだったのに…
+27 帰り道は遠回りしたくなる
+28 Sing Out!
+= ENCORE
+29 トキトキメキメキ
+30 自分じゃない感じ
+31 しあわせの保護色
+
+@ 2024-03-10
+name: 乃木坂46 12th YEAR BIRTHDAY LIVE DAY4
+venue: さいたまスーパーアリーナ
+src: https://natalie.mu/music/news/564456
+src: https://www.thefirsttimes.jp/?p=395817
+full: yes
+note: THE FIRST TIMES also prints a 00. Overture
+1 おひとりさま天国
+2 Monopoly
+3 人は夢を二度見る
+4 価値あるもの
+5 ざぶんざざぶん
+6 もしも心が透明なら
+7 アトノマツリ
+8 命の冒涜
+9 錆びたコンパス
+10 悪い成分
+11 思い出が止まらなくなる
+12 僕が手を叩く方へ
+13 ジャンピングジョーカーフラッシュ
+14 絶望の一秒前
+15 いつの日にか、あの歌を…
+16 17分間
+17 Wilderness world
+18 踏んでしまった
+19 Actually…
+20 最後のTight Hug
+21 ここにはないもの
+22 誰かの肩
+23 ごめんねFingers crossed
+24 バンドエイド剥がすような別れ方
+25 全部 夢のまま
+26 君に叱られた
+27 僕は僕を好きになる
+= ENCORE
+28 チャンスは平等
+29 他人のそら似
+30 好きというのはロックだぜ!
+31 乃木坂の詩
+
+@ 2024-05-11
+name: 乃木坂46 山下美月 卒業コンサート DAY1
+venue: 東京ドーム
+src: https://www.thefirsttimes.jp/?p=422433
+src: https://mdpr.jp/music/detail/4275284
+full: yes
+0 OVERTURE
+1 チャンスは平等
+2 制服のマネキン
+3 シンクロニシティ
+4 キャラバンは眠らない
+5 会いたかったかもしれない
+6 ガールズルール
+7 欲望のリインカーネーション
+8 知りたいこと
+9 Rewindあの日
+10 命は美しい
+11 失恋お掃除人
+12 白米様
+13 ２度目のキスから
+14 遥かなるブータン
+15 恋山病
+16 銭湯ラプソディー
+17 人間という楽器
+18 自分じゃない感じ
+19 好きになってみた
+20 17分間
+21 I see…
+22 逃げ水
+23 世界で一番 孤独なLover
+24 ありがちな恋愛
+25 インフルエンサー
+26 帰り道は遠回りしたくなる
+27 Sing Out!
+28 僕は僕を好きになる
+= ENCORE
+29 転がった鐘を鳴らせ！
+30 ダンケシェーン
+31 人は夢を二度見る
+32 乃木坂の詩
+
+@ 2024-05-12
+name: 乃木坂46 山下美月 卒業コンサート DAY2
+venue: 東京ドーム
+src: https://natalie.mu/music/news/573079/page/2
+src: https://www.oricon.co.jp/news/2326709/full/
+full: yes
+note: Oricon also prints an M00 OVERTURE
+1 三番目の風
+2 自分じゃない感じ
+3 ガールズルール
+4 13日の金曜日
+5 ハウス!
+6 僕は僕を好きになる
+7 満月が消えた / 月の大きさ / 届かなくたって…
+8 狼に口笛を
+9 初恋ドア
+10 ファンタスティック3色パン
+11 1・2・3
+12 言霊砲
+13 無口なライオン
+14 銭湯ラプソディー
+15 裸足でSummer
+16 おいでシャンプー
+17 心にもないこと
+18 図書室の君へ
+19 何もできずにそばにいる
+20 世界で一番 孤独なLover
+21 不眠症
+22 シンクロニシティ
+23 帰り道は遠回りしたくなる
+24 Sing Out!
+25 思い出ファースト
+= ENCORE
+26 夏桜
+27 未来の答え
+28 好きになってみた
+29 人は夢を二度見る
+30 チャンスは平等
+
+@ 2024-06-09
+name: 乃木坂46 35thSGアンダーライブ
+venue: 有明アリーナ
+src: https://www.thefirsttimes.jp/report/0000435947/
+src: https://mdpr.jp/music/detail/4298775
+full: yes
+0 OVERTURE
+1 ジャンピングジョーカーフラッシュ
+2 バンドエイド剥がすような別れ方
+3 自惚れビーチ
+4 思い出が止まらなくなる
+5 13日の金曜日
+6 錆びたコンパス
+7 あの日　僕は咄嗟に嘘をついた
+8 嫉妬の権利
+9 不等号
+10 狼に口笛を
+11 ブランコ
+12 羽根の記憶
+13 その女(ひと)
+14 Against
+15 ハウス！
+16 扇風機
+17 日常
+18 Hard to say
+19 さざ波は戻らない
+20 踏んでしまった
+21 Actually…
+22 夜明けまで強がらなくてもいい
+23 車道側
+= ENCORE
+24 ざぶんざざぶん
+25 太陽ノック
+26 左胸の勇気
+= W ENCORE
+27 ジャンピングジョーカーフラッシュ
+
+@ 2024-09-04
+name: 乃木坂46 真夏の全国ツアー2024
+venue: 明治神宮野球場
+src: https://www.thefirsttimes.jp/report/0000479764/
+src: https://ototoy.jp/news/119553
+full: yes
+note: Oricon (https://www.oricon.co.jp/news/2343183/full/) prints 15-18 as one medley (15-a to 15-d) and leaves out the double encore
+note: natalie (https://natalie.mu/music/news/589633) has the same songs and order; mdpr prints only the first song of the 15-18 medley
+0 OVERTURE
+1 チートデイ
+2 太陽ノック
+3 裸足でSummer
+4 君に叱られた
+5 ジコチューで行こう！
+6 17分間
+7 I see…
+8 三番目の風
+9 Threefold choice
+10 Am I Loving?
+11 設定温度
+12 あの日 僕は咄嗟に嘘をついた
+13 ごめんね ずっと・・・
+14 絶望の一秒前
+15 あらかじめ語られるロマンス
+16 ロマンティックいか焼き
+17 君が扇いでくれた
+18 自惚れビーチ
+19 ガールズルール
+20 ひと夏の長さより・・・
+21 落とし物
+22 Wilderness world
+23 Actually…
+24 おひとりさま天国
+25 好きというのはロックだぜ！
+26 夏のFree&Easy
+27 シンクロニシティ
+28 僕が手を叩く方へ
+29 誰かの肩
+= ENCORE
+30 僕だけの光
+31 スカイダイビング
+32 ロマンスのスタート
+33 Monopoly
+34 乃木坂の詩
+= W ENCORE
+35 チートデイ
+
+@ 2024-11-19
+name: 乃木坂46 36thSGアンダーライブ
+venue: KT Zepp Yokohama
+src: https://www.thefirsttimes.jp/report/0000521722/
+src: https://www.crank-in.net/news/156952/3
+full: yes
+1 日常
+2 ~Do my best~じゃ意味はない
+3 曖昧
+4 シークレットグラフィティー
+5 ここにいる理由
+6 ここじゃないどこか
+7 その女(ひと)
+8 君が扇いでくれた
+9 低体温のキス
+10 君は僕と会わない方がよかったのかな
+11 別れ際、もっと好きになる
+12 ファンタスティック3色パン
+13 涙がまだ悲しみだった頃
+14 新しい世界
+15 17分間
+16 不等号
+17 マシンガンレイン
+18 深読み
+19 誰よりそばにいたい
+20 アンダー
+21 さざ波は戻らない
+22 届かなくたって…
+23 Hard to say
+24 Underʼs Love
+25 踏んでしまった
+26 落とし物
+= ENCORE
+27 狼に口笛を
+28 シャキイズム
+29 指望遠鏡
+30 乃木坂の詩
+
+@ 2024-11-20
+name: 乃木坂46 36thSGアンダーライブ
+venue: KT Zepp Yokohama
+src: https://www.thefirsttimes.jp/report/0000521722/
+src: https://www.crank-in.net/news/156952/3
+full: yes
+1 日常
+2 嫉妬の権利
+3 さ～ゆ～Ready？
+4 車道側
+5 生まれたままで
+6 雲になればいい
+7 口ほどにもないKISS
+8 三角の空き地
+9 その先の出口
+10 自由の彼方
+11 君が扇いでくれた
+12 低体温のキス
+13 君は僕と会わない方がよかったのかな
+14 悪い成分
+15 でこぴん
+16 欲望のリインカーネーション
+17 ブランコ
+18 Threefold choice
+19 My rule
+20 錆びたコンパス
+21 もう少しの夢
+22 滑走路
+23 初恋の人を今でも
+24 コウモリよ
+25 左胸の勇気
+26 アンダー
+27 さざ波は戻らない
+28 届かなくたって…
+29 Hard to say
+30 Underʼs Love
+31 踏んでしまった
+32 落とし物
+= ENCORE
+33 狼に口笛を
+34 指望遠鏡
+35 乃木坂の詩
+
+@ 2024-12-14
+name: 乃木坂46 大感謝祭2024 DAY1
+venue: 幕張メッセイベントホール
+src: https://mdpr.jp/music/detail/4451445
+full: yes
+note: one outlet only; 1-7 were sung inside game corners, the ミニLIVE starts at OVERTURE (the page numbers OVERTURE as 8)
+1 三番目の風
+2 Keep in touch
+3 懐かない仔猫
+4 君にDitto
+5 急斜面
+6 なぞの落書き
+7 嫉妬の権利
+0 OVERTURE
+8 歩道橋
+9 それまでの猶予
+10 チートデイ
+11 インフルエンサー
+12 Sing Out！
+13 きっかけ
+= ENCORE
+14 ダンケシェーン
+
+@ 2024-12-15
+name: 乃木坂46 大感謝祭2024 DAY2
+venue: 幕張メッセイベントホール
+src: https://mdpr.jp/music/detail/4451445
+full: unknown
+note: one outlet only; 1-6 were sung inside game corners, the ミニLIVE starts at OVERTURE (the page numbers OVERTURE as 7)
+note: no encore is marked, though the article describes a return to the stage after the ceremony, so the end may be missing
+note: Oricon (https://www.oricon.co.jp/news/2359302/full/) names the same three ceremony songs in the same order
+1 君にDitto
+2 Keep in touch
+3 懐かない仔猫
+4 急斜面
+5 なぞの落書き
+6 嫉妬の権利
+0 OVERTURE
+7 歩道橋
+8 それまでの猶予
+9 チートデイ
+10 インフルエンサー
+11 Sing Out！
+12 きっかけ
+= 向井葉月 卒業セレモニー
+13 君は僕と会わない方がよかったのかな
+14 サヨナラの意味
+15 乃木坂の詩
+
+@ 2025-01-28
+name: 乃木坂46 37thSGアンダーライブ
+venue: 幕張メッセイベントホール
+src: https://www.thefirsttimes.jp/report/0000561243/
+src: https://www.oricon.co.jp/news/2366700/full/
+full: yes
+0 OVERTURE
+1 それまでの猶予
+2 Hard to say
+3 Wilderness world
+4 制服のマネキン
+5 Out of the blue
+6 自分じゃない感じ
+7 心にもないこと
+8 明日がある理由
+9 光合成希望
+10 ~Do my best~じゃ意味はない
+11 何もできずにそばにいる
+12 狼に口笛を
+13 13日の金曜日
+14 バンドエイド剥がすような別れ方
+15 思い出が止まらなくなる
+16 シンクロニシティ
+17 あの日 僕は咄嗟に嘘をついた
+18 落とし物
+19 悪い成分
+20 踏んでしまった
+21 日常
+22 考えないようにする
+= ENCORE
+23 太陽ノック
+24 風船は生きている
+25 帰り道は遠回りしたくなる
+26 乃木坂の詩
+
+@ 2025-01-29
+name: 乃木坂46 37thSGアンダーライブ
+venue: 幕張メッセイベントホール
+src: https://www.thefirsttimes.jp/report/0000561243/
+src: https://www.oricon.co.jp/news/2366700/full/
+full: yes
+0 OVERTURE
+1 それまでの猶予
+2 Hard to say
+3 Wilderness world
+4 制服のマネキン
+5 Out of the blue
+6 自分じゃない感じ
+7 心にもないこと
+8 錆びたコンパス
+9 夜明けまで強がらなくてもいい
+10 やさしさとは
+11 心のモノローグ
+12 狼に口笛を
+13 13日の金曜日
+14 バンドエイド剥がすような別れ方
+15 思い出が止まらなくなる
+16 シンクロニシティ
+17 あの日 僕は咄嗟に嘘をついた
+18 落とし物
+19 悪い成分
+20 踏んでしまった
+21 日常
+22 考えないようにする
+= ENCORE
+23 太陽ノック
+24 風船は生きている
+25 帰り道は遠回りしたくなる
+26 乃木坂の詩
+
+@ 2025-01-30
+name: 乃木坂46 37thSGアンダーライブ
+venue: 幕張メッセイベントホール
+src: https://www.thefirsttimes.jp/report/0000561243/
+src: https://www.oricon.co.jp/news/2366700/full/
+full: yes
+0 OVERTURE
+1 それまでの猶予
+2 Hard to say
+3 Wilderness world
+4 制服のマネキン
+5 Out of the blue
+6 自分じゃない感じ
+7 心にもないこと
+8 孤独な青空
+9 ないものねだり
+10 歳月の轍
+11 今、話したい誰かがいる
+12 狼に口笛を
+13 13日の金曜日
+14 バンドエイド剥がすような別れ方
+15 思い出が止まらなくなる
+16 シンクロニシティ
+17 あの日 僕は咄嗟に嘘をついた
+18 落とし物
+19 悪い成分
+20 踏んでしまった
+21 日常
+22 考えないようにする
+= ENCORE
+23 太陽ノック
+24 風船は生きている
+25 帰り道は遠回りしたくなる
+26 乃木坂の詩
+
+@ 2025-02-22
+name: 乃木坂46 与田祐希 卒業コンサート DAY1
+venue: みずほPayPayドーム福岡
+src: https://www.oricon.co.jp/news/2370684/full/
+src: https://mdpr.jp/music/detail/4504742
+full: yes
+note: THE FIRST TIMES (https://www.thefirsttimes.jp/?p=573544) prints one more song, ハウス！, between 指望遠鏡 and ガールズルール; Oricon and mdpr do not have it
+0 OVERTURE
+1 全部 夢のまま
+2 おいでシャンプー
+3 指望遠鏡
+4 ガールズルール
+5 逃げ水
+6 欲望のリインカーネーション
+7 Threefold choice
+8 せっかちなかたつむり
+9 私、起きる。
+10 白米様
+11 乃木坂饅頭
+12 命は美しい
+13 シンクロニシティ
+14 日常
+15 17分間
+16 ジャンピングジョーカーフラッシュ
+17 思い出ファースト
+18 気づいたら片想い
+19 世界で一番 孤独なLover
+20 僕のこと、知ってる？
+21 サヨナラ Stay with me
+22 キャラバンは眠らない
+23 歩道橋
+24 懐かしさの先
+= ENCORE
+25 誰かの肩
+26 夏のFree ＆ Easy
+27 転がった鐘を鳴らせ！
+28 ジコチューで行こう！
+29 乃木坂の詩
+
+@ 2025-02-23
+name: 乃木坂46 与田祐希 卒業コンサート DAY2
+venue: みずほPayPayドーム福岡
+src: https://www.oricon.co.jp/news/2370684/full/
+src: https://www.thefirsttimes.jp/?p=573544
+full: yes
+0 OVERTURE
+1 逃げ水
+2 ひと夏の長さより…
+3 ロマンスのスタート
+4 あらかじめ語られるロマンス
+5 全部 夢のまま
+6 バンドエイド剥がすような別れ方
+7 キスの手裏剣
+8 ハルジオンが咲く頃
+9 三番目の風
+10 言霊砲
+11 流星ディスコティック
+12 ざぶんざざぶん
+13 ごめんね ずっと…
+14 やさしさとは
+15 女は一人じゃ眠れない
+16 命は美しい
+17 インフルエンサー
+18 錆びたコンパス
+19 帰り道は遠回りしたくなる
+20 何もできずにそばにいる
+21 最後のTight Hug
+22 羽根の記憶
+23 逃げ水
+24 悲しみの忘れ方
+= ENCORE
+25 100日目
+26 他人のそら似
+27 左胸の勇気
+28 ジコチューで行こう！
+29 懐かしさの先
+
+@ 2025-04-05
+name: 乃木坂46 38thSGアンダーライブ
+venue: ぴあアリーナMM
+src: https://www.thefirsttimes.jp/report/0000596237/
+src: https://www.oricon.co.jp/news/2378079/full/
+full: yes
+note: the ceremony after the live is printed as its own list 1-5
+0 OVERTURE
+1 アンダー
+2 ここにいる理由
+3 自由の彼方
+4 さざ波は戻らない
+5 Under’s Love
+6 マシンガンレイン
+7 錆びたコンパス
+8 踏んでしまった
+9 日常
+10 自惚れビーチ
+11 13日の金曜日
+12 My rule
+13 新しい世界
+14 不等号
+15 届かなくたって…
+16 嫉妬の権利
+17 Hard to say
+18 悪い成分
+19 落とし物
+20 ～Do my best～じゃ意味はない
+21 交感神経優位
+= ENCORE
+22 裸足でSummer
+23 ハウス！
+24 好きになってみた
+25 狼に口笛を
+= 佐藤楓 卒業セレモニー
+26 つづく
+27 口約束
+28 今、話したい誰かがいる
+29 帰り道は遠回りしたくなる
+30 好きというのはロックだぜ！
+
+@ 2025-04-06
+name: 乃木坂46 初披露の会 「はじめまして、6期生です」
+venue: ぴあアリーナMM
+src: https://natalie.mu/music/news/618996
+src: https://www.thefirsttimes.jp/?p=596590
+full: yes
+note: THE FIRST TIMES also prints a 0.OVERTURE
+1 おひとりさま天国
+2 制服のマネキン
+3 インフルエンサー
+4 歩道橋
+5 タイムリミット片想い
+
+@ 2025-05-17
+name: 乃木坂46 13th YEAR BIRTHDAY LIVE DAY1
+venue: 味の素スタジアム
+src: https://www.thefirsttimes.jp/?p=618903
+src: https://www.oricon.co.jp/news/2384862/full/
+full: yes
+note: the medley is printed as 6-1 to 6-28, put on one line here
+0 OVERTURE
+1 おいでシャンプー
+2 夏のFree & Easy
+3 裸足でSummer
+4 好きというのはロックだぜ！
+5 ネーブルオレンジ
+6 ぐるぐるカーテン / 左胸の勇気 / 失いたくないから / 偶然を言い訳にして / 走れ！Bicycle / ガールズルール / 扇風機 / 人間という楽器 / そんなバカな… / 気づいたら片想い / 何度目の青空か？ / 太陽ノック / 無表情 / ポピパッパパー / ハルジオンが咲く頃 / サヨナラの意味 / ブランコ / いつかできるから今日できる / ジコチューで行こう！ / 日常 / Sing Out! / しあわせの保護色 / 君に叱られた / Under’s Love / ここにはないもの / Monopoly / 車道側 / チートデイ
+7 おひとりさま天国
+8 I see…
+9 Actually…
+10 ごめんねFingers crossed
+11 インフルエンサー
+12 きっかけ
+13 タイムリミット片想い
+14 バンドエイド剥がすような別れ方
+15 ジャンピングジョーカーフラッシュ
+16 三番目の風
+17 設定温度
+18 シンクロニシティ
+19 人は夢を二度見る
+20 帰り道は遠回りしたくなる
+21 僕は僕を好きになる
+22 歩道橋
+23 君の名は希望
+= ENCORE
+24 ロマンスのスタート
+25 あらかじめ語られるロマンス
+26 スカイダイビング
+27 乃木坂の詩
+
+@ 2025-05-18
+name: 乃木坂46 13th YEAR BIRTHDAY LIVE DAY2
+venue: 味の素スタジアム
+src: https://www.thefirsttimes.jp/?p=618903
+src: https://www.oricon.co.jp/news/2384862/full/
+full: yes
+note: the medley is printed as 7-1 to 7-26, put on one line here
+0 OVERTURE
+1 太陽ノック
+2 走れ！Bicycle
+3 君に叱られた
+4 チートデイ
+5 ジコチューで行こう！
+6 ネーブルオレンジ
+7 おいでシャンプー / 涙がまだ悲しみだった頃 / 制服のマネキン / 世界で一番 孤独なLover / バレッタ / 孤独兄弟 / ここにいる理由 / 夏のFree & Easy / 傾斜する / 命は美しい / 今、話したい誰かがいる / 裸足でSummer / 風船は生きている / Rewindあの日 / 逃げ水 / シンクロニシティ / 帰り道は遠回りしたくなる / 夜明けまで強がらなくてもいい / Wilderness world / 僕は僕を好きになる / 錆びたコンパス / 好きというのはロックだぜ！ / 人は夢を二度見る / 踏んでしまった / チャンスは平等 / 歩道橋
+8 Actually…
+9 ごめんねFingers crossed
+10 おひとりさま天国
+11 I see…
+12 インフルエンサー
+13 君の名は希望
+14 タイムリミット片想い
+15 バンドエイド剥がすような別れ方
+16 ジャンピングジョーカーフラッシュ
+17 三番目の風
+18 設定温度
+19 ぐるぐるカーテン
+20 ガールズルール
+21 Sing Out!
+22 Monopoly
+23 他人のそら似
+= ENCORE
+24 ハウス！
+25 ダンケシェーン
+26 そんなバカな…
+27 空扉
+28 乃木坂の詩
