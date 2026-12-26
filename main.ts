@@ -16,6 +16,8 @@ import { exportData, importData, fetchFromSupabase } from './js/store.js';
 import { showToast, showModal, closeModal } from './js/utils.js';
 import { supabase } from './js/supabase.js';
 import { syncSeats } from './js/seats.js';
+import { syncTickets } from './js/tickets.js';
+import { openTicketFromHash } from './js/views/ticket.js';
 import { setPassphrase, isInvalidPassphraseError, PASSPHRASE_REQUIRED_EVENT } from './js/passphrase.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './js/views/details.js';
 import { showOfficialSyncModal, refreshOfficialSyncBadge, autoFillFromOfficial } from './js/views/officialSync.js';
@@ -112,6 +114,7 @@ window.addEventListener('livetracker:sync-success', () => {
     setSyncState('done', '同期完了');
     hideTopProgress();
     void syncSeats();
+    void syncTickets();
     syncStateTimer = setTimeout(() => setSyncState(null), 2000);
 });
 window.addEventListener('livetracker:sync-error', () => {
@@ -283,6 +286,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (appLoader) {
         appLoader.classList.add('hidden');
     }
+
+    openTicketFromHash();
+    window.addEventListener('hashchange', openTicketFromHash);
 
     // 空いている会場や時刻を公式データで埋めてから、確認が要る件数をバッジに出す（失敗しても無視）
     // クラウドを読めなかった時は書かない（古い内容で上書きしないように）

@@ -5,12 +5,15 @@
 import { getLiveById, getLives, getMembers, getOfficialLink, shownLiveId } from '../store.js';
 import { showModal, showConfirm, showToast, shortLiveName } from '../utils.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
-import { getTickets, getTicket, saveTicket, newTicketId, markTicket, removeTicket, getTicketPrefs, saveTicketPrefs, TICKETS_CHANGED } from '../tickets.js';
+import {
+  getTickets, getTicket, saveTicket, newTicketId, markTicket, markOf as markBy, removeTickets, getTicketPrefs, saveTicketPrefs,
+  syncTickets, ticketCloud, TICKETS_CHANGED,
+} from '../tickets.js';
 import {
   KEYS, KIND_NAME, WHEN, keyName, isLive, reminders, message, nextDate, timeOf, dateText, dayText, leftText, jst,
   type DateKey, type Group, type Mark, type Ticket, type TicketKind, type When,
 } from '../ticketTimes.js';
-import { getCurrentStatus, enablePush, updatePrefs, sendTestPush } from '../push.js';
+import { currentEndpoint, enablePush, sendTestPush } from '../push.js';
 import type { Live } from '../types.js';
 
 const esc = (s?: string | null) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -19,15 +22,29 @@ const TICKET = '<path d="M3 9.5V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0
 const BELL = '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>';
 const CHEVRON = '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg>';
 
+/** この端末でチケットの通知がオンか。null は確かめている間 */
+let pushOn: boolean | null = null;
+
 const me = () => getTicketPrefs().member;
 const nameOf = (id: string) => { const m = getMembers().find(x => x.id === id); return m?.nickname || m?.name || ''; };
-const markOf = (t: Ticket): Mark | null => t.marks[me()] ?? null;
+const markOf = (t: Ticket): Mark | null => markBy(t, me());
 const isTour = (l?: Live | null) => l?.eventType === 'tour';
 const roundName = (t: Ticket) => t.name || KIND_NAME[t.kind];
 const liveName = (l: Live) => shortLiveName(l.name, l.artist);
 
 const MARKS: Record<Mark, string> = { applied: '申込済み', won: '当選', lost: '落選', paid: '入金済み', skip: '見送り' };
 const markText = (t: Ticket, m: Mark) => (m === 'won' && t.kind !== 'lottery' ? '買えた' : MARKS[m]);
+/** 通知が届かない間は、その理由を必ず出す。届く時は空 */
+function notYet(): string {
+  switch (ticketCloud()) {
+    case 'missing': return '通知を送る設定がまだ済んでいません。日時は残せますが、通知はまだ届きません。';
+    case 'stopped': return '通知を送る仕組みが動いていません。今は通知が届きません。';
+    case 'off': return 'クラウドにつながっていません。合言葉を入れて同期できると、通知が届くようになります。';
+    default: return pushOn === false ? 'この端末の通知はオフです。「知らせ方」でオンにすると届きます。' : '';
+  }
+}
+const notYetHtml = () => { const s = notYet(); return s ? `<p class="ticket-warn">${s}</p>` : ''; };
+
 const over = (l?: Live | null) => !!l && (l.dateEnd || l.dateStart || '9999').slice(0, 10) < jst(Date.now()).d;
 
 /** 当落が出ているのに、まだ結果を付けていない */
@@ -64,10 +81,8 @@ function bindRows(root: ParentNode, back?: string): void {
 
 // ---------- TOP ----------
 
-let pushOn: boolean | null = null;
 async function checkPush(): Promise<void> {
-  const s = await getCurrentStatus().catch(() => null);
-  const on = !!s?.subscribed && !!s.prefs?.ticket;
+  const on = getTicketPrefs().on && !!(await currentEndpoint().catch(() => null));
   if (on !== pushOn) { pushOn = on; drawTop(); }
 }
 
@@ -85,7 +100,7 @@ function drawTop(): void {
     </div>
     <div class="card ticket-card">
       ${list.slice(0, 3).map(t => rowHtml(t, true)).join('')}
-      ${pushOn === false ? '<button type="button" class="seat-row is-add" id="ticket-off"><span class="seat-row-icon">' + svg(BELL) + '</span><span>通知がオフです。オンにする</span></button>' : ''}
+      ${notYet() ? `<button type="button" class="seat-row is-add" id="ticket-off"><span class="seat-row-icon">${svg(BELL)}</span><span>${ticketCloud() === 'ok' || ticketCloud() === 'unknown' ? '通知がオフです。オンにする' : '通知はまだ届きません。わけを見る'}</span></button>` : ''}
       ${getTickets().length > 3 || list.length > 3 ? '<button type="button" class="seat-row is-add" id="ticket-all"><span class="seat-row-icon"></span><span>すべて見る</span></button>' : ''}
     </div></div>`;
   bindRows(box);
@@ -149,7 +164,7 @@ export function openTicket(id: string, back?: string): void {
   } else if (!m) acts.push(['won', '買えた'], ['skip', '見送る']);
   if (m === 'won' && t.dates.pay) acts.push(['paid', '入金した']);
 
-  const others = Object.entries(t.marks).filter(([k, v]) => v && k !== me() && nameOf(k)).map(([k, v]) => `${nameOf(k)} ${markText(t, v!)}`);
+  const others = Object.entries(t.marks).filter(([k, v]) => v.s && k !== me() && nameOf(k)).map(([k, v]) => `${nameOf(k)} ${markText(t, v.s!)}`);
   const coming = reminders(t, m, getTicketPrefs().timing).filter(r => r.at > now);
 
   showModal('チケット', `<div class="ticket-view">
@@ -161,7 +176,7 @@ export function openTicket(id: string, back?: string): void {
     ${acts.length ? `<div class="seat-acts ticket-acts">${acts.map(([k, text], i) => `<button type="button" class="btn ${i ? 'btn-secondary' : 'btn-primary'}" data-mark="${k}">${text}</button>`).join('')}</div>` : ''}
     <h4 class="seat-head">これから届く通知</h4>
     ${coming.length ? `<ul class="ticket-coming">${coming.map(r => { const a = jst(r.at); return `<li>${svg(BELL, 15)}<b>${dayText(a.d)} ${a.t.replace(/^0/, '')}</b><span>${esc(message(t, r, '').title)}</span></li>`; }).join('')}</ul>` : '<p class="seat-note">この受付で知らせることは、もうありません。</p>'}
-    ${pushOn === false && coming.length ? '<p class="seat-note">この端末の通知はオフです。「知らせ方」でオンにすると届きます。</p>' : ''}
+    ${coming.length ? notYetHtml() : ''}
     ${others.length ? `<p class="seat-note">ほかの人：${esc(others.join('、'))}</p>` : ''}
     <div class="seat-acts ticket-foot">
       <button type="button" class="btn btn-secondary" id="ticket-edit">直す</button>
@@ -182,7 +197,7 @@ export function openTicket(id: string, back?: string): void {
   root.querySelector('#ticket-how')!.addEventListener('click', () => openTicketSettings(() => openTicket(id, back)));
   root.querySelector('#ticket-back')!.addEventListener('click', () => toDetails(back ?? shownLiveId(t.liveId)));
   root.querySelector('#ticket-delete')!.addEventListener('click', () => showConfirm('チケットの日時を消す', `${esc(roundName(t))}の日時を消しますか？通知も届かなくなります。`, () => {
-    removeTicket(id);
+    removeTickets(x => x.id === id);
     showToast('チケットの日時を消しました', 'info');
     if (live) setTimeout(() => toDetails(back ?? live.id), 0);
   }, '消す'));
@@ -204,6 +219,7 @@ export function editTicket(old: Ticket | null, from: string): void {
     <div class="form-group"><label class="form-label" for="ticket-name">受付の名前（なくてもかまいません）</label><input class="form-input" id="ticket-name" maxlength="40" enterkeyhint="done" value="${esc(t.name)}" /></div>
     <div id="ticket-when"></div>
     <p class="seat-note">分かっている所だけで保存できます。時刻を空けると、その日の朝9時に知らせます。</p>
+    <p class="seat-note">通知を送るために、日時はクラウドに残します。同期の合言葉を知っている人にも見えます。</p>
     <div id="ticket-preview" aria-live="polite"></div>
     <div class="form-actions"><button type="submit" class="btn btn-primary">保存</button></div>
   </form>`, { detent: 'large' });
@@ -216,7 +232,7 @@ export function editTicket(old: Ticket | null, from: string): void {
     const mark = markOf(t), now = Date.now(), list = reminders(t, mark, getTicketPrefs().timing).filter(r => r.at > now);
     const has = KEYS[t.kind].map(k => t.dates[k]).filter(x => x?.d), order = has.map(x => timeOf(x!));
     const warn = order.some((x, i) => i > 0 && x < order[i - 1]!) ? '日時の順番が前後しています。' : has.length && order.every(x => x <= now) ? 'どれも過ぎた日時です。' : '';
-    $('ticket-preview').innerHTML = `${warn ? `<p class="ticket-warn">${warn}</p>` : ''}${list.length ? `<h4 class="seat-head">届く通知</h4><ul class="ticket-coming">${list.map(r => { const a = jst(r.at); return `<li>${svg(BELL, 15)}<b>${dayText(a.d)} ${a.t.replace(/^0/, '')}</b><span>${esc(message(t, r, '').title)}</span></li>`; }).join('')}</ul>` : ''}`;
+    $('ticket-preview').innerHTML = `${warn ? `<p class="ticket-warn">${warn}</p>` : ''}${list.length ? `<h4 class="seat-head">届く通知</h4>${notYetHtml()}<ul class="ticket-coming">${list.map(r => { const a = jst(r.at); return `<li>${svg(BELL, 15)}<b>${dayText(a.d)} ${a.t.replace(/^0/, '')}</b><span>${esc(message(t, r, '').title)}</span></li>`; }).join('')}</ul>` : ''}`;
   };
   const drawWhen = () => {
     $<HTMLInputElement>('ticket-name').placeholder = NAME_HINT[t.kind];
@@ -281,15 +297,21 @@ const TIMING: [Group, string, When[]][] = [
 export function openTicketSettings(done?: () => void, lead = ''): void {
   showModal('チケットの知らせ方', `<div class="ticket-view ticket-settings">
     ${lead ? `<p class="ticket-ask">${lead}</p>` : ''}
+    <div id="ticket-why" aria-live="polite"></div>
     <div class="push-pref-list"><label class="push-pref-row"><span class="push-pref-label"><span class="push-pref-title">チケットの通知</span><span class="push-pref-desc">この端末に知らせます</span></span>
       <span class="glass-switch"><input type="checkbox" id="ticket-push" /><i></i></span></label></div>
     <div id="ticket-timing"></div>
     <p class="seat-note">申し込んだ後の締切や、落選した後の入金のように、済んだことは知らせません。</p>
-    <p class="seat-note">設定した時刻から1分ほどで届きます。電源が切れている時や圏外では、つながってから届きます。集中モードでは表示されないことがあります。</p>
+    <p class="seat-note">設定した時刻から1分ほどで届く見込みです。電源が切れている時や圏外では、つながってから届きます。集中モードでは表示されないことがあります。</p>
     <div class="seat-acts"><button type="button" class="btn btn-secondary" id="ticket-test">ためしに1通送る</button>${done ? '<button type="button" class="btn btn-secondary" id="ticket-done">戻る</button>' : ''}</div>
   </div>`, { detent: 'large' });
   const root = document.querySelector<HTMLElement>('.ticket-settings')!, sw = root.querySelector<HTMLInputElement>('#ticket-push')!;
-  const push = () => { const p = getTicketPrefs(); return updatePrefs({ ticket: sw.checked ? p : null }); };
+  const why = () => {
+    const c = ticketCloud(), box = root.querySelector('#ticket-why')!;
+    box.innerHTML = c === 'ok' || c === 'unknown' ? '' : notYetHtml();
+  };
+  why();
+  void syncTickets().then(() => { if (root.isConnected) why(); });
 
   const draw = () => {
     if (!root.isConnected) return;
@@ -297,7 +319,7 @@ export function openTicketSettings(done?: () => void, lead = ''): void {
     const list: Pick[] = [{
       id: 'ticket-pick-me', label: 'この端末を使う人', allLabel: '選んでください', selected: p.member ? [p.member] : [],
       options: getMembers().map(m => ({ value: m.id, label: m.nickname || m.name, color: /^#[0-9a-f]{3,8}$/i.test(m.color || '') ? m.color! : '#a78bfa' })),
-      onChange: ([v]) => { saveTicketPrefs({ member: v ?? '' }); draw(); if (sw.checked) void push(); },
+      onChange: ([v]) => { saveTicketPrefs({ member: v ?? '' }); draw(); },
     }, ...TIMING.map(([g, label, opts]): Pick => ({
       id: `ticket-pick-${g}`, label, allLabel: '知らせない', multi: true, selected: p.timing[g],
       options: opts.map(w => ({ value: w, label: WHEN[w] })),
@@ -306,21 +328,20 @@ export function openTicketSettings(done?: () => void, lead = ''): void {
         const el = root.querySelector(`#ticket-pick-${g} .glass-pick-value`);
         const names = opts.filter(w => v.includes(w)).map(w => WHEN[w]);
         if (el) el.textContent = names.length > 2 ? `${names[0]} ほか${names.length - 1}` : names.join('、') || '知らせない';
-        if (sw.checked) void push();
       },
     }))];
     root.querySelector('#ticket-timing')!.innerHTML = `<div class="glass-picks ticket-picks">${list.map(glassPickHtml).join('')}</div>`;
     list.forEach(bindGlassPick);
   };
   draw();
-  let subscribed = false;
-  void getCurrentStatus().then(s => { subscribed = s.subscribed; sw.checked = s.subscribed && !!s.prefs?.ticket; pushOn = sw.checked; });
+  // 許可の問いは、押した直後でないと出せない（iPhone）。先に調べておいた状態で決める
+  let endpoint: string | null = null;
+  void currentEndpoint().then(e => { endpoint = e; pushOn = sw.checked = !!e && getTicketPrefs().on; why(); });
 
   sw.addEventListener('change', async () => {
     const want = sw.checked, member = me();
     if (want && !member) { sw.checked = false; showToast('先に、この端末を使う人を選んでください', 'error'); return; }
-    // 許可の問いは、押した直後でないと出せない（iPhone）。先に調べておいた状態で決める
-    if (want && !subscribed) {
+    if (want && !endpoint) {
       const o = getOfficialLink(member);
       const r = await enablePush({ memberId: member, oshiCode: o?.officialCode ?? null, oshiGroup: o?.officialGroup ?? null });
       if (!r.ok) {
@@ -328,16 +349,30 @@ export function openTicketSettings(done?: () => void, lead = ''): void {
         showToast(r.reason === 'permission-denied' ? '通知が許可されませんでした' : r.reason === 'unsupported' ? 'ホーム画面に追加したアプリから開いてください' : '通知をオンにできませんでした', 'error');
         return;
       }
-      subscribed = true;
+      endpoint = await currentEndpoint();
     }
-    if (!(await push())) { sw.checked = !want; showToast('設定を保存できませんでした', 'error'); return; }
     pushOn = want;
-    drawTop();
-    showToast(want ? 'チケットの通知をオンにしました' : 'チケットの通知をオフにしました', 'success');
+    saveTicketPrefs({ on: want });
+    await syncTickets();
+    if (root.isConnected) why();
+    showToast(want ? (ticketCloud() === 'ok' ? 'チケットの通知をオンにしました' : 'オンにしました。設定が済むと届きます') : 'チケットの通知をオフにしました', 'success');
   });
   root.querySelector('#ticket-test')!.addEventListener('click', async () => {
     if (!sw.checked) { showToast('先に、チケットの通知をオンにしてください', 'error'); return; }
+    await syncTickets();
+    why();
+    if (ticketCloud() !== 'ok') { showToast('通知を送る仕組みがまだ動いていません', 'error'); return; }
     showToast(await sendTestPush() ? '1分ほどで届きます' : '送れませんでした', 'info');
   });
   root.querySelector('#ticket-done')?.addEventListener('click', () => done!());
+}
+
+// ---------- 通知から開く ----------
+
+/** 通知の行き先（#/?ticket=…）なら、その受付を開く */
+export function openTicketFromHash(): void {
+  const id = /[?&]ticket=([\w-]+)/.exec(location.hash)?.[1];
+  if (!id) return;
+  history.replaceState(null, '', '#/');
+  if (getTicket(id)) openTicket(id); else if (getTickets().length) openAllTickets();
 }

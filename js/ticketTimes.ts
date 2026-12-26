@@ -17,8 +17,8 @@ export interface Ticket {
   kind: TicketKind;
   name: string;
   dates: Partial<Record<DateKey, TicketDate>>;
-  /** 人ごとの進み具合。まだ何もしていなければ無い */
-  marks: Record<string, Mark | null>;
+  /** 人ごとの進み具合と、付けた時刻。s が null なら取り消した */
+  marks: Record<string, { s: Mark | null; at: string }>;
   updatedAt: string;
   deleted?: boolean;
 }
@@ -117,5 +117,5 @@ export function message(t: Ticket, r: Reminder, liveName: string): { title: stri
     now: r.key === 'result' ? '当落発表の時刻です' : `${what}の時刻です`, morning: `今日が${what}`,
   };
   const limit = groupOf(r.key) === 'limit' && x.t ? 'まで' : '';
-  return { title: lead[r.when], body: `${t.name || KIND_NAME[t.kind]}｜${liveName}\n${dateText(x)}${limit}` };
+  return { title: lead[r.when], body: `${[t.name || KIND_NAME[t.kind], liveName].filter(Boolean).join('｜')}\n${dateText(x)}${limit}` };
 }

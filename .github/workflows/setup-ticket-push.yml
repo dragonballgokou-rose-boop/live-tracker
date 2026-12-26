@@ -1,0 +1,29 @@
+name: チケット通知の鍵を渡す
+
+# 手で1回だけ動かす。GitHub にしまってある通知の鍵を、アプリの Supabase の外から見えない表へ渡し、送る関数が動くかを確かめる。
+# 先に supabase/migrations/20261226_02_tickets.sql と Edge Function「ticket-push」を用意しておく。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 鍵を渡して確かめる
+        env:
+          VAPID_PUBLIC_KEY:     ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY:    ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT:        ${{ secrets.VAPID_SUBJECT }}
+          SUPABASE_URL:         ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY:    ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          APP_URL:              ${{ secrets.APP_URL }}
+        run: node scripts/setup-ticket-push.mjs

@@ -7,15 +7,12 @@
 // UI からは getCurrentStatus / enable / disable / updatePrefs を呼べば OK
 
 import { supabase } from './supabase.js';
-import type { TicketPrefs } from './tickets.js';
 
 export interface PushPrefs {
   blog: boolean;
   schedule: boolean;
   live_prev_day: boolean;
   live_day: boolean;
-  /** チケットの日時の知らせ方。無ければ知らせない */
-  ticket?: TicketPrefs | null;
 }
 
 export const DEFAULT_PREFS: PushPrefs = {
@@ -224,10 +221,16 @@ export async function syncOshiToSubscription(args: {
   });
 }
 
+/** この端末の宛先。通知がオフなら null（チケットの通知が使う） */
+export async function currentEndpoint(): Promise<string | null> {
+  if (!isPushSupported() || Notification.permission !== 'granted') return null;
+  return (await getSubscription())?.endpoint ?? null;
+}
+
 /** ためしの1通を頼む（送るのはサーバー） */
 export async function sendTestPush(): Promise<boolean> {
-  const sub = supabase && await getSubscription();
-  if (!supabase || !sub) return false;
-  const { error } = await supabase.rpc('lt_push_test', { p_endpoint: sub.endpoint });
+  const endpoint = await currentEndpoint();
+  if (!supabase || !endpoint) return false;
+  const { error } = await supabase.rpc('lt_push_test', { p_endpoint: endpoint });
   return !error;
 }

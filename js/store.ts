@@ -5,6 +5,7 @@
 import { supabase } from './supabase.js';
 import { requirePassphrase, handlePassphraseFailure } from './passphrase.js';
 import { collapseCopies, type CollapsedLives } from './liveCopies.js';
+import { getTickets, importTickets, moveTickets, removeTickets } from './tickets.js';
 import { getSeats, importSeats, removeSeats, moveSeats } from './seats.js';
 import type {
   Live, Member, Attendance, AttendanceStatus,
@@ -476,6 +477,8 @@ export function dropTourCopies(tourId: string): void {
 
   moveSeats(s => (family.has(s.liveId) ? homeLiveId(s.liveId, s.date) : s.liveId));
 
+  moveTickets(id => (family.has(id) ? shownLiveId(id) : id));
+
   // 写しのツアーの下で見せていた公演は、見えているツアーへ付け替えてから消す
   const next = getAll<Live>(STORAGE_KEYS.LIVES).filter(l => !family.has(l.id) || shown.has(l.id)).map(l => {
     const v = shown.get(l.id);
@@ -502,6 +505,7 @@ export function updateLive(id: string, updates: Partial<Live>): Live | null {
 export function deleteLive(id: string): boolean {
   const visible = new Set(getLives().map(l => l.id));
   removeSeats(s => homeLiveId(s.liveId, s.date) === id);
+  removeTickets(t => shownLiveId(t.liveId) === id);
   for (const copy of copiesOf(id)) if (!visible.has(copy)) deleteItem<Live>(STORAGE_KEYS.LIVES, copy);
   const attendance = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
   const { homeOf } = collapsedLives();
@@ -819,6 +823,7 @@ export function exportData(): string {
     members:    getAll<Member>(STORAGE_KEYS.MEMBERS),
     attendance: getAll<Attendance>(STORAGE_KEYS.ATTENDANCE),
     seats:      getSeats(),
+    tickets:    getTickets(),
   };
   return JSON.stringify(data, null, 2);
 }
@@ -833,6 +838,7 @@ export function importData(jsonString: string): boolean {
     saveAll(STORAGE_KEYS.MEMBERS,    data.members);
     saveAll(STORAGE_KEYS.ATTENDANCE, data.attendance);
     importSeats(data.seats);
+    importTickets(data.tickets);
     return true;
   } catch (e) {
     console.error('Import error:', e);
