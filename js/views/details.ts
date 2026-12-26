@@ -3,6 +3,7 @@ import { getLiveById, getMemberById, getMembers, getLives, getDatesForLive, getE
 import { showModal, memberAvatarHtml, isJapaneseHoliday } from '../utils.js';
 import { formatDateRange, extractPrefecture, getLiveIconHtml } from './lives.js';
 import { seatRowsHtml, bindSeatRows } from './seat.js';
+import { ticketRowsHtml, bindTicketRows } from './ticket.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
@@ -163,6 +164,8 @@ export function showLiveDetailsModal(liveId) {
     if (live.memo && stripInternalMarkers(live.memo)) html += `<div style="margin-top:4px;padding:8px;background:rgba(255,255,255,0.04);border-radius:6px;font-size:12px;color:var(--text-tertiary);white-space:pre-wrap;word-break:break-word;">${linkifyEscaped(live.memo)}</div>`;
     html += `</div>`;
 
+    html += ticketRowsHtml(live);
+
     // ── 参戦スケジュール（全メンバー × 全日程）──
     html += `<h4 style="margin-bottom:12px;font-size:14px;font-weight:700;color:var(--text-primary);">参戦スケジュール</h4>`;
 
@@ -292,6 +295,7 @@ export function showLiveDetailsModal(liveId) {
         `ライブ詳細：${live.name}`;
     showModal(detailTitle, html);
     bindSeatRows(liveId);
+    bindTicketRows(liveId);
 }
 
 // ============================================

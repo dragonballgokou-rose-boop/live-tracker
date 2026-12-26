@@ -448,6 +448,12 @@ export function homeLiveId(liveId: string, date: string): string {
   return collapsedLives().homeOf(`${liveId}_${date}`).slice(0, -date.length - 1);
 }
 
+/** まとめて隠している写しなら、見えている公演かツアーの id。見えている物はそのまま */
+export function shownLiveId(id: string): string {
+  for (const [home, copies] of collapsedLives().hiddenBy) if (copies.includes(id)) return home;
+  return id;
+}
+
 /**
  * ツアーを消す・ライブに戻す前に、隠している写しも一緒に片付ける。
  * 残すと、まとめる先が無くなって写しが画面に出てくる。写しに付いていた記録は、見えている公演へ移してから消す。

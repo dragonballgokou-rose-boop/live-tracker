@@ -7,6 +7,7 @@ import { formatDateRange, getLiveIconHtml, getEventTypeBadgeExport } from './liv
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 import { isJapaneseHoliday, memberAvatarHtml, resolveDefaultArtistFilter, shortLiveName } from '../utils.js';
+import { ticketSectionHtml, bindTicketSection } from './ticket.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
 
 let dashboardViewMode = 'tl';      // 'tl' | 'calendar'
@@ -74,6 +75,7 @@ export function renderDashboard() {
 
   const content = document.getElementById('page-content');
   content.innerHTML = `
+    ${ticketSectionHtml()}
     <!-- Stats -->
     <div class="stats-grid">
       <a href="#/lives" class="card stat-card" style="--stat-color: var(--accent-purple)">
@@ -163,6 +165,7 @@ export function renderDashboard() {
   `;
 
   if (artistPick) bindGlassPick(artistPick);
+  bindTicketSection();
 
   if (lives.length > 0 && members.length > 0) {
     // View toggle

@@ -5005,3 +5005,47 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .seat-row-icon { display: grid; place-items: center; flex: none; width: 24px; color: var(--seat, var(--tabbar-accent)); }
 .seat-row.is-add { font-size: 14px; font-weight: 600; color: var(--tabbar-accent); }
 .seat-list { display: grid; gap: 2px; margin: 0 -8px; }
+
+/* ================================================================
+   チケット — 申込・当落・入金・発売の日時（js/views/ticket.ts）。行は席の行と同じ形
+   ================================================================ */
+#ticket-top .section-header { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: nowrap; }
+#ticket-top .upcoming-section { margin-bottom: 24px; }
+.ticket-title { display: flex; align-items: center; gap: 7px; }
+#ticket-bell { display: inline-flex; align-items: center; gap: 6px; }
+.ticket-card { display: grid; gap: 2px; padding: 8px 6px; }
+.ticket-card:active { transform: none; }
+.ticket-row b { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.ticket-row b em { font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+.ticket-left { flex: none; font-style: normal; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ticket-row.is-soon .ticket-left, .ticket-row.is-soon .seat-row-icon { color: var(--accent-amber); }
+.ticket-row.is-done { opacity: 0.62; }
+.ticket-box { margin-bottom: 20px; }
+.ticket-box h4 { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.ticket-box .seat-rows { margin-top: 4px; }
+
+.ticket-state { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--accent-green); }
+.ticket-state button { min-height: 44px; padding: 0 8px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.ticket-dates, .ticket-coming { list-style: none; margin: 0; padding: 0; }
+.ticket-dates li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 10px 0; }
+.ticket-dates li + li { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.ticket-dates span { grid-column: 1 / -1; font-size: 12px; color: var(--text-secondary); }
+.ticket-dates b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ticket-dates i { align-self: center; font-style: normal; font-size: 13px; color: var(--text-secondary); }
+.ticket-dates .is-next i { font-size: 15px; font-weight: 700; color: var(--accent-amber); }
+.ticket-dates .is-past b { font-weight: 500; color: var(--text-tertiary); }
+.ticket-ask { margin: 12px 0 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--text-primary); }
+.ticket-acts { margin-top: 10px; }
+.ticket-foot .btn { flex-basis: 42%; }
+.ticket-coming li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 6px 0; font-size: 14px; color: var(--text-secondary); }
+.ticket-coming svg { flex: none; color: var(--tabbar-accent); }
+.ticket-coming b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ticket-coming span { font-size: 13px; }
+.ticket-warn { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--accent-amber); }
+
+#ticket-kind { margin-bottom: 14px; }
+.ticket-when { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px; margin: 0 0 14px; }
+.ticket-when h4 { grid-column: 1 / -1; margin-bottom: -4px; font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.ticket-when label span { display: block; margin: 0 0 3px 4px; font-size: 11px; color: var(--text-secondary); }
+.ticket-when .form-input { min-width: 0; min-height: 48px; padding: 10px 12px; font-size: 16px; }
+.ticket-picks { grid-template-columns: minmax(0, 1fr); }
