@@ -159,36 +159,46 @@ function groupBadge(g: string): string {
 let groupFilter: string | null = null;
 let groupTableOpen = false;
 
-/** メンバー別レート表: 組ごとに、各メンバーの1枚あたりの値段（6期生だけの枠を除いた、メルカリの売れた値段の枠の真ん中） */
-function renderGroupTable(data: RatesFile): string {
-  const per = new Map<string, number[]>();
+/** メンバー別レート表: 組ごとに各メンバーの値段。選んでいる生写真（シリーズ）に合わせて変わる。
+ *  1つの生写真なら、その値段（売れた中央値、無ければ出品中の平均）。いくつかまとめて選んでいる時は、1枚あたりの値段の真ん中 */
+function renderGroupTable(data: RatesFile, seriesIds: Set<string>, title: string): string {
+  const single = seriesIds.size === 1;
+  const per = new Map<string, { pp: number[]; price?: number; listing?: boolean; n?: number }>();
   for (const s of data.series) {
-    if (!s.id.startsWith('mercari-') || s.label.startsWith('6期生')) continue;
+    if (!seriesIds.has(s.id)) continue;
     for (const r of s.rates) {
-      if (!r.market || r.market.source === 'listing' || r.market.perPhoto == null) continue;
+      if (!r.market || r.market.perPhoto == null) continue;
+      if (!single && r.market.source === 'listing') continue;
       const k = normalizeName(r.memberName);
-      if (!per.has(k)) per.set(k, []);
-      per.get(k)!.push(r.market.perPhoto);
+      const e = per.get(k) || { pp: [] };
+      e.pp.push(r.market.perPhoto);
+      if (single) { e.price = r.market.median; e.listing = r.market.source === 'listing'; e.n = r.market.n; }
+      per.set(k, e);
     }
   }
   const med = (a: number[]) => { const b = [...a].sort((x, y) => x - y); const m = b.length >> 1; return b.length % 2 ? b[m] : Math.round((b[m - 1] + b[m]) / 2); };
   const sections = GROUP_KEYS.filter(g => !groupFilter || g === groupFilter).map(g => {
     const rows = MEMBER_GROUPS[g]
-      .map(n => ({ n, v: per.get(normalizeName(n)) }))
-      .map(x => ({ ...x, p: x.v && x.v.length ? med(x.v) : null }))
-      .sort((a, b) => (b.p ?? -1) - (a.p ?? -1));
+      .map(n => ({ n, e: per.get(normalizeName(n)) }))
+      .map(x => ({ ...x, v: x.e ? (single ? x.e.price! : med(x.e.pp)) : null }))
+      .sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
     return `
       <div style="padding:8px 0;border-top:1px solid var(--border-color);">
         <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${groupBadge(g)}${g}メンバー（${rows.length}人）</div>
-        ${rows.map(x => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0 3px 4px;color:var(--text-secondary);">
+        ${rows.map(x => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0 3px 4px;color:var(--text-secondary);">
           <span>${escapeHtml(x.n)}</span>
-          <span style="font-variant-numeric:tabular-nums;">${x.p != null ? `1枚 ¥${x.p.toLocaleString()}・${x.v!.length}枠` : '売れた例なし'}</span></div>`).join('')}
+          <span style="font-variant-numeric:tabular-nums;">${x.v == null ? 'まだ値段なし'
+            : single ? `${x.e!.listing ? '出品中 ' : ''}¥${x.v.toLocaleString()}<span style="color:var(--text-tertiary);margin-left:6px;">${x.e!.listing ? '出品' : '売れた'}${x.e!.n}件</span>`
+            : `1枚 ¥${x.v.toLocaleString()}<span style="color:var(--text-tertiary);margin-left:6px;">${x.e!.pp.length}種類</span>`}</span></div>`).join('')}
       </div>`;
   }).join('');
+  const note = single
+    ? `${escapeHtml(title)}の値段です（売れた値段の真ん中。売れた例が無い人は出品中の平均）。`
+    : `${escapeHtml(title)}の中で、生写真ごとの1枚あたりの売れた値段の真ん中です。`;
   return `
     <details id="photos-group-table" class="card" style="padding:10px 14px;margin-bottom:10px;" ${groupTableOpen ? 'open' : ''}>
       <summary style="font-size:13px;font-weight:700;cursor:pointer;">メンバー別レート表</summary>
-      <div style="font-size:11px;color:var(--text-tertiary);margin:6px 0 2px;">衣装ごとの1枚あたりの売れた値段の、真ん中の値です。6期生だけの衣装は入れていません。組は値段ではなく顔ぶれで決めています。</div>
+      <div style="font-size:11px;color:var(--text-tertiary);margin:6px 0 2px;">${note}組は値段ではなく顔ぶれで決めています。</div>
       ${sections}
     </details>`;
 }
@@ -383,7 +393,13 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
     <div class="event-type-tabs photos-group-tabs" role="tablist" aria-label="メンバーの組で絞る" style="margin-bottom:12px;">
       ${['', ...GROUP_KEYS].map(g => `<button type="button" role="tab" aria-selected="${(groupFilter || '') === g}" data-group-filter="${g}" class="event-type-tab${(groupFilter || '') === g ? ' active' : ''}" style="${g ? 'flex:0.8;' : 'flex:1.3;'}min-width:0;padding:0 2px;font-size:13px;">${g || 'すべて'}</button>`).join('')}
     </div>
-    ${renderGroupTable(data)}
+    ${(() => {
+      const ids = new Set(data.series.filter(s => !activeSeriesFilter
+        || (activeSeriesFilter.startsWith(EVENT_PREFIX) ? eventOf(s.id) === activeSeriesFilter.slice(EVENT_PREFIX.length) : s.id === activeSeriesFilter)).map(s => s.id));
+      const title = !activeSeriesFilter ? 'すべての生写真'
+        : activeSeriesFilter.startsWith(EVENT_PREFIX) ? `${activeSeriesFilter.slice(EVENT_PREFIX.length)}` : (data.series.find(s => s.id === activeSeriesFilter)?.label || '');
+      return renderGroupTable(data, ids, title);
+    })()}
 
     ${editMode ? renderEditPanel(data) : ''}
 
