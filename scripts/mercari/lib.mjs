@@ -281,3 +281,135 @@ export function applyToRatesFile(ratesFile, builtSeries, { generatedAt, sourceUr
   out.generatedAt = generatedAt;
   return out;
 }
+
+// ============================================
+// 新しい衣装の候補（登録にない衣装名の見つけ方）
+// ============================================
+// どの枠にも入らなかった売り切れ商品の題名から、メンバー名や「生写真」「コンプ」などの
+// ありふれた語を除いた語を取り出し、何人ものメンバーで同じ語が出ていれば候補にする。
+// 候補は相場には混ぜない（本人が確かめて枠を足すまで、画面の「候補」欄に出すだけ）。
+
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
+const MONTH_SERIES_RE = new RegExp(`(20\\d\\d)[.\\s]*(${MONTHS})[-\\s]*([ivx]+|\\d)`, 'i');
+
+const CANDIDATE_STOP = [
+  '乃木坂46', '乃木坂', '生写真', 'コンプ', 'フルコンプ', 'セミコンプ', 'セット', 'まとめ', 'まとめ売り',
+  'ヨリ', 'チュウ', 'ヒキ', '座り', '座りヨリ', '座りヒキ', 'レア', 'レアポ', '個別', 'ランダム', '封入',
+  '公式', '限定', '会場', '会場限定', '月間', '匿名配送', '送料無料', '美品', '即購入', '即購入可', '新品', '未使用',
+  'スリーブ', '硬質ケース', '専用', 'ご確認', 'webshop', 'web', '種', '枚', '期生',
+];
+
+/** 題名を「衣装名らしい語」の並びにする（比較用に正規化した語と、表示用の語の組） */
+export function candidateTokens(title, memberName) {
+  let t = String(title ?? '').normalize('NFKC');
+  const tokens = [];
+  const m = MONTH_SERIES_RE.exec(t);
+  if (m) {
+    const roman = m[3].toUpperCase();
+    tokens.push({ key: `${m[1]}.${m[2].toLowerCase()}-${roman.toLowerCase()}`, label: `${m[1]}.${m[2][0].toUpperCase()}${m[2].slice(1).toLowerCase()}-${roman}` });
+    t = t.replace(m[0], ' ');
+  }
+  // メンバー名（空白入りも）を消す
+  if (memberName) {
+    const flat = String(memberName).replace(/\s+/g, '');
+    const parts = String(memberName).split(/\s+/).filter(Boolean);
+    t = t.replace(new RegExp(flat.split('').join('\\s*'), 'g'), ' ');
+    if (parts.length === 2) t = t.replace(new RegExp(`${parts[0]}\\s*${parts[1]}`, 'g'), ' ');
+  }
+  // カタカナどうしをつなぐ ×・x・&・＋ は語の一部として残し、比較用の key では消す（アウター×スカート = アウタースカート）
+  t = t.replace(/([ァ-ヶー])\s*[×xX✕&＆+＋]\s*([ァ-ヶー])/g, '$1×$2');
+  const pieces = t.split(/[\s　【】\[\]（）()「」『』〈〉<>・/／!！?？、。,，:：;；~〜\-－|｜#＃*＊①-⑳]+/);
+  const stop = new Set(CANDIDATE_STOP.map(w => normalizeText(w)));
+  for (const raw of pieces) {
+    const label = raw.replace(/^\d+(種|枚)?/, '').replace(/(\d+)(種|枚)$/, '').replace(/(コンプ|生写真)+$/g, '').replace(/^(コンプ|生写真)+/g, '');
+    if (!label) continue;
+    const key = normalizeText(label).replace(/×/g, '');
+    if (key.length < 2) continue;
+    if (/^[\d.]+$/.test(key)) continue;
+    if (!/[ァ-ヶ一-龠a-z]/.test(key)) continue;
+    if (stop.has(key)) continue;
+    tokens.push({ key, label });
+  }
+  // 同じ語が 2 回出ても 1 回と数える
+  const seen = new Set();
+  return tokens.filter(x => (seen.has(x.key) ? false : (seen.add(x.key), true)));
+}
+
+/** 登録済みの枠の条件に使っている語（これらは「新しい」衣装ではない） */
+function knownSeriesWords(seriesDefs) {
+  const words = new Set();
+  for (const s of seriesDefs || []) {
+    for (const w of [...(s.requireAll || []), ...(s.requireAny || []), ...(s.requireEach || []).flat()]) {
+      const k = normalizeText(w).replace(/×/g, '');
+      if (k.length >= 2) words.add(k);
+    }
+  }
+  return words;
+}
+
+/**
+ * どの枠にも入らなかった売り切れ商品（{ id, title, price, member, firstSeenAt }）から、新しい衣装の候補を作る。
+ * 何人ものメンバーで同じ語が出ていることを条件にして、1人の出品者の言い回しや誤記を候補にしない。
+ * いつも一緒に出る語（「アウタースカート」と「2026.December-IV」など）は 1 つの候補にまとめる。
+ */
+export function findSeriesCandidates(unmatched, seriesDefs, { minMembers = 4, minItems = 6, mergeOverlap = 0.7 } = {}) {
+  const known = knownSeriesWords(seriesDefs);
+  const byKey = new Map();
+  for (const it of unmatched || []) {
+    if (!it || !it.member || !it.price) continue;
+    for (const tok of candidateTokens(it.title, it.member)) {
+      if (known.has(tok.key) || [...known].some(k => tok.key.includes(k) || k.includes(tok.key))) continue;
+      if (!byKey.has(tok.key)) byKey.set(tok.key, { key: tok.key, labels: new Map(), items: new Map() });
+      const e = byKey.get(tok.key);
+      e.labels.set(tok.label, (e.labels.get(tok.label) || 0) + 1);
+      e.items.set(it.id, it);
+    }
+  }
+  let groups = [...byKey.values()]
+    .map(e => ({ ...e, members: new Set([...e.items.values()].map(i => i.member)) }))
+    .filter(e => e.members.size >= minMembers && e.items.size >= minItems)
+    .sort((a, b) => b.items.size - a.items.size || a.key.localeCompare(b.key));
+  // ほとんど同じ商品で出る語は 1 つにまとめる（多い方の語を名前にする）
+  const merged = [];
+  for (const g of groups) {
+    const host = merged.find(h => {
+      let both = 0;
+      for (const id of g.items.keys()) if (h.items.has(id)) both++;
+      return both / Math.min(g.items.size, h.items.size) >= mergeOverlap;
+    });
+    if (host) {
+      host.aliases.push(topLabel(g.labels));
+      for (const [id, it] of g.items) host.items.set(id, it);
+      for (const m of g.members) host.members.add(m);
+    } else {
+      merged.push({ key: g.key, label: topLabel(g.labels), aliases: [], items: new Map(g.items), members: new Set(g.members) });
+    }
+  }
+  return merged.map(h => {
+    const items = [...h.items.values()];
+    const prices = items.map(i => i.price);
+    const seen = items.map(i => i.firstSeenAt).filter(Boolean).sort();
+    return {
+      key: h.key,
+      label: h.label,
+      aliases: h.aliases,
+      memberCount: h.members.size,
+      itemCount: items.length,
+      low: Math.min(...prices),
+      median: median(prices),
+      high: Math.max(...prices),
+      firstSeenAt: seen[0] || null,
+      lastSeenAt: seen[seen.length - 1] || null,
+      sampleIds: items.slice(0, 5).map(i => i.id),
+    };
+  });
+}
+
+function topLabel(labels) {
+  return [...labels.entries()].sort((a, b) => b[1] - a[1] || b[0].length - a[0].length)[0][0];
+}
+
+/** 枠に入らなかった商品の記録を、今回の分と合わせて windowDays 日分だけ残す（同じ id は最初に見た日時を保つ） */
+export function mergeUnmatched(existing, fresh, { now, windowDays, max = 3000 }) {
+  return mergeObservations(existing, fresh, { now, windowDays }).slice(0, max);
+}

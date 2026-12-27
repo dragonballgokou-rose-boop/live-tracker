@@ -21,7 +21,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  buildMemberMatchers, classifyItems, mergeObservations, dropUnfitObservations, buildSeries, applyToRatesFile, parsePrice,
+  buildMemberMatchers, classifyItems, findSeriesCandidates, mergeUnmatched, matchSingleMember, normalizeText, mergeObservations, dropUnfitObservations, buildSeries, applyToRatesFile, parsePrice,
   looksBlocked,
 } from './lib.mjs';
 
@@ -33,6 +33,7 @@ const P = {
   rates:    resolve(ROOT, 'public', 'photo-rates.json'),
   mobile:   resolve(ROOT, 'mobile', 'src', 'data', 'photo-rates.json'),
   evidence: resolve(ROOT, 'public', 'mercari-sold.json'),
+  candidates: resolve(ROOT, 'public/mercari-candidates.json'),
   diag:     resolve(ROOT, 'public', 'mercari-diag.json'),
 };
 
@@ -101,12 +102,18 @@ async function main() {
   });
   const page = await context.newPage();
 
+  const disc = config.discovery || {};
   const rawItems = [];
   try {
+    // 登録済みの枠の検索に加えて、新しい衣装を見つけるための広い検索を少しだけ（config.discovery）
+    const plan = [
+      ...config.series.map(sr => ({ queries: sr.queries, pages: config.maxPagesPerQuery || 1 })),
+      ...(disc.queries?.length ? [{ queries: disc.queries, pages: disc.maxPages ?? 1 }] : []),
+    ];
     outer:
-    for (const series of config.series) {
-      for (const q of series.queries) {
-        for (let p = 0; p < (config.maxPagesPerQuery || 1); p++) {
+    for (const step of plan) {
+      for (const q of step.queries) {
+        for (let p = 0; p < step.pages; p++) {
           const url = searchUrl(q, p);
           let res;
           try {
@@ -179,6 +186,32 @@ async function main() {
     config.series, config.globalExclude || [], config.itemSeries || {},
   );
 
+  // どの枠にも入らなかった売り切れのセット出品（コンプ・N種・N枚）を記録し、新しい衣装の候補を作る。
+  // 候補は相場に入れない。画面の「新しい衣装の候補」欄に出すだけ。
+  const freshIds = new Set(fresh.map(o => o.id));
+  const seenRaw = new Set();
+  const unmatchedFresh = [];
+  for (const it of rawItems) {
+    if (!it || !it.id || !it.sold || !it.price || freshIds.has(it.id) || seenRaw.has(it.id)) continue;
+    seenRaw.add(it.id);
+    if (!/コンプ|\d\s*種|\d\s*枚/.test(String(it.title || '').normalize('NFKC'))) continue;
+    if ((config.globalExclude || []).some(w => normalizeText(it.title).includes(normalizeText(w)))) continue;
+    const member = matchSingleMember(it.title, matchers);
+    if (!member) continue;
+    unmatchedFresh.push({ id: it.id, member, price: it.price, title: String(it.title).slice(0, 120), firstSeenAt: now });
+  }
+  const prevCand = await readJson(P.candidates, { unmatched: [] });
+  const unmatched = mergeUnmatched(prevCand.unmatched || [], unmatchedFresh, { now, windowDays: config.windowDays ?? 30 })
+    // 今の設定で枠に入るようになった商品は外す（枠を足した後に候補へ残らないように）
+    .filter(o => !classifyItems([{ ...o, sold: true }], config.series, matchers, {
+      globalExclude: config.globalExclude || [], seenAt: now, itemSeries: config.itemSeries || {},
+    }).length);
+  const candidates = findSeriesCandidates(unmatched, config.series, {
+    minMembers: disc.minMembers ?? 4, minItems: disc.minItems ?? 6,
+  });
+  diag.unmatchedFresh = unmatchedFresh.length;
+  diag.candidates = candidates.map(c => ({ label: c.label, members: c.memberCount, items: c.itemCount }));
+
   const ratesFile = await readJson(P.rates, null);
   if (!ratesFile) throw new Error('photo-rates.json を読めませんでした');
   const built = buildSeries(merged, config.series.map(s => ({
@@ -214,6 +247,13 @@ async function main() {
     windowDays: config.windowDays ?? 30,
     note: 'メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。',
     items: merged,
+  }, null, 2) + '\n');
+  await writeFile(P.candidates, JSON.stringify({
+    updatedAt: now,
+    windowDays: config.windowDays ?? 30,
+    note: 'どの枠にも入らなかった売り切れのセット出品と、そこから見つけた新しい衣装の候補。候補は相場に入れていない。',
+    candidates,
+    unmatched,
   }, null, 2) + '\n');
   const serialized = JSON.stringify(updated, null, 2) + '\n';
   await writeFile(P.rates, serialized);

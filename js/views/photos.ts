@@ -54,6 +54,9 @@ let officialMembersCache: OfficialMember[] = [];
 let expandedRowKey: string | null = null;
 
 // ── 根拠データ（無くても本体は表示する） ─────────────────────
+interface SeriesCandidate { key: string; label: string; aliases: string[]; memberCount: number; itemCount: number; low: number; median: number; high: number; firstSeenAt: string | null; lastSeenAt: string | null; }
+interface CandidatesFile { updatedAt: string; candidates: SeriesCandidate[]; }
+let candidatesCache: CandidatesFile | null = null;
 interface SoldItem { id: string; seriesId: string; member: string; price: number; title: string; firstSeenAt: string; }
 interface OfficialCheck {
   checkedAt: string;
@@ -147,13 +150,15 @@ export async function renderPhotos(): Promise<void> {
     officialMembersCache = (f.members || []).filter(m => !m.graduated);
   } catch { officialMembersCache = []; }
 
-  const [data, sold, official] = await Promise.all([
+  const [data, sold, official, cands] = await Promise.all([
     fetchPhotoRates({ noCache: true }),
     loadJsonQuiet<{ items: SoldItem[] }>('./mercari-sold.json'),
     loadJsonQuiet<OfficialCheck>('./official-photo-series.json'),
+    loadJsonQuiet<CandidatesFile>('./mercari-candidates.json'),
   ]);
   soldItemsCache = sold?.items ?? null;
   officialCheckCache = official;
+  candidatesCache = cands;
   const body = document.getElementById('photos-body');
   if (!body) return;
 
@@ -263,6 +268,7 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
 
   body.innerHTML = `
     ${renderOfficialBanner(data)}
+    ${renderCandidatesBanner()}
     <label class="photos-series-select" style="display:block;margin-bottom:10px;">
       <select id="photos-series-select" aria-label="シリーズ" class="form-input" style="width:100%;font-size:15px;font-weight:600;">
         ${seriesOptions}
@@ -652,6 +658,30 @@ function renderOfficialBanner(data: RatesFile): string {
       </div>
       <div style="color:var(--text-tertiary);font-size:11px;">アプリの最新 ${escapeHtml(newestApp.replace('-', '/'))}・公式の最新 ${escapeHtml(newestOfficial.replace('-', '/'))}</div>
       ${missing.length ? `<ul style="margin:6px 0 0 16px;padding:0;font-size:11px;">${list}</ul>${missing.length > 6 ? `<div style="font-size:11px;color:var(--text-tertiary);">ほか${missing.length - 6}件</div>` : ''}` : ''}
+    </div>`;
+}
+
+// メルカリで、どの枠にも入らなかった売り切れの題名から見つけた「新しい衣装」の候補。相場には入れていない。
+function renderCandidatesBanner(): string {
+  const list = candidatesCache?.candidates ?? [];
+  if (!list.length) return '';
+  const rows = list.slice(0, 5).map(c => {
+    const url = `https://jp.mercari.com/search?keyword=${encodeURIComponent(`乃木坂 生写真 ${c.label}`)}&status=sold_out&sort=created_time&order=desc`;
+    const range = c.low === c.high ? `¥${c.low.toLocaleString()}` : `¥${c.low.toLocaleString()}〜¥${c.high.toLocaleString()}`;
+    return `
+      <li style="margin:4px 0;display:flex;justify-content:space-between;gap:8px;">
+        <a href="${escapeHtml(url)}" target="_blank" rel="noopener" style="color:var(--text-secondary);">${escapeHtml(c.label)}${c.aliases.length ? `<span style="color:var(--text-tertiary);">（${escapeHtml(c.aliases.slice(0, 2).join('・'))}）</span>` : ''}</a>
+        <span style="flex-shrink:0;color:var(--text-tertiary);font-variant-numeric:tabular-nums;">${c.memberCount}人・売れた${c.itemCount}件・${range}</span>
+      </li>`;
+  }).join('');
+  return `
+    <div class="card" style="padding:10px 14px;margin-bottom:10px;font-size:12px;line-height:1.6;">
+      <div style="display:flex;justify-content:space-between;gap:8px;">
+        <strong style="color:#fbbf24;">新しい衣装の候補 ${list.length}件</strong>
+        <span style="color:var(--text-tertiary);font-size:11px;">確認 ${escapeHtml(fmtDate(candidatesCache!.updatedAt))}</span>
+      </div>
+      <ul style="margin:4px 0 0 0;padding:0;list-style:none;font-size:11px;">${rows}</ul>
+      <div style="color:var(--text-tertiary);font-size:11px;margin-top:4px;">メルカリで売り切れたセットのうち、どの枠にも入らなかった題名から、4人以上で同じ衣装名が出たものです。相場には入れていません。枠に足すと、次の取得から相場に入ります。</div>
     </div>`;
 }
 
