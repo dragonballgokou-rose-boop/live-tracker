@@ -177,13 +177,13 @@ function renderGroupTable(data: RatesFile, seriesIds: Set<string>, title: string
     }
   }
   const med = (a: number[]) => { const b = [...a].sort((x, y) => x - y); const m = b.length >> 1; return b.length % 2 ? b[m] : Math.round((b[m - 1] + b[m]) / 2); };
-  const sections = GROUP_KEYS.filter(g => !groupFilter || g === groupFilter).map(g => {
+  const sections = GROUP_KEYS.filter(g => !groupFilter || g === groupFilter).map((g, gi) => {
     const rows = MEMBER_GROUPS[g]
       .map(n => ({ n, e: per.get(normalizeName(n)) }))
       .map(x => ({ ...x, v: x.e ? (single ? x.e.price! : med(x.e.pp)) : null }))
       .sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
     return `
-      <div style="padding:8px 0;border-top:1px solid var(--border-color);">
+      <div style="padding:8px 0;${gi ? 'border-top:1px solid var(--border-color);' : ''}">
         <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${groupBadge(g)}${g}メンバー（${rows.length}人）</div>
         ${rows.map(x => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0 3px 4px;color:var(--text-secondary);">
           <span>${escapeHtml(x.n)}</span>
