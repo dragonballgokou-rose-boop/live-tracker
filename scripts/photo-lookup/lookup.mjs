@@ -52,7 +52,7 @@ export function summarize(items, p, lib, config, members, now) {
   const mean = l => (l.length ? { ...stat(l), median: Math.round(l.reduce((a, i) => a + i.price, 0) / l.length) } : null);
   const fit = l => (p.what === 'comp'
     ? l.filter(i => lib.titleFitsSeries(i.title, p.def, config.globalExclude) && i.price >= (p.def.priceRange?.[0] ?? 1) && i.price <= (p.def.priceRange?.[1] ?? Infinity))
-    : lib.classifyCuts(l, [p.def], config.globalExclude).filter(i => i.kind === p.what && i.cuts.join() === [...p.cuts].sort().join()));
+    : lib.classifyCuts(l, [p.def], lib.cutGlobalExclude?.(config.globalExclude) ?? config.globalExclude).filter(i => i.kind === p.what && i.cuts.join() === [...p.cuts].sort().join()));
   return { sold: stat(fit(mine.filter(i => i.sold))), listing: mean(fit(mine.filter(i => !i.sold))), items: fit(mine.filter(i => i.sold)) };
 }
 
