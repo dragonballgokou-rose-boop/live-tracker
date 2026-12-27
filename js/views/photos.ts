@@ -380,8 +380,8 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
       <span style="font-size:11px;color:var(--text-tertiary);">${filtered.length}件</span>
     </div>
 
-    <div role="group" aria-label="メンバーの組で絞る" style="display:flex;gap:6px;margin-bottom:10px;padding:0 2px;overflow:hidden;">
-      ${['', ...GROUP_KEYS].map(g => `<button data-group-filter="${g}" class="btn btn-sm ${(groupFilter || '') === g ? 'btn-primary' : 'btn-secondary'}" style="flex:1;min-width:0;padding-left:0;padding-right:0;">${g || 'すべて'}</button>`).join('')}
+    <div class="event-type-tabs photos-group-tabs" role="tablist" aria-label="メンバーの組で絞る" style="margin-bottom:12px;">
+      ${['', ...GROUP_KEYS].map(g => `<button type="button" role="tab" aria-selected="${(groupFilter || '') === g}" data-group-filter="${g}" class="event-type-tab${(groupFilter || '') === g ? ' active' : ''}" style="${g ? 'flex:0.8;' : 'flex:1.3;'}min-width:0;padding:0 2px;font-size:13px;">${g || 'すべて'}</button>`).join('')}
     </div>
     ${renderGroupTable(data)}
 
