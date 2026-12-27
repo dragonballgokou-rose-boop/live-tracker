@@ -185,11 +185,12 @@ function renderGroupTable(data: RatesFile, seriesIds: Set<string>, title: string
     return `
       <div style="padding:8px 0;${gi ? 'border-top:1px solid var(--border-color);' : ''}">
         <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${groupBadge(g)}${g}メンバー（${rows.length}人）</div>
-        ${rows.map(x => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0 3px 4px;color:var(--text-secondary);">
-          <span>${escapeHtml(x.n)}</span>
-          <span style="font-variant-numeric:tabular-nums;">${x.v == null ? 'まだ値段なし'
-            : single ? `${x.e!.listing ? '出品中 ' : ''}¥${x.v.toLocaleString()}<span style="color:var(--text-tertiary);margin-left:6px;">${x.e!.listing ? '出品' : '売れた'}${x.e!.n}件</span>`
-            : `1枚 ¥${x.v.toLocaleString()}<span style="color:var(--text-tertiary);margin-left:6px;">${x.e!.pp.length}種類</span>`}</span></div>`).join('')}
+        ${rows.map(x => `<div style="display:grid;grid-template-columns:1fr auto 5.2em;column-gap:10px;align-items:baseline;font-size:12px;padding:3px 0 3px 4px;color:var(--text-secondary);font-variant-numeric:tabular-nums;">
+          <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(x.n)}</span>
+          ${x.v == null ? `<span style="grid-column:2 / 4;text-align:right;color:var(--text-tertiary);">まだ値段なし</span>`
+            : `<span style="text-align:right;">${single ? `${x.e!.listing ? '<span style="font-size:10px;color:var(--text-tertiary);margin-right:4px;">出品中</span>' : ''}¥${x.v.toLocaleString()}` : `1枚 ¥${x.v.toLocaleString()}`}</span>
+               <span style="color:var(--text-tertiary);">${single ? `${x.e!.listing ? '出品' : '売れた'}${x.e!.n}件` : `${x.e!.pp.length}種類`}</span>`}
+          </div>`).join('')}
       </div>`;
   }).join('');
   const note = single
