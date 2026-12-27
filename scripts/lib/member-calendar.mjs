@@ -102,8 +102,8 @@ export function plansFor(code, events) {
     .map(e => ({ d: e.date, s: e.start, e: e.end, k: e.kind, c: e.cate, t: e.title, id: e.id, ...(e.codes.includes(code) ? {} : { all: 1 }) }));
 }
 
-/** 出演者が書かれていない公演（グループの公演として見せる） */
-export const groupShows = events => events.filter(e => e.kind === 'live' && !e.codes.length).map(e => ({ d: e.date, s: e.start, e: e.end, k: 'live', c: e.cate, t: e.title, id: e.id }));
+/** 公演の一覧。m は名前が書かれたメンバーの番号（空なら出演者の記載なし、group ならグループ全体） */
+export const liveShows = events => events.filter(e => e.kind === 'live').map(e => ({ d: e.date, s: e.start, e: e.end, k: 'live', c: e.cate, t: e.title, id: e.id, m: e.codes }));
 
 /** 読み直した月だけ入れ替え、ほかの月は前のまま残す */
 export function mergeMonths(old, fresh, months) {

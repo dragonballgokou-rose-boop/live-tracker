@@ -15,7 +15,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers,
-  plansFor, groupShows, mergeMonths, mergeBlog, squash,
+  plansFor, liveShows, mergeMonths, mergeBlog, squash,
 } from './lib/member-calendar.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -27,7 +27,7 @@ const WAIT_MS = 1500, NOGI_ROWS = 30, MAX_REQUESTS = Number(process.env.MAX_REQU
 let requests = 0, bytes = 0;
 async function get(url) {
   if (++requests > MAX_REQUESTS) throw new Error(`読む回数の上限 ${MAX_REQUESTS} に届いた`);
-  const r = await fetch(url, { headers: {
+  const r = await fetch(url, { signal: AbortSignal.timeout(40_000), headers: {
     'User-Agent': UA, 'Accept-Language': 'ja-JP,ja;q=0.9', Referer: url.startsWith(N) ? N : S,
     ...(url.includes('/api/') ? { 'X-Requested-With': 'XMLHttpRequest' } : {}),
   } });
@@ -117,7 +117,7 @@ for (const p of people) {
 }
 for (const g of ['nogi', 'saku']) {
   const file = resolve(OUT, `${g}-group.json`), old = await read(file);
-  await writeFile(file, JSON.stringify({ v: 1, plans: mergeMonths(old?.plans, groupShows(plans[g]), done[g]) }) + '\n');
+  await writeFile(file, JSON.stringify({ v: 1, plans: mergeMonths(old?.plans, liveShows(plans[g]), done[g]) }) + '\n');
 }
 const span = g => [...new Set([...(index.months?.[g] || []), ...done[g]])].sort();
 await writeFile(resolve(OUT, 'index.json'), JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), months: { nogi: span('nogi'), saku: span('saku') }, members: list }) + '\n');

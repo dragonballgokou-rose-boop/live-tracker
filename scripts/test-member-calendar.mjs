@@ -1,6 +1,6 @@
 // 公式ページの読み取りの確かめ（通信なし）: node scripts/test-member-calendar.mjs
 import assert from 'node:assert/strict';
-import { parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers, plansFor, groupShows, mergeMonths, mergeBlog, isoOf, clean } from './lib/member-calendar.mjs';
+import { parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers, plansFor, liveShows, mergeMonths, mergeBlog, isoOf, clean } from './lib/member-calendar.mjs';
 let n = 0; const ok = (name, a, b) => { assert.deepEqual(a, b, name); n++; };
 
 ok('日時', [isoOf('2026/9/27'), isoOf('2026.12.26 18:39:01'), isoOf('')], ['2026-09-27', '2026-12-26T18:39', null]);
@@ -14,7 +14,7 @@ const nogi = parseNogiSchedule('res(' + JSON.stringify({ count: '4', data: [
 ] }) + ');');
 ok('乃木坂46 の1件', nogi[0], { id: '1', date: '2026-09-03', start: '22:00', end: '23:55', cate: 'radio', kind: 'radio', title: 'TOKYO FM「SCHOOL OF LOCK!」賀喜遥香', codes: ['48008'] });
 ok('本人の予定だけ（誕生日と、出演者の書かれていない公演は入れない）', plansFor('48008', nogi).map(p => p.id), ['1']);
-ok('出演者の書かれていない公演', groupShows(nogi).map(p => p.id), ['2']);
+ok('公演と、名前の書かれた人', liveShows(nogi).map(p => [p.id, p.m]), [['2', []], ['3', ['63101', '63107']]]);
 
 const box = (id, day, when, type, title, members) => `<div class="module-modal js-schedule-detail count_${id}_${day}"> <div class="txt fx"> <p class="date wf-a">2027.01.${day}&nbsp;&nbsp;${when}</p> <p class="type">${type}</p> <h2 class="title">${title}</h2> <div class="memlist fxpc"> ${members ? `<p class="midashi">メンバー</p><ul class="members fx">${members.map(c => `<li><a href="/s/s46/artist/${c}?ima=0000">名前</a></li>`).join('')}</ul>` : ''} </div> <p class="lead">12:34 の説明</p> </div></div>`;
 const saku = parseSakuSchedule('<html>' + box(10371, '07', '25:56～', 'テレビ', '「サクラミーツ」', ['55', '62']) + box(12408, '28', '', 'ライブ', '「卒業コンサート」', ['kanji']) + box(8110, '05', '', 'ファンクラブ', '「さくみみ」', null) + box(9, '03', '23:00～23:30', 'ラジオ', '「有楽町」', ['62']));

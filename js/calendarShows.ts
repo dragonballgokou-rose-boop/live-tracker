@@ -125,7 +125,8 @@ function oshiTeams(e: Entry | null, who: Member[]): { who: string; oshi: string;
 export interface CalendarShows {
   /** その日に出す公演（公式に日程が全部出ている長い期間は、公演の無い日を外す。開演の早い順） */
   on(ds: string, lives: Live[]): Live[];
-  event(live: Live, ds: string, o?: { past?: boolean; dots?: string; ring?: string; click?: boolean }): string;
+  /** only … その日のうち、出す公演を絞る（メンバーの出る回だけなど） */
+  event(live: Live, ds: string, o?: { past?: boolean; dots?: string; ring?: string; click?: boolean; only?: (s: Show) => boolean }): string;
   /** 下に置く、その月の公演の一覧 */
   caption(): string;
 }
@@ -162,14 +163,15 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
     on,
     event(live, ds, o = {}) {
       const e = entryOf(live), love = new Set(oshiTeams(e, who).map(x => x.team));
-      const slots = showsOn(live, ds).map(s => {
+      const shown = showsOn(live, ds).filter(o.only ?? (() => true));
+      const slots = shown.map(s => {
         const parts = chunks(labelOf(live, s)), time = [s.slot, s.start].filter(Boolean).join(' ');
         const color = teamColor(e, s.team) ?? live.color ?? '#8b5cf6';
         // チームの名前は長さが違っても、同じ大きさの文字でそろえる
         const wide = Math.max(2, ...parts.map(em), ...(s.team ? Object.values(e?.days ?? {}).flat().map(x => (x.team ? em(teamLabel(x.team)) : 0)) : []));
         return `<span class="cal-slot" style="--c:${esc(color)};--em:${wide.toFixed(2)}">${s.team && love.has(s.team) ? HEART : ''}${many ? `<i>${esc((live.artist || '').replace(/46$/, ''))}</i>` : ''}<b>${parts.map(esc).join('<br>')}</b>${time ? `<small>${esc(time)}</small>` : ''}</span>`;
       }).join('');
-      const full = `${live.name}${showsOn(live, ds).map(s => ` ${[s.slot && `${s.slot}公演`, s.team, s.start && `${s.start}開演`].filter(Boolean).join(' ')}`).join('、')}`;
+      const full = `${live.name}${shown.map(s => ` ${[s.slot && `${s.slot}公演`, s.team, s.start && `${s.start}開演`].filter(Boolean).join(' ')}`).join('、')}`;
       return `<div class="cal-event cal-show${o.past ? ' cal-event-past' : ''}" role="button" data-live-id="${esc(live.id)}" data-day="${ds}"${o.click === false ? '' : ` onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"`} aria-label="${esc(full)}" title="${esc(full)}"${o.ring ? ` data-ring style="--ring:${o.ring}"` : ''}>${slots}${o.dots ? `<div class="cal-member-dots">${o.dots}</div>` : ''}</div>`;
     },
     caption() {
