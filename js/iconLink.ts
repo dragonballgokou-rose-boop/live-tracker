@@ -73,7 +73,7 @@ export function bindIconLink(attach: (url: string) => void, band: (url: string) 
   input.addEventListener('input', () => { clearTimeout(wait); wait = window.setTimeout(() => look(input.value), 500); });
   input.addEventListener('paste', e => {
     const text = e.clipboardData && pastedText(e.clipboardData);
-    if (!text) return;
+    if (!text) { if (e.clipboardData?.types.includes('Files')) { turn++; say('コピーされたのは画像だけで、リンクが入っていませんでした', '<p class="icon-link-how">画像だけを別のタブで開き、上のアドレスをコピーして貼ってください。</p>'); } return; }
     e.preventDefault(); clearTimeout(wait);
     input.value = readIconUrl(text).url ?? text.trim(); look(text);
   });
