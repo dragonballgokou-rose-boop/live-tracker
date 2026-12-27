@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-27T11:21:33.641Z",
+ "updatedAt": "2026-12-27T11:23:24.313Z",
  "rounds": [
   {
    "id": "ofn102395-1lskoj9",
@@ -105,6 +105,32 @@
    "url": "https://www.nogizaka46.com/s/n46/news/detail/102484",
    "at": "2026-12-27T11:18:12.440Z",
    "day": "2026-12-11"
+  },
+  {
+   "id": "ofn102431-1lskoj9",
+   "kind": "lottery",
+   "name": "モバイル会員先行",
+   "dates": {
+    "close": {
+     "d": "2026-11-25",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2026-11-20",
+    "t": "18:00"
+   },
+   "quote": "受付期間 2026年11月20日(金)18:00〜2026年11月25日(水)23:59",
+   "live": {
+    "officialId": null,
+    "artist": "乃木坂46",
+    "name": "地雷グリコ",
+    "dateStart": "2027-01-22",
+    "dateEnd": "2027-01-24"
+   },
+   "url": "https://www.nogizaka46.com/s/n46/news/detail/102431",
+   "at": "2026-12-27T11:23:24.313Z",
+   "day": "2026-11-20"
   },
   {
    "id": "ofsht-graduation-concert-1e4qtia",
@@ -537,6 +563,32 @@
    "url": "https://sakurazaka46.com/s/s46/page/arenatour2027",
    "at": "2026-12-27T11:18:12.440Z",
    "day": "2026-12-27"
+  },
+  {
+   "id": "ofn102500-1lskoj9",
+   "kind": "lottery",
+   "name": "モバイル会員先行",
+   "dates": {
+    "close": {
+     "d": "2027-01-11",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2026-12-15",
+    "t": "10:00"
+   },
+   "quote": "受付期間 12月15日(火)10:00〜2027年1月11日(月・祝)23:59",
+   "live": {
+    "officialId": null,
+    "artist": "乃木坂46",
+    "name": "CENTRAL MUSIC & ENTERTAINMENT FESTIVAL 2027",
+    "dateStart": "2027-04-03",
+    "dateEnd": "2027-04-03"
+   },
+   "url": "https://www.nogizaka46.com/s/n46/news/detail/102500",
+   "at": "2026-12-27T11:23:24.313Z",
+   "day": "2026-12-15"
   }
  ],
  "seen": [
