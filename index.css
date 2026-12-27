@@ -5160,7 +5160,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .mc-mark.is-blog, .mc-row.is-blog .seat-row-icon, .mc-chip.is-blog.history-chip-active svg { color: #7fe3bf; }
 /* 一人ひとりの名前が公式に無い公演は、札の地を消して字だけにする */
 .mc-faint .cal-slot { background: none; box-shadow: none; opacity: 0.66; }
-.mc-faint.is-off .cal-slot b { text-decoration: line-through; }
+.mc-faint.is-off .cal-slot { --t: var(--accent-amber); opacity: 0.9; }
 .mc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 6px 0; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
 .mc-key span { display: inline-flex; align-items: center; gap: 5px; }
 .mc-key .mc-dim { font-style: normal; font-weight: 700; color: #cbb8ff; opacity: 0.66; }
