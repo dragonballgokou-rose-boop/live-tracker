@@ -236,6 +236,6 @@ function dayHtml(person: CalendarPerson, ds: string, d: Day | undefined, today: 
   }).join('');
   return head + '<div class="seat-list">' + shows
     + d.lives.map(p => row(ICON.live!, `is-live${p.all ? ' is-group' : ''}`, esc(p.t), [timeOf(p), why(p.news ? 'off' : p.all ? 'group' : 'yes', p.t)].filter(Boolean).join('　'), p.news ? newsUrl(p.news) : planUrl(person.group, p))).join('')
-    + d.media.map(p => row(ICON[p.k] ?? ICON.other!, '', esc(p.t), [timeOf(p), KINDS[p.k] ?? p.c, p.all ? 'グループ全体' : ''].filter(Boolean).map(esc).join('　'), planUrl(person.group, p))).join('')
+    + d.media.map(p => row(ICON[p.k] ?? ICON.other!, '', esc(p.t), [timeOf(p), KINDS[p.k] ?? p.c, p.all ? 'グループの予定' : ''].filter(Boolean).map(esc).join('　'), planUrl(person.group, p))).join('')
     + d.blog.map(b => row(ICON.blog!, 'is-blog', esc(b[2] || '題名の無い記事'), `${b[1].length > 10 ? `${b[1].slice(11)}　` : ''}ブログ`, blogUrl(person.group, b[0]))).join('') + '</div>';
 }
