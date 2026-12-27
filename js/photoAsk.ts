@@ -301,7 +301,7 @@ function narrow(sets: string[][]): string[][] {
 
 const dateOf = (s: SeriesEntry) => s.saleDate || (s.saleYear ? `${s.saleYear}-06` : '0000-00');
 const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every(x => b.includes(x));
-const newest = (list: SeriesEntry[]) => list.reduce<SeriesEntry | null>((b, s) => (!b || dateOf(s) > dateOf(b) ? s : b), null);
+export const newest = (list: SeriesEntry[]) => list.reduce<SeriesEntry | null>((b, s) => (!b || dateOf(s) > dateOf(b) ? s : b), null);
 const thingOf = (q: Query, size?: number) => (q.what === 'comp' ? `${size ?? q.count ?? 3}種コンプ` : `${q.cuts.map(c => CUT_LABEL[c]).join('と')} ${q.what === 'pair' ? '2枚' : '1枚'}`);
 
 /** その衣装の枠。枚数を言われたら、その枚数の枠だけ（「ダリア 6種」は2着のセット） */
@@ -353,7 +353,7 @@ export function ask(text: string, ctx: AskContext): Answer {
   if (p.unsupported) return sorry(`${p.unsupported}は、まだできません。値段は、メンバーとコーデとカットで聞いてください。`.replace('座りのカットは、まだできません', '座りのカットは、集めていません'));
   if (p.other) return sorry(`${p.other}さんの値段は集めていません。今いる乃木坂46のメンバーだけです。`);
 
-  if (p.offTopic) return sorry('答えられるのは、生写真の値段だけです。');
+  if (p.offTopic) return sorry('答えられるのは、生写真の値段と、これからのライブと申込の締切です。');
   if (p.alone) return sorry('比べる相手がわかりませんでした。名前を2つ入れて聞いてください。');
 
   const prev = ctx.prev || null;

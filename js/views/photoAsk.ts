@@ -1,25 +1,33 @@
 // ============================================
-// 生写真の値段を聞く欄（生写真レートの画面の上）
+// アプリに聞く画面（右下の丸いボタンから開くシート）
 // ============================================
-// 答えを作るのは js/photoAsk.ts。ここは入力欄と答えの見た目だけ。
+// 答えを作るのは js/photoAsk.ts（生写真の値段）と js/liveAsk.ts（これからのライブと締切）。ここは入力欄と答えの見た目だけ。
+// 決まった読み取り方でアプリのデータから探すだけで、外の AI には何も送らない。
 import {
-  ask, settle, searchUrl, sameName, EXAMPLES,
+  ask, parse, settle, newest, searchUrl, sameName,
   type Answer, type AskContext, type CutStat, type Line, type LookupTarget, type Price, type Query,
 } from '../photoAsk.js';
 import { lookup, macAsleep, type LookupResult } from '../photoLookup.js';
 import { fetchOfficialMembers } from '../officialMembers.js';
-import { getMembers } from '../store.js';
-import type { RatesFile } from '../photoRates.js';
+import { askLive, isLiveQuestion, type LiveAnswer, type LiveContext, type ShowEntry } from '../liveAsk.js';
+import { getDayAttendanceStatus, getLives, getMembers } from '../store.js';
+import { getTicketPrefs, getTickets, markOf } from '../tickets.js';
+import { fetchPhotoRates, type RatesFile } from '../photoRates.js';
+import { showModal } from '../utils.js';
 
 interface SoldItem { id: string; seriesId: string; member: string; price: number; title: string; firstSeenAt: string; }
 interface CutFile { updatedAt: string; stats: CutStat[]; items?: SoldItem[]; }
-interface Options { data: RatesFile; sold: SoldItem[]; open: () => string | null | undefined; }
 
 const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const yen = (n: number) => `¥${n.toLocaleString()}`;
-const FIND = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>';
 const SEND = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>';
 const OUT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11M19 5L5 19"/></svg>';
+
+const DOTS = '<i class="ask-dots" aria-hidden="true"><i></i><i></i><i></i></i>';
+
+/** 開いた時に出す、聞ける事の例 */
+const START = ['賀喜遥香のヨリ、いくら？', '誰が一番高い？', '次のライブいつ？', '申込の締切は？', 'かっきーは有明いつ出る？'];
+const LIVE_START = START.slice(2);
 
 /** これより少ない件数は「まだ少ない」と書く */
 const FEW = 3;
@@ -43,50 +51,86 @@ const linesHtml = (lines: Line[]) => `<ul class="ask-lines">${lines.map(l => `<l
 const link = (t: { member: string; costume: string; what: Query['what']; cuts: Query['cuts'] }) =>
   `<a class="ask-link" href="${esc(searchUrl(t))}" target="_blank" rel="noopener">メルカリで見る${OUT}</a>`;
 
-let last: { query: Query; open: string | null } | null = null;
+const quiet = async <T,>(u: string): Promise<T | null> => { try { const r = await fetch(`${u}?v=${Date.now()}`, { cache: 'no-store' }); return r.ok ? await r.json() as T : null; } catch { return null; } };
+
 let stop: (() => void) | null = null;
 
-export async function mountPhotoAsk(host: HTMLElement, opt: Options): Promise<void> {
-  stop?.(); stop = null; last = null;
-  host.innerHTML = `
-    <form class="ask-bar" autocomplete="off">
-      ${FIND}
-      <input id="photo-ask" type="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="値段を聞く" placeholder="${esc(EXAMPLES[0])}" />
-      <button type="submit" class="ask-send" aria-label="聞く">${SEND}</button>
-    </form>
-    <div class="ask-answer" aria-live="polite"></div>`;
+/** open: 開いている枠。null は「すべて」、undefined は枠の画面ではない（最新の枠で答える） */
+export async function showPhotoAsk(open?: string | null): Promise<void> {
+  stop?.(); stop = null;
+  // form にすると、閉じる時に「入力した内容を破棄しますか？」と聞かれるので、使わない
+  showModal('アプリに聞く', `
+    <div class="photo-ask" role="search">
+      <div class="ask-bar">
+        <input id="photo-ask" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="聞きたいこと" placeholder="聞きたいことを入れる" />
+        <button type="button" class="ask-send" aria-label="聞く">${SEND}</button>
+      </div>
+      <div class="ask-answer" aria-live="polite"><p class="ask-wait">${DOTS}読み込んでいます</p></div>
+    </div>`);
+  const host = document.querySelector<HTMLElement>('#modal-body .photo-ask');
+  if (!host) return;
   const input = host.querySelector<HTMLInputElement>('input')!, box = host.querySelector<HTMLElement>('.ask-answer')!;
-  const quiet = async <T,>(u: string): Promise<T | null> => { try { const r = await fetch(`${u}?v=${Date.now()}`, { cache: 'no-store' }); return r.ok ? await r.json() as T : null; } catch { return null; } };
-  const [cutFile, listed, official] = await Promise.all([quiet<CutFile>('./photo-cuts.json'), quiet<{ items: AskContext['listings'] }>('./mercari-listings.json'), fetchOfficialMembers().catch(() => null)]);
+  /** 1つ前の質問。ライブの方は、人だけ替えて聞き直せるように文で覚える */
+  let last: Query | null = null, lastLive = '', ready = false, early = false;
+  const send = () => { if (ready) go(); else early = true; };
+  host.querySelector('.ask-send')!.addEventListener('click', send);
+  // 変換を決める Enter では聞かない（Safari は決めた後の Enter も届くので、229 も見る）
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); send(); } });
+
+  const [data, soldFile, cutFile, listed, official, shows] = await Promise.all([
+    fetchPhotoRates({ noCache: true }).catch(() => null) as Promise<RatesFile | null>, quiet<{ items: SoldItem[] }>('./mercari-sold.json'),
+    quiet<CutFile>('./photo-cuts.json'), quiet<{ items: AskContext['listings'] }>('./mercari-listings.json'), fetchOfficialMembers().catch(() => null), quiet<{ lives: ShowEntry[] }>('./official-shows.json')]);
+  if (!host.isConnected) return;
+  if (!data) { box.innerHTML = '<p class="ask-say">値段のデータを読み込めませんでした。時間をおいて、もう一度開いてください。</p>'; return; }
+  const sold = soldFile?.items ?? [];
   const nick = new Map(getMembers().map((m: { name?: string; nickname?: string | null }) => [String(m.name || '').replace(/\s/g, ''), m.nickname]));
   const members = (official?.members || []).filter(m => m.name).map(m => ({ name: m.name!, kana: m.kana, graduated: m.graduated, group: m.group, nickname: nick.get(m.name!.replace(/\s/g, '')) }));
+  const slot = open === undefined ? newest(data.series.filter(s => s.rates.length))?.id ?? null : open;
+  const slotName = data.series.find(s => s.id === slot)?.label;
 
-  const context = (): AskContext => {
-    const open = opt.open() ?? null;
-    return { data: opt.data, cuts: cutFile?.stats || [], cutsAsOf: cutFile?.updatedAt, listings: listed?.items, members, open, prev: last && last.open === open ? last.query : null };
+  const context = (): AskContext => ({ data, cuts: cutFile?.stats || [], cutsAsOf: cutFile?.updatedAt, listings: listed?.items, members, open: slot, prev: last });
+
+  const liveContext = (): LiveContext => {
+    const me = getTicketPrefs().member, people = me ? [me] : getMembers().map((m: { id: string }) => m.id);
+    return {
+      lives: getLives(), entries: shows?.lives ?? [], tickets: getTickets(), now: Date.now(),
+      mark: t => (me ? markOf(t, me) : null),
+      going: (id, d) => people.some((p: string) => ['going', 'planned'].includes(getDayAttendanceStatus(id, d, p))),
+      members: t => { const p = parse(t, context()); return { found: p.members, other: p.other }; },
+    };
+  };
+  const asks = () => box.querySelectorAll<HTMLButtonElement>('[data-ask]').forEach(b => b.addEventListener('click', () => { input.value = b.dataset.ask!; go(); }));
+  const showLive = (text: string, who?: string) => {
+    stop?.(); stop = null; last = null;
+    const a = askLive(text, liveContext(), who);
+    lastLive = a.type === 'info' ? text : '';
+    box.innerHTML = `<div class="ask-card">${liveHtml(a)}</div>`;
+    if (a.type === 'who') box.querySelectorAll<HTMLButtonElement>('[data-who]').forEach(b => b.addEventListener('click', () => showLive(text, a.names[Number(b.dataset.who)])));
+    asks();
   };
 
   const show = (a: Answer) => {
+    lastLive = '';
     stop?.(); stop = null;
-    if ('query' in a) last = { query: a.query, open: opt.open() ?? null };
+    if ('query' in a) last = a.query;
     box.innerHTML = `<div class="ask-card">${html(a)}</div>`;
     if (a.type === 'choose') {
       const pick = (q: Query) => show(settle(q, context()));
       box.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach(b => b.addEventListener('click', () => pick(a.choices[Number(b.dataset.choice)].query)));
       box.querySelector<HTMLSelectElement>('select')?.addEventListener('change', e => { const v = (e.target as HTMLSelectElement).value; if (v) pick(a.all[Number(v)].query); });
     }
-    box.querySelectorAll<HTMLButtonElement>('[data-ask]').forEach(b => b.addEventListener('click', () => { input.value = b.dataset.ask!; go(); }));
+    asks();
     if (a.type === 'one' && a.price.state === 'none' && a.lookup) look(a.lookup);
   };
   /** 無かった時に調べに行く。結果は同じカードの中に出す */
   const look = (t: LookupTarget) => {
-    const slot = box.querySelector<HTMLElement>('.ask-look');
-    if (!slot) return;
-    stop = lookup(t, r => { if (slot.isConnected) { slot.innerHTML = lookHtml(r); slot.dataset.state = r.state; } });
+    const at = box.querySelector<HTMLElement>('.ask-look');
+    if (!at) return;
+    stop = lookup(t, r => { if (at.isConnected) { at.innerHTML = lookHtml(r); at.dataset.state = r.state; } else { stop?.(); stop = null; } });
   };
 
   const evidence = (seriesId: string, member: string, p: Price): string => {
-    const from = p.ids ? (cutFile?.items || []).filter(i => p.ids!.includes(i.id)) : opt.sold.filter(i => i.seriesId === seriesId && sameName(i.member, member));
+    const from = p.ids ? (cutFile?.items || []).filter(i => p.ids!.includes(i.id)) : sold.filter(i => i.seriesId === seriesId && sameName(i.member, member));
     if (p.state !== 'sold' || !from.length) return '';
     return `<details class="ask-proof"><summary>売れた商品を見る</summary>${from.slice(0, 8).map(i => `<a href="https://jp.mercari.com/item/${encodeURIComponent(i.id)}" target="_blank" rel="noopener"><span>${esc(i.title)}</span><b>${yen(i.price)}</b></a>`).join('')}</details>`;
   };
@@ -117,16 +161,30 @@ export async function mountPhotoAsk(host: HTMLElement, opt: Options): Promise<vo
     const q = input.value.trim();
     if (!q) { input.focus(); return; }
     input.blur();
+    if (isLiveQuestion(q)) { showLive(q); return; }
+    // ライブの答えの後の「井上は？」は、人だけ替えて同じことを聞く
+    const p = lastLive ? parse(q, context()) : null;
+    if (p && p.bare && p.members.length === 1 && p.members[0]!.length === 1 && !p.what && !p.costumes.length && p.intent === 'price') { showLive(lastLive, p.members[0]![0]); return; }
     show(ask(q, context()));
   }
-  host.querySelector('form')!.addEventListener('submit', e => { e.preventDefault(); go(); });
-  // 初めの1回だけ、聞き方の例を出す
-  box.innerHTML = `<div class="ask-choices is-hint">${EXAMPLES.map(x => `<button type="button" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
-  box.querySelectorAll<HTMLButtonElement>('[data-ask]').forEach(b => b.addEventListener('click', () => { input.value = b.dataset.ask!; go(); }));
+  // 初めは、聞ける事の例と、どの枠で答えるかを出す
+  box.innerHTML = `<div class="ask-choices">${START.map(x => `<button type="button" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <p class="ask-sub">生写真の値段と、これからのライブと申込の締切を、アプリの中のデータから答えます。${slotName ? `値段は、コーデを言わなければ${open === undefined ? 'いちばん新しい' : '今開いている'}「${esc(slotName)}」で答えます。` : 'コーデの名前も入れて聞いてください。'}</p>`;
+  asks();
+  ready = true;
+  if (early) go();
+}
+
+function liveHtml(a: LiveAnswer): string {
+  if (a.type === 'no') return `<p class="ask-say">${esc(a.text)}</p><div class="ask-choices">${LIVE_START.map(x => `<button type="button" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+  if (a.type === 'who') return `<p class="ask-say">${esc(a.text)}</p><div class="ask-choices">${a.names.map((n, i) => `<button type="button" data-who="${i}">${esc(n)}</button>`).join('')}</div>`;
+  const safe = a.url && /^https:\/\/(?:www\.nogizaka46|sakurazaka46)\.com\//.test(a.url) ? a.url : '';
+  return `<p class="ask-head">${esc(a.title)}${a.sub ? `<span>${esc(a.sub)}</span>` : ''}</p>${a.big ? `<p class="ask-day">${esc(a.big)}</p>` : ''}
+    <ul class="ask-lines">${a.lines.map(l => `<li><span>${esc(l.label)}${l.sub ? `<em>${esc(l.sub)}</em>` : ''}</span><b>${esc(l.value)}</b><small>${esc(l.small ?? '')}</small></li>`).join('')}</ul>
+    <p class="ask-foot"><span>${a.more ? `ほか${a.more}件。` : ''}${esc(a.note ?? '')}</span>${safe ? `<a class="ask-link" href="${esc(safe)}" target="_blank" rel="noopener">公式の案内${OUT}</a>` : ''}</p>`;
 }
 
 function lookHtml(r: LookupResult): string {
-  const dots = '<i class="ask-dots" aria-hidden="true"><i></i><i></i><i></i></i>';
   const found = (p: NonNullable<LookupResult['sold']>, state: 'sold' | 'listing') => {
     const price: Price = { state, yen: p.median, low: p.low, high: p.high, n: p.n };
     return `<p class="ask-yen">${state === 'listing' ? '<small>出品中</small>' : ''}${yen(p.median)}</p><p class="ask-sub">${explain(price)}</p><p class="ask-foot">${r.checkedAt ? `${when(r.checkedAt)}に調べました` : ''}</p>`;
@@ -134,8 +192,8 @@ function lookHtml(r: LookupResult): string {
   switch (r.state) {
     case 'waiting': return macAsleep(r)
       ? `<p class="ask-sub">Macが寝ているようです。起きたら調べて、ここに出します。急ぐ時は、下のリンクからメルカリで見られます。</p>`
-      : `<p class="ask-wait">${dots}調べに行きます。長くて6分ほどです。</p>`;
-    case 'running': return `<p class="ask-wait">${dots}メルカリを調べています。</p>`;
+      : `<p class="ask-wait">${DOTS}調べに行きます。長くて6分ほどです。</p>`;
+    case 'running': return `<p class="ask-wait">${DOTS}メルカリを調べています。</p>`;
     case 'done': return r.sold ? found(r.sold, 'sold') : r.listing ? found(r.listing, 'listing') : '';
     case 'none': return `<p class="ask-sub">${r.checkedAt ? `${when(r.checkedAt)}に` : ''}メルカリも調べましたが、売れた物も出品もありませんでした。</p>`;
     case 'stopped': return '<p class="ask-sub">メルカリに断られたので、今日はもう調べません。下のリンクから見られます。</p>';

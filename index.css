@@ -5094,21 +5094,45 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .ticket-picks { grid-template-columns: minmax(0, 1fr); }
 
 /* ================================================================
-   生写真の値段を聞く欄（js/views/photoAsk.ts）
+   アプリに聞く（丸いボタン js/components/AskButton.ts、画面 js/views/photoAsk.ts）
    ================================================================ */
-.photo-ask { margin-bottom: 14px; }
+:root { --ask-size: 56px; --ask-gap: 12px; }
+/* 下のタブの少し上、右端をタブの端にそろえる。タブと同じガラス */
+.ask-button {
+  position: fixed;
+  right: max(var(--tabbar-inset), calc(50vw - 240px));
+  bottom: calc(var(--tabbar-inset) + var(--tabbar-height) + var(--ask-gap));
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  width: var(--ask-size);
+  height: var(--ask-size);
+  border-radius: 50%;
+  color: var(--tabbar-ink);
+  background: var(--tabbar-glass);
+  backdrop-filter: blur(8px) saturate(180%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.30), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14), inset 0 0.7px 0 rgba(255, 255, 255, 0.20);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1), opacity 180ms ease-out, visibility 0s;
+}
+.ask-button:active { transform: scale(1.12); }
+.ask-button:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: 3px; }
+/* 下へ読み進めている間、文字を入れている間、シートが開いている間は引っ込む */
+.ask-button.is-away, body.modal-open .ask-button { transform: scale(0.6) translateY(24px); opacity: 0; visibility: hidden; transition: transform 200ms ease-in, opacity 160ms ease-in, visibility 0s 200ms; }
+/* 一覧の最後の行とトーストが、ボタンに隠れないように空ける */
+body.has-ask-button .page-content { padding-bottom: calc(var(--space-md) + 92px + var(--ask-size) + var(--ask-gap) + env(safe-area-inset-bottom, 0px)) !important; }
+body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var(--ask-size) + var(--ask-gap) + env(safe-area-inset-bottom, 0px)); }
 .ask-bar {
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 52px;
-  padding: 4px 5px 4px 16px;
+  padding: 4px 5px 4px 18px;
   border-radius: 26px;
   background: var(--control-track);
-  color: rgba(255, 255, 255, 0.64);
 }
 .ask-bar:focus-within { background: rgba(150, 148, 190, 0.26); }
-.ask-bar > svg { flex: none; }
 .ask-bar input {
   flex: 1;
   min-width: 0;
@@ -5133,7 +5157,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
   transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .ask-send:active { transform: scale(1.12); }
-.ask-card { margin-top: 10px; padding: 16px 18px 12px; border-radius: 26px; background: var(--control-track); }
+.ask-card { padding: 16px 4px 0; }   /* シートのガラスに直に書く。枠は重ねない */
 .ask-head { font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--text-primary); }
 .ask-head span { display: block; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
 .ask-yen { margin: 6px 0 2px; font-size: 34px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--text-primary); }
@@ -5141,6 +5165,8 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .ask-none { margin: 8px 0 4px; font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--text-primary); }
 /* 調べて見つかったら、「まだ無い」は消す */
 .ask-card:has(.ask-look[data-state="done"]) .ask-none { display: none; }
+.ask-day { margin: 4px 0 2px; font-size: 30px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ask-lines em { display: block; white-space: pre-line; font-size: 13px; font-weight: 500; font-style: normal; line-height: 1.5; color: var(--text-secondary); }
 .ask-say { font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--text-primary); }
 .ask-sub { font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
 .ask-wait { display: flex; align-items: center; gap: 10px; min-height: 34px; font-size: 14px; font-weight: 600; color: var(--tabbar-accent); }
@@ -5162,12 +5188,11 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .ask-choices button { min-height: 44px; padding: 6px 16px; border-radius: 22px; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--tabbar-accent); background: rgba(150, 148, 190, 0.16); }
 .ask-choices button:active { background: rgba(150, 148, 190, 0.32); }
 .ask-choices small { margin-left: 7px; font-size: 12px; font-weight: 500; color: var(--text-secondary); }
-.ask-choices.is-hint { margin: 8px 2px 0; }
-.ask-choices.is-hint button { min-height: 36px; padding: 4px 13px; font-size: 13px; }
+.ask-answer > .ask-sub { padding: 2px 4px 0; }
 .ask-card select.form-input { margin: 4px 0 8px; border-radius: 22px; font-size: 16px; }
 .ask-proof summary { min-height: 40px; padding: 10px 0; font-size: 14px; font-weight: 600; color: var(--tabbar-accent); cursor: pointer; list-style: none; }
 .ask-proof summary::-webkit-details-marker { display: none; }
 .ask-proof a { display: flex; gap: 12px; padding: 8px 0; font-size: 13px; line-height: 1.45; color: var(--text-secondary); text-decoration: none; }
 .ask-proof a span { flex: 1; min-width: 0; }
 .ask-proof a b { font-variant-numeric: tabular-nums; color: var(--text-primary); }
-@media (prefers-reduced-motion: reduce) { .ask-dots i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ask-dots i { animation: none; } .ask-button, .ask-button.is-away { transition: opacity 120ms; transform: none; } }

@@ -11,7 +11,9 @@ import { renderDashboard } from './js/views/dashboard.js';
 import { renderTally } from './js/views/tally.js';
 import { renderLives } from './js/views/lives.js';
 import { renderMembers } from './js/views/members.js';
-import { renderPhotos } from './js/views/photos.js';
+import { renderPhotos, openPhotoSeries } from './js/views/photos.js';
+import { showPhotoAsk } from './js/views/photoAsk.js';
+import { mountAskButton } from './js/components/AskButton.js';
 import { exportData, importData, fetchFromSupabase } from './js/store.js';
 import { showToast, showModal, closeModal } from './js/utils.js';
 import { supabase } from './js/supabase.js';
@@ -275,6 +277,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         container,
         activeTab: 'top',
     });
+    // 生写真の画面では今開いている枠を、ほかの画面では最新の枠を引き継ぐ
+    mountAskButton(() => showPhotoAsk(router.currentRoute === '/photos' ? openPhotoSeries() : undefined));
 
     // Initialise physics-based liquid glass filters (Snell's Law refraction + specular)
     initLiquidGlass();
