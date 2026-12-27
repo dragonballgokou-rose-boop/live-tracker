@@ -846,6 +846,13 @@
       "prioritySeries": 4,
       "alwaysMembers": [
         "賀喜 遥香"
+      ],
+      "extraQueries": [
+        {
+          "member": "賀喜 遥香",
+          "query": "乃木坂46 生写真 {name}",
+          "status": "sold_out"
+        }
       ]
     }
   }

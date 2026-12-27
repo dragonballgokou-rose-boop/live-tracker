@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 import {
   buildMemberMatchers, classifyItems, findSeriesCandidates, mergeUnmatched, matchSingleMember, normalizeText, mergeObservations, dropUnfitObservations, buildSeries, applyToRatesFile, parsePrice,
   looksBlocked,
-  mergeListings, planListingSearches, titleFitsSeries, listingExcludeReason, dropBundleListings, planMemberListingSearches, listingNeedByMember,
+  mergeListings, planListingSearches, titleFitsSeries, listingExcludeReason, dropBundleListings, planMemberListingSearches, listingNeedByMember, classifyCuts, buildCutStats, mergeCuts, cutGlobalExclude,
 } from './lib.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -35,6 +35,7 @@ const P = {
   mobile:   resolve(ROOT, 'mobile', 'src', 'data', 'photo-rates.json'),
   evidence: resolve(ROOT, 'public', 'mercari-sold.json'),
   listings: resolve(ROOT, 'public', 'mercari-listings.json'),
+  cuts:     resolve(ROOT, 'public', 'mercari-cuts.json'),
   candidates: resolve(ROOT, 'public/mercari-candidates.json'),
   diag:     resolve(ROOT, 'public', 'mercari-diag.json'),
 };
@@ -134,7 +135,7 @@ async function main() {
       const ms = config.listings.memberSearch;
       if (ms && ms.perRun > 0) {
         plan.push(...planMemberListingSearches(matchers, {
-          perRun: ms.perRun, query: ms.query, now: startedAt, alwaysMembers: ms.alwaysMembers || [],
+          perRun: ms.perRun, query: ms.query, now: startedAt, alwaysMembers: ms.alwaysMembers || [], extraQueries: ms.extraQueries || [],
           needByMember: listingNeedByMember(config.series, prevEv.items, matchers, ms.prioritySeries ?? 4),
         }));
       }
@@ -143,7 +144,7 @@ async function main() {
     if (DRY && process.env.MERCARI_ONLY_MEMBERS) {
       const only = process.env.MERCARI_ONLY_MEMBERS.split(',').map(s => s.trim()).filter(Boolean);
       plan.length = 0;
-      plan.push(...planMemberListingSearches(matchers, { onlyMembers: only, query: config.listings?.memberSearch?.query }));
+      plan.push(...planMemberListingSearches(matchers, { onlyMembers: only, query: config.listings?.memberSearch?.query, extraQueries: config.listings?.memberSearch?.extraQueries || [] }));
     }
     outer:
     for (const step of plan) {
@@ -270,6 +271,23 @@ async function main() {
   const prevKept = dropBundleListings(prevListings.items, config.series, config.globalExclude || []).kept;
   const listings = config.listings ? mergeListings(prevKept, listingFresh, { now, soldIds: soldIdsAll, keepHours: config.listings.keepHours ?? 72 }) : [];
   diag.listingsFresh = listingFresh.length;
+
+  // ばら売り（ヨリ・チュウ・ヒキの1枚売り・2枚組）。取れたページの題名から分ける。分からない物・1枚と言い切れない物は入れない
+  const seenC = new Set();
+  const cutRaw = [];
+  for (const it of rawItems) {
+    if (!it || !it.id || !it.price || seenC.has(it.id)) continue;
+    seenC.add(it.id);
+    const member = matchSingleMember(it.title, matchers);
+    if (!member) continue;
+    cutRaw.push({ id: it.id, title: it.title, price: it.price, member, firstSeenAt: now, status: it.sold ? 'sold' : 'on_sale' });
+  }
+  const cutFresh = classifyCuts(cutRaw, config.series, cutGlobalExclude(config.globalExclude || []))
+    .map(c => ({ ...c, status: cutRaw.find(r => r.id === c.id).status }));
+  const prevCuts = await readJson(P.cuts, { items: [] });
+  const cutItems = mergeCuts(prevCuts.items, cutFresh, { now, windowDays: config.windowDays ?? 30, keepHours: config.listings?.keepHours ?? 72 });
+  diag.cutsFresh = cutFresh.length;
+  diag.cutsKept = cutItems.length;
   diag.listingsKept = listings.length;
 
   const ratesFile = await readJson(P.rates, null);
@@ -290,7 +308,7 @@ async function main() {
   if (DRY) {
     // 診断用: MERCARI_DRY_OUT を指定すると、今回振り分けた商品とシリーズ別の結果を書き出す（公開ファイルは触らない）
     if (process.env.MERCARI_DRY_OUT) {
-      await writeFile(process.env.MERCARI_DRY_OUT, JSON.stringify({ fresh, built, listingFresh }, null, 2) + '\n');
+      await writeFile(process.env.MERCARI_DRY_OUT, JSON.stringify({ fresh, built, listingFresh, cutFresh }, null, 2) + '\n');
     }
     return;
   }
@@ -323,6 +341,14 @@ async function main() {
       items: listings,
     }, null, 2) + '\n');
   }
+  await writeFile(P.cuts, JSON.stringify({
+    updatedAt: now,
+    windowDays: config.windowDays ?? 30,
+    note: 'ヨリ・チュウ・ヒキのばら売り。kind は single（1枚）か pair（2枚組）。stats は売れた物、listingStats は出品中。件数が3件より少ない物は few。2枚組は1枚の値段に混ぜない。',
+    items: cutItems,
+    stats: buildCutStats(cutItems.filter(c => c.status === 'sold')),
+    listingStats: buildCutStats(cutItems.filter(c => c.status === 'on_sale')),
+  }, null, 2) + '\n');
   const serialized = JSON.stringify(updated, null, 2) + '\n';
   await writeFile(P.rates, serialized);
   await writeFile(P.mobile, serialized);

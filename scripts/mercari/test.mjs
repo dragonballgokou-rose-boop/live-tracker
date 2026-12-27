@@ -335,3 +335,31 @@ console.log('mercari lib: all tests passed');
   }
   console.log('always members: ok');
 }
+
+// ばら売り（ヨリ・チュウ・ヒキ）と、賀喜さんの「コンプ」なしの検索
+{
+  const L = await import('./lib.mjs');
+  const fs = await import('node:fs');
+  const c = JSON.parse(fs.readFileSync(new URL('./config.json', import.meta.url), 'utf8'));
+  const p = L.planMemberListingSearches([{ name: '賀喜 遥香' }, { name: 'X' }], { perRun: 11, extraQueries: c.listings.memberSearch.extraQueries, alwaysMembers: ['賀喜 遥香'] });
+  const extra = p.filter(s => s.extra);
+  if (extra.length !== 1 || extra[0].queries[0] !== '乃木坂46 生写真 賀喜遥香' || extra[0].status !== 'sold_out') throw new Error('追加の検索');
+  const items = [
+    { id: 'a', member: '賀喜 遥香', price: 1500, title: '乃木坂46 賀喜遥香 デニムセットアップ ヨリ 生写真' },
+    { id: 'b', member: '賀喜 遥香', price: 900, title: '乃木坂46 賀喜遥香 デニムセットアップ チュウ' },
+    { id: 'c', member: '賀喜 遥香', price: 3100, title: '賀喜遥香 セミコンプ ヨリ チュウ デニムセットアップ 生写真' },
+    { id: 'd', member: '賀喜 遥香', price: 3900, title: '乃木坂46 賀喜遥香 デニムセットアップ 3種コンプ' },
+    { id: 'e', member: '賀喜 遥香', price: 700, title: '乃木坂46 賀喜遥香 探偵 ヒキ' },
+  ];
+  const cuts = L.classifyCuts(items, c.series, L.cutGlobalExclude(c.globalExclude || []));
+  const k = cuts.map(x => x.id + ':' + x.kind + ':' + x.cuts.join('+')).sort().join(' ');
+  if (k !== 'a:single:yori b:single:chu c:pair:chu+yori e:single:hiki') throw new Error('カットの振り分け: ' + k);
+  const now = '2026-12-28T00:00:00Z';
+  const merged = L.mergeCuts([{ id: 'b', status: 'on_sale', firstSeenAt: '2026-12-27T00:00:00Z', lastSeenAt: '2026-12-27T00:00:00Z' }, { id: 'old', status: 'on_sale', firstSeenAt: '2026-12-20T00:00:00Z', lastSeenAt: '2026-12-20T00:00:00Z' }],
+    [{ id: 'b', status: 'sold', price: 900 }], { now });
+  if (merged.length !== 1 || merged[0].status !== 'sold' || merged[0].firstSeenAt !== '2026-12-27T00:00:00Z') throw new Error('売れたら sold に');
+  const st = L.buildCutStats(cuts.map(x => ({ ...x })));
+  const denim = st.find(s => s.seriesId === 'mercari-2026-11-denim-setup-comp');
+  if (!denim || denim.topCut !== 'yori' || !denim.single.yori.few || denim.pair['chu+yori'].n !== 1) throw new Error('まとめ');
+  console.log('cuts: ok');
+}
