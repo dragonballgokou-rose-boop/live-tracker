@@ -325,7 +325,7 @@ export function candidateTokens(title, memberName) {
   const pieces = t.split(/[\s　【】\[\]（）()「」『』〈〉<>・/／!！?？、。,，:：;；~〜\-－|｜#＃*＊①-⑳]+/);
   const stop = new Set(CANDIDATE_STOP.map(w => normalizeText(w)));
   for (const raw of pieces) {
-    const label = raw.replace(/^\d+(種|枚)?/, '').replace(/(\d+)(種|枚)$/, '').replace(/(コンプ|生写真)+$/g, '').replace(/^(コンプ|生写真)+/g, '');
+    const label = raw.replace(/^\d+(種|枚)/, '').replace(/(\d+)(種|枚)$/, '').replace(/(コンプ|生写真)+$/g, '').replace(/^(コンプ|生写真)+/g, '');
     if (!label) continue;
     const key = normalizeText(label).replace(/×/g, '');
     if (key.length < 2) continue;
@@ -339,17 +339,40 @@ export function candidateTokens(title, memberName) {
   return tokens.filter(x => (seen.has(x.key) ? false : (seen.add(x.key), true)));
 }
 
-/** 登録済みの枠の条件に使っている語（これらは「新しい」衣装ではない） */
+/** 登録済みの枠に使っている語（これらは「新しい」衣装ではない）。条件の語に加え、枠の名前・イベント名・検索語からも取る */
 function knownSeriesWords(seriesDefs) {
   const words = new Set();
+  const add = (k) => {
+    if (!k) return;
+    for (const v of [k, k.replace(/^\d+/, '')]) if (v.length >= 2) words.add(v);
+  };
   for (const s of seriesDefs || []) {
     for (const w of [...(s.requireAll || []), ...(s.requireAny || []), ...(s.requireEach || []).flat()]) {
-      const k = normalizeText(w).replace(/×/g, '');
-      if (k.length >= 2) words.add(k);
+      add(normalizeText(w).replace(/×/g, ''));
+    }
+    for (const str of [s.label, s.event, ...(s.queries || [])]) {
+      for (const tok of candidateTokens(str, null)) add(tok.key);
     }
   }
   return words;
 }
+
+/** 枠の条件に使っている衣装の語（コンプ・3種のような共通の語は除く）。候補の商品の半分以上がこれを含めば、登録済みの衣装の書き方違い */
+function knownCostumeWords(seriesDefs) {
+  const stop = new Set(CANDIDATE_STOP.map(w => normalizeText(w)));
+  const words = new Set();
+  for (const s of seriesDefs || []) {
+    for (const w of [...(s.requireAll || []), ...(s.requireAny || []), ...(s.requireEach || []).flat()]) {
+      const k = normalizeText(w).replace(/×/g, '');
+      if (k.length < 2 || stop.has(k) || /^\d+(種|枚)$/.test(k)) continue;
+      words.add(k);
+    }
+  }
+  return words;
+}
+
+// ばらの出品（ヨリ・2種など）は衣装の候補の根拠にしない
+const PARTIAL_RE = /(ヨリ|チュウ|ヒキ|座り|(^|[^\d])[12](種|枚))/;
 
 /**
  * どの枠にも入らなかった売り切れ商品（{ id, title, price, member, firstSeenAt }）から、新しい衣装の候補を作る。
@@ -361,9 +384,11 @@ export function findSeriesCandidates(unmatched, seriesDefs, { minMembers = 4, mi
   const ignore = ignoreAny.map(w => normalizeText(w));
   if (ignore.length) unmatched = (unmatched || []).filter(it => { const t = normalizeText(it && it.title); return !ignore.some(w => t.includes(w)); });
   const known = knownSeriesWords(seriesDefs);
+  const costume = knownCostumeWords(seriesDefs);
   const byKey = new Map();
   for (const it of unmatched || []) {
     if (!it || !it.member || !it.price) continue;
+    if (PARTIAL_RE.test(String(it.title ?? '').normalize('NFKC'))) continue;
     for (const tok of candidateTokens(it.title, it.member)) {
       if (known.has(tok.key) || [...known].some(k => tok.key.includes(k) || k.includes(tok.key))) continue;
       if (!byKey.has(tok.key)) byKey.set(tok.key, { key: tok.key, labels: new Map(), items: new Map() });
@@ -375,6 +400,12 @@ export function findSeriesCandidates(unmatched, seriesDefs, { minMembers = 4, mi
   let groups = [...byKey.values()]
     .map(e => ({ ...e, members: new Set([...e.items.values()].map(i => i.member)) }))
     .filter(e => e.members.size >= minMembers && e.items.size >= minItems)
+    .filter(e => {
+      // 商品の半分以上が登録済みの衣装の語（ダリア・ブレザーなど）を含むなら、新しい衣装ではない
+      const items = [...e.items.values()];
+      const withKnown = items.filter(it => { const t = normalizeText(it.title); return [...costume].some(k => t.includes(k)); }).length;
+      return withKnown * 2 < items.length;
+    })
     .sort((a, b) => b.items.size - a.items.size || a.key.localeCompare(b.key));
   // ほとんど同じ商品で出る語は 1 つにまとめる（多い方の語を名前にする）
   const merged = [];
