@@ -46,7 +46,8 @@ export interface LogoPickOptions {
   /** 編集している物の id。新しく作る時は無し */
   current?: string;
   /** ツアーと、その中の会場。ツアーに入っていないライブと、新しく作る時は null */
-  places(): { tour: LogoPlace; venues: LogoPlace[] } | null;
+  /** official … ツアーに画像が無い時に出る、公式の一覧の画像 */
+  places(): { tour: LogoPlace; venues: LogoPlace[]; official?: string } | null;
   /** 選んだ所に付ける。ids が空なら、編集している物だけ */
   save(ids: string[], src: string): void;
   remove(id: string): void;
@@ -67,10 +68,10 @@ export function bindLogoPick(o: LogoPickOptions): { offer(src: string): void } {
   function draw() {
     const p = o.places();
     if (!p) { list.innerHTML = ''; return; }
-    const own = (x: LogoPlace) => (src && sel.has(x.id) ? src : x.own), all = own(p.tour);
+    const own = (x: LogoPlace) => (src && sel.has(x.id) ? src : x.own), all = own(p.tour) || p.official || '';
     const row = (x: LogoPlace, isTour: boolean) => {
       const mine = own(x), now = mine || all;
-      const note = isTour ? '会場だけの画像がない所に出ます' : `${esc(x.when)}<i>${mine ? 'この会場だけの画像' : all ? 'ツアーの画像' : '画像なし'}</i>`;
+      const note = isTour ? '会場だけの画像がない所に出ます' : `${esc(x.when)}<i>${mine ? 'この会場だけの画像' : own(p.tour) ? 'ツアーの画像' : all ? '公式の画像' : '画像なし'}</i>`;
       const body = `${o.thumb(x.id, now)}<span class="logo-place-name">${isTour ? 'ツアー全体' : esc(x.name)}<small>${note}</small></span>`;
       return src ? `<button type="button" class="logo-place" role="checkbox" aria-checked="${sel.has(x.id)}" data-id="${esc(x.id)}">${body}<span class="logo-check">${CHECK}</span></button>`
         : `<div class="logo-place">${body}${x.own ? `<button type="button" class="btn btn-secondary btn-sm" data-off="${esc(x.id)}" aria-label="${isTour ? 'ツアー全体' : esc(x.name)}の画像を外す">外す</button>` : ''}</div>`;

@@ -11,6 +11,7 @@
 // ============================================
 import { getDayAttendanceStatus, getDatesForLive, getLives, getMembers, getOfficialLink, getOfficialLinks } from './store.js';
 import { fetchOfficialMembers, getOfficialMemberSync } from './officialMembers.js';
+import { fetchOfficialLives } from './officialLives.js';
 import { shortLiveName } from './utils.js';
 import { liveIconId, liveIconSvg } from './liveIcons.js';
 import { extractPrefecture } from './views/lives.js';
@@ -26,12 +27,18 @@ export const SHOWS_CHANGED = 'livetracker:shows-changed';
 let entries: Entry[] | null = null;
 const known = (): Entry[] => (entries ??= (() => { try { return (JSON.parse(localStorage.getItem(KEY) || '[]') as Entry[]) || []; } catch { return []; } })());
 
+/** 公式の一覧にあるツアーの画像（アドレスだけ）。ツアーの公演の一部だけ画像が無い時に使う */
+interface TourLogo { id: string; name: string; artist: string; start: string; end: string; img: string }
+const LOGO_KEY = 'livetracker_tour_logos';
+let logos: TourLogo[] | null = null;
+const tourLogos = (): TourLogo[] => (logos ??= (() => { try { return (JSON.parse(localStorage.getItem(LOGO_KEY) || '[]') as TourLogo[]) || []; } catch { return []; } })());
+
 let readAt = 0;
 /** 公式の公演の中身を読む。読めなければ、前に読んだ物を使う */
 export async function loadShows(): Promise<void> {
   if (Date.now() - readAt < 30 * 60_000) return;
   readAt = Date.now();
-  const before = JSON.stringify(known());
+  const before = JSON.stringify([known(), tourLogos()]);
   try {
     const res = await fetch(`${FILE}?v=${Date.now()}`);
     if (res.ok) {
@@ -39,9 +46,14 @@ export async function loadShows(): Promise<void> {
       localStorage.setItem(KEY, JSON.stringify(entries));
     }
   } catch { readAt = 0; }
+  try {
+    logos = (await fetchOfficialLives()).lives.filter(l => l.eventType === 'tour' && usableImg(l.iconImg))
+      .map(l => ({ id: l.officialId, name: nameKey(l.name), artist: l.artist, start: day(l.dateStart), end: day(l.dateEnd || l.dateStart), img: l.iconImg! }));
+    localStorage.setItem(LOGO_KEY, JSON.stringify(logos));
+  } catch { /* 前に読んだ物を使う */ }
   // 推しメンの出る日を出すのに、公式のメンバー名が要る
   const names = getOfficialLinks().length > 0 && await fetchOfficialMembers().then(() => true, () => false);
-  if (names || JSON.stringify(known()) !== before) window.dispatchEvent(new CustomEvent(SHOWS_CHANGED));
+  if (names || JSON.stringify([known(), tourLogos()]) !== before) window.dispatchEvent(new CustomEvent(SHOWS_CHANGED));
 }
 
 // ---------- 公演との結び付け ----------
@@ -147,18 +159,61 @@ export function markText(l: Live): string {
   if (/ARENA TOUR|アリーナツアー/i.test(n)) return 'AT';
   return [...shortTitle(l).replace(/^[\s「『(]+/, '')][0] ?? '';
 }
+const usableImg = (x?: string | null) => !!x && /^(?:https:\/\/|data:image\/)/.test(x) && !/\/none\.png/.test(x);
+/** そのツアーの公式の画像。自分でアイコンを選んだツアーでは使わない */
+export function officialTourLogo(l: Live): string {
+  const top = topOf(l);
+  if ((top === l && l.eventType !== 'tour') || (top.icon && !['note', 'map-pin', 'flag'].includes(liveIconId(top.icon)))) return '';
+  const n = nameKey(top.name), days = [top, ...getLives().filter(x => x.parentId === top.id)].filter(startOf);
+  return tourLogos().find(x => (top.officialId === x.id || (n === x.name && (!top.artist || top.artist.trim() === x.artist)))
+    && (!days.length || days.some(d => startOf(d) <= x.end && x.start <= endOf(d))))?.img ?? '';
+}
+/** 見せる画像。会場の物、ツアーの物、公式の一覧にあるツアーの物の順（記録は書き換えない） */
+export const logoOf = (l: Live): string => [l.iconImg, topOf(l).iconImg].find(usableImg) || officialTourLogo(l);
+
 export function markHtml(l: Live, cls = ''): string {
-  const img = [l.iconImg, topOf(l).iconImg].find(x => x && /^(?:https:\/\/|data:image\/)/.test(x) && !/\/none\.png/.test(x)), t = markText(l), w = em(t);
+  const img = logoOf(l), t = markText(l), w = em(t);
   // 自分で選んだアイコンがあれば、文字の代わりに入れる
   const icon = [l.icon, topOf(l).icon].find(x => x && !['note', 'map-pin'].includes(liveIconId(x)));
   const color = esc(markColor(l));
   // 外側は星形の角を落とした形、内側に細い輪。文字は幅に合わせて大きさを変える
-  return `<span class="live-mark ${cls}${img ? ' has-img' : ''}" style="--m:${color}"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="m-base" d="M20 1.5c4.6 0 6.3 3 10.2 4.1S36.900 9.800 37.200 14 38.500 17.400 38.500 20s-1 3.800-1.300 6-3.100 7.300-7 8.400S24.600 38.500 20 38.500s-6.300-3-10.200-4.100-6.700-4.200-7-8.400S1.500 22.600 1.500 20s1-3.800 1.300-6 3.100-7.300 7-8.400S15.400 1.500 20 1.500z"/><circle class="m-ring" cx="20" cy="20" r="14.500"/>${icon ? '' : `<text x="20" y="20" dy=".36em" text-anchor="middle" font-size="${Math.min(21, 24 / Math.max(1, w)).toFixed(1)}">${esc(t)}</text>`}</svg>${icon ? liveIconSvg(icon, 20) : ''}${img ? `<img src="${esc(img)}" alt="" onload="this.parentNode.classList.toggle('is-wide',this.naturalWidth>this.naturalHeight*1.4)" onerror="this.parentNode.classList.remove('has-img');this.remove()">` : ''}</span>`;
+  return `<span class="live-mark ${cls}${img ? ' has-img' : ''}" style="--m:${color}"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="m-base" d="M20 1.5c4.6 0 6.3 3 10.2 4.1S36.900 9.800 37.200 14 38.500 17.400 38.500 20s-1 3.800-1.300 6-3.100 7.300-7 8.400S24.600 38.500 20 38.500s-6.300-3-10.200-4.100-6.700-4.200-7-8.400S1.500 22.600 1.500 20s1-3.800 1.300-6 3.100-7.300 7-8.400S15.400 1.500 20 1.500z"/><circle class="m-ring" cx="20" cy="20" r="14.500"/>${icon ? '' : `<text x="20" y="20" dy=".36em" text-anchor="middle" font-size="${Math.min(21, 24 / Math.max(1, w)).toFixed(1)}">${esc(t)}</text>`}</svg>${icon ? liveIconSvg(icon, 20) : ''}${img ? `<img src="${esc(img)}" alt="" onload="window.logoLoaded(this)" onerror="this.parentNode.classList.remove('has-img');this.remove()">` : ''}</span>`;
 }
 
 // ---------- カレンダー ----------
+const BAND_MAX = 11.5, BAND_MIN = 9;
+/** 帯の名前を、実際の幅を測って入れる。長い順に試し、読める大きさで入る物が無ければ、画像か印だけにする */
+function fitBand(el: HTMLElement): void {
+  const b = el.querySelector('b'), mark = el.querySelector<HTMLElement>('.live-mark');
+  if (!b || !mark || !el.clientWidth) return;
+  const room = el.clientWidth - mark.offsetWidth - 5;
+  b.style.fontSize = `${BAND_MAX}px`;
+  for (const t of (el.dataset.names || '').split('|').filter(Boolean)) {
+    b.textContent = t;
+    const size = Math.min(BAND_MAX, Math.floor((room / b.getBoundingClientRect().width) * BAND_MAX * 10) / 10);
+    if (size >= BAND_MIN) { b.style.fontSize = `${size}px`; return; }
+  }
+  b.textContent = '';
+}
+const sized = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(list => list.forEach(x => fitBand(x.target as HTMLElement)));
+document.fonts?.addEventListener?.('loadingdone', () => document.querySelectorAll<HTMLElement>('.cal-band-name[data-names]').forEach(fitBand));
+let queued = false;
+/** 描いた後で、名前のある帯を測る */
+function fitSoon(): void {
+  if (queued || !sized) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; document.querySelectorAll<HTMLElement>('.cal-band-name[data-names]').forEach(el => sized.observe(el)); });
+}
+/** 画像が読めたら、横長の物は切らずに見せる。印の幅が変わるので、名前を入れ直す */
+(window as unknown as { logoLoaded(img: HTMLImageElement): void }).logoLoaded = img => {
+  const mark = img.parentElement!, r = img.naturalWidth / (img.naturalHeight || 1), name = mark.closest<HTMLElement>('.cal-band-name');
+  mark.classList.toggle('is-wide', r > 1.4);
+  mark.style.setProperty('--r', r.toFixed(2));
+  if (name) fitBand(name);
+};
+
 /** 帯。n … 続く日の数（前の日から続く日は0で、帯だけ） */
-const bandOf = (live: Live, n: number, end: boolean, text: string) => `<span class="cal-band${n ? ' is-start' : ''}${end ? ' is-end' : ''}" style="--c:${esc(markColor(live))};--n:${Math.max(1, n)};--em:${Math.max(1, em(text)).toFixed(2)}">${n ? `<span class="cal-band-name">${markHtml(live)}${text ? `<b>${esc(text)}</b>` : ''}</span>` : ''}</span>`;
+const bandOf = (live: Live, n: number, end: boolean, text: string, names: string[]) => `<span class="cal-band${n ? ' is-start' : ''}${end ? ' is-end' : ''}" style="--c:${esc(markColor(live))};--n:${Math.max(1, n)};--em:${Math.max(1, em(text)).toFixed(2)}">${n ? `<span class="cal-band-name"${text ? ` data-names="${esc([...new Set(names)].join('|'))}"` : ''}>${markHtml(live)}${text ? `<b>${esc(text)}</b>` : ''}</span>` : ''}</span>`;
 
 export interface CalendarShows {
   /** その日に出す公演（公式に日程が全部出ている長い期間は、公演の無い日を外す。開演の早い順） */
@@ -223,12 +278,14 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
         const wide = Math.max(2, ...parts.map(em), ...(s.team ? Object.values(e?.days ?? {}).flat().map(x => (x.team ? em(teamLabel(x.team)) : 0)) : []));
         return `<span class="cal-slot" style="--c:${esc(color)};--em:${wide.toFixed(2)}">${s.team && love.has(s.team) ? HEART : ''}${many ? `<i>${esc((live.artist || '').replace(/46$/, ''))}</i>` : ''}${parts.length ? `<b>${parts.map(esc).join('<br>')}</b>` : ''}${time ? `<small>${esc(time)}</small>` : ''}</span>`;
       }).join('');
-      const full = `${live.name}${shown.map(s => ` ${[s.slot && `${s.slot}公演`, s.team, s.start && `${s.start}開演`].filter(Boolean).join(' ')}`).join('、')}`;
+      const label = `${live.name}${shown.map(s => ` ${[s.slot && `${s.slot}公演`, s.team, s.start && `${s.start}開演`].filter(Boolean).join(' ')}`).join('、')}`;
       const top = topOf(live), name = shortLiveName(top.name.normalize('NFKC'), live.artist);
       // 長い名前が入る幅がある時だけ全部書く（1マスは全角で約4.6文字）。1日だけの時は印だけにして、名前は下の枠に書く
-      const text = n < 2 ? '' : em(name) <= n * 4.6 - 1.9 ? name : shortTitle(top).replace(/\s+/g, ' ');
-      const band = bandOf(live, n, end, text);
-      return `<div class="cal-event cal-show${go ? '' : ' has-name'}${o.past ? ' cal-event-past' : ''}" role="button" data-live-id="${esc(live.id)}" data-day="${ds}"${o.click === false ? '' : ` onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"`} aria-label="${esc(full)}" title="${esc(full)}"${o.ring ? ` data-ring style="--ring:${o.ring}"` : ''}>${band}${slots}${o.dots ? `<div class="cal-member-dots">${o.dots}</div>` : ''}</div>`;
+      const full = em(name) <= n * 4.6 - 1.9, short = shortTitle(top).replace(/\s+/g, ' '), text = n < 2 ? '' : full ? name : short;
+      // 入らない時は、短い名前、番号を外した名前（番号は画像か印にある）の順に替える
+      const band = bandOf(live, n, end, text, [...(full ? [name] : []), short, short.replace(/^\d+(?:st|nd|rd|th)\s*/i, '')]);
+      if (text) fitSoon();
+      return `<div class="cal-event cal-show${go ? '' : ' has-name'}${o.past ? ' cal-event-past' : ''}" role="button" data-live-id="${esc(live.id)}" data-day="${ds}"${o.click === false ? '' : ` onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"`} aria-label="${esc(label)}" title="${esc(label)}"${o.ring ? ` data-ring style="--ring:${o.ring}"` : ''}>${band}${slots}${o.dots ? `<div class="cal-member-dots">${o.dots}</div>` : ''}</div>`;
     },
     caption() {
       const groups = new Map<string, Live[]>();
