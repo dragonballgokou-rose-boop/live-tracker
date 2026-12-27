@@ -495,6 +495,7 @@ function renderRateRow(
           ` : `
           <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">¥${r.market.median.toLocaleString()}</div>
           <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">売れた${r.market.n}件${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}${r.market.excluded ? `（高値${r.market.excluded}件除く）` : ''}</div>
+          ${(() => { const L = listingSummary(r.seriesId, r.memberName); return L ? `<div style="font-size:10px;color:var(--text-tertiary);margin-top:1px;">出品中 ¥${L.mean.toLocaleString()}・${L.n}件</div>` : ''; })()}
           `}
         ` : `
           <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">${formatRankPrice(r.rank, rankPrices)}</div>
@@ -640,17 +641,26 @@ function fmtDate(iso: string): string {
   return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
-function renderSoldEvidence(seriesId: string, memberName: string, market: MarketStats): string {
-  if (market.source === 'listing') {
-    const ls = (listingItemsCache || [])
-      .filter(i => i.seriesId === seriesId && normalizeName(i.member) === normalizeName(memberName))
-      .sort((a, b) => a.price - b.price).slice(0, 8);
-    const rowsL = ls.map(i => `
+function listingsFor(seriesId: string, memberName: string): ListingItem[] {
+  return (listingItemsCache || []).filter(i => i.seriesId === seriesId && normalizeName(i.member) === normalizeName(memberName));
+}
+function listingSummary(seriesId: string, memberName: string): { mean: number; n: number } | null {
+  const ls = listingsFor(seriesId, memberName);
+  if (!ls.length) return null;
+  return { mean: Math.round(ls.reduce((a, b) => a + b.price, 0) / ls.length), n: ls.length };
+}
+function renderListingRows(ls: ListingItem[]): string {
+  return ls.sort((a, b) => a.price - b.price).slice(0, 8).map(i => `
     <a href="https://jp.mercari.com/item/${encodeURIComponent(i.id)}" target="_blank" rel="noopener"
        style="display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border-color);color:var(--text-secondary);text-decoration:none;font-size:11px;">
       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(i.title)}</span>
       <span style="flex-shrink:0;font-variant-numeric:tabular-nums;">出品中・¥${i.price.toLocaleString()}・確認 ${escapeHtml(fmtDate(i.lastSeenAt))}</span>
     </a>`).join('');
+}
+
+function renderSoldEvidence(seriesId: string, memberName: string, market: MarketStats): string {
+  if (market.source === 'listing') {
+    const rowsL = renderListingRows(listingsFor(seriesId, memberName));
     return `
     <div class="rate-evidence">
       <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
@@ -678,6 +688,9 @@ function renderSoldEvidence(seriesId: string, memberName: string, market: Market
         メルカリで売り切れ（直近30日・${market.n}件）の中央値。${market.excluded ? `中央値の2.5倍（¥${(market.outlierCutoff ?? 0).toLocaleString()}）以上の高値${market.excluded}件は除いています。` : ''}確認日は売れた日時ではなく、売り切れを初めて確認した日時です。集計 ${escapeHtml(fmtDate(market.asOf))}
       </div>
       ${rows || '<div style="font-size:11px;color:var(--text-tertiary);">根拠データを読み込めませんでした。</div>'}
+      ${(() => { const ls = listingsFor(seriesId, memberName); return ls.length ? `
+      <div style="font-size:11px;color:var(--text-tertiary);margin:10px 0 4px;">出品中（${ls.length}件）。順位は売れた値段で、出品中の値段は混ぜていません。</div>
+      ${renderListingRows(ls)}` : ''; })()}
     </div>`;
 }
 
