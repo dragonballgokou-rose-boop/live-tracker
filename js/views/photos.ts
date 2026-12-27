@@ -248,14 +248,13 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
     return true;
   });
 
-  // 並び替え: 発売日 新しい順 → 枠ごと → 売れた値段（中央値）の高い順（出品中だけの人はその下）。値段の無い枠はランク → 名前
+  // 並び替え: 発売日 新しい順 → 枠ごと → 値段の高い順（出品中だけの人も混ぜる）。値段の無い枠はランク → 名前
   filtered.sort((a, b) => {
     const dd = b.saleDate.localeCompare(a.saleDate);
     if (dd !== 0) return dd;
     if (a.seriesId !== b.seriesId) return a.seriesLabel.localeCompare(b.seriesLabel, 'ja');
     if (a.market && b.market) {
-      const la = a.market.source === 'listing' ? 1 : 0, lb = b.market.source === 'listing' ? 1 : 0;
-      if (la !== lb) return la - lb;
+      // 出品中だけの人も売れた人と混ぜて値段順（12/27 こうへいさん「混ぜて値段順にする」）
       if (a.market.median !== b.market.median) return b.market.median - a.market.median;
     } else if (a.market || b.market) return a.market ? -1 : 1;
     const rd = RANK_ORDER[a.rank] - RANK_ORDER[b.rank];

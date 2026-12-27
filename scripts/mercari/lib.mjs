@@ -269,7 +269,7 @@ export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minC
       });
     }
     if (splus) applySplus(rates, splus);
-    rates.sort((a, b) => (a.market.source === 'listing') - (b.market.source === 'listing') || b.market.median - a.market.median || a.memberName.localeCompare(b.memberName, 'ja'));
+    rates.sort((a, b) => b.market.median - a.market.median || a.memberName.localeCompare(b.memberName, 'ja'));
     result.push({
       id: def.id,
       label: def.label,
