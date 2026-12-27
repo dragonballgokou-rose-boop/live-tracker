@@ -833,9 +833,9 @@
     }
   ],
   "listings": {
-    "_comment": "出品中の値段。売れた例が無いメンバーだけに使う。新しい枠と、売れた例のある人が minSoldMembers 人より少ない枠を、1ページずつ・1回に maxPages ページまで。72時間見えなくなった出品は外す。alwaysSeries の枠（デニムセットアップ）は人数に関わらず探す",
-    "maxPages": 8,
-    "minSoldMembers": 10,
+    "_comment": "出品中の値段。全部の枠を対象に1ページずつ、1回に maxPages ページまで。新しい半分は毎回、残りは回ごとに順番に。売れた例がある人の分も保存する。順位に使うのは売れた例が無い人だけ。72時間見えなくなった出品は外す",
+    "maxPages": 12,
+    "minSoldMembers": 1000,
     "keepHours": 72,
     "alwaysSeries": [
       "mercari-2026-11-denim-setup-comp"

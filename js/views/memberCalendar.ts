@@ -58,7 +58,6 @@ function firstPerson(index: CalendarIndex): { person: CalendarPerson | undefined
   const order = [...getMembers()].sort((a, b) => Number(b.id === fav) - Number(a.id === fav));
   const oshi = [...new Set(order.flatMap(m => {
     const link = getOfficialLink(m.id), name = plainName(getOfficialMemberSync(link?.officialCode, link?.officialGroup)?.name);
-    // 櫻坂46は番号の一覧がずれているので、必ず名前で合わせる
     return index.members.filter(p => name && p.group === link?.officialGroup && plainName(p.name) === name);
   }))];
   return { person: index.members.find(p => p.key === saved.key) ?? oshi[0] ?? index.members[0], oshi };
@@ -104,7 +103,7 @@ function daysOf(ym: string, person: CalendarPerson, data: PersonCalendar, lives:
 }
 
 /** 登録の無い公演の札。長い名前は入りきらないので「ライブ」とだけ書き、名前は下の一覧に出す */
-const asLive = (p: Plan, person: CalendarPerson, name = p.t.replace(/[「」]/g, '').length > 10 ? 'ライブ' : p.t.replace(/[「」]/g, '')) => ({ id: `plan-${p.id}`, name, artist: ARTIST[person.group], eventType: 'live', dateStart: p.d, dateEnd: p.d, venue: null, startTime: p.s }) as unknown as Live;
+const asLive = (p: Plan, person: CalendarPerson, name = p.t.replace(/[「」]/g, '').length > 10 ? 'ライブ' : p.t.replace(/[「」]/g, '')) => ({ id: `plan-${p.id}`, name, artist: ARTIST[person.group], eventType: 'live', dateStart: p.d, dateEnd: p.d, venue: null, startTime: p.s, icon: 'svg:mic' }) as unknown as Live;
 
 /** その日の公演に行く（行くつもりの）自分たち */
 const goers = (d: Day, ds: string): Member[] => getMembers().filter(m => d.shows.some(x => ['going', 'planned'].includes(getDayAttendanceStatus(x.live.id, ds, m.id))));
@@ -113,7 +112,9 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
   const today = nowJst().slice(0, 10), off = new Set(saved.off ?? []);
   const [year, mon] = [+month.slice(0, 4), +month.slice(5) - 1];
   const mine = getLives().filter(l => l.eventType !== 'tour' && (l.artist || '').trim() === ARTIST[person.group]);
-  const cal = calendarShows(mine, year, mon), days = daysOf(month, person, data, lives, mine, cal);
+  const days = daysOf(month, person, data, lives, mine, calendarShows(mine, year, mon));
+  // 帯は、この人の出る日どうしだけをつなぐ
+  const cal = calendarShows(mine, year, mon, [], (l, ds) => ['no', 'off'].includes(castOf(person, l, ds, lives, data.off).state));
   const count = (f: (d: Day) => number) => [...days.values()].reduce((n, d) => n + f(d), 0);
   const counts: Record<Filter, number> = { live: count(d => d.shows.length + d.lives.length), media: count(d => d.media.length), blog: count(d => d.blog.length) };
   const seen = new Map<string, Day>();
