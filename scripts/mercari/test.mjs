@@ -279,6 +279,8 @@ console.log('mercari lib: all tests passed');
   for (const t of ok) if (!titleFitsSeries(t, d, cfg.globalExclude || [])) throw new Error('入るはず: ' + t);
   for (const t of ng) if (titleFitsSeries(t, d, cfg.globalExclude || [])) throw new Error('入らないはず: ' + t);
   console.log('kobetsu 3comp: ok');
+}
+
 // 候補: 公演名・今ある枠の言い換え・ばら売りは候補にしない。頭の数字（6期生）は落とさない
 {
   const { findSeriesCandidates, candidateTokens } = await import('./lib.mjs');
