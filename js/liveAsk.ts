@@ -154,7 +154,7 @@ export function askLive(text: string, ctx: LiveContext, who?: string): LiveAnswe
   if (star) take([kata(norm(star))]);
   const m1 = who ? { found: [[who]] } : star || nameIn === '卒業' ? { found: [] } : ctx.members(text.replace(/[櫻桜]坂(46)?|さくらざか|乃木坂(46)?/g, ' '));
   if ('other' in m1 && m1.other) return { type: 'no', text: `${m1.other}さんの出る日は、まだ答えられません。答えられるのは、乃木坂46の、案内にチームの顔ぶれが出ている公演だけです。` };
-  const unsure = m1.found.find(x => x.length > 1 && x !== 'ナノ');
+  const unsure = m1.found.find(x => x.length > 1);
   if (unsure) return { type: 'who', text: '誰のことですか？', names: unsure };
   /** 2人以上を言われたら、みんなが出る日 */
   const people = m1.found.map(x => x[0]!.replace(/\s/g, '')), member = people.length ? people.join('と') : null;
