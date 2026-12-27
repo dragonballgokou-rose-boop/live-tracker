@@ -12,6 +12,7 @@ import type {
   LiveRow, MemberRow, AttendanceRow, SyncResult,
   MemberOfficialLink,
 } from './types.js';
+import { savedCode, trueCode } from './sakuCodes.js';
 
 // ---------- localStorage keys ----------
 
@@ -580,7 +581,8 @@ export function getOfficialLinks(): MemberOfficialLink[] {
 }
 
 export function getOfficialLink(memberId: string): MemberOfficialLink | null {
-  return getOfficialLinks().find(l => l.memberId === memberId) || null;
+  const l = getOfficialLinks().find(x => x.memberId === memberId);
+  return l ? { ...l, officialCode: trueCode(l.officialCode, l.officialGroup) } : null;
 }
 
 export function setOfficialLink(
@@ -588,7 +590,7 @@ export function setOfficialLink(
 ): void {
   const links = getOfficialLinks().filter(l => l.memberId !== memberId);
   if (officialCode && officialGroup) {
-    links.push({ memberId, officialCode, officialGroup });
+    links.push({ memberId, officialCode: savedCode(officialCode, officialGroup), officialGroup });
   }
   localStorage.setItem(STORAGE_KEYS.OFFICIAL_LINKS, JSON.stringify(links));
 }
