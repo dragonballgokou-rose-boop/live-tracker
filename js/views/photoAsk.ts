@@ -5,9 +5,9 @@
 // 決まった読み取り方でアプリのデータから探すだけで、外の AI には何も送らない。
 import {
   ask, parse, settle, newest, searchUrl, sameName,
-  type Answer, type AskContext, type CutStat, type Line, type LookupTarget, type Price, type Query,
+  withCutListings, type Answer, type AskContext, type CutItem, type CutStat, type Line, type LookupTarget, type Price, type Query,
 } from '../photoAsk.js';
-import { lookup, macAsleep, type LookupResult } from '../photoLookup.js';
+import { lookup, macAsleep, remembered, type LookupResult } from '../photoLookup.js';
 import { fetchOfficialMembers } from '../officialMembers.js';
 import { askLive, isLiveQuestion, type LiveAnswer, type LiveContext, type ShowEntry } from '../liveAsk.js';
 import { getDayAttendanceStatus, getLiveById, getLives, getMembers } from '../store.js';
@@ -18,7 +18,7 @@ import { fetchPhotoRates, type RatesFile } from '../photoRates.js';
 import { showModal } from '../utils.js';
 
 interface SoldItem { id: string; seriesId: string; member: string; price: number; title: string; firstSeenAt: string; }
-interface CutFile { updatedAt: string; stats: CutStat[]; items?: SoldItem[]; }
+interface CutFile { updatedAt: string; stats: CutStat[]; items?: CutItem[]; }
 
 const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const yen = (n: number) => `¥${n.toLocaleString()}`;
@@ -52,6 +52,9 @@ const count = (p: Price) => (p.yen == null ? '' : p.state === 'listing' ? `出�
 const linesHtml = (lines: Line[]) => `<ul class="ask-lines">${lines.map(l => `<li><span>${esc(l.label)}</span><b${l.price.yen == null ? ' class="is-none"' : ''}>${short(l.price)}</b><small>${count(l.price)}</small></li>`).join('')}</ul>`;
 const link = (t: { member: string; costume: string; what: Query['what']; cuts: Query['cuts'] }) =>
   `<a class="ask-link" href="${esc(searchUrl(t))}" target="_blank" rel="noopener">メルカリで見る${OUT}</a>`;
+/** 値段が無い時は、待たずに自分でも見られるように、大きいボタンにする */
+const goNow = (t: Parameters<typeof link>[0]) =>
+  `<a class="btn btn-primary ask-go" href="${esc(searchUrl(t))}" target="_blank" rel="noopener">メルカリで売れた物を見る${OUT}</a>`;
 
 const quiet = async <T,>(u: string): Promise<T | null> => { try { const r = await fetch(`${u}?v=${Date.now()}`, { cache: 'no-store' }); return r.ok ? await r.json() as T : null; } catch { return null; } };
 
@@ -81,7 +84,7 @@ export async function showPhotoAsk(open?: string | null): Promise<void> {
 
   const [data, soldFile, cutFile, listed, official, shows] = await Promise.all([
     fetchPhotoRates({ noCache: true }).catch(() => null) as Promise<RatesFile | null>, quiet<{ items: SoldItem[] }>('./mercari-sold.json'),
-    quiet<CutFile>('./photo-cuts.json'), quiet<{ items: AskContext['listings'] }>('./mercari-listings.json'), fetchOfficialMembers().catch(() => null), quiet<{ lives: ShowEntry[] }>('./official-shows.json')]);
+    quiet<CutFile>('./mercari-cuts.json'), quiet<{ items: AskContext['listings'] }>('./mercari-listings.json'), fetchOfficialMembers().catch(() => null), quiet<{ lives: ShowEntry[] }>('./official-shows.json')]);
   if (!host.isConnected) return;
   if (!data) { box.innerHTML = '<p class="ask-say">値段のデータを読み込めませんでした。時間をおいて、もう一度開いてください。</p>'; return; }
   const sold = soldFile?.items ?? [];
@@ -90,7 +93,8 @@ export async function showPhotoAsk(open?: string | null): Promise<void> {
   const slot = open === undefined ? newest(data.series.filter(s => s.rates.length))?.id ?? null : open;
   const slotName = data.series.find(s => s.id === slot)?.label;
 
-  const context = (): AskContext => ({ data, cuts: cutFile?.stats || [], cutsAsOf: cutFile?.updatedAt, listings: listed?.items, members, open: slot, prev: last });
+  const cutStats = withCutListings(cutFile?.stats || [], cutFile?.items);
+  const context = (): AskContext => ({ data, cuts: cutStats, cutsAsOf: cutFile?.updatedAt, listings: listed?.items, members, open: slot, prev: last });
 
   const liveContext = (): LiveContext => {
     const me = getTicketPrefs().member, people = me ? [me] : getMembers().map((m: { id: string }) => m.id);
@@ -134,7 +138,16 @@ export async function showPhotoAsk(open?: string | null): Promise<void> {
   const look = (t: LookupTarget) => {
     const at = box.querySelector<HTMLElement>('.ask-look');
     if (!at) return;
-    stop = lookup(t, r => { if (at.isConnected && document.body.classList.contains('modal-open')) { at.innerHTML = lookHtml(r); at.dataset.state = r.state; } else { stop?.(); stop = null; } });
+    // 前に調べた値段があれば、先に出す。6時間より前の物は、出したまま調べ直す
+    const old = remembered(t);
+    const draw = (r: LookupResult) => {
+      const wait = r.state !== 'done';
+      at.innerHTML = old && wait ? lookHtml(old.result) + (r.state === 'waiting' || r.state === 'running' ? againHtml(r) : '') : lookHtml(r);
+      at.dataset.state = old ? 'done' : r.state;
+    };
+    if (old) draw(old.result);
+    if (old?.fresh) return;
+    stop = lookup(t, r => { if (at.isConnected && document.body.classList.contains('modal-open')) draw(r); else { stop?.(); stop = null; } });
   };
 
   const evidence = (seriesId: string, member: string, p: Price): string => {
@@ -157,12 +170,12 @@ export async function showPhotoAsk(open?: string | null): Promise<void> {
     const t = { member: a.member, costume: a.costume, what: a.query.what, cuts: a.query.cuts };
     const p = a.price;
     return `<p class="ask-head">${esc(a.member)}<span>${esc(a.costume)}・${esc(a.thing)}</span></p>
-      ${p.state === 'none' ? `<p class="ask-none">${a.query.what !== 'comp' && !cutFile ? '1枚や2枚の値段は、まだ集めていません' : 'まだ売れた例がありません'}</p>${a.lookup ? '<div class="ask-look"></div>' : ''}`
+      ${p.state === 'none' ? `<p class="ask-none">${a.query.what !== 'comp' && !cutFile ? '1枚や2枚の値段は、まだ集めていません' : 'まだ売れた例がありません'}</p>${a.lookup ? '<div class="ask-look"></div>' : ''}${goNow(t)}`
         : `<p class="ask-yen">${p.state === 'listing' ? '<small>出品中</small>' : ''}${short(p)}</p><p class="ask-sub">${a.place ? `${esc(a.place)}。` : ''}${explain(p)}</p>`}
       ${a.listing ? linesHtml([{ label: '今の出品', price: a.listing }]) : ''}
       ${a.refs.length ? `<p class="ask-ref">売れた例のある物</p>${linesHtml(a.refs)}` : ''}
       ${evidence(a.seriesId, a.member, p)}
-      <p class="ask-foot">${p.asOf || a.refs[0]?.price.asOf ? `${when(p.asOf || a.refs[0].price.asOf)}に取得` : ''}${link(t)}</p>`;
+      <p class="ask-foot">${p.asOf || a.refs[0]?.price.asOf ? `${when(p.asOf || a.refs[0].price.asOf)}に取得` : ''}${p.state === 'none' ? '' : link(t)}</p>`;
   };
 
   function go(): void {
@@ -192,6 +205,7 @@ function liveHtml(a: LiveAnswer): string {
     <p class="ask-foot"><span>${a.more ? `ほか${a.more}件。` : ''}${esc(a.note ?? '')}</span>${safe ? `<a class="ask-link" href="${esc(safe)}" target="_blank" rel="noopener">公式の案内${OUT}</a>` : ''}</p>`;
 }
 
+const againHtml = (r: LookupResult) => (macAsleep(r) ? '' : `<p class="ask-wait">${DOTS}今の値段も調べています。</p>`);
 function lookHtml(r: LookupResult): string {
   const found = (p: NonNullable<LookupResult['sold']>, state: 'sold' | 'listing') => {
     const price: Price = { state, yen: p.median, low: p.low, high: p.high, n: p.n };
@@ -199,14 +213,14 @@ function lookHtml(r: LookupResult): string {
   };
   switch (r.state) {
     case 'waiting': return macAsleep(r)
-      ? `<p class="ask-sub">Macが寝ているようです。起きたら調べるので、後でもう一度聞いてください。急ぐ時は、下のリンクからメルカリで見られます。</p>`
-      : `<p class="ask-wait">${DOTS}調べに行きます。長くて6分ほどです。</p>`;
-    case 'running': return `<p class="ask-wait">${DOTS}メルカリを調べています。</p>`;
+      ? `<p class="ask-sub">Macが寝ているか、1日3回の取得の途中です。後でもう一度聞いてください。</p>`
+      : `<p class="ask-wait">${DOTS}Macでも調べています。1〜2分かかります。</p>`;
+    case 'running': return `<p class="ask-wait">${DOTS}メルカリを読んでいます。1分ほどかかります。</p>`;
     case 'done': return r.sold ? found(r.sold, 'sold') : r.listing ? found(r.listing, 'listing') : '';
     case 'none': return r.skipped ? '' : r.failed ? '<p class="ask-sub">メルカリをうまく読めませんでした。10分ほどたったら、もう一度聞いてください。</p>'
       : `<p class="ask-sub">${r.checkedAt ? `${when(r.checkedAt)}に` : ''}メルカリも調べましたが、合う物は見つかりませんでした。</p>`;
-    case 'stopped': return '<p class="ask-sub">メルカリに断られたので、今日はもう調べません。下のリンクから見られます。</p>';
-    case 'limit': return '<p class="ask-sub">今日調べられる回数を使い切りました。下のリンクから見られます。</p>';
+    case 'stopped': return '<p class="ask-sub">メルカリに断られたので、今日はもう調べません。</p>';
+    case 'limit': return '<p class="ask-sub">今日調べられる回数を使い切りました。</p>';
     default: return '';
   }
 }

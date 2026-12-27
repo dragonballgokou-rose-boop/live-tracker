@@ -5322,7 +5322,7 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .ask-head span { display: block; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
 .ask-yen { margin: 6px 0 2px; font-size: 34px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .ask-yen small { margin-right: 8px; font-size: 14px; font-weight: 700; color: var(--text-secondary); vertical-align: 6px; }
-.ask-none { margin: 8px 0 4px; font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--text-primary); }
+.ask-none { text-wrap: balance; margin: 8px 0 4px; font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--text-primary); }
 /* 調べて見つかったら、「まだ無い」は消す */
 .ask-card:has(.ask-look[data-state="done"]) .ask-none { display: none; }
 .ask-day { margin: 4px 0 2px; font-size: 30px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text-primary); }
@@ -5335,6 +5335,7 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .ask-dots i:nth-child(2) { animation-delay: 0.15s; }
 .ask-dots i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes ask-dot { 0%, 70%, 100% { opacity: 0.3; } 35% { opacity: 1; transform: translateY(-2px); } }
+.ask-go { width: 100%; min-height: 48px; margin: 10px 0 4px; font-size: 15px; text-decoration: none; }
 .ask-ref { margin: 12px 0 0; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
 .ask-lines { margin: 6px 0; list-style: none; }
 .ask-lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; padding: 7px 0; }

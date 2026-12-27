@@ -330,6 +330,23 @@ export function cutPrice(ctx: AskContext, list: SeriesEntry[], member: string, w
   return { state: 'none' };
 }
 
+/** ばら売りのファイル（public/mercari-cuts.json）の1件 */
+export interface CutItem { id: string; seriesId: string; member: string; price: number; title: string; kind: 'single' | 'pair'; cuts: Cut[]; status?: 'sold' | 'on_sale'; firstSeenAt: string; lastSeenAt?: string; }
+/** 売れた例が無いカットだけ、出品中の平均を足す。売れた値段とは混ぜない */
+export function withCutListings(stats: CutStat[], items: CutItem[] = []): CutStat[] {
+  const out = stats.map(s => ({ ...s, single: { ...s.single }, pair: { ...s.pair } }));
+  const groups = new Map<string, CutItem[]>();
+  for (const i of items) if (i.status === 'on_sale') { const k = [i.seriesId, i.member.replace(/\s/g, ''), i.kind, [...i.cuts].sort().join('+')].join('|'); groups.set(k, [...(groups.get(k) || []), i]); }
+  for (const l of groups.values()) {
+    const { seriesId, member, kind, cuts } = l[0], key = [...cuts].sort().join('+');
+    let e = out.find(s => s.seriesId === seriesId && sameName(s.member, member));
+    if (!e) out.push(e = { seriesId, member, single: {}, pair: {} });
+    const at = e[kind] as Record<string, CutPrice>, p = l.map(i => i.price);
+    at[key] ||= { median: Math.round(p.reduce((a, b) => a + b, 0) / p.length), n: p.length, low: Math.min(...p), high: Math.max(...p), source: 'listing' };
+  }
+  return out;
+}
+
 /** 今出品中のコンプの平均。売れた値段とは混ぜない */
 export function listingPrice(ctx: AskContext, seriesId: string, member: string): Price | undefined {
   const l = (ctx.listings || []).filter(i => i.seriesId === seriesId && sameName(i.member, member)), p = l.map(i => i.price);
