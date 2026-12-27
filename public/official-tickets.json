@@ -1,0 +1,615 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-27T11:18:12.440Z",
+ "rounds": [
+  {
+   "id": "ofn102395-1lskoj9",
+   "kind": "lottery",
+   "name": "モバイル会員先行",
+   "dates": {
+    "close": {
+     "d": "2026-11-15",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2026-11-10",
+    "t": "12:00"
+   },
+   "quote": "受付期間 11月10日(火)12:00 〜 11月15日(日)23:59",
+   "live": {
+    "officialId": "nogi-news102396-乃木坂スター誕生SIX-LIVE",
+    "artist": "乃木坂46",
+    "name": "乃木坂46 乃木坂スター誕生!SIX LIVE",
+    "dateStart": "2027-01-16",
+    "dateEnd": "2027-01-17"
+   },
+   "url": "https://www.nogizaka46.com/s/n46/news/detail/102395",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-11-10"
+  },
+  {
+   "id": "ofn102413-40bozq",
+   "kind": "lottery",
+   "name": "モバイル会員2次先行",
+   "dates": {
+    "close": {
+     "d": "2026-11-24",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2026-11-17",
+    "t": "12:00"
+   },
+   "quote": "受付期間 11月17日(火)12:00 〜 11月24日(火)23:59",
+   "live": {
+    "officialId": "nogi-news102396-乃木坂スター誕生SIX-LIVE",
+    "artist": "乃木坂46",
+    "name": "乃木坂46 乃木坂スター誕生!SIX LIVE",
+    "dateStart": "2027-01-16",
+    "dateEnd": "2027-01-17"
+   },
+   "url": "https://www.nogizaka46.com/s/n46/news/detail/102413",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-11-17"
+  },
+  {
+   "id": "ofn102447-1o4shjw",
+   "kind": "lottery",
+   "name": "楽天チケット先行",
+   "dates": {
+    "close": {
+     "d": "2026-12-08",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2026-11-27",
+    "t": "12:00"
+   },
+   "quote": "受付期間 11月27日(金)12:00〜12月8日(火)23:59",
+   "live": {
+    "officialId": "nogi-news102396-乃木坂スター誕生SIX-LIVE",
+    "artist": "乃木坂46",
+    "name": "乃木坂46 乃木坂スター誕生!SIX LIVE",
+    "dateStart": "2027-01-16",
+    "dateEnd": "2027-01-17"
+   },
+   "url": "https://www.nogizaka46.com/s/n46/news/detail/102447",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-11-27"
+  },
+  {
+   "id": "ofn102484-1lskoj9",
+   "kind": "lottery",
+   "name": "モバイル会員先行",
+   "dates": {
+    "close": {
+     "d": "2026-12-22",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2026-12-11",
+    "t": "12:00"
+   },
+   "quote": "受付期間 12月11日(金)12:00 〜 12月22日(火)23:59",
+   "live": {
+    "officialId": "nogi-news102483-乃木坂スター誕生LIVE-アンコール",
+    "artist": "乃木坂46",
+    "name": "乃木坂46 乃木坂スター誕生!LIVE アンコール",
+    "dateStart": "2027-01-17",
+    "dateEnd": "2027-01-17"
+   },
+   "url": "https://www.nogizaka46.com/s/n46/news/detail/102484",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-11"
+  },
+  {
+   "id": "ofn102431-1oe41ou",
+   "kind": "lottery",
+   "name": "モバイル会員・先行",
+   "dates": {
+    "close": {
+     "d": "2026-11-25",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2026-11-20",
+    "t": "18:00"
+   },
+   "quote": "受付期間 2026年11月20日(金)18:00〜2026年11月25日(水)23:59",
+   "live": {
+    "officialId": null,
+    "artist": "乃木坂46",
+    "name": "地雷グリコ",
+    "dateStart": "2027-01-22",
+    "dateEnd": "2027-01-24"
+   },
+   "url": "https://www.nogizaka46.com/s/n46/news/detail/102431",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-11-20"
+  },
+  {
+   "id": "ofsht-graduation-concert-1e4qtia",
+   "kind": "lottery",
+   "name": "Lemino櫻坂46パック先行",
+   "dates": {
+    "close": {
+     "d": "2026-11-29",
+     "t": "23:59"
+    },
+    "result": {
+     "d": "2026-12-03"
+    }
+   },
+   "from": {
+    "d": "2026-11-19",
+    "t": "12:00"
+   },
+   "quote": "受付期間 11月19日(木)12:00〜11月29日(日)23:59",
+   "live": {
+    "officialId": "saku-2027-01-28-田村保乃-卒業コンサート",
+    "artist": "櫻坂46",
+    "name": "田村保乃 卒業コンサート",
+    "dateStart": "2027-01-28",
+    "dateEnd": "2027-01-29"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/ht_graduation_concert",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsht-graduation-concert-1hyk1cb",
+   "kind": "lottery",
+   "name": "イオンカード先行",
+   "dates": {
+    "close": {
+     "d": "2027-01-05",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2026-12-28",
+    "t": "12:00"
+   },
+   "quote": "受付期間 12月28日(月)12:00〜2027年1月5日(火)23:59",
+   "live": {
+    "officialId": "saku-2027-01-28-田村保乃-卒業コンサート",
+    "artist": "櫻坂46",
+    "name": "田村保乃 卒業コンサート",
+    "dateStart": "2027-01-28",
+    "dateEnd": "2027-01-29"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/ht_graduation_concert",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsht-graduation-concert-1npth1p",
+   "kind": "lottery",
+   "name": "FC会員先行",
+   "dates": {
+    "close": {
+     "d": "2026-11-29",
+     "t": "23:59"
+    },
+    "result": {
+     "d": "2026-12-03"
+    }
+   },
+   "from": {
+    "d": "2026-11-19",
+    "t": "12:00"
+   },
+   "quote": "受付期間 11月19日(木)12:00〜11月29日(日)23:59",
+   "live": {
+    "officialId": "saku-2027-01-28-田村保乃-卒業コンサート",
+    "artist": "櫻坂46",
+    "name": "田村保乃 卒業コンサート",
+    "dateStart": "2027-01-28",
+    "dateEnd": "2027-01-29"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/ht_graduation_concert",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsht-graduation-concert-1ocvz16",
+   "kind": "sale",
+   "name": "一般発売",
+   "dates": {
+    "start": {
+     "d": "2027-01-16",
+     "t": "12:00"
+    }
+   },
+   "quote": "受付期間 1月16日(土)12:00〜",
+   "live": {
+    "officialId": "saku-2027-01-28-田村保乃-卒業コンサート",
+    "artist": "櫻坂46",
+    "name": "田村保乃 卒業コンサート",
+    "dateStart": "2027-01-28",
+    "dateEnd": "2027-01-29"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/ht_graduation_concert",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsht-graduation-concert-2l2qln",
+   "kind": "lottery",
+   "name": "オフィシャル先行",
+   "dates": {
+    "close": {
+     "d": "2026-12-20",
+     "t": "23:59"
+    },
+    "result": {
+     "d": "2026-12-24"
+    }
+   },
+   "from": {
+    "d": "2026-12-12",
+    "t": "12:00"
+   },
+   "quote": "受付期間 12月12日(土)12:00〜12月20日(日)23:59",
+   "live": {
+    "officialId": "saku-2027-01-28-田村保乃-卒業コンサート",
+    "artist": "櫻坂46",
+    "name": "田村保乃 卒業コンサート",
+    "dateStart": "2027-01-28",
+    "dateEnd": "2027-01-29"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/ht_graduation_concert",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsht-graduation-concert-7gufob",
+   "kind": "lottery",
+   "name": "Leminoスペシャルシート先行",
+   "dates": {
+    "close": {
+     "d": "2026-11-29",
+     "t": "23:59"
+    },
+    "result": {
+     "d": "2026-12-03"
+    }
+   },
+   "from": {
+    "d": "2026-11-19",
+    "t": "12:00"
+   },
+   "quote": "受付期間 11月19日(木)12:00〜11月29日(日)23:59",
+   "live": {
+    "officialId": "saku-2027-01-28-田村保乃-卒業コンサート",
+    "artist": "櫻坂46",
+    "name": "田村保乃 卒業コンサート",
+    "dateStart": "2027-01-28",
+    "dateEnd": "2027-01-29"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/ht_graduation_concert",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofn102537-1gd5f91",
+   "kind": "lottery",
+   "name": "モバイル会員先行(有明アリーナ)",
+   "dates": {
+    "close": {
+     "d": "2027-01-03",
+     "t": "23:59"
+    },
+    "result": {
+     "d": "2027-01-08"
+    }
+   },
+   "from": {
+    "d": "2026-12-27",
+    "t": "12:00"
+   },
+   "quote": "受付期間 2026年12月27日(日)12:00〜2027年1月3日(日)23:59",
+   "live": {
+    "officialId": "nogi-news102519-15th-YEAR-BIRTHDAY-LIVE",
+    "artist": "乃木坂46",
+    "name": "乃木坂46 15th YEAR BIRTHDAY LIVE",
+    "dateStart": "2027-02-17",
+    "dateEnd": "2027-05-02",
+    "days": [
+     "2027-02-17",
+     "2027-02-18",
+     "2027-02-19",
+     "2027-02-20",
+     "2027-02-21",
+     "2027-02-22"
+    ]
+   },
+   "url": "https://www.nogizaka46.com/s/n46/news/detail/102537",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofn102537-kavb7",
+   "kind": "lottery",
+   "name": "のぎ動画プレミアムシート先行(有明アリーナ)",
+   "dates": {
+    "close": {
+     "d": "2027-01-03",
+     "t": "23:59"
+    },
+    "result": {
+     "d": "2027-01-08"
+    }
+   },
+   "from": {
+    "d": "2026-12-27",
+    "t": "12:00"
+   },
+   "quote": "受付期間 2026年12月27日(日)12:00〜2027年1月3日(日)23:59",
+   "live": {
+    "officialId": "nogi-news102519-15th-YEAR-BIRTHDAY-LIVE",
+    "artist": "乃木坂46",
+    "name": "乃木坂46 15th YEAR BIRTHDAY LIVE",
+    "dateStart": "2027-02-17",
+    "dateEnd": "2027-05-02",
+    "days": [
+     "2027-02-17",
+     "2027-02-18",
+     "2027-02-19",
+     "2027-02-20",
+     "2027-02-21",
+     "2027-02-22"
+    ]
+   },
+   "url": "https://www.nogizaka46.com/s/n46/news/detail/102537",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsarenatour2027-19bz9p4",
+   "kind": "lottery",
+   "name": "オフィシャル2次先行",
+   "dates": {
+    "close": {
+     "d": "2027-01-17",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2027-01-09",
+    "t": "12:00"
+   },
+   "quote": "受付期間 1月9日(土)12:00〜1月17日(日)23:59",
+   "live": {
+    "officialId": "saku-2027-03-10-アリーナツアー2027仮",
+    "artist": "櫻坂46",
+    "name": "アリーナツアー2027(仮)",
+    "dateStart": "2027-03-10",
+    "dateEnd": "2027-04-22"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/arenatour2027",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsarenatour2027-1e4qtia",
+   "kind": "lottery",
+   "name": "Lemino櫻坂46パック先行",
+   "dates": {
+    "close": {
+     "d": "2026-12-08",
+     "t": "23:59"
+    },
+    "result": {
+     "d": "2026-12-15"
+    }
+   },
+   "from": {
+    "d": "2026-11-30",
+    "t": "12:00"
+   },
+   "quote": "受付期間 11月30日(月)12:00〜12月8日(火)23:59",
+   "live": {
+    "officialId": "saku-2027-03-10-アリーナツアー2027仮",
+    "artist": "櫻坂46",
+    "name": "アリーナツアー2027(仮)",
+    "dateStart": "2027-03-10",
+    "dateEnd": "2027-04-22"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/arenatour2027",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsarenatour2027-1hyk1cb",
+   "kind": "lottery",
+   "name": "イオンカード先行",
+   "dates": {
+    "close": {
+     "d": "2027-02-14",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2027-02-08",
+    "t": "12:00"
+   },
+   "quote": "受付期間 2月8日(月)12:00〜2月14日(日)23:59",
+   "live": {
+    "officialId": "saku-2027-03-10-アリーナツアー2027仮",
+    "artist": "櫻坂46",
+    "name": "アリーナツアー2027(仮)",
+    "dateStart": "2027-03-10",
+    "dateEnd": "2027-04-22"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/arenatour2027",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsarenatour2027-1m6ar87",
+   "kind": "lottery",
+   "name": "ローソンチケット先行",
+   "dates": {
+    "close": {
+     "d": "2027-01-26",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2027-01-21",
+    "t": "12:00"
+   },
+   "quote": "受付期間 1月21日(木)12:00〜1月26日(火)23:59",
+   "live": {
+    "officialId": "saku-2027-03-10-アリーナツアー2027仮",
+    "artist": "櫻坂46",
+    "name": "アリーナツアー2027(仮)",
+    "dateStart": "2027-03-10",
+    "dateEnd": "2027-04-22"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/arenatour2027",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsarenatour2027-1npth1p",
+   "kind": "lottery",
+   "name": "FC会員先行",
+   "dates": {
+    "close": {
+     "d": "2026-12-08",
+     "t": "23:59"
+    },
+    "result": {
+     "d": "2026-12-15"
+    }
+   },
+   "from": {
+    "d": "2026-11-30",
+    "t": "12:00"
+   },
+   "quote": "受付期間 11月30日(月)12:00〜12月8日(火)23:59",
+   "live": {
+    "officialId": "saku-2027-03-10-アリーナツアー2027仮",
+    "artist": "櫻坂46",
+    "name": "アリーナツアー2027(仮)",
+    "dateStart": "2027-03-10",
+    "dateEnd": "2027-04-22"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/arenatour2027",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsarenatour2027-2l2qln",
+   "kind": "lottery",
+   "name": "オフィシャル先行",
+   "dates": {
+    "close": {
+     "d": "2027-01-03",
+     "t": "23:59"
+    },
+    "result": {
+     "d": "2027-01-08"
+    }
+   },
+   "from": {
+    "d": "2026-12-21",
+    "t": "12:00"
+   },
+   "quote": "受付期間 12月21日(月)12:00〜1月3日(日)23:59",
+   "live": {
+    "officialId": "saku-2027-03-10-アリーナツアー2027仮",
+    "artist": "櫻坂46",
+    "name": "アリーナツアー2027(仮)",
+    "dateStart": "2027-03-10",
+    "dateEnd": "2027-04-22"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/arenatour2027",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofsarenatour2027-7gufob",
+   "kind": "lottery",
+   "name": "Leminoスペシャルシート先行",
+   "dates": {
+    "close": {
+     "d": "2026-12-08",
+     "t": "23:59"
+    },
+    "result": {
+     "d": "2026-12-15"
+    }
+   },
+   "from": {
+    "d": "2026-11-30",
+    "t": "12:00"
+   },
+   "quote": "受付期間 11月30日(月)12:00〜12月8日(火)23:59",
+   "live": {
+    "officialId": "saku-2027-03-10-アリーナツアー2027仮",
+    "artist": "櫻坂46",
+    "name": "アリーナツアー2027(仮)",
+    "dateStart": "2027-03-10",
+    "dateEnd": "2027-04-22"
+   },
+   "url": "https://sakurazaka46.com/s/s46/page/arenatour2027",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-27"
+  },
+  {
+   "id": "ofn102500-1lskoj9",
+   "kind": "lottery",
+   "name": "モバイル会員先行",
+   "dates": {
+    "close": {
+     "d": "2027-01-11",
+     "t": "23:59"
+    }
+   },
+   "from": {
+    "d": "2026-12-15",
+    "t": "10:00"
+   },
+   "quote": "受付期間 12月15日(火)10:00〜2027年1月11日(月・祝)23:59",
+   "live": {
+    "officialId": null,
+    "artist": "乃木坂46",
+    "name": "CENTRAL MUSIC & ENTERTAINMENT FESTIVAL 2027",
+    "dateStart": "2027-04-03",
+    "dateEnd": "2027-04-03"
+   },
+   "url": "https://www.nogizaka46.com/s/n46/news/detail/102500",
+   "at": "2026-12-27T11:18:12.440Z",
+   "day": "2026-12-15"
+  }
+ ],
+ "seen": [
+  "E00720",
+  "E00718",
+  "E00715",
+  "E00711",
+  "E00710",
+  "E00709",
+  "E00707",
+  "E00708",
+  "E00705",
+  "E00703"
+ ],
+ "notes": [
+  "乃木坂46 102390: 受付の日時なし「43rdシングル「君ロス」11月11日(水)に先行配信が決定! あわせてMVも同日に公開!」",
+  "乃木坂46 102369: 受付の日時なし「五百城茉央出演「『ミュージカル JUMP』~ヨルがオちてくるそのマエに~」乃木坂46モバイル先行のお」",
+  "乃木坂46 102364: 受付の日時なし「43rdシングルに6期生楽曲「一度好きになった人」の収録が決定!10月27日(火)0時より先行配信ス」",
+  "乃木坂46: ニュース 200件から受付 8件",
+  "櫻坂46 arenatour2027: 受付 7件",
+  "櫻坂46 ht_graduation_concert: 受付 6件",
+  "櫻坂46: 公演 2件・ニュース 10件から受付 13件"
+ ]
+}
