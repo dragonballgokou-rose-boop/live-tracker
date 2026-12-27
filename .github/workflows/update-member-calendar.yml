@@ -1,0 +1,31 @@
+name: Update Member Calendar
+
+# 公式の予定とブログの題名・日付・リンクを、メンバーごとのカレンダー用にまとめる。
+on:
+  push:
+    branches:
+      - claude/member-calendar
+    paths:
+      - '.github/workflows/update-member-calendar.yml'
+      - 'scripts/scrape-member-calendar.mjs'
+      - 'scripts/lib/member-calendar.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: member-calendar
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/scrape-member-calendar.mjs
