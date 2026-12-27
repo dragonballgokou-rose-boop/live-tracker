@@ -189,8 +189,8 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
         }
         if (!lines.size) return '';
         const venues = [...new Set(list.map(venueOf).filter(Boolean))], teamed = [...lines.values()].some(x => x.color);
-        return `<button type="button" class="cal-cap" onclick="window.showLiveDetailsModal('${esc(id)}')">${many && top.artist ? `<small>${esc(top.artist)}</small>` : ''}<strong>${esc(shortLiveName(top.name, top.artist))}</strong>${teamed && venues.length === 1 ? `<span class="cal-cap-venue">${esc(venues[0])}</span>` : ''}
-          ${[...lines].map(([k, x]) => `<span class="cal-cap-row"${x.color ? ` style="--c:${x.color}"` : ''}>${k ? `<b>${esc(k)}</b>` : ''}<span>${x.days.map(d => `<span>${esc(d)}</span>`).join('・')}${/\d$/.test(x.days.at(-1)!) ? '日' : ''}</span>${x.note ? `<em>${HEART}${esc(x.note)}</em>` : ''}</span>`).join('')}</button>`;
+        return `<div role="button" class="cal-cap" onclick="window.showLiveDetailsModal('${esc(id)}')">${many && top.artist ? `<small>${esc(top.artist)}</small>` : ''}<strong>${esc(shortLiveName(top.name, top.artist))}</strong>${teamed && venues.length === 1 ? `<span class="cal-cap-venue">${esc(venues[0])}</span>` : ''}
+          ${[...lines].map(([k, x]) => `<span class="cal-cap-row"${x.color ? ` style="--c:${x.color}"` : ''}>${k ? `<b>${esc(k)}</b>` : ''}<span>${x.days.map(d => `<span>${esc(d)}</span>`).join('・')}${/\d$/.test(x.days.at(-1)!) ? '日' : ''}</span>${x.note ? `<em>${HEART}${esc(x.note)}</em>` : ''}</span>`).join('')}</div>`;
       }).join('');
       return rows ? `<div class="cal-caps">${rows}</div>` : '';
     },

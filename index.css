@@ -5117,7 +5117,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .cal-show[data-ring] .cal-slot { box-shadow: inset 0 0 0 1.5px var(--ring); }
 .cal-show .cal-member-dots { justify-content: center; gap: 2px; margin: 1px 0 2px; }
 .cal-caps { display: flex; flex-direction: column; gap: 14px; margin: 16px 6px 4px; }
-.cal-cap { display: block; width: 100%; min-height: 44px; text-align: left; color: var(--text-primary); }
+.cal-cap { display: block; min-height: 44px; cursor: pointer; color: var(--text-primary); }
 .cal-cap > * { display: block; margin-top: 3px; }
 .cal-cap strong { font-size: 14px; font-weight: 700; line-height: 1.4; }
 .cal-cap small { font-size: 12px; font-weight: 600; color: #aab2dc; }
