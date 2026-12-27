@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
   normalizeText, buildMemberMatchers, matchSingleMember, titleFitsSeries, parsePrice,
-  classifyItems, mergeObservations, dropUnfitObservations, trimHighOutliers, buildSeries, priceToRank, applyToRatesFile, looksBlocked,
+  classifyItems, mergeObservations, findSeriesCandidates, candidateTokens, dropUnfitObservations, trimHighOutliers, buildSeries, priceToRank, applyToRatesFile, looksBlocked,
 } from './lib.mjs';
 
 const config = JSON.parse(await readFile(new URL('./config.json', import.meta.url), 'utf8'));
@@ -192,6 +192,67 @@ assert.equal(looksBlocked({ status: 429, visibleText: '', cellCount: 30 }), true
   );
   const m = built[0].rates[0].market;
   assert.equal(m.n, 3); assert.equal(m.high, 5400); assert.equal(m.excluded, 1); assert.equal(m.median, 5200);
+}
+
+// --- アウター×スカート（2026.December-IV）---
+{
+  const os = config.series.find(s => s.id === 'mercari-2026-december4-outer-skirt-comp');
+  const ok = t => titleFitsSeries(t, os, config.globalExclude);
+  // 表記ゆれ
+  assert.ok(ok('乃木坂46 生写真 賀喜遥香 アウター×スカート 3種コンプ'));
+  assert.ok(ok('乃木坂46 筒井あやめ アウタースカート 生写真 コンプ'));
+  assert.ok(ok('乃木坂46 林瑠奈 生写真 アウター スカート コンプ'));
+  assert.ok(ok('乃木坂46 金川紗耶 生写真 アウターxスカート コンプ 京都リアルミーグリ'));
+  assert.ok(ok('乃木坂46 岩本蓮加 アウター×スカート生写真コンプ'));
+  // 衣装名なしで帯の文字だけ
+  assert.ok(ok('乃木坂46 金川紗耶 2026.December-IV 生写真 3種コンプ'));
+  assert.ok(ok('乃木坂46 瀬戸口心月 生写真 2026.December-Ⅳ 3種'));
+  // ばら・別の年・ほかの服は入れない
+  assert.ok(!ok('乃木坂46 矢田萌華 アウタースカート 生写真 チュウ'));
+  assert.ok(!ok('乃木坂46 菅原咲月 生写真 2026.December-IV アウタースカート'));
+  assert.ok(!ok('乃木坂46 遠藤さくら 2020.December-IV 生写真 3種コンプ'));
+  assert.ok(!ok('乃木坂46 冨里奈央 生写真 ジャガード 2022.December-Ⅳ コンプ'));
+  assert.ok(!ok('乃木坂46 生写真 まとめ売り アウター×スカート'));
+  assert.ok(!ok('乃木坂46 井上和 ダリア 3種コンプ 生写真'));
+  // ほかの枠にもまぎれ込まない
+  for (const other of config.series.filter(s => s.id !== os.id)) {
+    assert.ok(!titleFitsSeries('乃木坂46 生写真 賀喜遥香 アウター×スカート 3種コンプ', other, config.globalExclude), other.id);
+  }
+}
+
+// --- 新しい衣装の候補 ---
+{
+  // 2026-12-27 に見えた題名（アウター×スカートの枠を足す前の設定で試す）
+  const before = config.series.filter(s => s.id !== 'mercari-2026-december4-outer-skirt-comp');
+  const titles = [
+    ['賀喜 遥香', '乃木坂46 生写真 賀喜遥香 アウター×スカート 3種コンプ', 3900],
+    ['筒井 あやめ', '乃木坂46 筒井あやめ アウタースカート 生写真 コンプ', 1222],
+    ['鈴木 佑捺', '乃木坂46 鈴木佑捺 生写真 アウター×スカート コンプ', 999],
+    ['金川 紗耶', '金川紗耶 アウター×スカート 生写真 コンプ', 666],
+    ['冨里 奈央', '乃木坂46 冨里奈央 生写真 アウター×スカート コンプ 京都リアミ', 1222],
+    ['小川 彩', '乃木坂46 小川彩 アウタースカート 生写真 3種コンプ', 2111],
+    ['田村 真佑', '乃木坂46 田村真佑 アウタースカート 生写真 コンプ', 888],
+    ['川﨑 桜', '乃木坂 生写真 アウター×スカート 3種コンプ 川﨑桜', 2888],
+    ['池田 瑛紗', '池田瑛紗 生写真 アウター×スカート コンプ', 2777],
+    ['矢田 萌華', '乃木坂46 矢田萌華 2026.December-IV 生写真 3種コンプ', 1777],
+    ['黒見 明香', '乃木坂46 黒見明香 2026.December-IV 生写真 3種コンプ', 399],
+    // 1人だけの言い回しは候補にしない
+    ['井上 和', '乃木坂46 井上和 ふわもこニット 生写真 コンプ', 4000],
+    ['井上 和', '乃木坂46 井上和 ふわもこニット 生写真 3種', 4100],
+  ];
+  const unmatched = titles.map(([member, title, price], i) => ({ id: 'c' + i, member, title, price, firstSeenAt: now }));
+  const cands = findSeriesCandidates(unmatched, before, { minMembers: 4, minItems: 6 });
+  assert.equal(cands.length, 1, JSON.stringify(cands));
+  assert.equal(cands[0].label, 'アウター×スカート');
+  assert.ok(cands[0].memberCount >= 9);
+  // 登録済みの衣装名（ダリアなど）は候補にならない
+  const known = findSeriesCandidates(['井上 和', '遠藤 さくら', '賀喜 遥香', '池田 瑛紗', '中西 アルノ', '川﨑 桜'].map((m, i) => ({
+    id: 'd' + i, member: m, title: `乃木坂46 ${m.replace(' ', '')} ダリア コンプ`, price: 3000, firstSeenAt: now,
+  })), before, { minMembers: 4, minItems: 6 });
+  assert.equal(known.length, 0);
+  // 足した後の設定なら、アウター×スカートはもう候補にならない
+  assert.equal(findSeriesCandidates(unmatched, config.series, { minMembers: 4, minItems: 6 }).length, 0);
+  assert.deepEqual(candidateTokens('乃木坂46 金川紗耶 2026.December-Ⅳ 生写真 3種コンプ', '金川 紗耶').map(t => t.key), ['2026.december-iv']);
 }
 
 console.log('mercari lib: all tests passed');
