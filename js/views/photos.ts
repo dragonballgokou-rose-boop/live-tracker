@@ -128,6 +128,71 @@ const RANK_ORDER: Record<Rank, number> = {
   'C':  9,
 };
 
+// ── メンバーの組（A〜E、1パック5枚に合わせた組。12/27 こうへいさんが決めた顔ぶれ） ──
+// 値段を決めるものではなく、印と絞り込みに使う。衣装ごとの並びは値段順のまま。
+const MEMBER_GROUPS: Record<string, string[]> = {
+  A: ['賀喜 遥香', '遠藤 さくら', '瀬戸口 心月', '井上 和', '一ノ瀬 美空', '川﨑 桜', '中西 アルノ'],
+  B: ['池田 瑛紗', '大越 ひなの', '五百城 茉央', '菅原 咲月', '小川 彩', '海邉 朱莉', '森平 麗心'],
+  C: ['増田 三莉音', '筒井 あやめ', '鈴木 佑捺', '林 瑠奈', '冨里 奈央', '愛宕 心響', '矢田 萌華'],
+  D: ['田村 真佑', '岩本 蓮加', '岡本 姫奈', '金川 紗耶', '柴田 柚菜'],
+  E: ['小津 玲奈', '奥田 いろは', '弓木 奈於', '伊藤 理々杏', '黒見 明香', '長嶋 凛桜', '川端 晃菜'],
+};
+const GROUP_KEYS = ['A', 'B', 'C', 'D', 'E'];
+let groupByName: Map<string, string> | null = null;
+function groupOf(memberName: string): string {
+  if (!groupByName) {
+    groupByName = new Map();
+    for (const [g, names] of Object.entries(MEMBER_GROUPS)) for (const n of names) groupByName.set(normalizeName(n), g);
+  }
+  return groupByName.get(normalizeName(memberName)) || '';
+}
+const GROUP_STYLE: Record<string, string> = {
+  A: 'background:linear-gradient(135deg,#ffd76a,#f0a93a);color:#3a2600;',
+  B: 'background:linear-gradient(135deg,#c9a4ff,#8b6cff);color:#1f1040;',
+  C: 'background:linear-gradient(135deg,#8fc3ff,#4f86f0);color:#0b1f45;',
+  D: 'background:linear-gradient(135deg,#7fe0c0,#2fae8a);color:#05281d;',
+  E: 'background:rgba(255,255,255,0.14);color:var(--text-secondary);',
+};
+function groupBadge(g: string): string {
+  return g ? `<span style="display:inline-block;min-width:16px;text-align:center;border-radius:5px;padding:0 4px;margin-right:6px;font-size:10px;font-weight:800;line-height:16px;vertical-align:2px;${GROUP_STYLE[g]}">${g}</span>` : '';
+}
+let groupFilter: string | null = null;
+let groupTableOpen = false;
+
+/** メンバー別レート表: 組ごとに、各メンバーの1枚あたりの値段（6期生だけの枠を除いた、メルカリの売れた値段の枠の真ん中） */
+function renderGroupTable(data: RatesFile): string {
+  const per = new Map<string, number[]>();
+  for (const s of data.series) {
+    if (!s.id.startsWith('mercari-') || s.label.startsWith('6期生')) continue;
+    for (const r of s.rates) {
+      if (!r.market || r.market.source === 'listing' || r.market.perPhoto == null) continue;
+      const k = normalizeName(r.memberName);
+      if (!per.has(k)) per.set(k, []);
+      per.get(k)!.push(r.market.perPhoto);
+    }
+  }
+  const med = (a: number[]) => { const b = [...a].sort((x, y) => x - y); const m = b.length >> 1; return b.length % 2 ? b[m] : Math.round((b[m - 1] + b[m]) / 2); };
+  const sections = GROUP_KEYS.filter(g => !groupFilter || g === groupFilter).map(g => {
+    const rows = MEMBER_GROUPS[g]
+      .map(n => ({ n, v: per.get(normalizeName(n)) }))
+      .map(x => ({ ...x, p: x.v && x.v.length ? med(x.v) : null }))
+      .sort((a, b) => (b.p ?? -1) - (a.p ?? -1));
+    return `
+      <div style="padding:8px 0;border-top:1px solid var(--border-color);">
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${groupBadge(g)}${g}メンバー（${rows.length}人）</div>
+        ${rows.map(x => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0 3px 4px;color:var(--text-secondary);">
+          <span>${escapeHtml(x.n)}</span>
+          <span style="font-variant-numeric:tabular-nums;">${x.p != null ? `1枚 ¥${x.p.toLocaleString()}・${x.v!.length}枠` : '売れた例なし'}</span></div>`).join('')}
+      </div>`;
+  }).join('');
+  return `
+    <details id="photos-group-table" class="card" style="padding:10px 14px;margin-bottom:10px;" ${groupTableOpen ? 'open' : ''}>
+      <summary style="font-size:13px;font-weight:700;cursor:pointer;">メンバー別レート表</summary>
+      <div style="font-size:11px;color:var(--text-tertiary);margin:6px 0 2px;">衣装ごとの1枚あたりの売れた値段の、真ん中の値です。6期生だけの衣装は入れていません。組は値段ではなく顔ぶれで決めています。</div>
+      ${sections}
+    </details>`;
+}
+
 // ── Render ────────────────────────────────────────────────────
 export async function renderPhotos(): Promise<void> {
   const content = document.getElementById('page-content');
@@ -245,6 +310,7 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
       } else if (r.seriesId !== activeSeriesFilter) return false;
     }
     if (watchlistOnly && !watchlist.has(watchKey(r.seriesId, r.memberName))) return false;
+    if (groupFilter && groupOf(r.memberName) !== groupFilter) return false;
     return true;
   });
 
@@ -314,6 +380,11 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
       <span style="font-size:11px;color:var(--text-tertiary);">${filtered.length}件</span>
     </div>
 
+    <div role="group" aria-label="メンバーの組で絞る" style="display:flex;gap:6px;margin-bottom:10px;padding:0 2px;overflow:hidden;">
+      ${['', ...GROUP_KEYS].map(g => `<button data-group-filter="${g}" class="btn btn-sm ${(groupFilter || '') === g ? 'btn-primary' : 'btn-secondary'}" style="flex:1;min-width:0;padding-left:0;padding-right:0;">${g || 'すべて'}</button>`).join('')}
+    </div>
+    ${renderGroupTable(data)}
+
     ${editMode ? renderEditPanel(data) : ''}
 
     ${filtered.length === 0 ? `
@@ -339,6 +410,14 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
     const v = (e.target as HTMLSelectElement).value;
     activeSeriesFilter = v === '' ? null : v;
     renderBody(data, body);
+  });
+
+  body.querySelectorAll<HTMLButtonElement>('[data-group-filter]').forEach(btn => btn.addEventListener('click', () => {
+    groupFilter = btn.dataset.groupFilter || null;
+    renderBody(data, body);
+  }));
+  body.querySelector<HTMLDetailsElement>('#photos-group-table')?.addEventListener('toggle', e => {
+    groupTableOpen = (e.target as HTMLDetailsElement).open;
   });
 
   body.querySelector<HTMLButtonElement>('#photos-watch-toggle')?.addEventListener('click', () => {
@@ -492,7 +571,7 @@ function renderRateRow(
       <div style="min-width:46px;text-align:center;">${rankCell}</div>
       <div style="min-width:0;flex:1;">
         <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-          ${escapeHtml(r.memberName)}${nickHtml}
+          ${groupBadge(groupOf(r.memberName))}${escapeHtml(r.memberName)}${nickHtml}
         </div>
         <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.seriesLabel)}</div>
       </div>
