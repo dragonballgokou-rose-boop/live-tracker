@@ -455,11 +455,22 @@ export function mergeListings(existing, fresh, { now, soldIds = new Set(), keepH
 }
 
 /** 出品中の検索をする枠を選ぶ。売れた例のある人が minSoldMembers 人より少ない枠を、少ない順（同じなら新しい順）に maxPages まで */
-export function planListingSearches(seriesDefs, soldMembersBySeries = {}, { maxPages = 8, minSoldMembers = 10, alwaysSeries = [] } = {}) {
-  // 売れた例のある人が少ない枠から。同じなら発売が新しい枠から
+export function planListingSearches(seriesDefs, soldMembersBySeries = {}, { maxPages = 8, minSoldMembers = 10, alwaysSeries = [], priorityBelow = 10, now = null } = {}) {
+  // 売れた例のある人が priorityBelow 人より少ない枠と alwaysSeries を先に、次に発売が新しい枠から。上限を超えた枠は次の回に回す
+  const prio = r => (r.sold < priorityBelow || alwaysSeries.includes(r.s.id)) ? 0 : 1;
   const rows = (seriesDefs || []).map(s => ({ s, sold: soldMembersBySeries[s.id] || 0, sale: s.saleDate || '0000-00' }))
     // alwaysSeries の枠は、売れた人が増えても出品中を探し続ける（売れた例が無い人が残っている間のため）
     .filter(r => (r.sold < minSoldMembers || alwaysSeries.includes(r.s.id)) && (r.s.queries || []).length)
-    .sort((a, b) => a.sold - b.sold || b.sale.localeCompare(a.sale));
-  return rows.slice(0, maxPages).map(r => ({ id: r.s.id, queries: [r.s.queries[0]], pages: 1, status: 'on_sale' }));
+    .sort((a, b) => prio(a) - prio(b) || b.sale.localeCompare(a.sale) || a.sold - b.sold);
+  // 上限に入らない時は、新しい半分は毎回、残りは回ごとに順番に（取得は1日3回なので、約7時間ごとに次へ進む）
+  let picked = rows;
+  if (rows.length > maxPages) {
+    const fixed = Math.min(maxPages, Math.max(Math.ceil(maxPages / 2), rows.filter(r => prio(r) === 0).length));
+    const rest = rows.slice(fixed);
+    const slot = Math.floor((now ? Date.parse(now) : Date.now()) / (7 * 3600000));
+    const take = maxPages - fixed;
+    const start = (slot * take) % rest.length;
+    picked = [...rows.slice(0, fixed), ...[...rest, ...rest].slice(start, start + take)];
+  }
+  return picked.map(r => ({ id: r.s.id, queries: [r.s.queries[0]], pages: 1, status: 'on_sale' }));
 }
