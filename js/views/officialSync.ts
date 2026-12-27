@@ -2,11 +2,12 @@
 // Official Sync View — 公式ライブ情報の差分確認モーダル
 // ============================================
 
-import { getLives, flushSyncNow } from '../store.js';
+import { getLives, flushSyncNow, getMembers, setAttendance, getDayAttendanceStatus } from '../store.js';
+import { loadFes, fesCandidates, computeDiffWithFes, addFes, type Fes } from '../fes.js';
+import { nick, color, dayText } from './seat.js';
 import { showModal, closeModal, showToast, DEFAULT_ARTIST, nearestFirst } from '../utils.js';
 import {
   fetchOfficialLives,
-  computeDiff,
   applyAddition,
   applyAdditionAsChild,
   applyNewTourChildren,
@@ -36,6 +37,9 @@ interface ModalState {
   diff: DiffResult;
   filter: ArtistFilter;
   activeTab: ActiveTab;
+  /** この画面で足したフェス（行った人を選ぶ欄を出す） */
+  fesAdded: { liveId: string; name: string; date: string }[];
+  fesAll?: boolean;
 }
 
 /** Extract a human-readable error message from any caught value */
@@ -55,8 +59,8 @@ export async function refreshOfficialSyncBadge(): Promise<void> {
   const btn = document.getElementById('official-sync-btn');
   if (!btn) return;
   try {
-    const data = await fetchOfficialLives({ noCache: false });
-    const review = reviewDiff(computeDiff(data.lives || [], getLives()), todayIso());
+    const [data] = await Promise.all([fetchOfficialLives({ noCache: false }), loadFes()]);
+    const review = reviewDiff(computeDiffWithFes(data.lives || [], getLives(), todayIso()), todayIso());
     // 同期の画面で選んでいるグループの、まだ答えていない物だけを数える
     const group = savedGroup();
     const pending = filterByArtist(review.toAdd, group).length + filterByArtist(review.toUpdate, group).length;
@@ -179,7 +183,7 @@ export async function showOfficialSyncModal(): Promise<void> {
 
   let data: OfficialLivesFile;
   try {
-    data = await fetchOfficialLives({ noCache: true });
+    [data] = await Promise.all([fetchOfficialLives({ noCache: true }), loadFes()]);
   } catch (e: unknown) {
     showModal('公式ライブ情報の同期', `
       <div style="padding:20px;text-align:center;">
@@ -194,14 +198,14 @@ export async function showOfficialSyncModal(): Promise<void> {
   }
 
   const localLives = getLives();
-  const diff = computeDiff(data.lives || [], localLives);
+  const diff = computeDiffWithFes(data.lives || [], localLives, todayIso());
 
   // グループは前に選んだ物（既定は乃木坂46）。該当データが無い場合のみ「すべて」に落とす。
   const group = savedGroup();
   const hasGroup = [...diff.toAdd, ...diff.toUpdate, ...diff.toSkip]
     .some(it => (it.official?.artist || '') === group);
 
-  _state = { data, diff, filter: hasGroup ? group : 'all', activeTab: 'add' };
+  _state = { data, diff, filter: hasGroup ? group : 'all', activeTab: 'add', fesAdded: [] };
   // 新規が無くて変更だけある時は、変更の方を開く
   const review = reviewDiff(diff, todayIso());
   if (!filterByArtist(review.toAdd, _state.filter).length && filterByArtist(review.toUpdate, _state.filter).length) {
@@ -224,6 +228,7 @@ function renderModal(): void {
   const skippedUpd = filterByArtist(review.skippedUpdate, filter);
   const past       = filterByArtist(review.past,          filter);
   const toSkip     = filterByArtist(review.toSkip,        filter);
+  const fes = pastFes(filter);
   const pending = toAdd.length + toUpdate.length;
   const later = skippedAdd.length + skippedUpd.length + past.length;
 
@@ -283,6 +288,7 @@ function renderModal(): void {
             </div>
             ${toAdd.map(renderAddItem).join('')}
           `}
+        ${fesHtml(fes)}
       </div>
 
       <div class="os-panel${activeTab === 'update' ? '' : ' hidden'}" data-panel="update">
@@ -310,6 +316,7 @@ function renderModal(): void {
 
   showModal('公式ライブ情報の同期', html, { detent: 'large' });
   attachHandlers({ toAdd: [...toAdd, ...skippedAdd, ...past], toUpdate: [...toUpdate, ...skippedUpd] });
+  bindFes(fes);
 }
 
 /**
@@ -318,7 +325,7 @@ function renderModal(): void {
  */
 function refreshDiffFromStore() {
   if (!_state?.data) return;
-  _state.diff = computeDiff(_state.data.lives || [], getLives());
+  _state.diff = computeDiffWithFes(_state.data.lives || [], getLives(), todayIso());
 }
 
 interface HandlerCtx {
@@ -371,7 +378,7 @@ function attachHandlers({ toAdd, toUpdate }: HandlerCtx): void {
       const localLives = getLives();
       if (!_state) return;
       _state.data = data;
-      _state.diff = computeDiff(data.lives || [], localLives);
+      _state.diff = computeDiffWithFes(data.lives || [], localLives, todayIso());
       renderModal();
       showToast('最新データで差分を再計算しました', 'success');
     } catch {
@@ -867,7 +874,7 @@ function renderAddItem(item: DiffAddItem, i: number): string {
         </label>
         ${logoHtml}
         <div class="os-item-title">
-          <span class="os-artist">${escapeHtml(o.artist || '')}${isTour ? ' <span class="os-tour-tag">ツアー</span>' : ''}${provisionalTag(o)}</span>
+          <span class="os-artist">${escapeHtml(o.artist || '')}${isTour ? ' <span class="os-tour-tag">ツアー</span>' : ''}${/^fes-/.test(o.officialId) ? ' <span class="os-tour-tag">フェス</span>' : ''}${provisionalTag(o)}</span>
           <span class="os-name">${escapeHtml(o.name || '')}</span>
         </div>
       </div>
@@ -1079,6 +1086,69 @@ function renderUpdateItem(item: DiffUpdateItem, i: number): string {
 }
 
 /** 見送った物・終わった公演の1行。後からでも追加や確認に戻せる */
+// ---------- 終わったフェス ----------
+
+const FES_FIRST = 5;
+const pastFes = (filter: ArtistFilter): Fes[] => fesCandidates(todayIso()).past.filter(f => filter === 'all' || f.official.artist === filter);
+
+function fesHtml(list: Fes[]): string {
+  const added = _state?.fesAdded ?? [];
+  if (!list.length && !added.length) return '';
+  const members = getMembers();
+  const who = (a: { liveId: string; name: string; date: string }) => `<div class="os-fes-done">
+      <p><b>${escapeHtml(a.name)}</b>を追加しました。${members.length ? '行った人を押すと、聴いた回数に入ります。' : ''}</p>
+      <div class="os-fes-who">${members.map(m => {
+        const on = getDayAttendanceStatus(a.liveId, a.date, m.id) === 'going';
+        return `<button type="button" aria-pressed="${on}" data-fes-live="${escapeHtml(a.liveId)}" data-fes-date="${a.date}" data-fes-member="${escapeHtml(m.id)}" style="--seat:${escapeHtml(color(m))}">${escapeHtml(nick(m))}</button>`;
+      }).join('')}</div>
+    </div>`;
+  const shown = _state?.fesAll ? list : list.slice(0, FES_FIRST);
+  return `<section class="os-fes">
+      <h4>終わったフェス</h4>
+      <p class="official-sync-note">行った物を追加すると、セトリと聴いた回数に入ります。</p>
+      ${added.map(who).join('')}
+      ${shown.map((f, i) => `<div class="os-fes-row">
+        <span><b>${escapeHtml(f.official.name)}</b><small>${escapeHtml([dayText(f.official.dateStart, true), f.official.venue, f.who].filter(Boolean).join('　'))}</small><small>${f.songs ? `セトリ${f.songs}曲` : 'セトリはまだありません'}</small></span>
+        <button type="button" class="btn btn-secondary btn-sm" data-fes-add="${i}" aria-label="${escapeHtml(f.official.name)}を追加">追加</button>
+      </div>`).join('')}
+      ${shown.length < list.length ? `<button type="button" class="os-fes-more" id="os-fes-more">ほかの${list.length - shown.length}件を見る</button>` : ''}
+    </section>`;
+}
+
+/** 描き直しても、見ていた所から動かさない */
+function redrawInPlace(): void {
+  const box = () => document.getElementById('modal-body')?.closest<HTMLElement>('.modal-scroll');
+  const y = box()?.scrollTop ?? 0;
+  renderModal();
+  const el = box();
+  if (el) el.scrollTop = y;
+}
+
+function bindFes(list: Fes[]): void {
+  document.getElementById('os-fes-more')?.addEventListener('click', () => { if (_state) { _state.fesAll = true; redrawInPlace(); } });
+  const saved = async () => {
+    const res = await flushSyncNow();
+    if (res && res.ok === false && res.reason === 'sync-failed') showToast(`Supabase同期失敗: ${errMsg(res.error)}`, 'error');
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-fes-add]').forEach(b => b.addEventListener('click', () => {
+    const f = list[Number(b.dataset.fesAdd)];
+    if (!f || !_state) return;
+    const live = addFes(f);
+    _state.fesAdded.unshift({ liveId: live.id, name: f.official.name, date: f.official.dateStart });
+    refreshDiffFromStore();
+    refreshOfficialSyncBadge();
+    redrawInPlace();
+    document.querySelector('.os-fes-done')?.scrollIntoView({ block: 'nearest' });
+    void saved();
+  }));
+  document.querySelectorAll<HTMLButtonElement>('[data-fes-member]').forEach(b => b.addEventListener('click', () => {
+    const { fesLive, fesDate, fesMember } = b.dataset, on = b.getAttribute('aria-pressed') !== 'true';
+    setAttendance(`${fesLive}_${fesDate}`, fesMember!, on ? 'going' : 'undecided');
+    b.setAttribute('aria-pressed', String(on));
+    void saved();
+  }));
+}
+
 function renderLaterItem(o: OfficialLive, i: number, kind: 'add' | 'update' | 'past'): string {
   return `
     <div class="os-item os-later">

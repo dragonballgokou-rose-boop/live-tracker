@@ -82,6 +82,10 @@ export function loadSetlists(): Promise<boolean> {
   return loading;
 }
 
+/** セトリのあるフェスなど合同の公演（同期の候補に出す） */
+export const fesShows = (): { date: string; name: string; venue: string; src: string; count: number }[] =>
+  (file ?? []).filter(s => s.fes).map(s => ({ date: s.date, name: s.name, venue: s.venue, src: s.src[0] ?? '', count: songsOf(s).length }));
+
 // ---------- 自分で入れたセトリ ----------
 
 export const ownSetlists = (): SetShow[] => read<SetShow[]>(OWN_KEY, []);
@@ -180,7 +184,7 @@ export function setlistsFor(live: Live, date: string, lives: Live[]): SetShow[] 
   if (!found.length && canHaveSetlist(live)) {
     const rest = all.filter(s => inFile(s.id));
     if (new Set(rest.map(s => norm(s.venue))).size === 1
-      && !lives.some(l => l.id !== live.id && l.id !== live.parentId && onDay(l, date) && (canHaveSetlist(l) || fits(l, rest[0]!)))) found = rest;
+      && !lives.some(l => l.id !== live.id && l.eventType !== 'tour' && onDay(l, date) && (canHaveSetlist(l) || fits(l, rest[0]!)))) found = rest;
   }
   const added = found.filter(s => s.kind === 'own' && !inFile(s.id));
   if (added.length) return added;

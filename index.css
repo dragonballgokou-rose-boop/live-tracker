@@ -3892,6 +3892,22 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 }
 .os-actions > .btn { flex: 1; min-height: 40px; }
 
+/* 終わったフェス */
+.os-fes { margin-top: 18px; padding: 0 4px; }
+.os-fes h4 { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.os-fes-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.os-fes-row + .os-fes-row { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.os-fes-row > span { flex: 1; min-width: 0; }
+.os-fes-row b, .os-fes-done b { font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--text-primary); }
+.os-fes-row small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; color: rgba(255, 255, 255, 0.64); }
+.os-fes-row > .btn { flex: none; min-height: 40px; }
+.os-fes-more { width: 100%; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--tabbar-accent); }
+.os-fes-done { margin: 10px 0; padding: 12px 14px; border-radius: 18px; background: rgba(255, 255, 255, 0.07); }
+.os-fes-done p { margin: 0 0 10px; font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
+.os-fes-who { display: flex; flex-wrap: wrap; gap: 8px; }
+.os-fes-who button { min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--text-primary); background: rgba(255, 255, 255, 0.10); }
+.os-fes-who button[aria-pressed="true"] { background: color-mix(in srgb, var(--seat) 42%, transparent); box-shadow: inset 0 0 0 1.5px var(--seat); }
+
 /* 見送り・終わった公演の1行 */
 .os-later {
   display: flex;
