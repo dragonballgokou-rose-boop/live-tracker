@@ -59,7 +59,7 @@ export type Cast =
   | { state: 'yes'; why?: string; only?: (s: Show) => boolean }   // 出る。why が無ければ、公式に名前がある。only は、その人の出る回
   | { state: 'group'; why?: string }                // 出るかどうか確かめられない
   | { state: 'off'; news: string }                  // 休演の案内がある（番号が無ければ空）
-  | { state: 'no'; idle?: 1 };                      // この人の出ない公演。idle は、誰の公演も無い日
+  | { state: 'no' };                                // この人の出ない公演（出さない）
 
 const key = (s: string) => plainName(s).toLowerCase().replace(/乃木坂46|櫻坂46|[「」『』"'’!~〜\-_:・.,&]/g, '');
 /** 登録してある公演と、公式の予定の行が同じ公演か（予定の行には「福岡公演」などが付く） */
@@ -84,7 +84,7 @@ export function castOf(p: CalendarPerson, live: Live, ds: string, lives: Plan[],
   if (listed.some(x => x.m!.includes(p.code))) return news ? { state: 'off', news } : { state: 'yes' };
   if ((listed.length && !listed.some(x => x.m!.includes('group'))) || othersTour(p, live.name, lives)) return { state: 'no' };
   // 長い期間で登録したツアーの、公演の無い日（公式の予定には、公演のある日だけが並ぶ）
-  if (!rows.length && !e && lives.filter(x => sameShow(live, x)).length > 1 && live.eventType !== 'tour' && !live.parentId) return { state: 'no', idle: 1 };
+  if (!rows.length && !e && !live.parentId && Date.parse(live.dateEnd || '') - Date.parse(live.dateStart || '') > 7 * 864e5 && lives.filter(x => sameShow(live, x)).length > 1) return { state: 'no' };
   // 登録した名前でわからなければ、公式の予定の題名でも見る
   const known = castByTitle(p, live.name, ds, news);
   return known.state === 'group' && rows.length ? castByTitle(p, rows[0]!.t, ds, news, listed.length > 0) : known;

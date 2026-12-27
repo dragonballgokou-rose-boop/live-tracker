@@ -8,7 +8,7 @@
 import { getDatesForLive, getDayAttendanceStatus, getFavoriteMemberId, getLives, getMembers, getOfficialLink } from '../store.js';
 import { fetchOfficialMembers, getOfficialMemberSync } from '../officialMembers.js';
 import { slotNote } from '../daySlots.js';
-import { calendarShows, loadShows, shortTitle, showsOn, type CalendarShows } from '../calendarShows.js';
+import { calendarShows, loadShows, showsOn, type CalendarShows } from '../calendarShows.js';
 import { bindGlassPick, glassPickHtml, type Pick } from '../components/GlassMenu.js';
 import { monthSwipe, showPane } from '../components/MonthSwipe.js';
 import { bindMonthPick, monthButtonHtml } from '../components/MonthPick.js';
@@ -49,8 +49,6 @@ let drawing = 0;           // 読んでいる間に人や画面が変わった�
 
 interface Show { live: Live; cast: Exclude<Cast, { state: 'no' }> }
 interface Day { shows: Show[]; lives: Plan[]; media: Plan[]; blog: BlogPost[] }
-/** 登録してある公演のうち、この人が出ないので隠した物（短い名前 → 日） */
-type Hidden = Map<string, number[]>;
 
 const nowJst = () => new Date(Date.now() + 9 * 3600_000).toISOString();
 const label = (ym: string) => `${+ym.slice(0, 4)}年${+ym.slice(5)}月`;
@@ -86,7 +84,7 @@ export async function renderMemberCalendar(box: HTMLElement): Promise<void> {
 }
 
 /** 1か月分を、日ごとに分ける */
-function daysOf(ym: string, person: CalendarPerson, data: PersonCalendar, lives: Plan[], mine: Live[], cal: CalendarShows, hidden: Hidden = new Map()): Map<string, Day> {
+function daysOf(ym: string, person: CalendarPerson, data: PersonCalendar, lives: Plan[], mine: Live[], cal: CalendarShows): Map<string, Day> {
   const days = new Map<string, Day>();
   const at = (d: string) => { if (!days.has(d)) days.set(d, { shows: [], lives: [], media: [], blog: [] }); return days.get(d)!; };
   const filled = new Map<string, Live[]>();
@@ -94,10 +92,7 @@ function daysOf(ym: string, person: CalendarPerson, data: PersonCalendar, lives:
   // 長いツアーの、公演の無い日は cal.on が外す
   for (const [ds, list] of filled) for (const live of cal.on(ds, list)) {
     const cast = castOf(person, live, ds, lives, data.off);
-    if (cast.state !== 'no') { at(ds).shows.push({ live, cast }); continue; }
-    const top = getLives().find(l => l.id === live.parentId) ?? live, n = shortTitle(top).replace(/\s+/g, ' ');
-    if (cast.idle) continue;
-    hidden.set(n, [...new Set([...(hidden.get(n) ?? []), +ds.slice(8)])].sort((a, b) => a - b));
+    if (cast.state !== 'no') at(ds).shows.push({ live, cast });
   }
   for (const p of data.plans) {
     if (!p.d.startsWith(ym)) continue;
@@ -120,7 +115,7 @@ const goers = (d: Day, ds: string): Member[] => getMembers().filter(m => d.shows
 /** 1か月分のマスと、その月の数。at … 選ぶ日（別の月の日なら、その月で最初に見せる日を選ぶ） */
 function monthView(ym: string, at: string, person: CalendarPerson, data: PersonCalendar, lives: Plan[], mine: Live[], off: Set<Filter>, today: string) {
   const [year, mon] = [+ym.slice(0, 4), +ym.slice(5) - 1];
-  const hidden: Hidden = new Map(), days = daysOf(ym, person, data, lives, mine, calendarShows(mine, year, mon), hidden);
+  const days = daysOf(ym, person, data, lives, mine, calendarShows(mine, year, mon));
   // 帯は、この人の出る日どうしだけをつなぐ
   const cal = calendarShows(mine, year, mon, [], (l, ds) => ['no', 'off'].includes(castOf(person, l, ds, lives, data.off).state));
   const count = (f: (d: Day) => number) => [...days.values()].reduce((n, d) => n + f(d), 0);
@@ -151,7 +146,7 @@ function monthView(ym: string, at: string, person: CalendarPerson, data: PersonC
       <span class="cal-day-num${isJapaneseHoliday(ds) || dow === 0 ? ' weekend' : dow === 6 ? ' saturday' : ''}">${n}${us.length ? `<i class="mc-us" style="color:${esc(us[0]!.color)}">${svg(ICON.ticket!, 12)}</i>` : ''}</span>
       ${slots}${marks ? `<span class="mc-marks">${marks}</span>` : ''}</div>`;
   }
-  return { seen, counts, at, faint, going, hidden: off.has('live') ? new Map() as Hidden : hidden, html: `<div class="cal-grid">${cells}</div>` };
+  return { seen, counts, at, faint, going, html: `<div class="cal-grid">${cells}</div>` };
 }
 
 /** keep … 払って移った時の、もう画面にある月。マスは作り直さず、これを使う */
@@ -159,7 +154,7 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
   const today = nowJst().slice(0, 10), off = new Set(saved.off ?? []);
   const mine = getLives().filter(l => l.eventType !== 'tour' && (l.artist || '').trim() === ARTIST[person.group]);
   const view = (ym: string, at = '') => monthView(ym, at, person, data, lives, mine, off, today);
-  const { seen, counts, at, faint, going, hidden, html } = view(month, picked), shown = month;
+  const { seen, counts, at, faint, going, html } = view(month, picked), shown = month;
   picked = at;
 
   // ── 選ぶ所 ──
@@ -198,7 +193,7 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
       <div class="cal-nav"><button type="button" class="cal-nav-btn" id="mc-prev" aria-label="前の月"${month <= first ? ' disabled' : ''}>‹</button>${monthButtonHtml('mc-label', label(month))}<button type="button" class="cal-nav-btn" id="mc-next" aria-label="次の月"${month >= last ? ' disabled' : ''}>›</button></div>
       <div class="cal-weekdays">${[...WD].map((w, i) => `<div class="cal-wd${i === 0 ? ' weekend' : i === 6 ? ' saturday' : ''}">${w}</div>`).join('')}</div>
       <div class="cal-swipe"><div class="cal-pane">${html}</div></div>
-      ${faint || going || hidden.size ? `<p class="mc-key">${going ? `<span><i class="mc-us">${svg(ICON.ticket!, 13)}</i>自分たちが行く日</span>` : ''}${faint ? '<span><i class="mc-dim">薄い字</i>出るかどうか確かめられない公演</span>' : ''}${hidden.size ? `<span class="mc-hid">${esc(plainName(person.name))}が出ない公演は隠しています（${[...hidden].map(([n, days]) => `<span>${days.join('・')}日 ${esc(n)}</span>`).join('、')}）</span>` : ''}</p>` : ''}
+      ${faint || going ? `<p class="mc-key">${going ? `<span><i class="mc-us">${svg(ICON.ticket!, 13)}</i>自分たちが行く日</span>` : ''}${faint ? '<span><i class="mc-dim">薄い字</i>出るかどうか確かめられない公演</span>' : ''}</p>` : ''}
     </div>
     <div class="card mc-list" id="mc-list">${dayHtml(person, picked, seen.get(picked), today)}</div>
     <p class="mc-note">${[gap, old, `公式サイトの一覧を${+stamp.slice(5, 7)}/${+stamp.slice(8, 10)} ${stamp.slice(11, 16)}に読みました。`].filter(Boolean).join('<br>')}</p>`;
