@@ -1,0 +1,47 @@
+name: Update Official Tickets
+
+# 公式の案内から、チケットの受付の日時を集める。
+# GitHub の予定は数時間遅れることがあるので、1日4回にして、どれかが遅れても当日中に拾えるようにする。
+on:
+  schedule:
+    # 12:20 / 16:20 / 18:20 / 21:20 JST（案内は 12時か18時に出ることが多い）
+    - cron: '20 3,7,9,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: official-tickets
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # 読み取りが壊れたまま日時を書き換えないよう、先に確かめる
+      - run: node scripts/test-tickets.mjs
+      - run: node scripts/scrape-tickets.mjs
+      - name: Commit if changed
+        id: commit
+        run: |
+          git add public/official-tickets.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update official tickets (auto)"
+          git pull --rebase -q origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger Pages deploy
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main -R "${{ github.repository }}"

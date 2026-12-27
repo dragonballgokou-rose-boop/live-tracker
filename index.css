@@ -5058,6 +5058,10 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .ticket-left { flex: none; font-style: normal; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .ticket-row.is-soon .ticket-left, .ticket-row.is-soon .seat-row-icon { color: var(--accent-amber); }
 .ticket-row.is-done { opacity: 0.62; }
+.ticket-auto { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; font-style: normal; font-weight: 600; white-space: nowrap; color: var(--tabbar-accent); }
+.ticket-auto svg { flex: none; }
+.ticket-quote { margin: 6px 0 0; font-size: 14px; line-height: 1.7; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ticket-link { text-decoration: none; }
 .ticket-box { margin-bottom: 20px; }
 .ticket-box h4 { font-size: 14px; font-weight: 700; color: var(--text-primary); }
 .ticket-box .seat-rows { margin-top: 4px; }

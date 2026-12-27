@@ -175,7 +175,7 @@ export function findSimilarLocalLives(
 }
 
 /** 2つのライブが「同じ」と判定できるか */
-function isSameLive(localLive: Live, officialLive: OfficialLive): boolean {
+function isSameLive(localLive: Live, officialLive: Pick<OfficialLive, 'name' | 'artist' | 'dateStart' | 'dateEnd'> & Partial<OfficialLive>): boolean {
   if (localLive.officialId && officialLive.officialId &&
       localLive.officialId === officialLive.officialId) {
     return true;
@@ -209,7 +209,7 @@ function isSameLive(localLive: Live, officialLive: OfficialLive): boolean {
  * ツアーの子公演は親と名前も初日も同じなので、並び順しだいで子が先に当たり、
  * 何も変わっていないツアーが毎回「差分あり」に出ていた。ツアーの相手は親だけにする。
  */
-function findSameLive(official: OfficialLive, localLives: Live[]): Live | undefined {
+export function findSameLive(official: Pick<OfficialLive, 'name' | 'artist' | 'dateStart' | 'dateEnd'> & Partial<OfficialLive>, localLives: Live[]): Live | undefined {
   const same = localLives.filter(l =>
     isSameLive(l, official) && !(official.eventType === 'tour' && l.parentId));
   const start = (official.dateStart || '').slice(0, 10);

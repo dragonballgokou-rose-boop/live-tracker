@@ -17,7 +17,7 @@ import { showToast, showModal, closeModal } from './js/utils.js';
 import { supabase } from './js/supabase.js';
 import { syncSeats } from './js/seats.js';
 import { syncTickets } from './js/tickets.js';
-import { openTicketFromHash } from './js/views/ticket.js';
+import { openTicketFromHash, refreshOfficialTickets } from './js/views/ticket.js';
 import { setPassphrase, isInvalidPassphraseError, PASSPHRASE_REQUIRED_EVENT } from './js/passphrase.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './js/views/details.js';
 import { askSeatBackup } from './js/views/seatBackup.js';
@@ -299,6 +299,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     openTicketFromHash();
+    // 公式の案内にある受付の日時を入れる。開いたままのアプリでは、前に出てきた時に読み直す
+    void refreshOfficialTickets();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) void refreshOfficialTickets(); });
     window.addEventListener('hashchange', openTicketFromHash);
 
     // 空いている会場や時刻を公式データで埋めてから、確認が要る件数をバッジに出す（失敗しても無視）

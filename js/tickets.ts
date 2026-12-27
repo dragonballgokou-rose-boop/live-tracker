@@ -28,6 +28,10 @@ const all = () => read<Ticket[]>(KEY, []);
 const tell = () => window.dispatchEvent(new CustomEvent(TICKETS_CHANGED));
 
 export const getTickets = (): Ticket[] => all().filter(t => !t.deleted);
+/** 消した印も含めた全部。公式から入れる時に、消した物を入れ直さないために見る */
+export const allTickets = (): Ticket[] => all();
+/** 公式から入れる。時刻は渡された物のまま（本人が後から直した物や消した物に勝たないように） */
+export const putTickets = (list: Ticket[]): void => write(list);
 export const getTicket = (id: string): Ticket | null => getTickets().find(t => t.id === id) ?? null;
 export const newTicketId = (): string => `tk${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 export const markOf = (t: Ticket, member: string): Mark | null => t.marks[member]?.s ?? null;
@@ -74,10 +78,11 @@ export function importTickets(list: unknown): void {
 }
 
 /** この端末での知らせ方。端末の方を正とし、変わるたびにクラウドへ伝える */
-export interface TicketPrefs { on: boolean; member: string; timing: Timing }
+/** auto 公式の案内から自動で入れるか / kinds 入れる受付（空なら全部） */
+export interface TicketPrefs { on: boolean; member: string; timing: Timing; auto: boolean; kinds: string[] }
 export function getTicketPrefs(): TicketPrefs {
   const p = read<Partial<TicketPrefs>>(PREFS_KEY, {});
-  return { on: !!p.on, member: p.member || lastSeatMember() || '', timing: { ...DEFAULT_TIMING, ...p.timing } };
+  return { on: !!p.on, member: p.member || lastSeatMember() || '', timing: { ...DEFAULT_TIMING, ...p.timing }, auto: p.auto !== false, kinds: p.kinds ?? [] };
 }
 export function saveTicketPrefs(p: Partial<TicketPrefs>): void {
   localStorage.setItem(PREFS_KEY, JSON.stringify({ ...getTicketPrefs(), ...p }));

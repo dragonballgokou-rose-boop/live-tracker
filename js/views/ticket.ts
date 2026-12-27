@@ -13,6 +13,7 @@ import {
   KEYS, KIND_NAME, WHEN, keyName, isLive, reminders, message, nextDate, timeOf, dateText, dayText, leftText, jst,
   type DateKey, type Group, type Mark, type Ticket, type TicketKind, type When,
 } from '../ticketTimes.js';
+import { ROUND_KINDS, applyKinds, decide, importOfficialTickets, isAuto, officialDiff, officialOf, toCheck } from '../officialTickets.js';
 import { currentEndpoint, enablePush, sendTestPush } from '../push.js';
 import type { Live } from '../types.js';
 
@@ -20,6 +21,9 @@ const esc = (s?: string | null) => String(s ?? '').replace(/&/g, '&amp;').replac
 const svg = (d: string, n = 18) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const TICKET = '<path d="M3 9.5V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M14 5v2.5M14 10.8v2.4M14 16.5V19"/>';
 const BELL = '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>';
+/** 公式の案内から自動で入れた印 */
+const AUTO = '<path d="M20 11a8 8 0 0 0-14.3-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4M20 20v-4h-4"/>';
+const EYE = '<path d="M12 8.5v4.5M12 16.2v.1"/><circle cx="12" cy="12" r="9"/>';
 const CHEVRON = '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg>';
 
 /** この端末でチケットの通知がオンか。null は確かめている間 */
@@ -47,6 +51,9 @@ const notYetHtml = () => { const s = notYet(); return s ? `<p class="ticket-warn
 
 const over = (l?: Live | null) => !!l && (l.dateEnd || l.dateStart || '9999').slice(0, 10) < jst(Date.now()).d;
 
+/** 先行の受付が、まだ始まっていない時の始まり */
+const opens = (t: Ticket) => { const f = isAuto(t) ? officialOf(t.id)?.from : undefined; return f && timeOf(f) > Date.now() ? f : null; };
+
 /** 当落が出ているのに、まだ結果を付けていない */
 const awaiting = (t: Ticket) => {
   const r = t.dates.result, m = markOf(t);
@@ -60,10 +67,10 @@ function rowHtml(t: Ticket, showLive: boolean): string {
   const soon = !!n && n.at - now < 86_400_000;
   const head = n ? `${keyName(t.kind, n.key)}` : ask ? '当落は出ましたか？' : m ? markText(t, m) : '受付は終わりました';
   const where = live && showLive ? liveName(live) : isTour(live) ? 'ツアー全体' : '';
-  const side = n ? leftText(n.date, now) : '';
+  const side = n ? leftText(n.date, now) : '', from = !m && n?.key === 'close' ? opens(t) : null;
   return `<button type="button" class="seat-row ticket-row${soon || ask ? ' is-soon' : ''}${n || ask ? '' : ' is-done'}" data-ticket="${esc(t.id)}">
     <span class="seat-row-icon">${svg(TICKET)}</span>
-    <span><b>${esc(head)}${n ? `<em>${esc(dateText(n.date))}</em>` : ''}</b><small>${esc([roundName(t), where].filter(Boolean).join('　'))}${m && n ? `　${esc(markText(t, m))}` : ''}</small></span>
+    <span><b>${esc(head)}${n ? `<em>${esc(dateText(n.date))}</em>` : ''}</b><small>${esc([roundName(t), where].filter(Boolean).join('　'))}${m && n ? `　${esc(markText(t, m))}` : ''}${from ? `　${esc(dateText(from))}から受付` : ''}${isAuto(t) ? `<em class="ticket-auto">${svg(AUTO, 12)}自動</em>` : ''}</small></span>
     ${side ? `<i class="ticket-left">${esc(side)}</i>` : ''}${CHEVRON}</button>`;
 }
 
@@ -79,6 +86,45 @@ function bindRows(root: ParentNode, back?: string): void {
   root.querySelectorAll<HTMLElement>('[data-ticket]').forEach(b => b.addEventListener('click', () => openTicket(b.dataset.ticket!, back)));
 }
 
+// ---------- 公式の日時を確かめる ----------
+
+const KEY_ORDER: DateKey[] = ['close', 'result', 'start', 'pay'];
+const datesText = (kind: TicketKind, d: Ticket['dates']) => KEY_ORDER.filter(k => d[k]).map(k => `${keyName(kind, k)} ${dateText(d[k]!)}`).join('、');
+
+/** おかしい所があって、勝手には入れなかった受付 */
+const checkRowsHtml = (liveIds?: Set<string>) => toCheck().filter(x => !liveIds || liveIds.has(x.live.id)).map(({ round: r, live }) =>
+  `<button type="button" class="seat-row ticket-row is-soon" data-check="${esc(r.id)}"><span class="seat-row-icon">${svg(EYE)}</span><span><b>日時を確かめてください</b><small>${esc(r.name)}　${esc(liveName(live))}</small></span>${CHEVRON}</button>`).join('');
+const bindChecks = (root: ParentNode, back?: string) => root.querySelectorAll<HTMLElement>('[data-check]').forEach(b => b.addEventListener('click', () => openCheck(b.dataset.check!, back)));
+
+const sourceLink = (url: string) => (/^https:\/\/(www\.nogizaka46|sakurazaka46)\.com\//.test(url)
+  ? `<a class="btn btn-secondary ticket-link" href="${esc(url)}" target="_blank" rel="noopener">公式の案内を開く</a>` : '');
+
+export function openCheck(id: string, back?: string): void {
+  const x = toCheck().find(c => c.round.id === id);
+  if (!x) return;
+  const { round: r, live } = x;
+  showModal('日時を確かめる', `<div class="ticket-view">
+    <p class="seat-sub">${esc(liveName(live))}</p>
+    <p class="seat-number">${esc(r.name)}</p>
+    <p class="ticket-warn">${esc(r.check)}。自動では入れていません。</p>
+    <ul class="ticket-dates">${KEYS[r.kind].filter(k => r.dates[k]).map(k => `<li><span>${keyName(r.kind, k)}</span><b>${esc(dateText(r.dates[k]!))}</b><i></i></li>`).join('')}</ul>
+    <h4 class="seat-head">公式の案内</h4>
+    <p class="ticket-quote">${esc(r.quote)}</p>
+    <div class="seat-acts">${sourceLink(r.url)}</div>
+    <div class="seat-acts ticket-acts"><button type="button" class="btn btn-primary" id="check-use">この日時で入れる</button><button type="button" class="btn btn-secondary" id="check-edit">直して入れる</button><button type="button" class="btn btn-secondary" id="check-no">入れない</button></div>
+  </div>`, { detent: 'large' });
+  const root = document.querySelector<HTMLElement>('.ticket-view')!;
+  root.querySelector('#check-use')!.addEventListener('click', () => { decide(id, true); showToast('チケットの日時を入れました', 'success'); openTicket(id, back); });
+  root.querySelector('#check-edit')!.addEventListener('click', () => { decide(id, true); editTicket(getTicket(id), back ?? live.id); });
+  root.querySelector('#check-no')!.addEventListener('click', () => { decide(id, false); showToast('入れないでおきます', 'info'); toDetails(back ?? live.id); });
+}
+
+/** 公式の日時を読んで入れる。新しく入った時だけ、一言出す */
+export async function refreshOfficialTickets(force = false): Promise<void> {
+  const n = await importOfficialTickets(force);
+  if (n) showToast(`公式の案内から、受付の日時を${n}件入れました`, 'success');
+}
+
 // ---------- TOP ----------
 
 async function checkPush(): Promise<void> {
@@ -92,18 +138,20 @@ function drawTop(): void {
   const box = document.getElementById('ticket-top');
   if (!box) return;
   const list = sorted(getTickets().filter(waiting));
-  if (!list.length) { box.innerHTML = ''; return; }
+  const checks = checkRowsHtml();
+  if (!list.length && !checks) { box.innerHTML = ''; return; }
   box.innerHTML = `<div class="upcoming-section">
     <div class="section-header">
       <h2 class="section-title ticket-title">${svg(TICKET)}チケットの締切</h2>
       <button type="button" class="btn btn-secondary btn-sm" id="ticket-bell">${svg(BELL, 15)}知らせ方</button>
     </div>
     <div class="card ticket-card">
-      ${list.slice(0, 3).map(t => rowHtml(t, true)).join('')}
+      ${checks}${list.slice(0, 3).map(t => rowHtml(t, true)).join('')}
       ${notYet() ? `<button type="button" class="seat-row is-add" id="ticket-off"><span class="seat-row-icon">${svg(BELL)}</span><span>${ticketCloud() === 'ok' || ticketCloud() === 'unknown' ? '通知がオフです。オンにする' : '通知はまだ届きません。わけを見る'}</span></button>` : ''}
       ${getTickets().length > 3 || list.length > 3 ? '<button type="button" class="seat-row is-add" id="ticket-all"><span class="seat-row-icon"></span><span>すべて見る</span></button>' : ''}
     </div></div>`;
   bindRows(box);
+  bindChecks(box);
   box.querySelector('#ticket-bell')!.addEventListener('click', () => openTicketSettings());
   box.querySelector('#ticket-off')?.addEventListener('click', () => openTicketSettings());
   box.querySelector('#ticket-all')?.addEventListener('click', () => openAllTickets());
@@ -116,12 +164,14 @@ export function bindTicketSection(): void {
 window.addEventListener(TICKETS_CHANGED, () => drawTop());
 
 export function openAllTickets(): void {
-  const all = sorted(getTickets()), on = all.filter(waiting), done = all.filter(t => !waiting(t));
+  const all = sorted(getTickets()), on = all.filter(waiting), done = all.filter(t => !waiting(t)), checks = checkRowsHtml();
   showModal('チケットの締切', `<div class="ticket-view">
+    ${checks ? `<div class="seat-list">${checks}</div>` : ''}
     ${on.length ? `<div class="seat-list">${on.map(t => rowHtml(t, true)).join('')}</div>` : '<p class="seat-note">これからの締切はありません。</p>'}
     ${done.length ? `<h4 class="seat-head">済んだもの</h4><div class="seat-list">${done.map(t => rowHtml(t, true)).join('')}</div>` : ''}
   </div>`);
   bindRows(document.querySelector('.ticket-view')!);
+  bindChecks(document.querySelector('.ticket-view')!);
 }
 
 // ---------- 公演の詳細 ----------
@@ -131,7 +181,7 @@ export function ticketRowsHtml(live: Live): string {
   const list = sorted(getTickets().filter(t => { const id = shownLiveId(t.liveId); return id === live.id || id === live.parentId || kids.has(id); }));
   if (!list.length && over(live)) return '';
   return `<div class="ticket-box"><h4>チケット</h4><div class="seat-rows">
-    ${list.map(t => rowHtml(t, kids.has(shownLiveId(t.liveId)))).join('')}
+    ${checkRowsHtml(new Set([live.id, live.parentId ?? '', ...kids]))}${list.map(t => rowHtml(t, kids.has(shownLiveId(t.liveId)))).join('')}
     ${over(live) ? '' : `<button type="button" class="seat-row is-add" id="ticket-add"><span class="seat-row-icon">${svg(TICKET)}</span><span>${list.length ? 'ほかの受付を入れる' : '申込や発売の日時を入れる'}</span></button>`}
   </div></div>`;
 }
@@ -139,6 +189,7 @@ export function bindTicketRows(liveId: string): void {
   const box = document.querySelector('.modal-body .ticket-box');
   if (!box) return;
   bindRows(box, liveId);
+  bindChecks(box, liveId);
   box.querySelector('#ticket-add')?.addEventListener('click', () => editTicket(null, liveId));
 }
 
@@ -155,11 +206,14 @@ export function openTicket(id: string, back?: string): void {
     return `<li class="${isNext ? 'is-next' : past || idle ? 'is-past' : ''}"><span>${keyName(t.kind, k)}</span><b>${esc(dateText(x))}</b><i>${isNext || !past && !idle ? esc(leftText(x, now)) : k === 'close' && m ? '申込済み' : k === 'pay' && m === 'paid' ? '入金済み' : past ? '過ぎました' : ''}</i></li>`;
   }).join('');
 
+  const from = opens(t), src = isAuto(t) ? officialOf(t.id) : null, diff = src && officialDiff(t);
+  const first = from ? `<li><span>受付の開始</span><b>${esc(dateText(from))}</b><i>${esc(leftText(from, now))}</i></li>` : '';
+
   const acts: [Mark, string][] = [];
   let ask = '';
   if (t.kind === 'lottery') {
     const out = !!t.dates.result && timeOf(t.dates.result) <= now;
-    if (!m && !out && !(t.dates.close && timeOf(t.dates.close) <= now)) acts.push(['applied', '申し込んだ'], ['skip', '見送る']);
+    if (!m && !out && !(t.dates.close && timeOf(t.dates.close) <= now)) acts.push(...(from ? [] : [['applied', '申し込んだ']] as [Mark, string][]), ['skip', '見送る']);
     else if (!m && !out) { ask = '申し込んでありますか？'; acts.push(['applied', '申し込んだ'], ['skip', '見送った']); }
     else if (!m || m === 'applied') {
       if (out || !t.dates.result) { ask = '当落はどうでしたか？'; acts.push(['won', '当選した'], ['lost', '落選した']); }
@@ -175,12 +229,18 @@ export function openTicket(id: string, back?: string): void {
     <p class="seat-sub">${esc(live ? `${liveName(live)}${isTour(live) ? '（ツアー全体）' : ''}` : '')}</p>
     <p class="seat-number">${esc(roundName(t))}</p>
     ${m ? `<p class="ticket-state">${esc(markText(t, m))}<button type="button" id="ticket-undo">取り消す</button></p>` : ''}
-    <ul class="ticket-dates">${rows}</ul>
+    <ul class="ticket-dates">${first}${rows}</ul>
+    ${m === 'won' && !t.dates.pay && t.kind === 'lottery' ? `<p class="ticket-ask">入金の締切は、当選のメールに書いてあります。入れておくと、前もって知らせます。</p><div class="seat-acts ticket-acts"><button type="button" class="btn btn-primary" id="ticket-pay">入金の締切を入れる</button></div>` : ''}
     ${ask ? `<p class="ticket-ask">${ask}</p>` : ''}
     ${acts.length ? `<div class="seat-acts ticket-acts">${acts.map(([k, text], i) => `<button type="button" class="btn ${i ? 'btn-secondary' : 'btn-primary'}" data-mark="${k}">${text}</button>`).join('')}</div>` : ''}
     <h4 class="seat-head">これから届く通知</h4>
     ${coming.length ? `<ul class="ticket-coming">${coming.map(r => { const a = jst(r.at); return `<li>${svg(BELL, 15)}<b>${dayText(a.d)} ${a.t.replace(/^0/, '')}</b><span>${esc(message(t, r, '').title)}</span></li>`; }).join('')}</ul>` : '<p class="seat-note">この受付で知らせることは、もうありません。</p>'}
     ${coming.length ? notYetHtml() : ''}
+    ${src ? `<h4 class="seat-head">公式の案内</h4>
+      ${diff ? `<p class="ticket-warn">今の公式の案内は、${esc(datesText(t.kind, diff))}です。</p>` : ''}
+      <p class="ticket-quote">${esc(src.quote)}</p>
+      <p class="seat-note">${src.was?.length ? `${dayText(jst(Date.parse(src.at)).d)}に、日時が変わったのを見つけて直しました。` : '公式の案内から自動で入れました。'}${t.kind === 'lottery' && !t.dates.result ? '当落の発表日は、まだ案内にありません。' : ''}</p>
+      <div class="seat-acts">${sourceLink(src.url)}${diff ? '<button type="button" class="btn btn-secondary" id="ticket-follow">公式の日時に合わせる</button>' : ''}</div>` : ''}
     ${others.length ? `<p class="seat-note">ほかの人：${esc(others.join('、'))}</p>` : ''}
     <div class="seat-acts ticket-foot">
       <button type="button" class="btn btn-secondary" id="ticket-edit">直す</button>
@@ -197,6 +257,8 @@ export function openTicket(id: string, back?: string): void {
   };
   root.querySelectorAll<HTMLElement>('[data-mark]').forEach(b => b.addEventListener('click', () => set(b.dataset.mark as Mark)));
   root.querySelector('#ticket-undo')?.addEventListener('click', () => set(m === 'paid' ? 'won' : (m === 'won' || m === 'lost') && t.kind === 'lottery' ? 'applied' : null));
+  root.querySelector('#ticket-pay')?.addEventListener('click', () => { editTicket(t, back ?? t.liveId); document.querySelector('[data-key="pay"][data-part="d"]')?.closest('.ticket-when')?.scrollIntoView({ block: 'center' }); });
+  root.querySelector('#ticket-follow')?.addEventListener('click', () => { saveTicket({ ...t, dates: { ...diff, ...(t.dates.pay ? { pay: t.dates.pay } : {}) } }); openTicket(id, back); });
   root.querySelector('#ticket-edit')!.addEventListener('click', () => editTicket(t, back ?? t.liveId));
   root.querySelector('#ticket-how')!.addEventListener('click', () => openTicketSettings(() => openTicket(id, back)));
   root.querySelector('#ticket-back')!.addEventListener('click', () => toDetails(back ?? shownLiveId(t.liveId)));
@@ -305,6 +367,11 @@ export function openTicketSettings(done?: () => void, lead = ''): void {
     <div class="push-pref-list"><label class="push-pref-row"><span class="push-pref-label"><span class="push-pref-title">チケットの通知</span><span class="push-pref-desc">この端末に知らせます</span></span>
       <span class="glass-switch"><input type="checkbox" id="ticket-push" /><i></i></span></label></div>
     <div id="ticket-timing"></div>
+    <h4 class="seat-head">公式の案内から入れる</h4>
+    <div class="push-pref-list"><label class="push-pref-row"><span class="push-pref-label"><span class="push-pref-title">日時を自動で入れる</span><span class="push-pref-desc">乃木坂46と櫻坂46の公式サイトから</span></span>
+      <span class="glass-switch"><input type="checkbox" id="ticket-auto" /><i></i></span></label></div>
+    <div id="ticket-kinds"></div>
+    <p class="seat-note">入金の締切は公式サイトに出ないので、当選した時に入れてください。</p>
     <p class="seat-note">申し込んだ後の締切や、落選した後の入金のように、済んだことは知らせません。</p>
     <p class="seat-note">設定した時刻から1分ほどで届く見込みです。電源が切れている時や圏外では、つながってから届きます。集中モードでは表示されないことがあります。</p>
     <div class="seat-acts"><button type="button" class="btn btn-secondary" id="ticket-test">ためしに1通送る</button>${done ? '<button type="button" class="btn btn-secondary" id="ticket-done">戻る</button>' : ''}</div>
@@ -323,7 +390,7 @@ export function openTicketSettings(done?: () => void, lead = ''): void {
     const list: Pick[] = [{
       id: 'ticket-pick-me', label: 'この端末を使う人', allLabel: '選んでください', selected: p.member ? [p.member] : [],
       options: getMembers().map(m => ({ value: m.id, label: m.nickname || m.name, color: /^#[0-9a-f]{3,8}$/i.test(m.color || '') ? m.color! : '#a78bfa' })),
-      onChange: ([v]) => { saveTicketPrefs({ member: v ?? '' }); draw(); },
+      onChange: ([v]) => { saveTicketPrefs({ member: v ?? '' }); applyKinds(); draw(); },
     }, ...TIMING.map(([g, label, opts]): Pick => ({
       id: `ticket-pick-${g}`, label, allLabel: '知らせない', multi: true, selected: p.timing[g],
       options: opts.map(w => ({ value: w, label: WHEN[w] })),
@@ -336,8 +403,24 @@ export function openTicketSettings(done?: () => void, lead = ''): void {
     }))];
     root.querySelector('#ticket-timing')!.innerHTML = `<div class="glass-picks ticket-picks">${list.map(glassPickHtml).join('')}</div>`;
     list.forEach(bindGlassPick);
+    // 自分が応募しない受付は、選ばなければ出なくなり、通知も来ない（ほかの人の画面には残る）
+    const kinds: Pick = {
+      id: 'ticket-pick-kinds', label: '入れる受付', allLabel: 'すべて', multi: true, selected: p.kinds,
+      options: ROUND_KINDS.map(([value, label]) => ({ value, label })),
+      onChange: v => { saveTicketPrefs({ kinds: v }); applyKinds(); const el = root.querySelector('#ticket-pick-kinds .glass-pick-value'), names = ROUND_KINDS.filter(([k]) => v.includes(k)).map(([, l]) => l); if (el) el.textContent = names.length > 2 ? `${names[0]} ほか${names.length - 1}` : names.join('、') || 'すべて'; },
+    };
+    root.querySelector('#ticket-kinds')!.innerHTML = p.auto ? `<div class="glass-picks ticket-picks">${glassPickHtml(kinds)}</div>` : '';
+    if (p.auto) bindGlassPick(kinds);
   };
   draw();
+  const auto = root.querySelector<HTMLInputElement>('#ticket-auto')!;
+  auto.checked = getTicketPrefs().auto;
+  auto.addEventListener('change', () => {
+    saveTicketPrefs({ auto: auto.checked });
+    draw();
+    if (auto.checked) void refreshOfficialTickets(true);
+    else showToast('これからは自動で入れません。入っている日時は残ります', 'info');
+  });
   // 許可の問いは、押した直後でないと出せない（iPhone）。先に調べておいた状態で決める
   let endpoint: string | null = null;
   void currentEndpoint().then(e => { endpoint = e; pushOn = sw.checked = !!e && getTicketPrefs().on; why(); });
