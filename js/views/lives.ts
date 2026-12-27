@@ -11,6 +11,7 @@ import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 import { calendarShows, logoOf, markHtml, officialTourLogo } from '../calendarShows.js';
 import { bindLogoPick, logoPickHtml } from '../logoPick.js';
+import { monthSwipe } from '../components/MonthSwipe.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -1634,9 +1635,7 @@ function openQuickRecordModal(members) {
 }
 
 // ---- カレンダービュー ----
-function renderLivesCalendar(filteredLives, members, now, content) {
-  const year = livesCalendarDate.getFullYear();
-  const month = livesCalendarDate.getMonth();
+function livesMonthHtml(year, month, filteredLives, members, now) {
   const firstDow = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const nowStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
@@ -1706,28 +1705,30 @@ function renderLivesCalendar(filteredLives, members, now, content) {
     </div>`;
   }
 
-  const html = `
+  return `<div class="cal-grid">${cells}</div>${cal.caption()}`;
+}
+
+function renderLivesCalendar(filteredLives, members, now, content) {
+  const container = content.querySelector('#cal-container');
+  if (!container) return;
+  const from = by => new Date(livesCalendarDate.getFullYear(), livesCalendarDate.getMonth() + by, 1);
+  const pane = by => livesMonthHtml(from(by).getFullYear(), from(by).getMonth(), filteredLives, members, now);
+  const label = () => `${livesCalendarDate.getFullYear()}年${livesCalendarDate.getMonth() + 1}月`;
+  container.innerHTML = `
     <div class="cal-nav">
       <button class="cal-nav-btn" id="cal-prev">‹</button>
-      <span class="cal-month-label">${year}年${month+1}月</span>
+      <span class="cal-month-label">${label()}</span>
       <button class="cal-nav-btn" id="cal-next">›</button>
     </div>
     <div class="cal-weekdays">${['日','月','火','水','木','金','土'].map((w,i)=>`<div class="cal-wd${i===0?' weekend':i===6?' saturday':''}">${w}</div>`).join('')}</div>
-    <div class="cal-grid">${cells}</div>
-    ${cal.caption()}
+    <div class="cal-swipe"><div class="cal-pane">${pane(0)}</div></div>
   `;
-
-  const container = content.querySelector('#cal-container');
-  if (!container) return;
-  container.innerHTML = html;
-  container.querySelector('#cal-prev')?.addEventListener('click', () => {
-    livesCalendarDate = new Date(year, month - 1, 1);
-    renderLivesCalendar(filteredLives, members, now, content);
+  const swipe = monthSwipe(container.querySelector('.cal-swipe'), {
+    pane,
+    set: by => { livesCalendarDate = from(by); container.querySelector('.cal-month-label').textContent = label(); },
   });
-  container.querySelector('#cal-next')?.addEventListener('click', () => {
-    livesCalendarDate = new Date(year, month + 1, 1);
-    renderLivesCalendar(filteredLives, members, now, content);
-  });
+  container.querySelector('#cal-prev')?.addEventListener('click', () => swipe.move(-1));
+  container.querySelector('#cal-next')?.addEventListener('click', () => swipe.move(1));
 }
 
 // ---- Utilities ----

@@ -198,6 +198,8 @@ function initPullToRefresh(router: Router): void {
 
     document.addEventListener('touchmove', (e) => {
         if (!pulling) return;
+        // カレンダーを横に払っている指（MonthSwipe）では更新しない
+        if (e.defaultPrevented) { pulling = false; hideTopProgress(); return; }
         const t = e.touches[0];
         if (!t) return;
         const dy = t.clientY - startY;

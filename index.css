@@ -5421,3 +5421,10 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .heard-card b { display: block; font-size: 14px; font-weight: 700; }
 .heard-card small { display: block; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
 .heard-open { flex: none; font-size: 12px; color: var(--text-secondary); }
+
+/* ---- カレンダーを払って月を移る（js/components/MonthSwipe.ts） ---- */
+.cal-swipe { touch-action: pan-y; }      /* 縦のスクロールは画面に、横はこちらで */
+.cal-pane { display: flow-root; }
+.cal-swipe.is-swiping { position: relative; box-sizing: content-box; overflow: hidden; margin: -6px calc(-1 * var(--pad)) 0; padding: 6px var(--pad) 0; }
+.cal-swipe.is-swiping > .cal-pane { position: absolute; top: 6px; left: var(--pad); width: calc(100% - 2 * var(--pad)); will-change: transform, opacity; }
+.card:has(.cal-swipe):is(:hover, :active) { transform: none; }      /* 払っている間に、カードが縮まない */

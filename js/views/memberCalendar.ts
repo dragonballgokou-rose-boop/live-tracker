@@ -10,6 +10,7 @@ import { fetchOfficialMembers, getOfficialMemberSync } from '../officialMembers.
 import { slotNote } from '../daySlots.js';
 import { calendarShows, loadShows, showsOn, type CalendarShows } from '../calendarShows.js';
 import { bindGlassPick, glassPickHtml, type Pick } from '../components/GlassMenu.js';
+import { monthSwipe } from '../components/MonthSwipe.js';
 import { isJapaneseHoliday, shortLiveName } from '../utils.js';
 import type { Live, Member } from '../types.js';
 import {
@@ -109,11 +110,10 @@ const asLive = (p: Plan, person: CalendarPerson, name = p.t.replace(/[「」]/g,
 /** その日の公演に行く（行くつもりの）自分たち */
 const goers = (d: Day, ds: string): Member[] => getMembers().filter(m => d.shows.some(x => ['going', 'planned'].includes(getDayAttendanceStatus(x.live.id, ds, m.id))));
 
-function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, oshi: CalendarPerson[], data: PersonCalendar, lives: Plan[]): void {
-  const today = nowJst().slice(0, 10), off = new Set(saved.off ?? []);
-  const [year, mon] = [+month.slice(0, 4), +month.slice(5) - 1];
-  const mine = getLives().filter(l => l.eventType !== 'tour' && (l.artist || '').trim() === ARTIST[person.group]);
-  const days = daysOf(month, person, data, lives, mine, calendarShows(mine, year, mon));
+/** 1か月分のマスと、その月の数。at … 選ぶ日（別の月の日なら、その月で最初に見せる日を選ぶ） */
+function monthView(ym: string, at: string, person: CalendarPerson, data: PersonCalendar, lives: Plan[], mine: Live[], off: Set<Filter>, today: string) {
+  const [year, mon] = [+ym.slice(0, 4), +ym.slice(5) - 1];
+  const days = daysOf(ym, person, data, lives, mine, calendarShows(mine, year, mon));
   // 帯は、この人の出る日どうしだけをつなぐ
   const cal = calendarShows(mine, year, mon, [], (l, ds) => ['no', 'off'].includes(castOf(person, l, ds, lives, data.off).state));
   const count = (f: (d: Day) => number) => [...days.values()].reduce((n, d) => n + f(d), 0);
@@ -123,10 +123,37 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
     const v = { shows: off.has('live') ? [] : d.shows, lives: off.has('live') ? [] : d.lives, media: off.has('media') ? [] : d.media, blog: off.has('blog') ? [] : d.blog };
     if (v.shows.length + v.lives.length + v.media.length + v.blog.length) seen.set(ds, v);
   }
-  if (!picked.startsWith(month)) {
+  if (!at.startsWith(ym)) {
     const list = [...seen.keys()].sort();
-    picked = today.startsWith(month) ? (seen.has(today) ? today : list.find(d => d > today) ?? today) : list[0] ?? '';
+    at = today.startsWith(ym) ? (seen.has(today) ? today : list.find(d => d > today) ?? today) : list[0] ?? '';
   }
+
+  const start = new Date(year, mon, 1).getDay(), length = new Date(year, mon + 1, 0).getDate();
+  let cells = '<div class="cal-day cal-day-empty"></div>'.repeat(start), faint = false, going = false;
+  for (let n = 1; n <= length; n++) {
+    const ds = `${ym}-${pad(n)}`, d = seen.get(ds), dow = (start + n - 1) % 7, past = ds < today;
+    const us = d ? goers(d, ds) : [];
+    going ||= us.length > 0;
+    const slots = (d?.shows ?? []).map(s => { const st = s.cast.state; faint ||= st === 'group';
+      return `<div class="${st === 'yes' ? '' : `mc-faint${st === 'off' ? ' is-off' : ''}`}">${st === 'off' ? cal.event({ id: s.live.id, name: '休演', artist: '', dateStart: ds, dateEnd: ds } as unknown as Live, ds, { past, click: false }) : cal.event(s.live, ds, { past, click: false, only: s.cast.state === 'yes' ? s.cast.only : undefined })}</div>`; }).join('')
+      + (d?.lives ?? []).map(p => { faint ||= !!p.all && !p.news; return `<div class="${p.all ? `mc-faint${p.news ? ' is-off' : ''}` : ''}">${cal.event(p.news ? asLive(p, person, '休演') : asLive(p, person), ds, { past, click: false })}</div>`; }).join('');
+    const kinds = [...new Set((d?.media ?? []).map(p => p.k))];
+    const marks = [...kinds.slice(0, 3).map(k => `<i class="mc-mark">${svg(ICON[k] ?? ICON.other!, 13)}</i>`), kinds.length > 3 ? '<i class="mc-mark">…</i>' : '', d?.blog.length ? `<i class="mc-mark is-blog">${svg(ICON.blog!, 13)}</i>` : ''].join('');
+    const say = d ? [...d.shows.map(s => s.live.name), ...d.lives.map(p => p.t), d.media.length ? `出演${d.media.length}件` : '', d.blog.length ? `ブログ${d.blog.length}件` : '', us.length ? '自分たちの参戦あり' : ''].filter(Boolean).join('、') : '予定なし';
+    cells += `<div role="button" tabindex="0" class="cal-day mc-day${ds === today ? ' cal-day-today' : ''}${ds === at ? ' is-picked' : ''}" data-day="${ds}" aria-label="${n}日 ${esc(say)}" aria-pressed="${ds === at}">
+      <span class="cal-day-num${isJapaneseHoliday(ds) || dow === 0 ? ' weekend' : dow === 6 ? ' saturday' : ''}">${n}${us.length ? `<i class="mc-us" style="color:${esc(us[0]!.color)}">${svg(ICON.ticket!, 12)}</i>` : ''}</span>
+      ${slots}${marks ? `<span class="mc-marks">${marks}</span>` : ''}</div>`;
+  }
+  return { seen, counts, at, faint, going, html: `<div class="cal-grid">${cells}</div>` };
+}
+
+/** keep … 払って移った時の、もう画面にある月。マスは作り直さず、これを使う */
+function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, oshi: CalendarPerson[], data: PersonCalendar, lives: Plan[], keep?: HTMLElement): void {
+  const today = nowJst().slice(0, 10), off = new Set(saved.off ?? []);
+  const mine = getLives().filter(l => l.eventType !== 'tour' && (l.artist || '').trim() === ARTIST[person.group]);
+  const view = (ym: string, at = '') => monthView(ym, at, person, data, lives, mine, off, today);
+  const { seen, counts, at, faint, going, html } = view(month, picked), shown = month;
+  picked = at;
 
   // ── 選ぶ所 ──
   const face = faces.get(`${person.group}${plainName(person.name)}`);
@@ -151,24 +178,6 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
   const go = (m: string) => { month = m; picked = ''; draw(box, index, person, oshi, data, lives); };
   const chip = (f: Filter, name: string, icon: string) => `<button type="button" class="history-chip mc-chip is-${f}${off.has(f) ? '' : ' history-chip-active'}" data-member data-mc="${f}" aria-pressed="${!off.has(f)}">${svg(icon, 14)}${name} <span class="filter-count">${counts[f]}</span></button>`;
 
-  // ── カレンダー ──
-  const start = new Date(year, mon, 1).getDay(), length = new Date(year, mon + 1, 0).getDate();
-  let cells = '<div class="cal-day cal-day-empty"></div>'.repeat(start), faint = false, going = false;
-  for (let n = 1; n <= length; n++) {
-    const ds = `${month}-${pad(n)}`, d = seen.get(ds), dow = (start + n - 1) % 7, past = ds < today;
-    const us = d ? goers(d, ds) : [];
-    going ||= us.length > 0;
-    const slots = (d?.shows ?? []).map(s => { const st = s.cast.state; faint ||= st === 'group';
-      return `<div class="${st === 'yes' ? '' : `mc-faint${st === 'off' ? ' is-off' : ''}`}">${st === 'off' ? cal.event({ id: s.live.id, name: '休演', artist: '', dateStart: ds, dateEnd: ds } as unknown as Live, ds, { past, click: false }) : cal.event(s.live, ds, { past, click: false, only: s.cast.state === 'yes' ? s.cast.only : undefined })}</div>`; }).join('')
-      + (d?.lives ?? []).map(p => { faint ||= !!p.all && !p.news; return `<div class="${p.all ? `mc-faint${p.news ? ' is-off' : ''}` : ''}">${cal.event(p.news ? asLive(p, person, '休演') : asLive(p, person), ds, { past, click: false })}</div>`; }).join('');
-    const kinds = [...new Set((d?.media ?? []).map(p => p.k))];
-    const marks = [...kinds.slice(0, 3).map(k => `<i class="mc-mark">${svg(ICON[k] ?? ICON.other!, 13)}</i>`), kinds.length > 3 ? '<i class="mc-mark">…</i>' : '', d?.blog.length ? `<i class="mc-mark is-blog">${svg(ICON.blog!, 13)}</i>` : ''].join('');
-    const say = d ? [...d.shows.map(s => s.live.name), ...d.lives.map(p => p.t), d.media.length ? `出演${d.media.length}件` : '', d.blog.length ? `ブログ${d.blog.length}件` : '', us.length ? '自分たちの参戦あり' : ''].filter(Boolean).join('、') : '予定なし';
-    cells += `<div role="button" tabindex="0" class="cal-day mc-day${ds === today ? ' cal-day-today' : ''}${ds === picked ? ' is-picked' : ''}" data-day="${ds}" aria-label="${n}日 ${esc(say)}" aria-pressed="${ds === picked}">
-      <span class="cal-day-num${isJapaneseHoliday(ds) || dow === 0 ? ' weekend' : dow === 6 ? ' saturday' : ''}">${n}${us.length ? `<i class="mc-us" style="color:${esc(us[0]!.color)}">${svg(ICON.ticket!, 12)}</i>` : ''}</span>
-      ${slots}${marks ? `<span class="mc-marks">${marks}</span>` : ''}</div>`;
-  }
-
   const read = index.months[person.group] ?? [];
   const gap = read.length && month < read[0]! ? `出演の予定を集めたのは${label(read[0]!)}からです。この月は、公演とブログだけが出ます。`
     : read.length && month > read.at(-1)! ? 'この月の出演の予定は、まだ読み込んでいません。' : '';
@@ -181,7 +190,7 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
     <div class="card mc-card">
       <div class="cal-nav"><button type="button" class="cal-nav-btn" id="mc-prev" aria-label="前の月"${month <= first ? ' disabled' : ''}>‹</button><span class="cal-month-label">${label(month)}</span><button type="button" class="cal-nav-btn" id="mc-next" aria-label="次の月"${month >= last ? ' disabled' : ''}>›</button></div>
       <div class="cal-weekdays">${[...WD].map((w, i) => `<div class="cal-wd${i === 0 ? ' weekend' : i === 6 ? ' saturday' : ''}">${w}</div>`).join('')}</div>
-      <div class="cal-grid">${cells}</div>
+      <div class="cal-swipe"><div class="cal-pane">${html}</div></div>
       ${faint || going ? `<p class="mc-key">${going ? `<span><i class="mc-us">${svg(ICON.ticket!, 13)}</i>自分たちが行く日</span>` : ''}${faint ? '<span><i class="mc-dim">薄い字</i>出演者の名前が公式に無い公演</span>' : ''}</p>` : ''}
     </div>
     <div class="card mc-list" id="mc-list">${dayHtml(person, picked, seen.get(picked), today)}</div>
@@ -189,8 +198,18 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
 
   bindGlassPick(who);
   bindGlassPick(when);
-  box.querySelector('#mc-prev')?.addEventListener('click', () => go(shift(month, -1)));
-  box.querySelector('#mc-next')?.addEventListener('click', () => go(shift(month, 1)));
+  const cells = box.querySelector<HTMLElement>('.cal-swipe')!;
+  if (keep) cells.firstElementChild!.replaceWith(keep);
+  const mark = () => cells.querySelectorAll<HTMLElement>('.mc-day').forEach(x => { const on = x.dataset.day === picked; x.classList.toggle('is-picked', on); x.setAttribute('aria-pressed', String(on)); });
+  if (keep) mark();
+  const swipe = monthSwipe(cells, {
+    pane: by => view(shift(month, by)).html,
+    can: by => { const m = shift(month, by); return by < 0 ? m >= first : m <= last; },
+    set: by => { month = shift(month, by); picked = ''; box.querySelector('.cal-month-label')!.textContent = label(month); },
+    done: pane => draw(box, index, person, oshi, data, lives, pane),
+  });
+  box.querySelector('#mc-prev')?.addEventListener('click', () => swipe.move(-1));
+  box.querySelector('#mc-next')?.addEventListener('click', () => swipe.move(1));
   box.querySelectorAll<HTMLElement>('[data-mc]').forEach(b => b.addEventListener('click', () => {
     const f = b.dataset.mc as Filter;
     if (off.has(f)) off.delete(f); else off.add(f);
@@ -199,15 +218,16 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
   }));
   const pick = (b: HTMLElement) => {
     picked = b.dataset.day!;
-    box.querySelectorAll<HTMLElement>('.mc-day').forEach(x => { x.classList.toggle('is-picked', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+    // 払った月が収まる前に押された。その月で描き直す
+    if (month !== shown) { draw(box, index, person, oshi, data, lives); return; }
+    mark();
     const list = box.querySelector<HTMLElement>('#mc-list')!;
     list.innerHTML = dayHtml(person, picked, seen.get(picked), today);
     if (list.getBoundingClientRect().top > window.innerHeight - 180) list.scrollIntoView({ block: 'center', behavior: 'smooth' });
   };
-  box.querySelectorAll<HTMLElement>('.mc-day').forEach(b => {
-    b.addEventListener('click', () => pick(b));
-    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(b); } });
-  });
+  const dayOf = (e: Event) => (e.target as HTMLElement).closest<HTMLElement>('.mc-day');
+  cells.addEventListener('click', e => { const b = dayOf(e); if (b) pick(b); });
+  cells.addEventListener('keydown', e => { const b = dayOf(e); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(b); } });
 }
 
 /** 顔写真は、今のメンバー一覧にある公式の写真の場所をそのまま使う */

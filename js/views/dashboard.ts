@@ -11,6 +11,7 @@ import { isJapaneseHoliday, memberAvatarHtml, resolveDefaultArtistFilter, shortL
 import { calendarShows } from '../calendarShows.js';
 import { ticketSectionHtml, bindTicketSection } from './ticket.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
+import { monthSwipe } from '../components/MonthSwipe.js';
 
 let dashboardViewMode = 'tl';      // 'tl' | 'calendar'
 let dashboardCalendarDate = null;  // null = use current month on first load
@@ -185,25 +186,31 @@ export function renderDashboard() {
     });
 
     // Month navigation helper
-    const updateSchedule = () => {
+    let swipe = null;
+    const showLabel = () => {
       const label = document.getElementById('cal-month-label');
       if (label) {
         const y = dashboardCalendarDate.getFullYear();
         const m = dashboardCalendarDate.getMonth() + 1;
         label.textContent = `${y}年${m}月`;
       }
+    };
+    const updateSchedule = () => {
+      showLabel();
       if (dashboardViewMode === 'calendar') {
-        renderDashboardCalendar(dashboardCalendarDate, lives, members, now, attMap);
+        swipe = renderDashboardCalendar(lives, members, now, attMap, showLabel);
       } else {
         renderDateSchedule(dashboardCalendarDate, lives, members, now, attMap);
       }
     };
 
     document.getElementById('cal-prev')?.addEventListener('click', () => {
+      if (swipe) { swipe.move(-1); return; }
       dashboardCalendarDate = new Date(dashboardCalendarDate.getFullYear(), dashboardCalendarDate.getMonth() - 1, 1);
       updateSchedule();
     });
     document.getElementById('cal-next')?.addEventListener('click', () => {
+      if (swipe) { swipe.move(1); return; }
       dashboardCalendarDate = new Date(dashboardCalendarDate.getFullYear(), dashboardCalendarDate.getMonth() + 1, 1);
       updateSchedule();
     });
@@ -321,10 +328,7 @@ function renderDateSchedule(month, lives, members, now, attMap) {
 }
 
 // ---------- Calendar Grid View ----------
-function renderDashboardCalendar(month, lives, members, now, attMap) {
-  const container = document.getElementById('date-schedule');
-  if (!container) return;
-
+function dashboardMonthHtml(month, lives, members, now, attMap) {
   const year = month.getFullYear();
   const mon = month.getMonth();
   const firstDow = new Date(year, mon, 1).getDay();
@@ -341,12 +345,6 @@ function renderDashboardCalendar(month, lives, members, now, attMap) {
       if (!dayMap[dateStr].find(l => l.id === live.id)) dayMap[dateStr].push(live);
     });
   });
-
-  const WD = ['日', '月', '火', '水', '木', '金', '土'];
-  const wdHeaders = WD.map((w, i) => {
-    const cls = i === 0 ? ' weekend' : i === 6 ? ' saturday' : '';
-    return `<div class="cal-wd${cls}">${w}</div>`;
-  }).join('');
 
   const cal = calendarShows(lives, year, mon);
   let cells = '';
@@ -379,11 +377,23 @@ function renderDashboardCalendar(month, lives, members, now, attMap) {
     </div>`;
   }
 
+  return `<div class="cal-grid">${cells}</div>${cal.caption()}`;
+}
+
+function renderDashboardCalendar(lives, members, now, attMap, showLabel) {
+  const container = document.getElementById('date-schedule');
+  if (!container) return null;
+  const from = by => new Date(dashboardCalendarDate.getFullYear(), dashboardCalendarDate.getMonth() + by, 1);
+  const pane = by => dashboardMonthHtml(from(by), lives, members, now, attMap);
+  const wdHeaders = ['日', '月', '火', '水', '木', '金', '土'].map((w, i) => {
+    const cls = i === 0 ? ' weekend' : i === 6 ? ' saturday' : '';
+    return `<div class="cal-wd${cls}">${w}</div>`;
+  }).join('');
   container.innerHTML = `<div style="padding:12px 8px;">
     <div class="cal-weekdays">${wdHeaders}</div>
-    <div class="cal-grid">${cells}</div>
-    ${cal.caption()}
+    <div class="cal-swipe"><div class="cal-pane">${pane(0)}</div></div>
   </div>`;
+  return monthSwipe(container.querySelector('.cal-swipe'), { pane, set: by => { dashboardCalendarDate = from(by); showLabel(); } });
 }
 
 // ---------- Member Ranking ----------
