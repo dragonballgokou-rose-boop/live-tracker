@@ -1933,25 +1933,15 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 /* ── スケジュール一覧 (個別メンバー) ── */
 .oshi-sched-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .oshi-sched-row {
-  display: flex; gap: 10px; align-items: center;
-  padding: 6px 10px; border-radius: 10px;
-  background: rgba(255,255,255,0.03);
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 8px 6px; border-radius: 14px; color: inherit; text-decoration: none;
 }
-.oshi-sched-day {
-  width: 28px; height: 28px;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(167,139,250,0.14);
-  color: #c4b5fd;
-  border-radius: 7px; font-weight: 700; font-size: 13px;
-  flex-shrink: 0; font-variant-numeric: tabular-nums;
-}
-.oshi-sched-body { min-width: 0; flex: 1; display: flex; gap: 8px; align-items: center; }
-.oshi-sched-cate {
-  display: inline-block; padding: 1px 6px; border-radius: 4px;
-  background: rgba(251,191,36,0.14); color: #FCD34D;
-  font-size: 10px; font-weight: 700; flex-shrink: 0;
-}
-.oshi-sched-title { font-size: 12px; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oshi-sched-day { flex: none; width: 42px; text-align: center; color: #c4b5fd; font-variant-numeric: tabular-nums; }
+.oshi-sched-day b { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.oshi-sched-day small { display: block; font-size: 11px; }
+.oshi-sched-body { min-width: 0; flex: 1; }
+.oshi-sched-title { display: block; font-size: 14px; line-height: 1.45; color: var(--text-primary); overflow-wrap: anywhere; }
+.oshi-sched-body small { display: block; margin-top: 2px; font-size: 12px; color: var(--text-secondary); }
 
 @media (max-width: 480px) {
   .oshi-live-row { grid-template-columns: 1fr auto; }

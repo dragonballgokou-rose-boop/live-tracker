@@ -12,7 +12,7 @@ import { bindGlassPick, glassPickHtml, type Pick } from '../components/GlassMenu
 import { isJapaneseHoliday, shortLiveName } from '../utils.js';
 import type { Live, Member } from '../types.js';
 import {
-  ARTIST, blogUrl, castOf, forget, loadIndex, loadLives, loadPerson, newsUrl, plainName, planUrl, sameShow, unlisted,
+  ARTIST, KINDS, timeOf, blogUrl, castOf, forget, loadIndex, loadLives, loadPerson, newsUrl, plainName, planUrl, sameShow, unlisted,
   type BlogPost, type CalendarIndex, type CalendarPerson, type Cast, type Plan, type PersonCalendar,
 } from '../memberCalendar.js';
 
@@ -38,7 +38,6 @@ const ICON: Record<string, string> = {
   blog: '<path d="M12 20h9"/><path d="M16.5 3.500a2.1 2.1 0 0 1 3 3L7.5 18.500l-4 1 1-4z"/>',
   ticket: '<path d="M3 8.500V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.500a3.5 3.5 0 0 0 0 7V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.500a3.5 3.5 0 0 0 0-7z"/><path d="M14 5v2.500M14 11v2M14 16.500V19"/>',
 };
-const KINDS: Record<string, string> = { live: 'ライブ', tv: 'テレビ', radio: 'ラジオ', web: '配信', book: '雑誌・本', stage: '舞台', event: 'イベント', movie: '映画', other: 'そのほか' };
 const CHEVRON = svg('<path d="M9 6l6 6-6 6"/>', 14);
 
 let month = '';            // 見ている月 YYYY-MM
@@ -217,7 +216,6 @@ let faces = new Map<string, string>();
 const why = (state: keyof typeof WHY, title: string) => (state === 'group' && /アンダーライブ/.test(title) ? 'アンダーメンバーの公演です。出演者の名前は公式の予定にありません' : WHY[state]);
 const nice = (s: string | null | undefined) => esc((s || '').normalize('NFKC'));
 const WHY = { yes: '公式に出演者として名前があります', group: 'グループの公演です。一人ひとりの名前は公式にありません', off: '休演が発表されています' };
-const timeOf = (p: Plan) => (p.s ? `${p.s}${p.e ? `〜${p.e}` : ''}` : '');
 const row = (icon: string, cls: string, title: string, sub: string, href: string) =>
   `<a class="seat-row mc-row ${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span class="seat-row-icon">${svg(icon, 19)}</span><span><b>${title}</b><small>${sub}</small></span>${CHEVRON}</a>`;
 

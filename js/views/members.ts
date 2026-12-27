@@ -18,6 +18,7 @@ import {
   enablePush, disablePush, updatePrefs, DEFAULT_PREFS,
 } from '../push.js';
 import { renderMemberCalendar } from './memberCalendar.js';
+import { KINDS, forget, planUrl, timeOf, upcomingOf } from '../memberCalendar.js';
 
 // ── セクション見出し用 SVG アイコン（feather スタイル / 14px / stroke=currentColor）
 const ICON_ATTR = 'width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
@@ -232,7 +233,8 @@ async function openOshiModal(memberId: string): Promise<void> {
 
   // 公式データ並列取得: メンバー一覧 + 個別フィード
   let oshiData: ReturnType<typeof getOfficialMemberSync> = null;
-  await Promise.all([
+  const [plans] = await Promise.all([
+    upcomingOf(link.officialGroup, link.officialCode),
     fetchOfficialMembers()
       .then(() => { oshiData = getOfficialMemberSync(link.officialCode, link.officialGroup); })
       .catch(() => {}),
@@ -268,14 +270,14 @@ async function openOshiModal(memberId: string): Promise<void> {
     </a>
   `;
 
-  const renderScheduleRow = (s: NonNullable<typeof feeds>['schedule'][number]) => `
-    <li class="oshi-sched-row">
-      ${s.dayOfMonth != null ? `<span class="oshi-sched-day">${s.dayOfMonth}</span>` : '<span class="oshi-sched-day">·</span>'}
-      <div class="oshi-sched-body">
-        ${s.cate ? `<span class="oshi-sched-cate">${escapeHtml(s.cate)}</span>` : ''}
-        <span class="oshi-sched-title">${escapeHtml(s.title)}</span>
-      </div>
-    </li>
+  const renderScheduleRow = (p: NonNullable<typeof plans>[number]) => `
+    <li><a class="oshi-sched-row" href="${escapeAttr(planUrl(oshiData.group, p))}" target="_blank" rel="noopener noreferrer">
+      <span class="oshi-sched-day"><b>${+p.d.slice(5, 7)}/${+p.d.slice(8)}</b><small>${'日月火水木金土'[new Date(`${p.d}T00:00:00`).getDay()]}</small></span>
+      <span class="oshi-sched-body">
+        <span class="oshi-sched-title">${escapeHtml(p.t)}</span>
+        <small>${[timeOf(p), KINDS[p.k] ?? p.c, p.all ? 'グループ全体' : ''].filter(Boolean).map(escapeHtml).join('　')}</small>
+      </span>
+    </a></li>
   `;
 
   showModal(`${user.name} の推しメン`, `
@@ -324,9 +326,9 @@ async function openOshiModal(memberId: string): Promise<void> {
 
       <div class="oshi-section">
         <h4 class="oshi-section-head">${ICON_CALENDAR}<span>直近の出演予定</span></h4>
-        ${feeds && feeds.schedule.length > 0
-          ? `<ul class="oshi-sched-list">${feeds.schedule.slice(0, 10).map(renderScheduleRow).join('')}</ul>`
-          : `<p style="color:var(--text-tertiary);font-size:13px;">${feeds ? '直近の予定はありません。' : 'フィードデータが未生成です。出演予定リンクから直接ご覧ください。'}</p>`}
+        ${plans?.length
+          ? `<ul class="oshi-sched-list">${plans.slice(0, 10).map(renderScheduleRow).join('')}</ul>`
+          : `<p style="color:var(--text-tertiary);font-size:13px;">${plans ? '直近の予定はありません。' : '予定を読み込めませんでした。上の「更新」を押すと、もう一度読みます。'}</p>`}
       </div>
 
       <div class="oshi-section">
@@ -353,6 +355,7 @@ async function openOshiModal(memberId: string): Promise<void> {
       refreshBtn.disabled = true;
       refreshBtn.innerHTML = '更新中…';
       try {
+        forget();
         const fresh = await fetchOfficialMemberFeeds({ noCache: true });
         if (!fresh) {
           showToast('フィードを取得できませんでした', 'error');

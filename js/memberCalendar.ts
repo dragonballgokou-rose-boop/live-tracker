@@ -86,3 +86,19 @@ export function castOf(p: CalendarPerson, live: Live, ds: string, lives: Plan[],
 
 /** 登録していない公演を、公式の予定から出す時の行。再配信と、ほかの人たちの公演は出さない */
 export const unlisted = (p: CalendarPerson, lives: Plan[]) => lives.filter(x => (!x.m?.length) && !/リピート配信|見逃し/.test(x.t) && !othersTour(p, x.t, lives));
+
+export const KINDS: Record<string, string> = { live: 'ライブ', tv: 'テレビ', radio: 'ラジオ', web: '配信', book: '雑誌・本', stage: '舞台', event: 'イベント', movie: '映画', other: 'そのほか' };
+export const timeOf = (p: Plan) => (p.s ? `${p.s}${p.e ? `〜${p.e}` : ''}` : '');
+
+/** 今日（日本時間）からの出演予定を、近い順に。名前の書かれていないグループの公演は、カレンダーの方だけに出す */
+export function upcoming(data: PersonCalendar, now = Date.now()): Plan[] {
+  const today = new Date(now + 9 * 3600_000).toISOString().slice(0, 10);
+  return data.plans.filter(p => p.d >= today && !(p.k === 'live' && p.all));
+}
+/** 推しメンの画面の「直近の出演予定」。カレンダーと同じ物を読む。null は読めなかった時 */
+export async function upcomingOf(group: string, code: string): Promise<Plan[] | null> {
+  const index = await loadIndex(), person = index?.members.find(p => p.group === group && p.code === code);
+  if (index && !person) return [];
+  const data = person ? await loadPerson(person.key) : null;
+  return data ? upcoming(data) : null;
+}
