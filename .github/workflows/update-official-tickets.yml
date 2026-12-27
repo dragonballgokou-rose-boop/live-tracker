@@ -16,6 +16,7 @@ on:
       - '.github/workflows/update-official-tickets.yml'
       - 'scripts/scrape-tickets.mjs'
       - 'scripts/lib/tickets.mjs'
+      - 'scripts/lib/shows.mjs'
 
 permissions:
   contents: write
@@ -37,11 +38,12 @@ jobs:
           node-version: '20'
       # 読み取りが壊れたまま日時を書き換えないよう、先に確かめる
       - run: node scripts/test-tickets.mjs
+      - run: node scripts/test-shows.mjs
       - run: node scripts/scrape-tickets.mjs
       - name: Commit if changed
         id: commit
         run: |
-          git add public/official-tickets.json
+          git add public/official-tickets.json public/official-shows.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
