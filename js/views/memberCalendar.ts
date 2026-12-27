@@ -170,7 +170,7 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
   const read = index.months[person.group] ?? [];
   const gap = read.length && month < read[0]! ? `出演の予定を集めたのは${label(read[0]!)}からです。この月は、公演とブログだけが出ます。`
     : read.length && month > read.at(-1)! ? 'この月の出演の予定は、まだ読み込んでいません。' : '';
-  const old = person.full && data.blog.length ? `ブログは${label(data.blog.at(-1)![1].slice(0, 7))}の最初の記事から${data.blog.length}件あります。` : '';
+  const old = person.full && data.blog.length ? `ブログは${label(data.blog.at(-1)![1].slice(0, 7))}の最初の記事から${data.blog.length}件あります。` : person.full ? '' : 'この人の過去のブログは、まだ集めている途中です。';
   const stamp = new Date(Date.parse(index.updatedAt) + 9 * 3600_000).toISOString();
 
   box.innerHTML = `
