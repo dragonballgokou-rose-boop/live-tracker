@@ -12,8 +12,8 @@ import { entryOf, showsOn, type Show } from './calendarShows.js';
 import type { Live } from './types.js';
 
 export type PlanKind = 'live' | 'stage' | 'event' | 'tv' | 'radio' | 'web' | 'book' | 'movie' | 'other';
-/** d 日付, s 開始, e 終わり, k 種類, c 公式の分類名, t 題名, id 公式の番号, all グループ全体の予定, m 名前が書かれた人の番号 */
-export interface Plan { d: string; s: string | null; e: string | null; k: PlanKind; c: string; t: string; id: string; all?: 1; m?: string[] }
+/** d 日付, s 開始, e 終わり, k 種類, c 公式の分類名, t 題名, id 公式の番号, all グループ全体の予定, m 名前が書かれた人の番号, news 休演の案内の番号（見せる時に足す） */
+export interface Plan { d: string; s: string | null; e: string | null; k: PlanKind; c: string; t: string; id: string; all?: 1; m?: string[]; news?: string }
 /** [番号, 日時, 題名] */
 export type BlogPost = [string, string, string];
 export interface CalendarPerson { key: string; group: 'nogi' | 'saku'; code: string; name: string; blogs: number; from: string | null; full?: 1 }

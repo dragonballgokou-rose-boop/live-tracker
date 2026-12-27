@@ -1,10 +1,15 @@
 name: Update Member Calendar
 
-# 公式の予定とブログの題名・日付・リンクを、メンバーごとのカレンダー用にまとめる。
+# 公式の予定とブログ（題名・日付・リンクだけ）を、推しメンの予定のカレンダー用にまとめる。
+# GitHub の予定は数時間遅れることがあるので、1日4回にして、どれかが遅れても当日中に拾えるようにする。
 on:
+  schedule:
+    # 9:40 / 13:40 / 19:40 / 23:40 JST
+    - cron: '40 0,4,10,14 * * *'
+  workflow_dispatch:
   push:
     branches:
-      - claude/member-calendar
+      - main
     paths:
       - '.github/workflows/update-member-calendar.yml'
       - 'scripts/scrape-member-calendar.mjs'
@@ -12,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: member-calendar
@@ -28,17 +34,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      # 読み取りが壊れたまま書き換えないよう、先に確かめる
       - run: node scripts/test-member-calendar.mjs
       - run: node scripts/scrape-member-calendar.mjs
-        env:
-          PLAN_MONTHS: '2026-08..2027-05'
-          MAX_REQUESTS: '80'
       - name: Commit if changed
+        id: commit
         run: |
           git add public/member-calendar
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          # 読んだ時刻だけの違いでは公開し直さない
+          if git diff --cached --quiet -- ':!public/member-calendar/index.json'; then echo "No changes"; exit 0; fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: update member calendar (auto)"
           git pull --rebase -q origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger Pages deploy
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main -R "${{ github.repository }}"

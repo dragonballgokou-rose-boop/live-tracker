@@ -5150,7 +5150,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .mc-card.card { padding: var(--space-md) 8px !important; }
 .mc-card .cal-nav { padding: 0 4px; }
 .mc-card .cal-nav-btn:disabled { opacity: 0.25; }
-.mc-day { display: block; width: 100%; min-height: 58px; padding: 4px 0 5px; font-family: inherit; text-align: left; vertical-align: top; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.mc-day { min-height: 58px; padding: 4px 0 5px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .mc-day.is-picked { background: var(--lens-rest); }
 .mc-day:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: -2px; }
 .mc-day .cal-day-num { display: flex; align-items: center; justify-content: space-between; min-height: 15px; padding-right: 4px; }
@@ -5163,6 +5163,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .mc-faint.is-off .cal-slot { --t: var(--accent-amber); opacity: 0.9; }
 .mc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 6px 0; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
 .mc-key span { display: inline-flex; align-items: center; gap: 5px; }
+.mc-key i { flex: none; }
 .mc-key .mc-dim { font-style: normal; font-weight: 700; color: #cbb8ff; opacity: 0.66; }
 .mc-list.card { margin-top: 12px; padding: 16px 14px 12px; }
 .mc-list.card:active { transform: none; }
@@ -5175,5 +5176,5 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .mc-row.is-group .seat-row-icon { opacity: 0.6; }
 .mc-row small.mc-why.is-yes { color: #c4b2ff; }
 .mc-row small.mc-why.is-off { font-weight: 700; color: var(--accent-amber); }
-.mc-us-line { display: inline-flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--accent-amber); }
+.mc-us-line { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--accent-amber); }
 .mc-note { margin: 12px 6px 0; font-size: 12px; line-height: 1.7; color: var(--text-secondary); }
