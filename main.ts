@@ -224,6 +224,7 @@ const router = new Router([
         handler: () => {
             updateNav('/');
             renderDashboard();
+            void refreshOfficialTickets(); // 足したばかりの公演の分も入れる
         }
     },
     {

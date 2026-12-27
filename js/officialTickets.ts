@@ -145,18 +145,22 @@ export function officialDiff(t: Ticket): Dates | null {
 // ---------- 読む ----------
 
 let readAt = 0;
-/** 公式の日時を読んで入れる。新しく入れた件数を返す。読めなければ、前に読んだ物を使う */
+/**
+ * 公式の日時を読んで入れる。新しく入れた件数を返す。読めなければ、前に読んだ物を使う。
+ * 30分以内なら読み直さず、公演が増えていないかだけを見る（足したばかりの公演にも、すぐ入るように）
+ */
 export async function importOfficialTickets(force = false): Promise<number> {
-  if (!force && Date.now() - readAt < 30 * 60_000) return 0;
-  readAt = Date.now();
-  try {
-    const res = await fetch(`${FILE}?v=${Date.now()}`);
-    if (res.ok) {
-      const list = ((await res.json()) as { rounds?: OfficialRound[] }).rounds ?? [];
-      rounds = new Map(list.map(r => [r.id, r]));
-      localStorage.setItem(KEY, JSON.stringify(list));
-    }
-  } catch { readAt = 0; }
+  if (force || Date.now() - readAt >= 30 * 60_000) {
+    readAt = Date.now();
+    try {
+      const res = await fetch(`${FILE}?v=${Date.now()}`);
+      if (res.ok) {
+        const list = ((await res.json()) as { rounds?: OfficialRound[] }).rounds ?? [];
+        rounds = new Map(list.map(r => [r.id, r]));
+        localStorage.setItem(KEY, JSON.stringify(list));
+      }
+    } catch { readAt = 0; }
+  }
   const added = apply();
   applyKinds();
   window.dispatchEvent(new CustomEvent(TICKETS_CHANGED));
