@@ -4,7 +4,8 @@
 // ============================================
 // 読む物（どれも公式サイトで公開されている一覧。記事の本文や写真は残さない）
 //   予定   … 月ごとの一覧を、グループごとに1回ずつ
-//   ブログ … 毎回は全員分の新着1ページずつ。過去分は BACKFILL を渡した時だけ、少しずつ
+//   ブログ … 毎回は全員分の新着1ページずつ。過去分は BACKFILL を渡した時だけ
+//   休演   … 乃木坂46 のニュースの一覧を1回。日付と案内の番号だけ（理由は残さない）
 // 出す物: public/member-calendar/index.json と、1人1ファイル（nogi-48008.json など）
 //
 //   PLAN_MONTHS=2026-09..2027-02   読む月（無ければ今月と次の2か月）
@@ -15,7 +16,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers,
-  plansFor, liveShows, mergeMonths, mergeBlog, squash,
+  parseSakuNewest, parseAbsences, plansFor, liveShows, mergeMonths, mergeBlog, squash,
 } from './lib/member-calendar.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -81,6 +82,10 @@ const add = (key, items) => fresh.set(key, [...(fresh.get(key) || []), ...items]
 const newest = await step('乃木坂46 新着ブログ', async () => parseNogiBlog(await get(`${N}/api/list/blog?rw=${NOGI_ROWS}&st=0`)));
 newest?.items.forEach(b => add(`nogi-${b.code}`, [b]));
 console.log('乃木坂46 ブログの全件数', newest?.count);
+const newestS = await step('櫻坂46 新着ブログ', async () => parseSakuNewest(await get(`${S}/diary/blog/list?ima=0000`), saku));
+newestS?.forEach(b => add(`saku-${b.code}`, [b]));
+const absent = await step('休演の案内', async () => parseAbsences(await get(`${N}/api/list/news`), people.filter(p => p.group === 'nogi').map(p => p.name)));
+console.log('新着', newest?.items.length, newestS?.length, '休演', JSON.stringify(absent));
 
 const want = process.env.BACKFILL === 'all' ? people.map(p => `${p.group}-${p.code}`) : (process.env.BACKFILL || '').split(',').filter(Boolean);
 for (const p of people.filter(p => want.includes(`${p.group}-${p.code}`))) {
@@ -109,7 +114,10 @@ const list = [];
 for (const p of people) {
   const key = `${p.group}-${p.code}`, file = resolve(OUT, `${key}.json`), old = await read(file);
   const blog = mergeBlog(old?.blog, fresh.get(key) || []);
-  const next = { v: 1, name: p.name, blog, plans: mergeMonths(old?.plans, plansFor(p.code, plans[p.group]), done[p.group]) };
+  // off … 休演の案内 [日付, 案内の番号]。案内が一覧から流れても消さない
+  const off = new Map(old?.off || []);
+  for (const a of p.group === 'nogi' ? absent || [] : []) if (a.name === p.name) for (const d of a.dates) off.set(d, a.id);
+  const next = { v: 1, name: p.name, blog, plans: mergeMonths(old?.plans, plansFor(p.code, plans[p.group]), done[p.group]), ...(off.size ? { off: [...off].sort() } : {}) };
   if (JSON.stringify(next) !== JSON.stringify(old)) await writeFile(file, JSON.stringify(next) + '\n');
   // full … 過去のブログを最後まで読み終えた人
   const full = index.members.find(m => m.key === key)?.full || want.includes(key);

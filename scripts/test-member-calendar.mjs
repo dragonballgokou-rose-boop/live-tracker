@@ -1,6 +1,6 @@
 // 公式ページの読み取りの確かめ（通信なし）: node scripts/test-member-calendar.mjs
 import assert from 'node:assert/strict';
-import { parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers, plansFor, liveShows, mergeMonths, mergeBlog, isoOf, clean } from './lib/member-calendar.mjs';
+import { parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers, plansFor, liveShows, mergeMonths, mergeBlog, isoOf, clean, kindOf, datesIn, parseAbsences, parseSakuNewest } from './lib/member-calendar.mjs';
 let n = 0; const ok = (name, a, b) => { assert.deepEqual(a, b, name); n++; };
 
 ok('日時', [isoOf('2026/9/27'), isoOf('2026.12.26 18:39:01'), isoOf('')], ['2026-09-27', '2026-12-26T18:39', null]);
@@ -32,4 +32,16 @@ ok('乃木坂46 のブログ', parseNogiBlog('{"count":"112","data":[{"code":"10
 const P = (d, id, s) => ({ d, id, s: s || null, k: 'tv', c: '', t: '', e: null });
 ok('読み直した月だけ入れ替える', mergeMonths([P('2026-11-01', 'a'), P('2026-12-01', 'b')], [P('2026-12-02', 'd', '22:00'), P('2026-12-02', 'c', '5:20')], ['2026-12']).map(p => p.id), ['a', 'c', 'd']);
 ok('ブログは消さずに足す', mergeBlog([['1', '2020-01-01', 'x'], ['2', '2021-01-01', '古い題']], [{ id: '2', date: '2021-01-01', title: '新しい題' }, { id: '3', date: '2022-01-01', title: 'z' }]), [['3', '2022-01-01', 'z'], ['2', '2021-01-01', '新しい題'], ['1', '2020-01-01', 'x']]);
+ok('分類', ['ミート＆グリート', 'ミート&グリート', '生配信', 'musical', '知らない物'].map(kindOf), ['event', 'event', 'web', 'stage', 'other']);
+
+ok('日付の並び', datesIn('つきましては、11月17日(火)・18日(水)に開催する', '2026-11-17T14:00'), ['2026-11-17', '2026-11-18']);
+ok('日付の範囲', datesIn('・2027年2月17日(水)~22日(月)、「15th YEAR」', '2026-12-26T12:00').length, 6);
+ok('年をまたぐ', datesIn('1月9日(土)', '2026-12-26T12:00'), ['2027-01-09']);
+const news = JSON.stringify({ data: [
+  { code: '102422', date: '2026/11/17 14:00:00', title: '森平麗心の〇〇に伴う休演のお知らせ', text: '<p>森平麗心ですが、療養させていただくことになりました。<br>つきましては、11月17日(火)・18日(水)に開催する「6期生全国ツアー2026大阪公演」を休演させていただきます。</p>' },
+  { code: '102541', date: '2026/12/26 12:00:02', title: '「SIX LIVE」2027年1月16日(土)公演の中西アルノ出演に関するお知らせ', text: '奥田いろはの休演に伴い' },
+  { code: '102477', date: '2026/12/09 12:00:00', title: '卒業メンバーの欠席個別握手会オンライン振替イベント', text: '2027年2月13日(土)' },
+] });
+ok('休演の案内だけ。代わりに出る人や振替は入れない', parseAbsences(news, ['森平 麗心', '中西 アルノ', '奥田 いろは']), [{ name: '森平 麗心', dates: ['2026-11-17', '2026-11-18'], id: '102422' }]);
+ok('櫻坂46 の新着', parseSakuNewest(li(72328, '山﨑 天', '2026/12/27', '冬なのに夏') + li(1, '知らない人', '2026/12/27', 'x'), [{ code: '58', name: '山﨑 天' }]), [{ id: '72328', code: '58', date: '2026-12-27', title: '冬なのに夏' }]);
 console.log(`ok ${n}件`);

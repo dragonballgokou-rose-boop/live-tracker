@@ -12,7 +12,7 @@ import { bindGlassPick, glassPickHtml, type Pick } from '../components/GlassMenu
 import { isJapaneseHoliday, shortLiveName } from '../utils.js';
 import type { Live, Member } from '../types.js';
 import {
-  ARTIST, blogUrl, castOf, forget, loadIndex, loadLives, loadPerson, plainName, planUrl,
+  ARTIST, blogUrl, castOf, forget, loadIndex, loadLives, loadPerson, newsUrl, plainName, planUrl, sameShow, unlisted,
   type BlogPost, type CalendarIndex, type CalendarPerson, type Cast, type Plan, type PersonCalendar,
 } from '../memberCalendar.js';
 
@@ -33,11 +33,12 @@ const ICON: Record<string, string> = {
   book: '<path d="M12 6.500C10 4.7 7 4 3 4v14.500c4 0 7 .7 9 2.5 2-1.8 5-2.5 9-2.500V4c-4 0-7 .7-9 2.500zM12 6.500V21"/>',
   stage: '<path d="M4 4c5 2 11 2 16 0v8a8 8 0 0 1-16 0z"/><path d="M8.5 10h1.500M14 10h1.500M9 14.500c2 1.5 4 1.5 6 0"/>',
   event: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>',
+  movie: '<rect x="2" y="3" width="20" height="18" rx="2.5"/><path d="M7 3v18M17 3v18M2 12h20M2 7.5h5M2 16.5h5M17 7.5h5M17 16.5h5"/>',
   other: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.200L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.3-.800z"/>',
   blog: '<path d="M12 20h9"/><path d="M16.5 3.500a2.1 2.1 0 0 1 3 3L7.5 18.500l-4 1 1-4z"/>',
   ticket: '<path d="M3 8.500V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.500a3.5 3.5 0 0 0 0 7V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.500a3.5 3.5 0 0 0 0-7z"/><path d="M14 5v2.500M14 11v2M14 16.500V19"/>',
 };
-const KINDS: Record<string, string> = { live: 'ライブ', tv: 'テレビ', radio: 'ラジオ', web: '配信', book: '雑誌・本', stage: '舞台', event: 'イベント', other: 'そのほか' };
+const KINDS: Record<string, string> = { live: 'ライブ', tv: 'テレビ', radio: 'ラジオ', web: '配信', book: '雑誌・本', stage: '舞台', event: 'イベント', movie: '映画', other: 'そのほか' };
 const CHEVRON = svg('<path d="M9 6l6 6-6 6"/>', 14);
 
 let month = '';            // 見ている月 YYYY-MM
@@ -85,28 +86,29 @@ function daysOf(ym: string, person: CalendarPerson, data: PersonCalendar, lives:
   const days = new Map<string, Day>();
   const at = (d: string) => { if (!days.has(d)) days.set(d, { shows: [], lives: [], media: [], blog: [] }); return days.get(d)!; };
   const mine = getLives().filter(l => l.eventType !== 'tour' && (l.artist || '').trim() === ARTIST[person.group]);
-  const filled = new Set<string>();
+  const filled = new Map<string, Live[]>();
   for (const live of mine) for (const { dateStr } of getDatesForLive(live)) {
     if (!dateStr.startsWith(ym)) continue;
-    filled.add(dateStr);
-    const cast = castOf(person, live, dateStr, lives);
+    filled.set(dateStr, [...(filled.get(dateStr) ?? []), live]);
+    const cast = castOf(person, live, dateStr, lives, data.off);
     if (cast.state !== 'no') at(dateStr).shows.push({ live, cast });
   }
   for (const p of data.plans) {
     if (!p.d.startsWith(ym)) continue;
     if (p.k !== 'live') at(p.d).media.push(p);
-    else if (!filled.has(p.d)) at(p.d).lives.push(p);      // 登録していない公演は、公式の予定から出す
+    // 登録していない公演は、公式の予定から出す。名前のある物は、同じ日に別の公演が登録してあっても出す
+    else if (p.all ? !filled.has(p.d) : !(filled.get(p.d) ?? []).some(l => sameShow(l, p))) at(p.d).lives.push(p);
   }
-  for (const p of lives) if (p.d.startsWith(ym) && !p.m?.length && !filled.has(p.d)) at(p.d).lives.push({ ...p, all: 1 });
+  for (const p of unlisted(person, lives)) if (p.d.startsWith(ym) && !filled.has(p.d)) at(p.d).lives.push({ ...p, all: 1 });
   for (const b of data.blog) if (b[1].startsWith(ym)) at(b[1].slice(0, 10)).blog.push(b);
   return days;
 }
 
-/** その公演に行く自分たち */
-const goers = (d: Day, ds: string): { m: Member; sure: boolean }[] => getMembers().flatMap(m => {
-  const s = d.shows.map(x => getDayAttendanceStatus(x.live.id, ds, m.id));
-  return s.includes('going') ? [{ m, sure: true }] : s.includes('planned') ? [{ m, sure: false }] : [];
-});
+/** 公式の予定の行を、公演の札にできる形にする */
+const asLive = (p: Plan, person: CalendarPerson) => ({ id: `plan-${p.id}`, name: p.t.replace(/[「」]/g, ' ').trim(), artist: ARTIST[person.group], eventType: 'live', dateStart: p.d, dateEnd: p.d, venue: null, startTime: p.s }) as unknown as Live;
+
+/** その日の公演に行く（行くつもりの）自分たち */
+const goers = (d: Day, ds: string): Member[] => getMembers().filter(m => d.shows.some(x => ['going', 'planned'].includes(getDayAttendanceStatus(x.live.id, ds, m.id))));
 
 function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, oshi: CalendarPerson[], data: PersonCalendar, lives: Plan[]): void {
   const today = nowJst().slice(0, 10), off = new Set(saved.off ?? []);
@@ -154,13 +156,13 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
     const ds = `${month}-${pad(n)}`, d = seen.get(ds), dow = (start + n - 1) % 7, past = ds < today;
     const us = d ? goers(d, ds) : [];
     going ||= us.length > 0;
-    const slots = (d?.shows ?? []).map(s => { faint ||= s.cast.state === 'group'; return `<div class="${s.cast.state === 'group' ? 'mc-faint' : ''}">${cal.event(s.live, ds, { past, click: false, only: s.cast.state === 'yes' ? s.cast.only : undefined })}</div>`; }).join('')
-      + (d?.lives ?? []).map(p => { faint ||= !!p.all; return `<div class="${p.all ? 'mc-faint' : ''}"><div class="cal-event cal-show${past ? ' cal-event-past' : ''}"><span class="cal-slot" style="--c:#8b5cf6;--em:3.00"><b>ライブ</b></span></div></div>`; }).join('');
+    const slots = (d?.shows ?? []).map(s => { const st = s.cast.state; faint ||= st === 'group'; return `<div class="${st === 'yes' ? '' : `mc-faint${st === 'off' ? ' is-off' : ''}`}">${cal.event(s.live, ds, { past, click: false, only: s.cast.state === 'yes' ? s.cast.only : undefined })}</div>`; }).join('')
+      + (d?.lives ?? []).map(p => { faint ||= !!p.all; return `<div class="${p.all ? 'mc-faint' : ''}">${cal.event(asLive(p, person), ds, { past, click: false })}</div>`; }).join('');
     const kinds = [...new Set((d?.media ?? []).map(p => p.k))];
     const marks = [...kinds.slice(0, 3).map(k => `<i class="mc-mark">${svg(ICON[k] ?? ICON.other!, 13)}</i>`), kinds.length > 3 ? '<i class="mc-mark">…</i>' : '', d?.blog.length ? `<i class="mc-mark is-blog">${svg(ICON.blog!, 13)}</i>` : ''].join('');
     const say = d ? [...d.shows.map(s => s.live.name), ...d.lives.map(p => p.t), d.media.length ? `出演${d.media.length}件` : '', d.blog.length ? `ブログ${d.blog.length}件` : '', us.length ? '自分たちの参戦あり' : ''].filter(Boolean).join('、') : '予定なし';
     cells += `<button type="button" class="cal-day mc-day${ds === today ? ' cal-day-today' : ''}${ds === picked ? ' is-picked' : ''}" data-day="${ds}" aria-label="${n}日 ${esc(say)}" aria-pressed="${ds === picked}">
-      <span class="cal-day-num${isJapaneseHoliday(ds) || dow === 0 ? ' weekend' : dow === 6 ? ' saturday' : ''}">${n}${us.length ? `<i class="mc-us" style="color:${esc(us[0]!.m.color)}">${svg(ICON.ticket!, 12)}</i>` : ''}</span>
+      <span class="cal-day-num${isJapaneseHoliday(ds) || dow === 0 ? ' weekend' : dow === 6 ? ' saturday' : ''}">${n}${us.length ? `<i class="mc-us" style="color:${esc(us[0]!.color)}">${svg(ICON.ticket!, 12)}</i>` : ''}</span>
       ${slots}${marks ? `<span class="mc-marks">${marks}</span>` : ''}</button>`;
   }
 
@@ -177,7 +179,7 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
       <div class="cal-nav"><button type="button" class="cal-nav-btn" id="mc-prev" aria-label="前の月"${month <= first ? ' disabled' : ''}>‹</button><span class="cal-month-label">${label(month)}</span><button type="button" class="cal-nav-btn" id="mc-next" aria-label="次の月"${month >= last ? ' disabled' : ''}>›</button></div>
       <div class="cal-weekdays">${[...WD].map((w, i) => `<div class="cal-wd${i === 0 ? ' weekend' : i === 6 ? ' saturday' : ''}">${w}</div>`).join('')}</div>
       <div class="cal-grid">${cells}</div>
-      ${faint || going ? `<p class="mc-key">${going ? `<span><i class="mc-us">${svg(ICON.ticket!, 13)}</i>自分たちが行く日</span>` : ''}${faint ? '<span><i class="mc-dim">薄い字</i>公式に出演者の名前が無い公演</span>' : ''}</p>` : ''}
+      ${faint || going ? `<p class="mc-key">${going ? `<span><i class="mc-us">${svg(ICON.ticket!, 13)}</i>自分たちが行く日</span>` : ''}${faint ? '<span><i class="mc-dim">薄い字</i>グループの公演（一人ひとりの名前は公式に無し）</span>' : ''}</p>` : ''}
     </div>
     <div class="card mc-list" id="mc-list">${dayHtml(person, picked, seen.get(picked), today)}</div>
     <p class="mc-note">${[gap, old, `公式サイトの一覧を${+stamp.slice(5, 7)}/${+stamp.slice(8, 10)} ${stamp.slice(11, 16)}に読みました。`].filter(Boolean).join('<br>')}</p>`;
@@ -209,6 +211,7 @@ function getOfficialMemberSyncByName(p: CalendarPerson): string | null {
 }
 
 // ── 押した日の一覧 ──
+const WHY = { yes: '公式に出演者として名前があります', group: 'グループの公演です。一人ひとりの名前は公式にありません', off: '休演が発表されています' };
 const timeOf = (p: Plan) => (p.s ? `${p.s}${p.e ? `〜${p.e}` : ''}` : '');
 const row = (icon: string, cls: string, title: string, sub: string, href: string) =>
   `<a class="seat-row mc-row ${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span class="seat-row-icon">${svg(icon, 19)}</span><span><b>${title}</b><small>${sub}</small></span>${CHEVRON}</a>`;
@@ -225,10 +228,10 @@ function dayHtml(person: CalendarPerson, ds: string, d: Day | undefined, today: 
     const only = cast.state === 'yes' ? cast.only : undefined, list = showsOn(live, ds).filter(only ?? (() => true));
     const lines = only ? list.map(s => [s.slot && `${s.slot}公演`, s.team, s.start && `開演 ${s.start}`].filter(Boolean).map(esc).join('　')).join('<br>') : list.map(s => s.start ? `開演 ${esc(s.start)}` : '').filter(Boolean).join('、');
     const place = live.venue || list.find(s => s.venue)?.venue || '';
-    return `<button type="button" class="seat-row mc-row is-live${cast.state === 'group' ? ' is-group' : ''}" onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"><span class="seat-row-icon">${svg(ICON.live!, 19)}</span><span><b>${esc(shortLiveName(live.name, live.artist))}</b><small>${[lines, esc(place)].filter(Boolean).join('<br>')}</small>${cast.state === 'group' ? '<small class="mc-why">グループの公演です。公式に出演者の名前がありません</small>' : `<small class="mc-why is-yes">${esc(plainName(person.name))}の出演が公式に載っています</small>`}${usHtml(live)}</span>${CHEVRON}</button>`;
+    return `<button type="button" class="seat-row mc-row is-live${cast.state === 'yes' ? '' : ' is-group'}" onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"><span class="seat-row-icon">${svg(ICON.live!, 19)}</span><span><b>${esc(shortLiveName(live.name, live.artist))}</b><small>${[lines, esc(place)].filter(Boolean).join('<br>')}</small><small class="mc-why is-${cast.state}">${WHY[cast.state]}</small>${usHtml(live)}</span>${CHEVRON}</button>${cast.state === 'off' ? row(ICON.other!, 'is-group', '休演の案内を開く', '公式サイトのニュース', newsUrl(cast.news)) : ''}`;
   }).join('');
   return head + '<div class="seat-list">' + shows
-    + d.lives.map(p => row(ICON.live!, `is-live${p.all ? ' is-group' : ''}`, esc(p.t), [timeOf(p), p.all ? 'グループの公演です。公式に出演者の名前がありません' : '公式の予定に名前があります'].filter(Boolean).join('　'), planUrl(person.group, p))).join('')
+    + d.lives.map(p => row(ICON.live!, `is-live${p.all ? ' is-group' : ''}`, esc(p.t), [timeOf(p), p.all ? WHY.group : WHY.yes].filter(Boolean).join('　'), planUrl(person.group, p))).join('')
     + d.media.map(p => row(ICON[p.k] ?? ICON.other!, '', esc(p.t), [timeOf(p), KINDS[p.k] ?? p.c, p.all ? 'グループ全体' : ''].filter(Boolean).map(esc).join('　'), planUrl(person.group, p))).join('')
     + d.blog.map(b => row(ICON.blog!, 'is-blog', esc(b[2] || '題名の無い記事'), `${b[1].length > 10 ? `${b[1].slice(11)}　` : ''}ブログ`, blogUrl(person.group, b[0]))).join('') + '</div>';
 }

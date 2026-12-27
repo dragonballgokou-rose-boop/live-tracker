@@ -6,13 +6,13 @@
 
 /** 画面で分ける種類。知らない分類は other（捨てない） */
 const KIND = {
-  live: 'live', musical: 'stage', event: 'event', shakehands: 'event',
-  tv: 'tv', radio: 'radio', book: 'book', web: 'web', mobile: 'web', release: 'other', birthday: 'birthday',
-  'ライブ': 'live', '舞台': 'stage', 'イベント': 'event', 'ミート＆グリート': 'event', 'ミーグリ': 'event', '握手会': 'event',
-  'テレビ': 'tv', 'ラジオ': 'radio', '雑誌': 'book', '書籍': 'book', '新聞': 'book', '写真集': 'book',
-  '配信': 'web', 'WEB': 'web', 'ネット': 'web', 'リリース': 'other', '誕生日': 'birthday',
+  live: 'live', musical: 'stage', event: 'event', shakehands: 'event', movie: 'movie',
+  tv: 'tv', radio: 'radio', book: 'book', web: 'web', mobile: 'web', streaming: 'web', release: 'other', birthday: 'birthday',
+  'ライブ': 'live', '舞台': 'stage', 'イベント': 'event', 'ミート&グリート': 'event', 'ミーグリ': 'event', '握手会': 'event',
+  'テレビ': 'tv', 'ラジオ': 'radio', '雑誌': 'book', '書籍': 'book', '新聞': 'book', '写真集': 'book', '映画': 'movie',
+  '配信': 'web', '生配信': 'web', 'WEB': 'web', 'WEBメディア': 'web', 'リリース': 'other', '誕生日': 'birthday',
 };
-export const kindOf = cate => KIND[String(cate || '').trim()] || 'other';
+export const kindOf = cate => KIND[squash(cate)] || 'other';
 
 export const squash = s => String(s || '').normalize('NFKC').replace(/\s+/g, '');
 
@@ -116,4 +116,49 @@ export function mergeBlog(old, fresh) {
   const by = new Map((old || []).map(x => [x[0], x]));
   for (const x of fresh) by.set(x.id, [x.id, x.date, x.title]);
   return [...by.values()].sort((a, b) => b[1].localeCompare(a[1]) || Number(b[0]) - Number(a[0]));
+}
+
+// ---------- 休演の案内（乃木坂46 のニュース） ----------
+
+const lines = html => String(html || '').replace(/<br\s*\/?>|<\/(?:p|div|li)>/gi, '\n').split('\n').map(l => clean(l).normalize('NFKC')).filter(Boolean);
+
+/** 「11月17日(火)・18日(水)」「2027年2月17日(水)~22日(月)」→ 日付の一覧。年が無ければ案内の日より前にならない年 */
+export function datesIn(line, issued) {
+  const out = [];
+  let y = null, m = null, prev = null, end = 0;
+  for (const x of line.matchAll(/(?:(\d{4})年)?(?:(\d{1,2})月)?(\d{1,2})日(?!間|前|後)/g)) {
+    if (x[1]) y = Number(x[1]);
+    if (x[2]) m = Number(x[2]);
+    if (!m) continue;
+    let d = `${y ?? issued.slice(0, 4)}-${pad(m)}-${pad(x[3])}`;
+    if (!y && d < issued.slice(0, 10)) d = `${Number(issued.slice(0, 4)) + 1}${d.slice(4)}`;
+    if (prev && /[~〜~-]/.test(line.slice(end, x.index))) {
+      for (let t = Date.parse(prev) + 864e5, i = 0; t < Date.parse(d) && i < 31; t += 864e5, i++) out.push(new Date(t).toISOString().slice(0, 10));
+    }
+    out.push(d); prev = d; end = x.index + x[0].length;
+  }
+  return out;
+}
+
+/**
+ * 休演・欠席の案内 → [{ name, dates, id }]。理由は残さない。
+ * 題名に「休演」か「欠席」と、今のメンバーの名前がある案内だけを使う。
+ */
+export function parseAbsences(body, names) {
+  return (parseJsonp(body).data || []).flatMap(x => {
+    const title = clean(x.title).normalize('NFKC'), issued = isoOf(x.date);
+    if (!issued || !/休演|欠席/.test(title) || /振替/.test(title)) return [];
+    const who = names.filter(n => squash(title).includes(squash(n)));
+    const dates = [...new Set(lines(`${title}<br>${x.text}`).flatMap(l => datesIn(l, issued)))].sort();
+    return dates.length ? who.map(name => ({ name, dates, id: String(x.code) })) : [];
+  });
+}
+
+/** 櫻坂46: 全員の新着（diary/blog/list）。番号は名前から引く */
+export function parseSakuNewest(html, people) {
+  const by = new Map(people.map(p => [squash(p.name), p.code]));
+  return String(html || '').split(/(?=<li class="box)/).map(li => ({
+    id: li.match(/diary\/detail\/(\d+)/)?.[1], code: by.get(squash(clean(li.match(/<p class="name">([\s\S]*?)<\/p>/)?.[1]))),
+    date: isoOf(clean(li.match(/<p class="date[^"]*">([\s\S]*?)<\/p>/)?.[1])), title: clean(li.match(/<h3 class="title">([\s\S]*?)<\/h3>/)?.[1]),
+  })).filter(x => x.id && x.code && x.date);
 }

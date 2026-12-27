@@ -28,13 +28,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - run: node scripts/test-member-calendar.mjs
       - run: node scripts/scrape-member-calendar.mjs
         env:
           PLAN_MONTHS: '2026-08..2027-05'
-          BACKFILL: nogi-48008,nogi-48006,nogi-63107,saku-47,saku-46
           MAX_REQUESTS: '80'
-      - run: node scripts/probe.mjs
-        continue-on-error: true
       - name: Commit if changed
         run: |
           git add public/member-calendar
