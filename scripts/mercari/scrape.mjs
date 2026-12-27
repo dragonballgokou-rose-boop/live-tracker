@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import {
   buildMemberMatchers, classifyItems, findSeriesCandidates, mergeUnmatched, matchSingleMember, normalizeText, mergeObservations, dropUnfitObservations, buildSeries, applyToRatesFile, parsePrice,
   looksBlocked,
+  mergeListings, planListingSearches, titleFitsSeries,
 } from './lib.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -33,6 +34,7 @@ const P = {
   rates:    resolve(ROOT, 'public', 'photo-rates.json'),
   mobile:   resolve(ROOT, 'mobile', 'src', 'data', 'photo-rates.json'),
   evidence: resolve(ROOT, 'public', 'mercari-sold.json'),
+  listings: resolve(ROOT, 'public', 'mercari-listings.json'),
   candidates: resolve(ROOT, 'public/mercari-candidates.json'),
   diag:     resolve(ROOT, 'public', 'mercari-diag.json'),
 };
@@ -40,10 +42,10 @@ const P = {
 const DRY = process.argv.includes('--dry-run');
 const SEARCH_BASE = 'https://jp.mercari.com/search';
 
-function searchUrl(keyword, page) {
+function searchUrl(keyword, page, status = 'sold_out') {
   const u = new URL(SEARCH_BASE);
   u.searchParams.set('keyword', keyword);
-  u.searchParams.set('status', 'sold_out');
+  u.searchParams.set('status', status);
   u.searchParams.set('sort', 'created_time');
   u.searchParams.set('order', 'desc');
   if (page > 0) u.searchParams.set('page_token', `v1:${page}`);
@@ -122,6 +124,13 @@ async function main() {
       ...config.series.map(sr => ({ queries: sr.queries, pages: sr.pages ?? config.maxPagesPerQuery ?? 1 })),
       ...(disc.queries?.length ? [{ queries: disc.queries, pages: disc.maxPages ?? 1 }] : []),
     ];
+    // 出品中の値段（売れた例が無いメンバー用）。新しい枠と売れた例の少ない枠だけ、1ページずつ（config.listings）
+    if (config.listings && config.listings.maxPages > 0) {
+      const prevEv = await readJson(P.evidence, { items: [] });
+      const soldMembersBySeries = {};
+      for (const s of config.series) soldMembersBySeries[s.id] = new Set(prevEv.items.filter(o => o.seriesId === s.id).map(o => o.member)).size;
+      plan.push(...planListingSearches(config.series, soldMembersBySeries, config.listings));
+    }
     outer:
     for (const step of plan) {
       for (const q of step.queries) {
@@ -131,7 +140,7 @@ async function main() {
             diag.timedOut = true;
             break outer;
           }
-          const url = searchUrl(q, p);
+          const url = searchUrl(q, p, step.status || 'sold_out');
           let res;
           try {
             res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -175,7 +184,7 @@ async function main() {
             price: parsePrice(it.priceText) ?? parsePrice(it.label),
           }));
           const soldCount = items.filter(i => i.sold).length;
-          diag.pages.push({ q, page: p, status, items: items.length, sold: soldCount });
+          diag.pages.push({ q, page: p, status, items: items.length, sold: soldCount, ...(step.status ? { search: step.status } : {}) });
           rawItems.push(...items);
           await sleep(jitter(config.delaySecondsMin ?? 8, config.delaySecondsMax ?? 15));
           if (items.length < 30) break; // 最終ページ
@@ -229,11 +238,29 @@ async function main() {
   diag.unmatchedFresh = unmatchedFresh.length;
   diag.candidates = candidates.map(c => ({ label: c.label, members: c.memberCount, items: c.itemCount }));
 
+  // 出品中: 売り切れでない出品を、売れた物と同じ題名の決まりで枠に振り分ける
+  const soldIdsAll = new Set([...merged.map(o => o.id), ...rawItems.filter(i => i && i.sold).map(i => i.id)]);
+  const listingFresh = [];
+  const seenL = new Set();
+  for (const it of rawItems) {
+    if (!it || !it.id || it.sold || !it.price || seenL.has(it.id) || soldIdsAll.has(it.id)) continue;
+    seenL.add(it.id);
+    const member = matchSingleMember(it.title, matchers);
+    if (!member) continue;
+    const s = config.series.find(sr => titleFitsSeries(it.title, sr, config.globalExclude || []) && it.price >= (sr.priceRange || [1])[0] && it.price <= (sr.priceRange || [0, Infinity])[1]);
+    if (!s) continue;
+    listingFresh.push({ id: it.id, seriesId: s.id, member, price: it.price, title: String(it.title).slice(0, 120) });
+  }
+  const prevListings = await readJson(P.listings, { items: [] });
+  const listings = config.listings ? mergeListings(prevListings.items, listingFresh, { now, soldIds: soldIdsAll, keepHours: config.listings.keepHours ?? 72 }) : [];
+  diag.listingsFresh = listingFresh.length;
+  diag.listingsKept = listings.length;
+
   const ratesFile = await readJson(P.rates, null);
   if (!ratesFile) throw new Error('photo-rates.json を読めませんでした');
   const built = buildSeries(merged, config.series.map(s => ({
     ...s, searchUrls: s.queries.map(q => searchUrl(q, 0)),
-  })), ratesFile.rankPriceYen, { asOf: now, minCount: config.minCountToShow ?? 1 });
+  })), ratesFile.rankPriceYen, { asOf: now, minCount: config.minCountToShow ?? 1, listings });
   const updated = applyToRatesFile(ratesFile, built, {
     generatedAt: now,
     sourceUrl: 'https://jp.mercari.com/',
@@ -272,6 +299,14 @@ async function main() {
     candidates,
     unmatched,
   }, null, 2) + '\n');
+  if (config.listings) {
+    await writeFile(P.listings, JSON.stringify({
+      updatedAt: now,
+      keepHours: config.listings.keepHours ?? 72,
+      note: 'メルカリで出品中の商品。売れた例が無いメンバーだけ、この平均を「出品中」として並べる。売れたら売れた値段に変わり、72時間見えなくなった出品は外す。',
+      items: listings,
+    }, null, 2) + '\n');
+  }
   const serialized = JSON.stringify(updated, null, 2) + '\n';
   await writeFile(P.rates, serialized);
   await writeFile(P.mobile, serialized);

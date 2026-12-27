@@ -14,7 +14,7 @@ else
   node scripts/mercari/scrape.mjs || { echo "scrape failed (exit $?)"; exit 0; }
 fi
 
-FILES="public/photo-rates.json mobile/src/data/photo-rates.json public/mercari-sold.json public/mercari-diag.json public/mercari-candidates.json"
+FILES="public/photo-rates.json mobile/src/data/photo-rates.json public/mercari-sold.json public/mercari-diag.json public/mercari-candidates.json public/mercari-listings.json"
 git add $FILES 2>/dev/null || true
 if git diff --cached --quiet; then
   echo "no changes"

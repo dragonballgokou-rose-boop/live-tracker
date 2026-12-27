@@ -222,7 +222,7 @@ export function trimHighOutliers(prices, ratio = OUTLIER_RATIO) {
   return { kept, excluded: prices.length - kept.length, cutoff };
 }
 
-export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minCount = 1, outlierRatio = OUTLIER_RATIO }) {
+export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minCount = 1, outlierRatio = OUTLIER_RATIO, listings = [] }) {
   const result = [];
   for (const def of seriesDefs) {
     const byMember = new Map();
@@ -249,6 +249,23 @@ export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minC
           asOf,
           ...(excluded > 0 ? { excluded, outlierCutoff: cutoff } : {}),
         },
+      });
+    }
+    // 売れた例が無いメンバーだけ、出品中の値段の平均で並べる（売れた値段とは混ぜない）
+    const soldMembers = new Set(rates.map(r => r.memberName));
+    const listByMember = new Map();
+    for (const l of listings || []) {
+      if (l.seriesId !== def.id || soldMembers.has(l.member)) continue;
+      if (!listByMember.has(l.member)) listByMember.set(l.member, []);
+      listByMember.get(l.member).push(l.price);
+    }
+    for (const [memberName, prices] of listByMember) {
+      const mean = Math.round(prices.reduce((a, b) => a + b, 0) / prices.length);
+      const perPhoto = Math.round(mean / Math.max(1, def.cutsPerSet || 1));
+      rates.push({
+        memberName,
+        rank: priceToRank(perPhoto, rankPriceYen),
+        market: { source: 'listing', median: mean, mean, listingMedian: median(prices), low: Math.min(...prices), high: Math.max(...prices), n: prices.length, perPhoto, asOf },
       });
     }
     rates.sort((a, b) => b.market.median - a.market.median || a.memberName.localeCompare(b.memberName, 'ja'));
@@ -419,4 +436,30 @@ function topLabel(labels) {
 /** 枠に入らなかった商品の記録を、今回の分と合わせて windowDays 日分だけ残す（同じ id は最初に見た日時を保つ） */
 export function mergeUnmatched(existing, fresh, { now, windowDays, max = 3000 }) {
   return mergeObservations(existing, fresh, { now, windowDays }).slice(0, max);
+}
+// ── 出品中（売れていない）の出品 ──────────────────────────────
+/**
+ * 出品中の観測を貯める。今回見えた物は値段と lastSeenAt を新しくする。
+ * 売り切れとして見えた物（soldIds）は外す（売れた値段の方へ移る）。
+ * keepHours 時間見えなかった物は、取り下げか値下げ後に消えた物として外す。
+ */
+export function mergeListings(existing, fresh, { now, soldIds = new Set(), keepHours = 72 } = {}) {
+  const t0 = Date.parse(now);
+  const map = new Map();
+  for (const l of existing || []) if (l && l.id) map.set(l.id, l);
+  for (const f of fresh || []) {
+    const prev = map.get(f.id);
+    map.set(f.id, { ...f, firstSeenAt: prev ? prev.firstSeenAt : now, lastSeenAt: now });
+  }
+  return [...map.values()].filter(l => !soldIds.has(l.id) && (t0 - Date.parse(l.lastSeenAt || l.firstSeenAt)) <= keepHours * 3600000);
+}
+
+/** 出品中の検索をする枠を選ぶ。売れた例のある人が minSoldMembers 人より少ない枠を、少ない順（同じなら新しい順）に maxPages まで */
+export function planListingSearches(seriesDefs, soldMembersBySeries = {}, { maxPages = 8, minSoldMembers = 10, alwaysSeries = [] } = {}) {
+  // 売れた例のある人が少ない枠から。同じなら発売が新しい枠から
+  const rows = (seriesDefs || []).map(s => ({ s, sold: soldMembersBySeries[s.id] || 0, sale: s.saleDate || '0000-00' }))
+    // alwaysSeries の枠は、売れた人が増えても出品中を探し続ける（売れた例が無い人が残っている間のため）
+    .filter(r => (r.sold < minSoldMembers || alwaysSeries.includes(r.s.id)) && (r.s.queries || []).length)
+    .sort((a, b) => a.sold - b.sold || b.sale.localeCompare(a.sale));
+  return rows.slice(0, maxPages).map(r => ({ id: r.s.id, queries: [r.s.queries[0]], pages: 1, status: 'on_sale' }));
 }
