@@ -6,7 +6,7 @@
 //   - 名前やコーデが2つ以上に読める時は、決めずに選んでもらう（choose）
 //   - 知らない言葉が残った時も、別の物で答えずにそう言う（sorry）
 //   - データに無い値段は作らない。コンプの値段を枚数で割らない
-// 画面は js/views/photoAsk.ts、無い時に調べに行く所は js/photoLookup.ts。
+// 画面は js/views/photoAsk.ts。
 
 import type { RatesFile, SeriesEntry } from './photoRates.js';
 
@@ -61,7 +61,7 @@ export type Answer =
   | { type: 'choose'; field: 'member' | 'costume'; text: string; choices: Choice[]; all: Choice[] }
   | { type: 'sorry'; text: string; examples: string[] };
 
-export const EXAMPLES = ['賀喜遥香のヨリ、いくら？', '誰が一番高い？', 'どのコーデが高い？'];
+export const EXAMPLES = ['賀喜遥香のコンプ、いくら？', '誰が一番高い？', 'どのコーデが高い？'];
 
 // ── 文字をそろえる ────────────────────────────────────────────────────────────
 

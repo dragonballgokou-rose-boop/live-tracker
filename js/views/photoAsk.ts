@@ -5,9 +5,8 @@
 // 決まった読み取り方でアプリのデータから探すだけで、外の AI には何も送らない。
 import {
   ask, parse, settle, newest, searchUrl, sameName,
-  type Answer, type AskContext, type CutStat, type Line, type LookupTarget, type Price, type Query,
+  type Answer, type AskContext, type CutStat, type Line, type Price, type Query,
 } from '../photoAsk.js';
-import { lookup, macAsleep, type LookupResult } from '../photoLookup.js';
 import { fetchOfficialMembers } from '../officialMembers.js';
 import { askLive, isLiveQuestion, type LiveAnswer, type LiveContext, type ShowEntry } from '../liveAsk.js';
 import { getDayAttendanceStatus, getLives, getMembers } from '../store.js';
@@ -26,7 +25,7 @@ const OUT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke=
 const DOTS = '<i class="ask-dots" aria-hidden="true"><i></i><i></i><i></i></i>';
 
 /** 開いた時に出す、聞ける事の例 */
-const START = ['賀喜遥香のヨリ、いくら？', '誰が一番高い？', '次のライブいつ？', '申込の締切は？', 'かっきーは有明いつ出る？'];
+const START = ['賀喜遥香のコンプ、いくら？', '誰が一番高い？', '次のライブいつ？', '申込の締切は？', 'かっきーは有明いつ出る？'];
 const LIVE_START = START.slice(2);
 
 /** これより少ない件数は「まだ少ない」と書く */
@@ -53,11 +52,8 @@ const link = (t: { member: string; costume: string; what: Query['what']; cuts: Q
 
 const quiet = async <T,>(u: string): Promise<T | null> => { try { const r = await fetch(`${u}?v=${Date.now()}`, { cache: 'no-store' }); return r.ok ? await r.json() as T : null; } catch { return null; } };
 
-let stop: (() => void) | null = null;
-
 /** open: 開いている枠。null は「すべて」、undefined は枠の画面ではない（最新の枠で答える） */
 export async function showPhotoAsk(open?: string | null): Promise<void> {
-  stop?.(); stop = null;
   // form にすると、閉じる時に「入力した内容を破棄しますか？」と聞かれるので、使わない
   showModal('アプリに聞く', `
     <div class="photo-ask" role="search">
@@ -101,7 +97,7 @@ export async function showPhotoAsk(open?: string | null): Promise<void> {
   };
   const asks = () => box.querySelectorAll<HTMLButtonElement>('[data-ask]').forEach(b => b.addEventListener('click', () => { input.value = b.dataset.ask!; go(); }));
   const showLive = (text: string, who?: string) => {
-    stop?.(); stop = null; last = null;
+    last = null;
     const a = askLive(text, liveContext(), who);
     lastLive = a.type === 'info' ? text : '';
     box.innerHTML = `<div class="ask-card">${liveHtml(a)}</div>`;
@@ -111,7 +107,6 @@ export async function showPhotoAsk(open?: string | null): Promise<void> {
 
   const show = (a: Answer) => {
     lastLive = '';
-    stop?.(); stop = null;
     if ('query' in a) last = a.query;
     box.innerHTML = `<div class="ask-card">${html(a)}</div>`;
     if (a.type === 'choose') {
@@ -120,13 +115,6 @@ export async function showPhotoAsk(open?: string | null): Promise<void> {
       box.querySelector<HTMLSelectElement>('select')?.addEventListener('change', e => { const v = (e.target as HTMLSelectElement).value; if (v) pick(a.all[Number(v)].query); });
     }
     asks();
-    if (a.type === 'one' && a.price.state === 'none' && a.lookup) look(a.lookup);
-  };
-  /** 無かった時に調べに行く。結果は同じカードの中に出す */
-  const look = (t: LookupTarget) => {
-    const at = box.querySelector<HTMLElement>('.ask-look');
-    if (!at) return;
-    stop = lookup(t, r => { if (at.isConnected) { at.innerHTML = lookHtml(r); at.dataset.state = r.state; } else { stop?.(); stop = null; } });
   };
 
   const evidence = (seriesId: string, member: string, p: Price): string => {
@@ -149,7 +137,7 @@ export async function showPhotoAsk(open?: string | null): Promise<void> {
     const t = { member: a.member, costume: a.costume, what: a.query.what, cuts: a.query.cuts };
     const p = a.price;
     return `<p class="ask-head">${esc(a.member)}<span>${esc(a.costume)}・${esc(a.thing)}</span></p>
-      ${p.state === 'none' ? `<p class="ask-none">まだ売れた例がありません</p>${a.lookup ? '<div class="ask-look"></div>' : ''}`
+      ${p.state === 'none' ? `<p class="ask-none">${a.query.what !== 'comp' && !cutFile ? '1枚や2枚の値段は、まだ集めていません' : 'まだ売れた例がありません'}</p>`
         : `<p class="ask-yen">${p.state === 'listing' ? '<small>出品中</small>' : ''}${short(p)}</p><p class="ask-sub">${a.place ? `${esc(a.place)}。` : ''}${explain(p)}</p>`}
       ${a.listing ? linesHtml([{ label: '今の出品', price: a.listing }]) : ''}
       ${a.refs.length ? `<p class="ask-ref">売れた例のある物</p>${linesHtml(a.refs)}` : ''}
@@ -182,22 +170,4 @@ function liveHtml(a: LiveAnswer): string {
   return `<p class="ask-head">${esc(a.title)}${a.sub ? `<span>${esc(a.sub)}</span>` : ''}</p>${a.big ? `<p class="ask-day">${esc(a.big)}</p>` : ''}
     <ul class="ask-lines">${a.lines.map(l => `<li><span>${esc(l.label)}${l.sub ? `<em>${esc(l.sub)}</em>` : ''}</span><b>${esc(l.value)}</b><small>${esc(l.small ?? '')}</small></li>`).join('')}</ul>
     <p class="ask-foot"><span>${a.more ? `ほか${a.more}件。` : ''}${esc(a.note ?? '')}</span>${safe ? `<a class="ask-link" href="${esc(safe)}" target="_blank" rel="noopener">公式の案内${OUT}</a>` : ''}</p>`;
-}
-
-function lookHtml(r: LookupResult): string {
-  const found = (p: NonNullable<LookupResult['sold']>, state: 'sold' | 'listing') => {
-    const price: Price = { state, yen: p.median, low: p.low, high: p.high, n: p.n };
-    return `<p class="ask-yen">${state === 'listing' ? '<small>出品中</small>' : ''}${yen(p.median)}</p><p class="ask-sub">${explain(price)}</p><p class="ask-foot">${r.checkedAt ? `${when(r.checkedAt)}に調べました` : ''}</p>`;
-  };
-  switch (r.state) {
-    case 'waiting': return macAsleep(r)
-      ? `<p class="ask-sub">Macが寝ているようです。起きたら調べて、ここに出します。急ぐ時は、下のリンクからメルカリで見られます。</p>`
-      : `<p class="ask-wait">${DOTS}調べに行きます。長くて6分ほどです。</p>`;
-    case 'running': return `<p class="ask-wait">${DOTS}メルカリを調べています。</p>`;
-    case 'done': return r.sold ? found(r.sold, 'sold') : r.listing ? found(r.listing, 'listing') : '';
-    case 'none': return `<p class="ask-sub">${r.checkedAt ? `${when(r.checkedAt)}に` : ''}メルカリも調べましたが、売れた物も出品もありませんでした。</p>`;
-    case 'stopped': return '<p class="ask-sub">メルカリに断られたので、今日はもう調べません。下のリンクから見られます。</p>';
-    case 'limit': return '<p class="ask-sub">今日調べられる回数を使い切りました。下のリンクから見られます。</p>';
-    default: return '';
-  }
 }
