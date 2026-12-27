@@ -62,14 +62,18 @@
       "rates": [
         {
           "memberName": "五百城 茉央",
-          "rank": "S-",
+          "rank": "S+",
           "market": {
             "median": 5666,
             "low": 5000,
             "high": 5777,
             "n": 5,
             "perPhoto": 1889,
-            "asOf": "2026-12-27T12:55:50.039Z"
+            "asOf": "2026-12-27T12:55:50.039Z",
+            "splus": {
+              "ratio": 5.5,
+              "slotMedian": 1025
+            }
           }
         },
         {
@@ -81,22 +85,13 @@
             "high": 5999,
             "n": 2,
             "perPhoto": 1778,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
-          "memberName": "賀喜 遥香",
-          "rank": "S-",
-          "market": {
-            "source": "listing",
-            "median": 5222,
-            "mean": 5222,
-            "listingMedian": 5222,
-            "low": 4444,
-            "high": 5999,
-            "n": 2,
-            "perPhoto": 1741,
-            "asOf": "2026-12-27T12:55:50.039Z"
+            "asOf": "2026-12-27T12:55:50.039Z",
+            "splusSkipped": {
+              "ratio": 5.2,
+              "slotMedian": 1025,
+              "n": 2,
+              "minCount": 3
+            }
           }
         },
         {
@@ -352,21 +347,6 @@
           }
         },
         {
-          "memberName": "田村 真佑",
-          "rank": "B",
-          "market": {
-            "source": "listing",
-            "median": 629,
-            "mean": 629,
-            "listingMedian": 666,
-            "low": 555,
-            "high": 666,
-            "n": 3,
-            "perPhoto": 210,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
           "memberName": "奥田 いろは",
           "rank": "B-",
           "market": {
@@ -427,21 +407,6 @@
           }
         },
         {
-          "memberName": "黒見 明香",
-          "rank": "B-",
-          "market": {
-            "source": "listing",
-            "median": 317,
-            "mean": 317,
-            "listingMedian": 317,
-            "low": 300,
-            "high": 333,
-            "n": 2,
-            "perPhoto": 106,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
           "memberName": "長嶋 凛桜",
           "rank": "B-",
           "market": {
@@ -464,6 +429,51 @@
             "perPhoto": 100,
             "asOf": "2026-12-27T12:55:50.039Z"
           }
+        },
+        {
+          "memberName": "賀喜 遥香",
+          "rank": "S-",
+          "market": {
+            "source": "listing",
+            "median": 5222,
+            "mean": 5222,
+            "listingMedian": 5222,
+            "low": 4444,
+            "high": 5999,
+            "n": 2,
+            "perPhoto": 1741,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "田村 真佑",
+          "rank": "B",
+          "market": {
+            "source": "listing",
+            "median": 629,
+            "mean": 629,
+            "listingMedian": 666,
+            "low": 555,
+            "high": 666,
+            "n": 3,
+            "perPhoto": 210,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "黒見 明香",
+          "rank": "B-",
+          "market": {
+            "source": "listing",
+            "median": 317,
+            "mean": 317,
+            "listingMedian": 317,
+            "low": 300,
+            "high": 333,
+            "n": 2,
+            "perPhoto": 106,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
         }
       ]
     },
@@ -480,14 +490,18 @@
       "rates": [
         {
           "memberName": "賀喜 遥香",
-          "rank": "S",
+          "rank": "S+",
           "market": {
             "median": 8539,
             "low": 7777,
             "high": 9300,
             "n": 2,
             "perPhoto": 2846,
-            "asOf": "2026-12-27T12:55:50.039Z"
+            "asOf": "2026-12-27T12:55:50.039Z",
+            "splus": {
+              "perPhoto": 2500,
+              "fewSales": true
+            }
           }
         },
         {
@@ -948,21 +962,6 @@
           }
         },
         {
-          "memberName": "池田 瑛紗",
-          "rank": "A",
-          "market": {
-            "source": "listing",
-            "median": 2167,
-            "mean": 2167,
-            "listingMedian": 2167,
-            "low": 2111,
-            "high": 2222,
-            "n": 2,
-            "perPhoto": 722,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
           "memberName": "五百城 茉央",
           "rank": "A-",
           "market": {
@@ -971,36 +970,6 @@
             "high": 1999,
             "n": 1,
             "perPhoto": 666,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
-          "memberName": "岩本 蓮加",
-          "rank": "A-",
-          "market": {
-            "source": "listing",
-            "median": 1555,
-            "mean": 1555,
-            "listingMedian": 1555,
-            "low": 1555,
-            "high": 1555,
-            "n": 1,
-            "perPhoto": 518,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
-          "memberName": "一ノ瀬 美空",
-          "rank": "A-",
-          "market": {
-            "source": "listing",
-            "median": 1518,
-            "mean": 1518,
-            "listingMedian": 1555,
-            "low": 1000,
-            "high": 1999,
-            "n": 3,
-            "perPhoto": 506,
             "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
@@ -1137,21 +1106,6 @@
           }
         },
         {
-          "memberName": "小津 玲奈",
-          "rank": "B",
-          "market": {
-            "source": "listing",
-            "median": 777,
-            "mean": 777,
-            "listingMedian": 777,
-            "low": 777,
-            "high": 777,
-            "n": 1,
-            "perPhoto": 259,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
           "memberName": "田村 真佑",
           "rank": "B-",
           "market": {
@@ -1212,21 +1166,6 @@
           }
         },
         {
-          "memberName": "黒見 明香",
-          "rank": "B-",
-          "market": {
-            "source": "listing",
-            "median": 333,
-            "mean": 333,
-            "listingMedian": 333,
-            "low": 333,
-            "high": 333,
-            "n": 1,
-            "perPhoto": 111,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
           "memberName": "柴田 柚菜",
           "rank": "B-",
           "market": {
@@ -1271,6 +1210,81 @@
             "high": 300,
             "n": 1,
             "perPhoto": 100,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "池田 瑛紗",
+          "rank": "A",
+          "market": {
+            "source": "listing",
+            "median": 2167,
+            "mean": 2167,
+            "listingMedian": 2167,
+            "low": 2111,
+            "high": 2222,
+            "n": 2,
+            "perPhoto": 722,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "岩本 蓮加",
+          "rank": "A-",
+          "market": {
+            "source": "listing",
+            "median": 1555,
+            "mean": 1555,
+            "listingMedian": 1555,
+            "low": 1555,
+            "high": 1555,
+            "n": 1,
+            "perPhoto": 518,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "一ノ瀬 美空",
+          "rank": "A-",
+          "market": {
+            "source": "listing",
+            "median": 1518,
+            "mean": 1518,
+            "listingMedian": 1555,
+            "low": 1000,
+            "high": 1999,
+            "n": 3,
+            "perPhoto": 506,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "小津 玲奈",
+          "rank": "B",
+          "market": {
+            "source": "listing",
+            "median": 777,
+            "mean": 777,
+            "listingMedian": 777,
+            "low": 777,
+            "high": 777,
+            "n": 1,
+            "perPhoto": 259,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "黒見 明香",
+          "rank": "B-",
+          "market": {
+            "source": "listing",
+            "median": 333,
+            "mean": 333,
+            "listingMedian": 333,
+            "low": 333,
+            "high": 333,
+            "n": 1,
+            "perPhoto": 111,
             "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
@@ -1320,21 +1334,6 @@
             "high": 3999,
             "n": 5,
             "perPhoto": 1200,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
-          "memberName": "井上 和",
-          "rank": "A+",
-          "market": {
-            "source": "listing",
-            "median": 3333,
-            "mean": 3333,
-            "listingMedian": 3333,
-            "low": 3333,
-            "high": 3333,
-            "n": 1,
-            "perPhoto": 1111,
             "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
@@ -1683,6 +1682,21 @@
             "high": 333,
             "n": 3,
             "perPhoto": 100,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "井上 和",
+          "rank": "A+",
+          "market": {
+            "source": "listing",
+            "median": 3333,
+            "mean": 3333,
+            "listingMedian": 3333,
+            "low": 3333,
+            "high": 3333,
+            "n": 1,
+            "perPhoto": 1111,
             "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
@@ -2205,6 +2219,18 @@
           }
         },
         {
+          "memberName": "川端 晃菜",
+          "rank": "B",
+          "market": {
+            "median": 700,
+            "low": 444,
+            "high": 3777,
+            "n": 3,
+            "perPhoto": 233,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
           "memberName": "長嶋 凛桜",
           "rank": "B",
           "market": {
@@ -2216,18 +2242,6 @@
             "high": 888,
             "n": 3,
             "perPhoto": 256,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
-          "memberName": "川端 晃菜",
-          "rank": "B",
-          "market": {
-            "median": 700,
-            "low": 444,
-            "high": 3777,
-            "n": 3,
-            "perPhoto": 233,
             "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
@@ -2246,14 +2260,17 @@
       "rates": [
         {
           "memberName": "森平 麗心",
-          "rank": "S",
+          "rank": "S+",
           "market": {
             "median": 16600,
             "low": 7222,
             "high": 18888,
             "n": 6,
             "perPhoto": 2767,
-            "asOf": "2026-12-27T12:55:50.039Z"
+            "asOf": "2026-12-27T12:55:50.039Z",
+            "splus": {
+              "perPhoto": 2500
+            }
           }
         },
         {
@@ -2559,21 +2576,6 @@
           }
         },
         {
-          "memberName": "海邉 朱莉",
-          "rank": "A-",
-          "market": {
-            "source": "listing",
-            "median": 1744,
-            "mean": 1744,
-            "listingMedian": 1744,
-            "low": 1600,
-            "high": 1888,
-            "n": 2,
-            "perPhoto": 581,
-            "asOf": "2026-12-27T12:55:50.039Z"
-          }
-        },
-        {
           "memberName": "鈴木 佑捺",
           "rank": "A-",
           "market": {
@@ -2654,6 +2656,21 @@
             "high": 555,
             "n": 2,
             "perPhoto": 176,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "海邉 朱莉",
+          "rank": "A-",
+          "market": {
+            "source": "listing",
+            "median": 1744,
+            "mean": 1744,
+            "listingMedian": 1744,
+            "low": 1600,
+            "high": 1888,
+            "n": 2,
+            "perPhoto": 581,
             "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
@@ -3369,19 +3386,27 @@
             "high": 33333,
             "n": 18,
             "perPhoto": 4891,
-            "asOf": "2026-12-27T12:55:50.039Z"
+            "asOf": "2026-12-27T12:55:50.039Z",
+            "splus": {
+              "perPhoto": 2500,
+              "ratio": 8.1,
+              "slotMedian": 1816
+            }
           }
         },
         {
           "memberName": "遠藤 さくら",
-          "rank": "S",
+          "rank": "S+",
           "market": {
             "median": 8033,
             "low": 4555,
             "high": 9500,
             "n": 10,
             "perPhoto": 2678,
-            "asOf": "2026-12-27T12:55:50.039Z"
+            "asOf": "2026-12-27T12:55:50.039Z",
+            "splus": {
+              "perPhoto": 2500
+            }
           }
         },
         {
@@ -3735,14 +3760,17 @@
       "rates": [
         {
           "memberName": "井上 和",
-          "rank": "S",
+          "rank": "S+",
           "market": {
             "median": 16983,
             "low": 11111,
             "high": 33333,
             "n": 10,
             "perPhoto": 2831,
-            "asOf": "2026-12-27T12:55:50.039Z"
+            "asOf": "2026-12-27T12:55:50.039Z",
+            "splus": {
+              "perPhoto": 2500
+            }
           }
         },
         {

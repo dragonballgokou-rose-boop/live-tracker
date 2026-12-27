@@ -222,7 +222,7 @@ export function trimHighOutliers(prices, ratio = OUTLIER_RATIO) {
   return { kept, excluded: prices.length - kept.length, cutoff };
 }
 
-export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minCount = 1, outlierRatio = OUTLIER_RATIO, listings = [] }) {
+export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minCount = 1, outlierRatio = OUTLIER_RATIO, listings = [], splus = null }) {
   const result = [];
   for (const def of seriesDefs) {
     const byMember = new Map();
@@ -268,6 +268,7 @@ export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minC
         market: { source: 'listing', median: mean, mean, listingMedian: median(prices), low: Math.min(...prices), high: Math.max(...prices), n: prices.length, perPhoto, asOf },
       });
     }
+    if (splus) applySplus(rates, splus);
     rates.sort((a, b) => b.market.median - a.market.median || a.memberName.localeCompare(b.memberName, 'ja'));
     result.push({
       id: def.id,
@@ -283,6 +284,30 @@ export function buildSeries(observations, seriesDefs, rankPriceYen, { asOf, minC
     });
   }
   return result;
+}
+
+/**
+ * S+ の決め方（config.splus）。1枚あたり perPhoto 円以上、または、その枠の売れた人全員の真ん中の値段の ratio 倍以上（売れた件数 minCount 件以上の時だけ）。
+ * 理由は market.splus に残し、画面で「なぜS+か」を1行で出す。
+ */
+export function applySplus(rates, { perPhoto = 2500, ratio = 5, minCount = 3 } = {}) {
+  const sold = rates.filter(r => r.market && r.market.source !== 'listing');
+  const mid = sold.length ? median(sold.map(r => r.market.median)) : null;
+  for (const r of rates) {
+    const m = r.market;
+    if (!m) continue;
+    const byPrice = m.perPhoto >= perPhoto;
+    const rel = m.source !== 'listing' && mid ? m.median / mid : null;
+    const byRatio = rel != null && rel >= ratio && m.n >= minCount;
+    if (byPrice || byRatio) {
+      r.rank = 'S+';
+      m.splus = { ...(byPrice ? { perPhoto } : {}), ...(byRatio ? { ratio: Math.round(rel * 10) / 10, slotMedian: mid } : {}), ...(m.source !== 'listing' && m.n < minCount ? { fewSales: true } : {}) };
+    } else if (rel != null && rel >= ratio && m.n < minCount) {
+      // 真ん中の ratio 倍以上だが件数が少ないので S+ にしない、と画面で分かるようにする
+      m.splusSkipped = { ratio: Math.round(rel * 10) / 10, slotMedian: mid, n: m.n, minCount };
+    }
+  }
+  return rates;
 }
 
 /**

@@ -294,7 +294,7 @@ async function main() {
   if (!ratesFile) throw new Error('photo-rates.json を読めませんでした');
   const built = buildSeries(merged, config.series.map(s => ({
     ...s, searchUrls: s.queries.map(q => searchUrl(q, 0)),
-  })), ratesFile.rankPriceYen, { asOf: now, minCount: config.minCountToShow ?? 1, listings });
+  })), ratesFile.rankPriceYen, { asOf: now, minCount: config.minCountToShow ?? 1, listings, splus: config.splus });
   const updated = applyToRatesFile(ratesFile, built, {
     generatedAt: now,
     sourceUrl: 'https://jp.mercari.com/',
