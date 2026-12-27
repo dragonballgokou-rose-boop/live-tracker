@@ -437,6 +437,42 @@ function topLabel(labels) {
 export function mergeUnmatched(existing, fresh, { now, windowDays, max = 3000 }) {
   return mergeObservations(existing, fresh, { now, windowDays }).slice(0, max);
 }
+/**
+ * 出品中をメンバーごとに探す検索を選ぶ。1人1回の検索（「乃木坂46 生写真 名前 コンプ」の新しい順）で、
+ * その人の全部の枠の出品をまとめて拾い、題名で枠に分ける。1回に perRun 人まで。
+ * 新しい枠で値段の無い枠が多い人を毎回（3人まで）、残りは回ごとに順番に回す。
+ */
+export function planMemberListingSearches(matchers, { perRun = 11, query = '乃木坂46 生写真 {name} コンプ', now = null, needByMember = {}, onlyMembers = null } = {}) {
+  let rows = (matchers || []).map(m => ({ name: m.name, need: needByMember[m.name] || 0 }));
+  if (onlyMembers && onlyMembers.length) rows = rows.filter(r => onlyMembers.includes(r.name));
+  rows.sort((a, b) => b.need - a.need || a.name.localeCompare(b.name, 'ja'));
+  let picked = rows;
+  if (!onlyMembers && rows.length > perRun) {
+    // 毎回探すのは、新しい枠で値段の無い枠が2つ以上ある人だけ（3人まで）。残りは順番に回し、1日でほぼ全員を一巡する
+    const fixed = Math.min(3, rows.filter(r => r.need >= 2).length);
+    const rest = rows.slice(fixed);
+    const take = perRun - fixed;
+    // 取得は1日3回（8:30・14:30・21:30）なので、日本時間の朝・昼・夜で1つずつ進める
+    const ms = now ? Date.parse(now) : Date.now();
+    const jst = new Date(ms + 9 * 3600000);
+    const h = jst.getUTCHours();
+    const slot = Math.floor(ms / 86400000) * 3 + (h < 12 ? 0 : h < 18 ? 1 : 2);
+    const start = (slot * take) % rest.length;
+    picked = [...rows.slice(0, fixed), ...[...rest, ...rest].slice(start, start + take)];
+  }
+  return picked.map(r => ({ member: r.name, queries: [query.replace('{name}', r.name.replace(/\s+/g, ''))], pages: 1, status: 'on_sale' }));
+}
+
+/** 新しい枠（発売が新しい順に n 枠）のうち、売れた例が無い枠の数をメンバーごとに数える */
+export function listingNeedByMember(seriesDefs, soldItems, matchers, n = 4) {
+  const newest = [...(seriesDefs || [])].filter(s => s.saleDate).sort((a, b) => b.saleDate.localeCompare(a.saleDate)).slice(0, n);
+  const need = {};
+  for (const m of matchers || []) {
+    need[m.name] = newest.filter(s => !(soldItems || []).some(o => o.seriesId === s.id && o.member === m.name)).length;
+  }
+  return need;
+}
+
 // ── 出品中から外すまとめ売り・おまけ付き ───────────────────────
 // 3種の枠で「2コンプ」（2組や2衣装分）や、缶バッジなど写真以外が付いた出品は、1人3種の値段にならないので出品中の平均に入れない。
 // 6種の枠（2衣装のコンプ）の「2コンプ」はその枠の中身なので外さない。売れた方の値段はこれでは変えない。
