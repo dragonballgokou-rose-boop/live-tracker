@@ -7,7 +7,8 @@ import { showModal, closeModal, showToast, showConfirm, isJapaneseHoliday, resiz
 import { LIVE_ICONS, DEFAULT_LIVE_ICON, liveIconId, liveIconSvg } from '../liveIcons.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
-import { calendarShows } from '../calendarShows.js';
+import { calendarShows, bandHtml } from '../calendarShows.js';
+import { iconLinkHtml, bindIconLink } from '../iconLink.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -939,6 +940,7 @@ function openTourModal(tour = null) {
           </div>
         </div>
       </div>
+      ${iconLinkHtml()}
       <div class="form-group">
         <label class="form-label" for="live-artist">アーティスト</label>
         <input type="text" id="live-artist" class="form-input" placeholder="例: 乃木坂46" value="${isEdit ? escapeAttr(tour.artist || '') : escapeAttr(DEFAULT_ARTIST)}" />
@@ -1037,20 +1039,23 @@ function setupIconColorPickers(existingItem = null) {
   document.getElementById('live-icon-file-input')?.addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    resizeImageToBase64(file, 200, (base64) => {
-      document.getElementById('live-iconImg').value = base64;
-      const preview = document.getElementById('live-icon-preview');
-      preview.innerHTML = `<img id="live-icon-preview-img" src="${base64}" style="width:100%;height:100%;object-fit:cover;" />`;
-      if (!document.getElementById('live-icon-remove-btn')) {
-        const btn = document.createElement('button');
-        btn.type = 'button'; btn.id = 'live-icon-remove-btn'; btn.className = 'btn btn-sm';
-        btn.style.cssText = 'color:#ff8f8f;';
-        btn.textContent = '削除';
-        btn.addEventListener('click', removeLiveIconFn);
-        document.querySelector('.avatar-upload-actions').appendChild(btn);
-      }
-    });
+    resizeImageToBase64(file, 200, setIcon);
   });
+  function setIcon(src) {
+    document.getElementById('live-iconImg').value = src;
+    const img = document.createElement('img');
+    img.id = 'live-icon-preview-img'; img.src = src; img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+    document.getElementById('live-icon-preview').replaceChildren(img);
+    if (!document.getElementById('live-icon-remove-btn')) {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.id = 'live-icon-remove-btn'; btn.className = 'btn btn-sm';
+      btn.style.cssText = 'color:#ff8f8f;';
+      btn.textContent = '削除';
+      btn.addEventListener('click', removeLiveIconFn);
+      document.querySelector('.avatar-upload-actions').appendChild(btn);
+    }
+  }
+  bindIconLink(setIcon, src => bandHtml({ ...(existingItem ?? {}), id: existingItem?.id ?? '', artist: document.getElementById('live-artist')?.value ?? '', name: document.getElementById('live-name').value || 'ライブの名前', color: document.getElementById('live-color').value, iconImg: src }));
   function removeLiveIconFn() {
     document.getElementById('live-iconImg').value = '';
     document.getElementById('live-icon-preview').innerHTML = iconPreviewHtml(document.getElementById('live-icon').value, document.getElementById('live-color').value || '#C9B8F7');
@@ -1174,6 +1179,7 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
           </div>
         </div>
       </div>
+      ${iconLinkHtml()}
       <!-- アーティスト -->
       <div class="form-group">
         <label class="form-label" for="live-artist">アーティスト</label>
