@@ -12,7 +12,8 @@
 
 ## 入れ方
 1. Supabase の SQL Editor で `supabase/migrations/20261227_02_photo_asks.sql` を流す（定期実行は足さない）
-2. Mac で `bash scripts/photo-lookup/install.sh`（アプリの合言葉を聞かれる。Mac の中の
+2. Mac で `bash scripts/photo-lookup/install.sh`（アプリの合言葉を聞かれる。
+   アプリの右上の雲 →「同期の合言葉」でコピーして貼れる。Mac の中の
    `~/.config/livetracker/lookup.json` だけに残り、リポジトリには入らない）
 
 止める・外す: `bash scripts/photo-lookup/install.sh --remove`　記録: `~/Library/Logs/livetracker-lookup.log`

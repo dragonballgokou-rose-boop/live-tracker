@@ -143,7 +143,9 @@ function seatsReady(): void {
 let passphraseDialogOpen = false;
 
 function openPassphraseDialog(reason: 'missing' | 'invalid'): void {
-    if (passphraseDialogOpen || !supabase) return;
+    // 払って閉じた時は印が残るので、入力の画面が本当に出ているかも見る
+    const shown = !!document.getElementById('passphrase-form') && !document.getElementById('modal-container')?.classList.contains('hidden');
+    if ((passphraseDialogOpen && shown) || !supabase) return;
     passphraseDialogOpen = true;
     showModal('クラウド同期の合言葉', `
         <p style="font-size:13px;line-height:1.6;margin:0 0 10px;">

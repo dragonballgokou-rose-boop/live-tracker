@@ -4988,7 +4988,14 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .seat-state small { font-weight: 500; }
 .seat-state .seat-note { margin: 0 8px; font-weight: 400; }
 .seat-entry { width: calc(100% + 16px); margin: 10px -8px 4px; }
-#seat-ask .seat-number, #seat-backup .seat-number { font-size: 20px; line-height: 1.45; text-wrap: balance; }
+.os-entries { display: grid; margin: 10px 0 4px; }
+.os-entries > .seat-entry { margin: 0 -8px; }
+
+/* ---------- 同期の合言葉（js/views/passphraseView.ts） ---------- */
+.pass-text { margin: 10px 0 4px; min-height: 36px; font-size: 22px; font-weight: 700; line-height: 36px; letter-spacing: 0.12em; text-align: center; color: var(--text-secondary); -webkit-user-select: none; user-select: none; }
+.pass-text.is-shown { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.02em; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-primary); -webkit-user-select: all; user-select: all; }
+.pass-note { margin: 14px 0 0; }
+#seat-ask .seat-number, #seat-backup .seat-number, #pass-view .seat-number { font-size: 20px; line-height: 1.45; text-wrap: balance; }
 #seat-choice { margin: 14px 0 12px; }
 .seat-keeps { display: grid; gap: 10px; margin: 14px 0 12px; }
 .seat-keep {

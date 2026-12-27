@@ -22,6 +22,7 @@ import {
   updateKeys,
 } from '../officialLives.js';
 import { seatBackupEntry, showSeatBackup } from './seatBackup.js';
+import { passphraseEntry, bindPassphraseEntry } from './passphraseView.js';
 import type {
   Live, OfficialLive, OfficialLivesFile, DiffResult,
   DiffAddItem, DiffUpdateItem, DiffSkipItem, ReviewResult,
@@ -185,8 +186,10 @@ export async function showOfficialSyncModal(): Promise<void> {
         <p style="margin-bottom:16px;color:var(--accent-red);">${escapeHtml(errMsg(e))}</p>
         <button type="button" class="btn btn-secondary" id="sync-close">閉じる</button>
       </div>
+      ${passphraseEntry()}
     `);
     document.getElementById('sync-close')?.addEventListener('click', closeModal);
+    bindPassphraseEntry();
     return;
   }
 
@@ -238,7 +241,7 @@ function renderModal(): void {
         </div>
         <div class="official-sync-note">公式データの更新 ${escapeHtml(updatedAt)}</div>
       </div>
-      ${seatBackupEntry()}
+      <div class="os-entries">${seatBackupEntry()}${passphraseEntry()}</div>
 
       <div class="os-filter-row">
         <label for="os-artist-select" class="os-filter-label">グループ</label>
@@ -325,6 +328,7 @@ interface HandlerCtx {
 
 function attachHandlers({ toAdd, toUpdate }: HandlerCtx): void {
   document.getElementById('seat-backup-open')?.addEventListener('click', showSeatBackup);
+  bindPassphraseEntry();
   // グループフィルター
   document.getElementById('os-artist-select')?.addEventListener('change', e => {
     if (!_state) return;

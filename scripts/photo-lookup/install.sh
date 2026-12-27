@@ -17,9 +17,18 @@ if [ "${1:-}" = "--remove" ]; then
 fi
 [ -d "$REPO/scripts/mercari/node_modules/playwright" ] || { echo "値段の取得（scripts/mercari）がこの Mac に入っていません。このフォルダで合っているか確かめてください: $REPO"; exit 1; }
 
-printf 'アプリの合言葉を入れて Enter（画面には出ません）: '
-read -rs PASS; echo
-printf '%s' "$PASS" | node "$REPO/scripts/photo-lookup/setup.mjs" "$CONF"
+# 合言葉は、アプリの右上の雲 →「同期の合言葉」でコピーして貼れる。空の行は読み飛ばし、違う時は3回まで聞き直す
+for TRY in 1 2 3; do
+  printf 'アプリの合言葉を入れて（貼って）Enter。画面には出ません: '
+  PASS=""
+  while [ -z "${PASS//[[:space:]]/}" ]; do IFS= read -rs PASS || { echo; echo "合言葉が入りませんでした。もう一度やり直してください。"; exit 1; }; done
+  echo
+  CODE=0
+  printf '%s' "$PASS" | node "$REPO/scripts/photo-lookup/setup.mjs" "$CONF" || CODE=$?
+  [ "$CODE" = 0 ] && break
+  { [ "$CODE" = 2 ] && [ "$TRY" -lt 3 ]; } || exit 1
+done
+unset PASS
 
 mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
 cat > "$PLIST" <<XML
