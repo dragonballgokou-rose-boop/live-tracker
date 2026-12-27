@@ -4,6 +4,7 @@
 //   マスは iPhone で幅 50px ほどしかない。公演名をそのまま入れると、どの日も同じ頭の数文字で切れるので、
 //   日ごとに違う所だけを出す: チーム → 場所（ツアー）→ 短くした公演名。その下に昼・夜と開演。
 //   省いた公演名と会場は、カレンダーの下の一覧（caption）に全部書く。
+//   続く日は1本の帯でつなぎ、帯の頭にライブの画像か印と、名前を置く。
 //
 //   チーム・昼夜は official-shows.json（公式の案内から GitHub Actions が集める）を見せる時に重ねるだけ。
 //   保存してある公演・参戦の記録・席には何も書かない。読めない公演は、登録してある名前と時刻だけで出す。
@@ -122,8 +123,8 @@ function oshiTeams(e: Entry | null, who: Member[]): { who: string; oshi: string;
 }
 
 // ---------- ライブごとの印 ----------
-// 公式サイトのロゴは無断で写せないので使わない。自分でそのライブに付けた画像（data:）があればそれを、無ければ
-// ライブの色と短い文字の、オリジナルの印を出す。
+// 画像のある公演（公式のライブ一覧に載っている物か、自分で付けた物）は、前と同じくその画像を出す。公式の画像は
+// 公式のアドレスから出すだけで、写して持たない。画像が無い・読めない時は、ライブの色と短い文字のオリジナルの印。
 
 /** 印の色。ライブの色が無い時は、名前から決める（同じライブはいつも同じ色） */
 const HUES = ['#b79cff', '#ff9ec2', '#79c8ff', '#7fdcb4', '#ffc27a', '#f3a0f0', '#9fb4ff', '#ffab98'];
@@ -147,21 +148,15 @@ export function markText(l: Live): string {
   return [...shortTitle(l).replace(/^[\s「『(]+/, '')][0] ?? '';
 }
 export function markHtml(l: Live, cls = ''): string {
-  const own = [l.iconImg, topOf(l).iconImg].find(x => x?.startsWith('data:image/')), t = markText(l), w = em(t);
+  const img = [l.iconImg, topOf(l).iconImg].find(x => x && /^(?:https:\/\/|data:image\/)/.test(x) && !/\/none\.png/.test(x)), t = markText(l), w = em(t);
   // 自分で選んだアイコンがあれば、文字の代わりに入れる
   const icon = [l.icon, topOf(l).icon].find(x => x && !['note', 'map-pin'].includes(liveIconId(x)));
   const color = esc(markColor(l));
-  if (own) return `<span class="live-mark ${cls}" style="--m:${color}"><img src="${esc(own)}" alt=""></span>`;
   // 外側は星形の角を落とした形、内側に細い輪。文字は幅に合わせて大きさを変える
-  return `<span class="live-mark ${cls}" style="--m:${color}"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="m-base" d="M20 1.5c4.6 0 6.3 3 10.2 4.1S36.900 9.800 37.200 14 38.500 17.400 38.500 20s-1 3.800-1.300 6-3.100 7.300-7 8.400S24.600 38.500 20 38.500s-6.300-3-10.200-4.100-6.700-4.200-7-8.400S1.500 22.600 1.500 20s1-3.800 1.300-6 3.100-7.300 7-8.400S15.400 1.500 20 1.500z"/><circle class="m-ring" cx="20" cy="20" r="14.500"/>${icon ? '' : `<text x="20" y="20" dy=".36em" text-anchor="middle" font-size="${Math.min(21, 24 / Math.max(1, w)).toFixed(1)}">${esc(t)}</text>`}</svg>${icon ? liveIconSvg(icon, 20) : ''}</span>`;
+  return `<span class="live-mark ${cls}${img ? ' has-img' : ''}" style="--m:${color}"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="m-base" d="M20 1.5c4.6 0 6.3 3 10.2 4.1S36.900 9.800 37.200 14 38.500 17.400 38.500 20s-1 3.800-1.300 6-3.100 7.300-7 8.400S24.600 38.500 20 38.500s-6.300-3-10.200-4.100-6.700-4.200-7-8.400S1.500 22.600 1.500 20s1-3.800 1.300-6 3.100-7.300 7-8.400S15.400 1.500 20 1.500z"/><circle class="m-ring" cx="20" cy="20" r="14.500"/>${icon ? '' : `<text x="20" y="20" dy=".36em" text-anchor="middle" font-size="${Math.min(21, 24 / Math.max(1, w)).toFixed(1)}">${esc(t)}</text>`}</svg>${icon ? liveIconSvg(icon, 20) : ''}${img ? `<img src="${esc(img)}" alt="" onerror="this.parentNode.classList.remove('has-img');this.remove()">` : ''}</span>`;
 }
 
 // ---------- カレンダー ----------
-/** 見せ方。box … 公演を四角で / band … 続く日を1本の帯でつなぐ / mark … 日付の横に印を置く */
-export type Look = 'box' | 'band' | 'mark';
-let look: Look = 'box';
-export const setLook = (v: Look): void => { look = v; };
-
 export interface CalendarShows {
   /** その日に出す公演（公式に日程が全部出ている長い期間は、公演の無い日を外す。開演の早い順） */
   on(ds: string, lives: Live[]): Live[];
@@ -202,8 +197,8 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
   const first = (ds: string) => { if (!tops.has(ds)) tops.set(ds, on(ds, inMonth.filter(l => l.eventType !== 'tour' && covers(l, ds)))[0]?.id); return tops.get(ds); };
   const run = (l: Live, ds: string) => { let n = 1; for (let d = shift(ds, 1); joined(l, d); d = shift(d, 1)) n++; return n; };
   const on = (ds: string, lives: Live[]) => {
-    // 帯の時は、前の日から続く公演を上に置いて、帯が途切れないようにする
-    const at = new Map(lives.map(l => [l.id, (look === 'band' && !sunday(ds) && covers(l, shift(ds, -1)) ? '0' : '1') + (showsOn(l, ds)[0]?.start ?? '99')]));
+    // 前の日から続く公演を上に置いて、帯が途切れないようにする
+    const at = new Map(lives.map(l => [l.id, (!sunday(ds) && covers(l, shift(ds, -1)) ? '0' : '1') + (showsOn(l, ds)[0]?.start ?? '99')]));
     return lives.filter(l => !off(l, ds)).sort((a, b) => at.get(a.id)!.localeCompare(at.get(b.id)!));
   };
 
@@ -211,26 +206,23 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
     on,
     event(live, ds, o = {}) {
       const e = entryOf(live), love = new Set(oshiTeams(e, who).map(x => x.team));
-      const go = look === 'band' && joined(live, ds), n = look !== 'band' ? 1 : go ? 0 : run(live, ds), end = !joined(live, shift(ds, 1));
+      const go = joined(live, ds), n = go ? 0 : run(live, ds), end = !joined(live, shift(ds, 1));
       /** 帯に名前が書いてある日は、下の枠には日ごとに違う所だけを出す */
       const named = go || n > 1;
       const slots = showsOn(live, ds).map(s => {
         const parts = chunks(named && !s.team && !place(live, s) ? '' : labelOf(live, s)), time = [s.slot, s.start].filter(Boolean).join(' ');
         if (!parts.length && !time && !many) return '';
-        const color = teamColor(e, s.team) ?? (look === 'box' ? live.color ?? '#8b5cf6' : markColor(live));
+        const color = teamColor(e, s.team) ?? markColor(live);
         // チームの名前は長さが違っても、同じ大きさの文字でそろえる
         const wide = Math.max(2, ...parts.map(em), ...(s.team ? Object.values(e?.days ?? {}).flat().map(x => (x.team ? em(teamLabel(x.team)) : 0)) : []));
         return `<span class="cal-slot" style="--c:${esc(color)};--em:${wide.toFixed(2)}">${s.team && love.has(s.team) ? HEART : ''}${many ? `<i>${esc((live.artist || '').replace(/46$/, ''))}</i>` : ''}${parts.length ? `<b>${parts.map(esc).join('<br>')}</b>` : ''}${time ? `<small>${esc(time)}</small>` : ''}</span>`;
       }).join('');
       const full = `${live.name}${showsOn(live, ds).map(s => ` ${[s.slot && `${s.slot}公演`, s.team, s.start && `${s.start}開演`].filter(Boolean).join(' ')}`).join('、')}`;
-      let head = '';
-      if (look === 'band') {
-        const top = topOf(live), full = shortLiveName(top.name.normalize('NFKC'), live.artist);
-        // 長い名前が入る幅がある時だけ全部書く（1マスは全角で約4.6文字）。1日だけの時は印だけにして、名前は下の枠に書く
-        const text = n < 2 ? '' : em(full) <= n * 4.6 - 1.9 ? full : shortTitle(top).replace(/\s+/g, ' ');
-        head = `<span class="cal-band${go ? '' : ' is-start'}${end ? ' is-end' : ''}" style="--c:${esc(markColor(live))};--n:${Math.max(1, n)};--em:${Math.max(1, em(text)).toFixed(2)}">${go ? '' : `<span class="cal-band-name">${markHtml(live)}${text ? `<b>${esc(text)}</b>` : ''}</span>`}</span>`;
-      }
-      return `<div class="cal-event cal-show look-${look}${head && !go ? ' has-name' : ''}${o.past ? ' cal-event-past' : ''}" role="button" data-live-id="${esc(live.id)}" data-day="${ds}"${o.click === false ? '' : ` onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"`} aria-label="${esc(full)}" title="${esc(full)}"${o.ring ? ` data-ring style="--ring:${o.ring}"` : ''}>${head}${look === 'mark' ? markHtml(live, 'on-day') : ''}${slots}${o.dots ? `<div class="cal-member-dots">${o.dots}</div>` : ''}</div>`;
+      const top = topOf(live), name = shortLiveName(top.name.normalize('NFKC'), live.artist);
+      // 長い名前が入る幅がある時だけ全部書く（1マスは全角で約4.6文字）。1日だけの時は印だけにして、名前は下の枠に書く
+      const text = n < 2 ? '' : em(name) <= n * 4.6 - 1.9 ? name : shortTitle(top).replace(/\s+/g, ' ');
+      const band = `<span class="cal-band${go ? '' : ' is-start'}${end ? ' is-end' : ''}" style="--c:${esc(markColor(live))};--n:${Math.max(1, n)};--em:${Math.max(1, em(text)).toFixed(2)}">${go ? '' : `<span class="cal-band-name">${markHtml(live)}${text ? `<b>${esc(text)}</b>` : ''}</span>`}</span>`;
+      return `<div class="cal-event cal-show${go ? '' : ' has-name'}${o.past ? ' cal-event-past' : ''}" role="button" data-live-id="${esc(live.id)}" data-day="${ds}"${o.click === false ? '' : ` onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"`} aria-label="${esc(full)}" title="${esc(full)}"${o.ring ? ` data-ring style="--ring:${o.ring}"` : ''}>${band}${slots}${o.dots ? `<div class="cal-member-dots">${o.dots}</div>` : ''}</div>`;
     },
     caption() {
       const groups = new Map<string, Live[]>();
@@ -249,7 +241,7 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
         }
         if (!lines.size) return '';
         const venues = [...new Set(list.map(venueOf).filter(Boolean))], teamed = [...lines.values()].some(x => x.color);
-        return `<div role="button" class="cal-cap" onclick="window.showLiveDetailsModal('${esc(id)}')">${look === 'box' ? '' : markHtml(list[0]!, 'in-cap')}${many && top.artist ? `<small>${esc(top.artist)}</small>` : ''}<strong>${esc(shortLiveName(top.name, top.artist))}</strong>${teamed && venues.length === 1 ? `<span class="cal-cap-venue">${esc(venues[0])}</span>` : ''}
+        return `<div role="button" class="cal-cap" onclick="window.showLiveDetailsModal('${esc(id)}')">${markHtml(list[0]!, 'in-cap')}${many && top.artist ? `<small>${esc(top.artist)}</small>` : ''}<strong>${esc(shortLiveName(top.name, top.artist))}</strong>${teamed && venues.length === 1 ? `<span class="cal-cap-venue">${esc(venues[0])}</span>` : ''}
           ${[...lines].map(([k, x]) => `<span class="cal-cap-row"${x.color ? ` style="--c:${x.color}"` : ''}>${k ? `<b>${esc(k)}</b>` : ''}<span>${x.days.map(d => `<span>${esc(d)}</span>`).join('・')}${/\d$/.test(x.days.at(-1)!) ? '日' : ''}</span>${x.note ? `<em>${HEART}${esc(x.note)}</em>` : ''}</span>`).join('')}</div>`;
       }).join('');
       return rows ? `<div class="cal-caps">${rows}</div>` : '';

@@ -5103,7 +5103,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .card:has(> #cal-container) { padding: var(--space-md) 8px !important; }
 .cal-day { container-type: inline-size; padding: 4px 0; border-radius: 10px; }
 .cal-day-num { padding-left: 5px; font-size: 12px; }
-.cal-event.cal-show { display: block; margin: 0 1px 2px; padding: 0; border-radius: 8px; background: none; overflow: visible; }
+.cal-event.cal-show { display: block; margin: 0 0 3px; padding: 0; border-radius: 8px; background: none; overflow: visible; }
 .cal-slot { --t: color-mix(in srgb, var(--c) 42%, #fff); position: relative; display: block; padding: 4px 1px; border-radius: 8px; text-align: center; color: var(--t); background: color-mix(in srgb, var(--c) 30%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
 .cal-slot + .cal-slot { margin-top: 2px; }
 .cal-slot :is(b, small, i) { display: block; }
@@ -5111,7 +5111,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .cal-slot small { font-size: 9.5px; font-size: clamp(8.5px, calc((100cqw - 4px) / 4.5), 10.5px); font-weight: 600; line-height: 1.25; white-space: nowrap; color: #e7eaff; font-variant-numeric: tabular-nums; }
 .cal-slot i { font-style: normal; font-size: 9.5px; font-weight: 600; line-height: 1.1; color: #cdd3f5; }
 .cal-oshi { width: 10px; height: 10px; color: #ff8fc4; }
-.cal-slot .cal-oshi { position: absolute; top: -4px; right: -1px; width: 12px; height: 12px; filter: drop-shadow(0 0 1.5px #14122c) drop-shadow(0 0 1.5px #14122c); }
+.cal-slot .cal-oshi { position: absolute; top: -2px; right: -1px; width: 12px; height: 12px; filter: drop-shadow(0 0 1.5px #14122c) drop-shadow(0 0 1.5px #14122c); }
 .cal-event-past .cal-slot { --t: #b3b9d8; background: rgba(255, 255, 255, .07); }
 .cal-event-past .cal-slot small, .cal-event-past .cal-slot i { color: #9aa2c8; }
 .cal-show[data-ring] .cal-slot { box-shadow: inset 0 0 0 1.5px var(--ring); }
@@ -5145,6 +5145,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .live-mark svg + svg { position: absolute; inset: 21%; width: 58%; height: 58%; color: #1b1238; }
 .live-mark svg { display: block; width: 100%; height: 100%; }
 .live-mark img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 30%; }
+.live-mark.has-img svg { display: none; }
 .live-mark .m-base { fill: color-mix(in srgb, var(--m) 88%, #fff); }
 .live-mark .m-ring { fill: none; stroke: rgba(20, 14, 48, .22); stroke-width: 1; }
 .live-mark text { fill: #1b1238; font-weight: 800; letter-spacing: -.03em; }
@@ -5152,10 +5153,9 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .cal-cap:has(> .in-cap) { padding-left: 46px; }
 .cal-cap > .in-cap { position: absolute; left: 0; top: 2px; margin: 0; width: 34px; height: 34px; }
 
-/* 案1: 続く日を1本の帯でつなぐ。帯の頭に印とライブの名前 */
-.cal-day:has(.look-band) { overflow: visible; }
+/* 続く日を1本の帯でつなぐ。帯の頭に印とライブの名前 */
+.cal-day:has(.cal-band) { overflow: visible; }
 .cal-day:has(.has-name) { position: relative; z-index: 1; }
-.look-band.cal-show { margin: 0 0 3px; }
 .cal-band { display: block; height: 19px; margin: 0 -2px 2px; position: relative; background: color-mix(in srgb, var(--c) 34%, transparent); }
 .cal-band.is-start { margin-left: 1px; border-radius: 10px 0 0 10px; }
 .cal-band.is-end { margin-right: 1px; border-radius: 0 10px 10px 0; }
@@ -5164,13 +5164,5 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .cal-band.is-start.is-end .cal-band-name { inset: 0; width: auto; justify-content: center; }
 .cal-band-name b { font-weight: 700; }
 .cal-band-name .live-mark { width: 15px; height: 15px; }
-.look-band .cal-slot { margin: 0 1px; }
-.look-band .cal-slot .cal-oshi { top: -2px; }
-
-/* 案2: 日付の横に印 */
-.look-mark .on-day { position: absolute; top: 1px; right: 1px; width: min(21px, 42cqw); height: min(21px, 42cqw); }
-.cal-day:has(.look-mark) { position: relative; }
-.look-mark + .look-mark .on-day { position: static; display: block; margin: 5px auto 1px; }
-.look-mark.cal-show { margin-top: 4px; }
-.look-mark .cal-slot .cal-oshi { top: -3px; }
+.cal-band ~ .cal-slot { margin-inline: 1px; }
 .cal-event-past .live-mark, .cal-event-past .cal-band { opacity: .6; }
