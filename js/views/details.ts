@@ -3,6 +3,7 @@ import { getLiveById, getMemberById, getMembers, getLives, getDatesForLive, getE
 import { showModal, memberAvatarHtml, isJapaneseHoliday } from '../utils.js';
 import { formatDateRange, extractPrefecture, getLiveIconHtml } from './lives.js';
 import { seatRowsHtml, bindSeatRows } from './seat.js';
+import { calendarShows, dayShowsHtml, showsHeadHtml } from '../calendarShows.js';
 import { ticketRowsHtml, bindTicketRows } from './ticket.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
 
@@ -100,7 +101,8 @@ function formatSaleDate(s) {
 // ============================================
 // ライブ詳細モーダル
 // ============================================
-export function showLiveDetailsModal(liveId) {
+/** day … カレンダーで押した日。その日の公演をいちばん上に出す */
+export function showLiveDetailsModal(liveId, day = undefined) {
     const live = getLiveById(liveId);
     if (!live) return;
     const members = getMembers();
@@ -115,7 +117,7 @@ export function showLiveDetailsModal(liveId) {
 
     const pref = live.prefecture || extractPrefecture(live.venue || '');
 
-    let html = `<div style="font-size:14px;">`;
+    let html = `<div style="font-size:14px;">${showsHeadHtml(live, day)}`;
 
     // ── メタ情報 ──
     const metaBorderStyle = live.color ? `--tint:${live.color};` : '';
@@ -211,7 +213,8 @@ export function showLiveDetailsModal(liveId) {
             const timeParts = [];
             if (openTime)  timeParts.push(`開場 ${openTime}`);
             if (startTime) timeParts.push(`開演 ${startTime}`);
-            const timeStr = timeParts.length > 0 ? `　<span style="font-size:11px;font-weight:400;color:var(--text-tertiary);">${timeParts.join('　')}</span>` : '';
+            const showLines = dayShowsHtml(live, dateStr);
+            const timeStr = timeParts.length > 0 && !showLines ? `　<span style="font-size:11px;font-weight:400;color:var(--text-tertiary);">${timeParts.join('　')}</span>` : '';
             // 会場ラベル（ツアーの子から取得）
             let venueStr = '';
             if (childForDay && childForDay.venue) {
@@ -238,7 +241,7 @@ export function showLiveDetailsModal(liveId) {
             });
 
             html += `<div style="margin-bottom:12px;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;">`;
-            html += `<div style="font-weight:700;font-size:13px;color:var(--accent-purple-light);margin-bottom:10px;">${dayLabel}　<span style="font-weight:400;font-size:12px;color:var(--text-tertiary);">参戦確定 ${going.length}人　参戦予定 ${planned.length}人</span>${venueStr}</div>`;
+            html += `<div style="font-weight:700;font-size:13px;color:var(--accent-purple-light);margin-bottom:10px;">${dayLabel}　<span style="font-weight:400;font-size:12px;color:var(--text-tertiary);">参戦確定 ${going.length}人　参戦予定 ${planned.length}人</span>${showLines}${venueStr}</div>`;
 
             // 参戦確定 ○
             if (going.length > 0) {
@@ -320,10 +323,12 @@ function buildMemberCalHtml(memberId, year, month) {
         });
     });
 
+    const member = getMemberById(memberId);
+    const cal = calendarShows(lives.filter(l => l.eventType !== 'tour'), year, month, member ? [member] : []);
     let cells = Array(firstDow).fill('<div class="cal-day cal-day-empty"></div>').join('');
     for (let d = 1; d <= daysInMonth; d++) {
         const ds = `${year}-${pad(month+1)}-${pad(d)}`;
-        const dayLives = dayMap[ds] || [];
+        const dayLives = cal.on(ds, dayMap[ds] || []);
         const isToday = ds === todayStr;
         const dow = new Date(year, month, d).getDay();
 
@@ -336,10 +341,7 @@ function buildMemberCalHtml(memberId, year, month) {
             const isPast = lastD < now;
             const isGoing = getDayAttendanceStatus(live.id, ds, memberId) === 'going';
             // 参戦ライブは黄色の枠で強調
-            const goingStyle = isGoing ? '--tint:#facc15;' : (live.color ? `--tint:${live.color};` : '');
-            return `<div class="cal-event${isPast ? ' cal-event-past' : ''}" data-live-id="${live.id}" style="${goingStyle}${live.color && !isGoing ? `background:${live.color}20;` : ''}">
-                <span class="cal-event-name" style="display:flex;align-items:center;gap:2px;">${liveIconHtml(live, 10)}${escapeHtml(live.name)}</span>
-            </div>`;
+            return cal.event(live, ds, { past: isPast, ring: isGoing ? '#facc15' : '', click: false });
         }).join('');
 
         // 参戦日はセルに黄色ボーダー、当日は内側に黄色リング
@@ -364,6 +366,7 @@ function buildMemberCalHtml(memberId, year, month) {
         </div>
         <div class="cal-weekdays">${['日','月','火','水','木','金','土'].map((w,i)=>`<div class="cal-wd${i===0?' weekend':i===6?' saturday':''}">${w}</div>`).join('')}</div>
         <div class="cal-grid">${cells}</div>
+        ${cal.caption()}
     `;
 }
 
@@ -539,8 +542,8 @@ export function showMemberDetailsModal(memberId) {
     if (calContainer) {
         // ライブクリック（イベント委任・一度だけ登録）
         calContainer.addEventListener('click', e => {
-            const liveId = e.target.closest('[data-live-id]')?.dataset.liveId;
-            if (liveId) showLiveDetailsModal(liveId);
+            const at = e.target.closest('[data-live-id]')?.dataset;
+            if (at) showLiveDetailsModal(at.liveId, at.day);
         });
         function bindNavButtons() {
             calContainer.querySelector('#member-cal-prev')?.addEventListener('click', () => {
