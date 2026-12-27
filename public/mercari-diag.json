@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-27T11:11:17.664Z",
+  "startedAt": "2026-12-27T12:30:03.735Z",
   "dryRun": false,
   "pages": [
     {
@@ -104,8 +104,8 @@
       "q": "乃木坂 生写真 ビックリボン コンプ",
       "page": 1,
       "status": 200,
-      "items": 113,
-      "sold": 113
+      "items": 112,
+      "sold": 112
     },
     {
       "q": "乃木坂 生写真 ビックリボン コンプ",
@@ -181,8 +181,8 @@
       "q": "乃木坂 生写真 フォーマルコーデ ライブTシャツ 6種",
       "page": 0,
       "status": 200,
-      "items": 25,
-      "sold": 25
+      "items": 26,
+      "sold": 26
     },
     {
       "q": "乃木坂 生写真 6期生全国ツアー FINAL 6種コンプ",
@@ -195,8 +195,8 @@
       "q": "乃木坂 生写真 6期生全国ツアー FINAL 6種コンプ",
       "page": 1,
       "status": 200,
-      "items": 51,
-      "sold": 51
+      "items": 53,
+      "sold": 53
     },
     {
       "q": "乃木坂 生写真 6期生全国ツアー FINAL 6種コンプ",
@@ -223,8 +223,8 @@
       "q": "乃木坂 生写真 6期生全国ツアー2026 Final 3種コンプ",
       "page": 0,
       "status": 200,
-      "items": 88,
-      "sold": 88
+      "items": 90,
+      "sold": 90
     },
     {
       "q": "乃木坂 生写真 6期生全国ツアー2026 Final 3種コンプ",
@@ -244,8 +244,8 @@
       "q": "乃木坂 生写真 フォーマルコーデ コンプ",
       "page": 1,
       "status": 200,
-      "items": 57,
-      "sold": 57
+      "items": 58,
+      "sold": 58
     },
     {
       "q": "乃木坂 生写真 フォーマルコーデ コンプ",
@@ -307,8 +307,8 @@
       "q": "乃木坂 生写真 6期生スペシャル3 6枚",
       "page": 0,
       "status": 200,
-      "items": 57,
-      "sold": 57
+      "items": 58,
+      "sold": 58
     },
     {
       "q": "乃木坂 生写真 6期生スペシャル3 6枚",
@@ -328,15 +328,15 @@
       "q": "乃木坂 生写真 アウター スカート コンプ",
       "page": 0,
       "status": 200,
-      "items": 116,
-      "sold": 116
+      "items": 119,
+      "sold": 119
     },
     {
       "q": "乃木坂 生写真 アウター スカート コンプ",
       "page": 1,
       "status": 200,
-      "items": 51,
-      "sold": 51
+      "items": 92,
+      "sold": 92
     },
     {
       "q": "乃木坂 生写真 アウター スカート コンプ",
@@ -349,8 +349,8 @@
       "q": "乃木坂 生写真 2026.December-IV",
       "page": 0,
       "status": 200,
-      "items": 42,
-      "sold": 42
+      "items": 47,
+      "sold": 47
     },
     {
       "q": "乃木坂 生写真 2026.December-IV",
@@ -360,26 +360,171 @@
       "sold": 0
     },
     {
+      "q": "乃木坂 生写真 デニムセットアップ コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 112,
+      "sold": 112
+    },
+    {
+      "q": "乃木坂 生写真 探偵 コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 119,
+      "sold": 119
+    },
+    {
+      "q": "乃木坂 生写真 スペシャル衣装48 コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 119,
+      "sold": 119
+    },
+    {
+      "q": "乃木坂 生写真 重ね着パーカー コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 0,
+      "sold": 0
+    },
+    {
+      "q": "乃木坂 生写真 フォルテシモ コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 35,
+      "sold": 35
+    },
+    {
+      "q": "乃木坂 生写真 バブーシュカ コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 119,
+      "sold": 119
+    },
+    {
+      "q": "乃木坂 生写真 是非に及ばず コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 106,
+      "sold": 106
+    },
+    {
       "q": "乃木坂 生写真 コンプ",
       "page": 0,
       "status": 200,
-      "items": 117,
-      "sold": 117
+      "items": 119,
+      "sold": 119
     },
     {
       "q": "乃木坂 生写真 コンプ",
       "page": 1,
       "status": 200,
-      "items": 115,
-      "sold": 115
+      "items": 113,
+      "sold": 113
+    },
+    {
+      "q": "乃木坂 生写真 フォルテシモ コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 16,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 6期生全国ツアー FINAL ライブT コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 53,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 重ね着パーカー コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 0,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 是非に及ばず コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 118,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 デニムセットアップ コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 119,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 バブーシュカ コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 118,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 探偵 コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 119,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 フォーマルコーデ ライブTシャツ 6種",
+      "page": 0,
+      "status": 200,
+      "items": 16,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 6期生スペシャル3 コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 120,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 6期 ブレザー コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 110,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 フォーマルコーデ コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 119,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂 生写真 6期生スペシャル3 6枚",
+      "page": 0,
+      "status": 200,
+      "items": 40,
+      "sold": 0,
+      "search": "on_sale"
     }
   ],
   "pageErrors": [],
   "blocked": false,
   "error": null,
-  "rawItems": 3859,
-  "matched": 1094,
-  "unmatchedFresh": 499,
+  "rawItems": 5472,
+  "matched": 1502,
+  "unmatchedFresh": 509,
   "candidates": [
     {
       "label": "期生全国ツアー",
@@ -392,11 +537,6 @@
       "items": 61
     },
     {
-      "label": "スペシャル衣装48",
-      "members": 25,
-      "items": 55
-    },
-    {
       "label": "大感謝祭2026",
       "members": 17,
       "items": 23
@@ -407,14 +547,14 @@
       "items": 14
     },
     {
-      "label": "デニムセットアップ",
-      "members": 9,
-      "items": 10
-    },
-    {
       "label": "大感謝祭",
       "members": 6,
       "items": 9
+    },
+    {
+      "label": ".February",
+      "members": 6,
+      "items": 8
     },
     {
       "label": "期生スペシャル2",
@@ -425,15 +565,12 @@
       "label": "2026.December-III",
       "members": 6,
       "items": 7
-    },
-    {
-      "label": "Christmas",
-      "members": 6,
-      "items": 7
     }
   ],
-  "finishedAt": "2026-12-27T11:30:58.799Z",
-  "observationsInWindow": 1381,
+  "listingsFresh": 408,
+  "listingsKept": 408,
+  "finishedAt": "2026-12-27T12:55:50.039Z",
+  "observationsInWindow": 1783,
   "series": [
     {
       "id": "mercari-2026-dahlia-bigribbon-comp",
@@ -453,11 +590,11 @@
     },
     {
       "id": "mercari-2026-6th-final-6set-comp",
-      "members": 10
+      "members": 11
     },
     {
       "id": "mercari-2026-6th-final-livet-comp",
-      "members": 9
+      "members": 10
     },
     {
       "id": "mercari-2026-6th-final-formal-comp",
@@ -465,7 +602,7 @@
     },
     {
       "id": "mercari-2026-6th-special3-comp",
-      "members": 10
+      "members": 11
     },
     {
       "id": "mercari-2026-6th-special3-6set-comp",
@@ -474,6 +611,34 @@
     {
       "id": "mercari-2026-december4-outer-skirt-comp",
       "members": 32
+    },
+    {
+      "id": "mercari-2026-11-denim-setup-comp",
+      "members": 33
+    },
+    {
+      "id": "mercari-2026-10-detective-comp",
+      "members": 33
+    },
+    {
+      "id": "mercari-2026-02-special48-comp",
+      "members": 31
+    },
+    {
+      "id": "mercari-2026-11-layered-parka-comp",
+      "members": 0
+    },
+    {
+      "id": "mercari-2026-12-fortissimo-comp",
+      "members": 0
+    },
+    {
+      "id": "mercari-2026-10-babushka-comp",
+      "members": 33
+    },
+    {
+      "id": "mercari-2026-zehini-3comp",
+      "members": 0
     }
   ]
 }

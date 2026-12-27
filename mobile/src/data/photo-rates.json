@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generatedAt": "2026-12-27T11:30:58.799Z",
+  "generatedAt": "2026-12-27T12:55:50.039Z",
   "sources": [
     "https://nogizakaworld.com/rate/",
     "https://nogizakarate.com/",
@@ -50,6 +50,424 @@
   },
   "series": [
     {
+      "id": "mercari-2026-10-babushka-comp",
+      "label": "バブーシュカ 3種コンプ",
+      "group": "nogi",
+      "event": "2026年10月 月間ランダム",
+      "saleDate": "2026-10",
+      "saleYear": 2026,
+      "source": "mercari-sold",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%90%E3%83%96%E3%83%BC%E3%82%B7%E3%83%A5%E3%82%AB+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "cutsPerSet": 3,
+      "rates": [
+        {
+          "memberName": "五百城 茉央",
+          "rank": "S-",
+          "market": {
+            "median": 5666,
+            "low": 5000,
+            "high": 5777,
+            "n": 5,
+            "perPhoto": 1889,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "遠藤 さくら",
+          "rank": "S-",
+          "market": {
+            "median": 5333,
+            "low": 4666,
+            "high": 5999,
+            "n": 2,
+            "perPhoto": 1778,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "賀喜 遥香",
+          "rank": "S-",
+          "market": {
+            "source": "listing",
+            "median": 5222,
+            "mean": 5222,
+            "listingMedian": 5222,
+            "low": 4444,
+            "high": 5999,
+            "n": 2,
+            "perPhoto": 1741,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "池田 瑛紗",
+          "rank": "A+",
+          "market": {
+            "median": 3222,
+            "low": 2999,
+            "high": 3999,
+            "n": 4,
+            "perPhoto": 1074,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "瀬戸口 心月",
+          "rank": "A+",
+          "market": {
+            "median": 3100,
+            "low": 2980,
+            "high": 3333,
+            "n": 5,
+            "perPhoto": 1033,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "菅原 咲月",
+          "rank": "A",
+          "market": {
+            "median": 2980,
+            "low": 2980,
+            "high": 2980,
+            "n": 1,
+            "perPhoto": 993,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "井上 和",
+          "rank": "A",
+          "market": {
+            "median": 2800,
+            "low": 2444,
+            "high": 2888,
+            "n": 3,
+            "perPhoto": 933,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "小川 彩",
+          "rank": "A",
+          "market": {
+            "median": 2666,
+            "low": 2666,
+            "high": 2666,
+            "n": 1,
+            "perPhoto": 889,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "大越 ひなの",
+          "rank": "A",
+          "market": {
+            "median": 2400,
+            "low": 1700,
+            "high": 2555,
+            "n": 3,
+            "perPhoto": 800,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "中西 アルノ",
+          "rank": "A",
+          "market": {
+            "median": 2383,
+            "low": 2100,
+            "high": 2666,
+            "n": 2,
+            "perPhoto": 794,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "筒井 あやめ",
+          "rank": "A",
+          "market": {
+            "median": 2244,
+            "low": 2244,
+            "high": 2244,
+            "n": 1,
+            "perPhoto": 748,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "川﨑 桜",
+          "rank": "A-",
+          "market": {
+            "median": 2000,
+            "low": 2000,
+            "high": 2000,
+            "n": 1,
+            "perPhoto": 667,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "一ノ瀬 美空",
+          "rank": "A-",
+          "market": {
+            "median": 1999,
+            "low": 1555,
+            "high": 2222,
+            "n": 5,
+            "perPhoto": 666,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "森平 麗心",
+          "rank": "B+",
+          "market": {
+            "median": 1280,
+            "low": 900,
+            "high": 2022,
+            "n": 3,
+            "perPhoto": 427,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "増田 三莉音",
+          "rank": "B+",
+          "market": {
+            "median": 1139,
+            "low": 1000,
+            "high": 1333,
+            "n": 4,
+            "perPhoto": 380,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "海邉 朱莉",
+          "rank": "B+",
+          "market": {
+            "median": 1050,
+            "low": 900,
+            "high": 1200,
+            "n": 2,
+            "perPhoto": 350,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "冨里 奈央",
+          "rank": "B+",
+          "market": {
+            "median": 1000,
+            "low": 911,
+            "high": 1055,
+            "n": 3,
+            "perPhoto": 333,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "鈴木 佑捺",
+          "rank": "B+",
+          "market": {
+            "median": 950,
+            "low": 800,
+            "high": 1333,
+            "n": 3,
+            "perPhoto": 317,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "林 瑠奈",
+          "rank": "B",
+          "market": {
+            "median": 894,
+            "low": 888,
+            "high": 899,
+            "n": 2,
+            "perPhoto": 298,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "岩本 蓮加",
+          "rank": "B",
+          "market": {
+            "median": 833,
+            "low": 555,
+            "high": 1111,
+            "n": 2,
+            "perPhoto": 278,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "矢田 萌華",
+          "rank": "B",
+          "market": {
+            "median": 816,
+            "low": 644,
+            "high": 988,
+            "n": 2,
+            "perPhoto": 272,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "愛宕 心響",
+          "rank": "B",
+          "market": {
+            "median": 666,
+            "low": 600,
+            "high": 700,
+            "n": 3,
+            "perPhoto": 222,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "弓木 奈於",
+          "rank": "B",
+          "market": {
+            "median": 666,
+            "low": 666,
+            "high": 666,
+            "n": 1,
+            "perPhoto": 222,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "金川 紗耶",
+          "rank": "B",
+          "market": {
+            "median": 666,
+            "low": 666,
+            "high": 666,
+            "n": 1,
+            "perPhoto": 222,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "田村 真佑",
+          "rank": "B",
+          "market": {
+            "source": "listing",
+            "median": 629,
+            "mean": 629,
+            "listingMedian": 666,
+            "low": 555,
+            "high": 666,
+            "n": 3,
+            "perPhoto": 210,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "奥田 いろは",
+          "rank": "B-",
+          "market": {
+            "median": 555,
+            "low": 300,
+            "high": 999,
+            "n": 5,
+            "perPhoto": 185,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "小津 玲奈",
+          "rank": "B-",
+          "market": {
+            "median": 555,
+            "low": 400,
+            "high": 777,
+            "n": 3,
+            "perPhoto": 185,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "岡本 姫奈",
+          "rank": "B-",
+          "market": {
+            "median": 500,
+            "low": 500,
+            "high": 700,
+            "n": 3,
+            "perPhoto": 167,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "柴田 柚菜",
+          "rank": "B-",
+          "market": {
+            "median": 483,
+            "low": 300,
+            "high": 666,
+            "n": 2,
+            "perPhoto": 161,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "川端 晃菜",
+          "rank": "B-",
+          "market": {
+            "median": 400,
+            "low": 400,
+            "high": 400,
+            "n": 1,
+            "perPhoto": 133,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "黒見 明香",
+          "rank": "B-",
+          "market": {
+            "source": "listing",
+            "median": 317,
+            "mean": 317,
+            "listingMedian": 317,
+            "low": 300,
+            "high": 333,
+            "n": 2,
+            "perPhoto": 106,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "長嶋 凛桜",
+          "rank": "B-",
+          "market": {
+            "median": 317,
+            "low": 300,
+            "high": 599,
+            "n": 4,
+            "perPhoto": 106,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "伊藤 理々杏",
+          "rank": "B-",
+          "market": {
+            "median": 300,
+            "low": 300,
+            "high": 300,
+            "n": 1,
+            "perPhoto": 100,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        }
+      ]
+    },
+    {
       "id": "mercari-2026-02-special48-comp",
       "label": "スペシャル衣装48 3種コンプ",
       "group": "nogi",
@@ -57,103 +475,163 @@
       "saleDate": "2026-02",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%20%E3%82%B9%E3%83%9A%E3%82%B7%E3%83%A3%E3%83%AB%E8%A1%A3%E8%A3%8548%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%82%B9%E3%83%9A%E3%82%B7%E3%83%A3%E3%83%AB%E8%A1%A3%E8%A3%8548+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 3,
       "rates": [
         {
+          "memberName": "賀喜 遥香",
+          "rank": "S",
+          "market": {
+            "median": 8539,
+            "low": 7777,
+            "high": 9300,
+            "n": 2,
+            "perPhoto": 2846,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "遠藤 さくら",
+          "rank": "S",
+          "market": {
+            "median": 6517,
+            "low": 5333,
+            "high": 7700,
+            "n": 2,
+            "perPhoto": 2172,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
           "memberName": "井上 和",
+          "rank": "S",
+          "market": {
+            "median": 6000,
+            "low": 4999,
+            "high": 6600,
+            "n": 5,
+            "perPhoto": 2000,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "菅原 咲月",
           "rank": "S-",
           "market": {
-            "median": 4999,
-            "low": 4999,
-            "high": 4999,
+            "median": 4500,
+            "low": 2500,
+            "high": 4888,
+            "n": 5,
+            "perPhoto": 1500,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "中西 アルノ",
+          "rank": "A+",
+          "market": {
+            "median": 4444,
+            "low": 2599,
+            "high": 4900,
+            "n": 4,
+            "perPhoto": 1481,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "一ノ瀬 美空",
+          "rank": "A+",
+          "market": {
+            "median": 3700,
+            "low": 2322,
+            "high": 4200,
+            "n": 6,
+            "perPhoto": 1233,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "池田 瑛紗",
+          "rank": "A+",
+          "market": {
+            "median": 3400,
+            "low": 3400,
+            "high": 3400,
             "n": 1,
-            "perPhoto": 1666,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "perPhoto": 1133,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "川﨑 桜",
           "rank": "A+",
           "market": {
-            "median": 2999,
+            "median": 3333,
             "low": 2999,
-            "high": 2999,
-            "n": 1,
-            "perPhoto": 1000,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "high": 3900,
+            "n": 3,
+            "perPhoto": 1111,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "瀬戸口 心月",
-          "rank": "A",
+          "rank": "A+",
           "market": {
-            "median": 2847,
+            "median": 3125,
             "low": 2444,
-            "high": 3250,
-            "n": 2,
-            "perPhoto": 949,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "high": 3900,
+            "n": 4,
+            "perPhoto": 1042,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "小川 彩",
-          "rank": "A",
+          "rank": "A+",
           "market": {
-            "median": 2700,
+            "median": 3000,
             "low": 2700,
-            "high": 2700,
-            "n": 1,
-            "perPhoto": 900,
-            "asOf": "2026-12-27T11:30:58.799Z"
-          }
-        },
-        {
-          "memberName": "一ノ瀬 美空",
-          "rank": "A",
-          "market": {
-            "median": 2661,
-            "low": 2322,
-            "high": 2999,
+            "high": 3300,
             "n": 2,
-            "perPhoto": 887,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "perPhoto": 1000,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
-          "memberName": "中西 アルノ",
+          "memberName": "五百城 茉央",
           "rank": "A",
           "market": {
-            "median": 2599,
-            "low": 2599,
-            "high": 2599,
-            "n": 1,
-            "perPhoto": 866,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "median": 2106,
+            "low": 2100,
+            "high": 2111,
+            "n": 2,
+            "perPhoto": 702,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
-          "memberName": "菅原 咲月",
-          "rank": "A",
+          "memberName": "大越 ひなの",
+          "rank": "A-",
           "market": {
-            "median": 2500,
-            "low": 2500,
-            "high": 2500,
-            "n": 1,
-            "perPhoto": 833,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "median": 1888,
+            "low": 1777,
+            "high": 1999,
+            "n": 2,
+            "perPhoto": 629,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "筒井 あやめ",
           "rank": "A-",
           "market": {
-            "median": 2038,
-            "low": 1655,
+            "median": 1722,
+            "low": 1333,
             "high": 3999,
-            "n": 4,
-            "perPhoto": 679,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 6,
+            "perPhoto": 574,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -165,31 +643,55 @@
             "high": 2222,
             "n": 2,
             "perPhoto": 554,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "林 瑠奈",
-          "rank": "B+",
+          "rank": "A-",
           "market": {
-            "median": 1311,
+            "median": 1550,
             "low": 1111,
-            "high": 1777,
-            "n": 6,
-            "perPhoto": 437,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "high": 2200,
+            "n": 10,
+            "perPhoto": 517,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "増田 三莉音",
+          "rank": "A-",
+          "market": {
+            "median": 1500,
+            "low": 888,
+            "high": 1950,
+            "n": 7,
+            "perPhoto": 500,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "田村 真佑",
           "rank": "B+",
           "market": {
-            "median": 1249,
-            "low": 1199,
-            "high": 1299,
-            "n": 2,
-            "perPhoto": 416,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "median": 1299,
+            "low": 1000,
+            "high": 2222,
+            "n": 7,
+            "perPhoto": 433,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "鈴木 佑捺",
+          "rank": "B+",
+          "market": {
+            "median": 1111,
+            "low": 666,
+            "high": 1399,
+            "n": 5,
+            "perPhoto": 370,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -199,93 +701,69 @@
             "median": 1099,
             "low": 777,
             "high": 2222,
-            "n": 3,
+            "n": 5,
             "perPhoto": 366,
-            "asOf": "2026-12-27T11:30:58.799Z"
-          }
-        },
-        {
-          "memberName": "増田 三莉音",
-          "rank": "B+",
-          "market": {
-            "median": 994,
-            "low": 888,
-            "high": 1100,
-            "n": 2,
-            "perPhoto": 331,
-            "asOf": "2026-12-27T11:30:58.799Z"
-          }
-        },
-        {
-          "memberName": "海邉 朱莉",
-          "rank": "B+",
-          "market": {
-            "median": 977,
-            "low": 555,
-            "high": 1399,
-            "n": 2,
-            "perPhoto": 326,
-            "asOf": "2026-12-27T11:30:58.799Z"
-          }
-        },
-        {
-          "memberName": "岡本 姫奈",
-          "rank": "B+",
-          "market": {
-            "median": 955,
-            "low": 666,
-            "high": 1299,
-            "n": 3,
-            "perPhoto": 318,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "森平 麗心",
           "rank": "B+",
           "market": {
-            "median": 950,
+            "median": 1055,
             "low": 900,
-            "high": 999,
-            "n": 2,
-            "perPhoto": 317,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "high": 1333,
+            "n": 4,
+            "perPhoto": 352,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
-          "memberName": "伊藤 理々杏",
+          "memberName": "岡本 姫奈",
           "rank": "B+",
           "market": {
-            "median": 899,
-            "low": 899,
-            "high": 899,
-            "n": 1,
+            "median": 900,
+            "low": 666,
+            "high": 1299,
+            "n": 4,
             "perPhoto": 300,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "海邉 朱莉",
+          "rank": "B",
+          "market": {
+            "median": 850,
+            "low": 555,
+            "high": 1399,
+            "n": 3,
+            "perPhoto": 283,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "岩本 蓮加",
           "rank": "B",
           "market": {
-            "median": 877,
+            "median": 827,
             "low": 777,
             "high": 1699,
-            "n": 3,
-            "perPhoto": 292,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 4,
+            "perPhoto": 276,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
-          "memberName": "鈴木 佑捺",
+          "memberName": "伊藤 理々杏",
           "rank": "B",
           "market": {
-            "median": 799,
-            "low": 666,
-            "high": 1399,
+            "median": 599,
+            "low": 450,
+            "high": 899,
             "n": 3,
-            "perPhoto": 266,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "perPhoto": 200,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -297,7 +775,7 @@
             "high": 699,
             "n": 3,
             "perPhoto": 200,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -306,34 +784,46 @@
           "market": {
             "median": 599,
             "low": 499,
-            "high": 699,
-            "n": 2,
+            "high": 999,
+            "n": 4,
             "perPhoto": 200,
-            "asOf": "2026-12-27T11:30:58.799Z"
-          }
-        },
-        {
-          "memberName": "弓木 奈於",
-          "rank": "B-",
-          "market": {
-            "median": 550,
-            "low": 500,
-            "high": 599,
-            "n": 2,
-            "perPhoto": 183,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "金川 紗耶",
           "rank": "B-",
           "market": {
-            "median": 499,
+            "median": 550,
             "low": 399,
             "high": 899,
+            "n": 7,
+            "perPhoto": 183,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "弓木 奈於",
+          "rank": "B-",
+          "market": {
+            "median": 528,
+            "low": 444,
+            "high": 599,
             "n": 4,
-            "perPhoto": 166,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "perPhoto": 176,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "長嶋 凛桜",
+          "rank": "B-",
+          "market": {
+            "median": 400,
+            "low": 400,
+            "high": 400,
+            "n": 1,
+            "perPhoto": 133,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -345,19 +835,19 @@
             "high": 399,
             "n": 1,
             "perPhoto": 133,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "川端 晃菜",
           "rank": "B-",
           "market": {
-            "median": 300,
+            "median": 317,
             "low": 300,
-            "high": 300,
-            "n": 1,
-            "perPhoto": 100,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "high": 333,
+            "n": 2,
+            "perPhoto": 106,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -370,19 +860,418 @@
       "saleDate": "2026-10",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%20%E6%8E%A2%E5%81%B5%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E6%8E%A2%E5%81%B5+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 3,
       "rates": [
+        {
+          "memberName": "遠藤 さくら",
+          "rank": "A+",
+          "market": {
+            "median": 3550,
+            "low": 3100,
+            "high": 4000,
+            "n": 2,
+            "perPhoto": 1183,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "賀喜 遥香",
+          "rank": "A+",
+          "market": {
+            "median": 3500,
+            "low": 3500,
+            "high": 3555,
+            "n": 3,
+            "perPhoto": 1167,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "小川 彩",
+          "rank": "A+",
+          "market": {
+            "median": 3333,
+            "low": 2600,
+            "high": 3500,
+            "n": 6,
+            "perPhoto": 1111,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "瀬戸口 心月",
+          "rank": "A",
+          "market": {
+            "median": 2967,
+            "low": 2600,
+            "high": 3333,
+            "n": 2,
+            "perPhoto": 989,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "井上 和",
+          "rank": "A",
+          "market": {
+            "median": 2333,
+            "low": 300,
+            "high": 2999,
+            "n": 5,
+            "perPhoto": 778,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
         {
           "memberName": "川﨑 桜",
           "rank": "A",
           "market": {
-            "median": 2222,
+            "median": 2300,
             "low": 2222,
+            "high": 2555,
+            "n": 3,
+            "perPhoto": 767,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "菅原 咲月",
+          "rank": "A",
+          "market": {
+            "median": 2199,
+            "low": 1888,
+            "high": 2500,
+            "n": 5,
+            "perPhoto": 733,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "池田 瑛紗",
+          "rank": "A",
+          "market": {
+            "source": "listing",
+            "median": 2167,
+            "mean": 2167,
+            "listingMedian": 2167,
+            "low": 2111,
             "high": 2222,
+            "n": 2,
+            "perPhoto": 722,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "五百城 茉央",
+          "rank": "A-",
+          "market": {
+            "median": 1999,
+            "low": 1999,
+            "high": 1999,
             "n": 1,
-            "perPhoto": 741,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "perPhoto": 666,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "岩本 蓮加",
+          "rank": "A-",
+          "market": {
+            "source": "listing",
+            "median": 1555,
+            "mean": 1555,
+            "listingMedian": 1555,
+            "low": 1555,
+            "high": 1555,
+            "n": 1,
+            "perPhoto": 518,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "一ノ瀬 美空",
+          "rank": "A-",
+          "market": {
+            "source": "listing",
+            "median": 1518,
+            "mean": 1518,
+            "listingMedian": 1555,
+            "low": 1000,
+            "high": 1999,
+            "n": 3,
+            "perPhoto": 506,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "大越 ひなの",
+          "rank": "A-",
+          "market": {
+            "median": 1500,
+            "low": 1444,
+            "high": 1666,
+            "n": 5,
+            "perPhoto": 500,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "森平 麗心",
+          "rank": "B+",
+          "market": {
+            "median": 1444,
+            "low": 1300,
+            "high": 3444,
+            "n": 4,
+            "perPhoto": 481,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "愛宕 心響",
+          "rank": "B+",
+          "market": {
+            "median": 1366,
+            "low": 1333,
+            "high": 1399,
+            "n": 2,
+            "perPhoto": 455,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "鈴木 佑捺",
+          "rank": "B+",
+          "market": {
+            "median": 1328,
+            "low": 1100,
+            "high": 1555,
+            "n": 2,
+            "perPhoto": 443,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "中西 アルノ",
+          "rank": "B+",
+          "market": {
+            "median": 1300,
+            "low": 1199,
+            "high": 1650,
+            "n": 5,
+            "perPhoto": 433,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "筒井 あやめ",
+          "rank": "B+",
+          "market": {
+            "median": 1299,
+            "low": 1299,
+            "high": 1299,
+            "n": 1,
+            "perPhoto": 433,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "冨里 奈央",
+          "rank": "B+",
+          "market": {
+            "median": 1222,
+            "low": 1000,
+            "high": 1222,
+            "n": 3,
+            "perPhoto": 407,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "海邉 朱莉",
+          "rank": "B+",
+          "market": {
+            "median": 1199,
+            "low": 1055,
+            "high": 1666,
+            "n": 4,
+            "perPhoto": 400,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "矢田 萌華",
+          "rank": "B+",
+          "market": {
+            "median": 950,
+            "low": 710,
+            "high": 1011,
+            "n": 4,
+            "perPhoto": 317,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "増田 三莉音",
+          "rank": "B",
+          "market": {
+            "median": 850,
+            "low": 700,
+            "high": 999,
+            "n": 2,
+            "perPhoto": 283,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "金川 紗耶",
+          "rank": "B",
+          "market": {
+            "median": 777,
+            "low": 777,
+            "high": 777,
+            "n": 1,
+            "perPhoto": 259,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "小津 玲奈",
+          "rank": "B",
+          "market": {
+            "source": "listing",
+            "median": 777,
+            "mean": 777,
+            "listingMedian": 777,
+            "low": 777,
+            "high": 777,
+            "n": 1,
+            "perPhoto": 259,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "田村 真佑",
+          "rank": "B-",
+          "market": {
+            "median": 555,
+            "low": 444,
+            "high": 666,
+            "n": 4,
+            "perPhoto": 185,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "林 瑠奈",
+          "rank": "B-",
+          "market": {
+            "median": 550,
+            "low": 466,
+            "high": 755,
+            "n": 4,
+            "perPhoto": 183,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "長嶋 凛桜",
+          "rank": "B-",
+          "market": {
+            "median": 400,
+            "low": 300,
+            "high": 599,
+            "n": 3,
+            "perPhoto": 133,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "奥田 いろは",
+          "rank": "B-",
+          "market": {
+            "median": 397,
+            "low": 350,
+            "high": 444,
+            "n": 2,
+            "perPhoto": 132,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "岡本 姫奈",
+          "rank": "B-",
+          "market": {
+            "median": 333,
+            "low": 332,
+            "high": 444,
+            "n": 3,
+            "perPhoto": 111,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "黒見 明香",
+          "rank": "B-",
+          "market": {
+            "source": "listing",
+            "median": 333,
+            "mean": 333,
+            "listingMedian": 333,
+            "low": 333,
+            "high": 333,
+            "n": 1,
+            "perPhoto": 111,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "柴田 柚菜",
+          "rank": "B-",
+          "market": {
+            "median": 333,
+            "low": 333,
+            "high": 333,
+            "n": 1,
+            "perPhoto": 111,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "伊藤 理々杏",
+          "rank": "B-",
+          "market": {
+            "median": 300,
+            "low": 300,
+            "high": 300,
+            "n": 1,
+            "perPhoto": 100,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "弓木 奈於",
+          "rank": "B-",
+          "market": {
+            "median": 300,
+            "low": 300,
+            "high": 300,
+            "n": 1,
+            "perPhoto": 100,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "川端 晃菜",
+          "rank": "B-",
+          "market": {
+            "median": 300,
+            "low": 300,
+            "high": 300,
+            "n": 1,
+            "perPhoto": 100,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -395,103 +1284,238 @@
       "saleDate": "2026-11",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%20%E3%83%87%E3%83%8B%E3%83%A0%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%87%E3%83%8B%E3%83%A0%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 3,
       "rates": [
+        {
+          "memberName": "遠藤 さくら",
+          "rank": "A+",
+          "market": {
+            "median": 4261,
+            "low": 4200,
+            "high": 4444,
+            "n": 4,
+            "perPhoto": 1420,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
         {
           "memberName": "賀喜 遥香",
           "rank": "A+",
           "market": {
-            "median": 3333,
+            "median": 3978,
             "low": 3333,
-            "high": 3333,
-            "n": 1,
-            "perPhoto": 1111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "high": 4200,
+            "n": 4,
+            "perPhoto": 1326,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "瀬戸口 心月",
           "rank": "A+",
           "market": {
+            "median": 3599,
+            "low": 2800,
+            "high": 3999,
+            "n": 5,
+            "perPhoto": 1200,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "井上 和",
+          "rank": "A+",
+          "market": {
+            "source": "listing",
             "median": 3333,
+            "mean": 3333,
+            "listingMedian": 3333,
             "low": 3333,
             "high": 3333,
             "n": 1,
             "perPhoto": 1111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
-          "memberName": "五百城 茉央",
+          "memberName": "川﨑 桜",
           "rank": "A",
           "market": {
-            "median": 2300,
-            "low": 2199,
-            "high": 2400,
-            "n": 2,
-            "perPhoto": 767,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "median": 2777,
+            "low": 2777,
+            "high": 2777,
+            "n": 1,
+            "perPhoto": 926,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "池田 瑛紗",
+          "rank": "A",
+          "market": {
+            "median": 2666,
+            "low": 2666,
+            "high": 2666,
+            "n": 1,
+            "perPhoto": 889,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "菅原 咲月",
+          "rank": "A",
+          "market": {
+            "median": 2500,
+            "low": 2300,
+            "high": 2600,
+            "n": 4,
+            "perPhoto": 833,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "一ノ瀬 美空",
+          "rank": "A",
+          "market": {
+            "median": 2450,
+            "low": 2099,
+            "high": 2555,
+            "n": 3,
+            "perPhoto": 817,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "小川 彩",
           "rank": "A",
           "market": {
-            "median": 2099,
+            "median": 2444,
             "low": 2099,
-            "high": 2099,
+            "high": 2555,
+            "n": 3,
+            "perPhoto": 815,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "五百城 茉央",
+          "rank": "A",
+          "market": {
+            "median": 2199,
+            "low": 2111,
+            "high": 2400,
+            "n": 3,
+            "perPhoto": 733,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "大越 ひなの",
+          "rank": "A-",
+          "market": {
+            "median": 1777,
+            "low": 1666,
+            "high": 1888,
+            "n": 2,
+            "perPhoto": 592,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "中西 アルノ",
+          "rank": "A-",
+          "market": {
+            "median": 1555,
+            "low": 1555,
+            "high": 1555,
+            "n": 2,
+            "perPhoto": 518,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "森平 麗心",
+          "rank": "B+",
+          "market": {
+            "median": 1444,
+            "low": 1444,
+            "high": 1444,
             "n": 1,
-            "perPhoto": 700,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "perPhoto": 481,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "筒井 あやめ",
           "rank": "B+",
           "market": {
-            "median": 1111,
+            "median": 1389,
             "low": 1111,
-            "high": 1111,
-            "n": 1,
-            "perPhoto": 370,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "high": 1666,
+            "n": 2,
+            "perPhoto": 463,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "増田 三莉音",
+          "rank": "B+",
+          "market": {
+            "median": 1317,
+            "low": 1300,
+            "high": 1333,
+            "n": 2,
+            "perPhoto": 439,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "海邉 朱莉",
+          "rank": "B+",
+          "market": {
+            "median": 1206,
+            "low": 1111,
+            "high": 1300,
+            "n": 2,
+            "perPhoto": 402,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "鈴木 佑捺",
           "rank": "B+",
           "market": {
-            "median": 980,
+            "median": 1050,
             "low": 980,
-            "high": 980,
-            "n": 1,
-            "perPhoto": 327,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "high": 1111,
+            "n": 4,
+            "perPhoto": 350,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "林 瑠奈",
+          "rank": "B+",
+          "market": {
+            "median": 999,
+            "low": 999,
+            "high": 999,
+            "n": 2,
+            "perPhoto": 333,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "矢田 萌華",
           "rank": "B+",
           "market": {
-            "median": 977,
-            "low": 977,
+            "median": 933,
+            "low": 888,
             "high": 977,
-            "n": 1,
-            "perPhoto": 326,
-            "asOf": "2026-12-27T11:30:58.799Z"
-          }
-        },
-        {
-          "memberName": "田村 真佑",
-          "rank": "B+",
-          "market": {
-            "median": 900,
-            "low": 900,
-            "high": 900,
-            "n": 1,
-            "perPhoto": 300,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 2,
+            "perPhoto": 311,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -499,11 +1523,119 @@
           "rank": "B",
           "market": {
             "median": 888,
-            "low": 888,
-            "high": 888,
-            "n": 1,
+            "low": 777,
+            "high": 1111,
+            "n": 6,
             "perPhoto": 296,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "愛宕 心響",
+          "rank": "B",
+          "market": {
+            "median": 852,
+            "low": 777,
+            "high": 927,
+            "n": 2,
+            "perPhoto": 284,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "田村 真佑",
+          "rank": "B",
+          "market": {
+            "median": 839,
+            "low": 777,
+            "high": 900,
+            "n": 2,
+            "perPhoto": 280,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "岩本 蓮加",
+          "rank": "B",
+          "market": {
+            "median": 666,
+            "low": 666,
+            "high": 666,
+            "n": 1,
+            "perPhoto": 222,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "岡本 姫奈",
+          "rank": "B-",
+          "market": {
+            "median": 590,
+            "low": 555,
+            "high": 644,
+            "n": 4,
+            "perPhoto": 197,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "柴田 柚菜",
+          "rank": "B-",
+          "market": {
+            "median": 550,
+            "low": 500,
+            "high": 555,
+            "n": 3,
+            "perPhoto": 183,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "奥田 いろは",
+          "rank": "B-",
+          "market": {
+            "median": 444,
+            "low": 444,
+            "high": 499,
+            "n": 3,
+            "perPhoto": 148,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "金川 紗耶",
+          "rank": "B-",
+          "market": {
+            "median": 444,
+            "low": 444,
+            "high": 444,
+            "n": 1,
+            "perPhoto": 148,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "小津 玲奈",
+          "rank": "B-",
+          "market": {
+            "median": 444,
+            "low": 300,
+            "high": 444,
+            "n": 3,
+            "perPhoto": 148,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "伊藤 理々杏",
+          "rank": "B-",
+          "market": {
+            "median": 333,
+            "low": 300,
+            "high": 333,
+            "n": 3,
+            "perPhoto": 111,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -511,11 +1643,47 @@
           "rank": "B-",
           "market": {
             "median": 333,
-            "low": 333,
+            "low": 300,
             "high": 333,
-            "n": 1,
+            "n": 5,
             "perPhoto": 111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "黒見 明香",
+          "rank": "B-",
+          "market": {
+            "median": 300,
+            "low": 300,
+            "high": 300,
+            "n": 1,
+            "perPhoto": 100,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "川端 晃菜",
+          "rank": "B-",
+          "market": {
+            "median": 300,
+            "low": 300,
+            "high": 333,
+            "n": 3,
+            "perPhoto": 100,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "長嶋 凛桜",
+          "rank": "B-",
+          "market": {
+            "median": 300,
+            "low": 300,
+            "high": 333,
+            "n": 3,
+            "perPhoto": 100,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -528,21 +1696,9 @@
       "saleDate": "2026-12",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%20%E3%82%A2%E3%82%A6%E3%82%BF%E3%83%BC%20%E3%82%B9%E3%82%AB%E3%83%BC%E3%83%88%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%82%A2%E3%82%A6%E3%82%BF%E3%83%BC+%E3%82%B9%E3%82%AB%E3%83%BC%E3%83%88+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 3,
       "rates": [
-        {
-          "memberName": "井上 和",
-          "rank": "S-",
-          "market": {
-            "median": 5222,
-            "low": 5222,
-            "high": 5222,
-            "n": 1,
-            "perPhoto": 1741,
-            "asOf": "2026-12-27T11:30:58.799Z"
-          }
-        },
         {
           "memberName": "賀喜 遥香",
           "rank": "A+",
@@ -552,31 +1708,43 @@
             "high": 5555,
             "n": 5,
             "perPhoto": 1300,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "遠藤 さくら",
           "rank": "A+",
           "market": {
-            "median": 3777,
-            "low": 3333,
+            "median": 3333,
+            "low": 2999,
             "high": 4111,
-            "n": 3,
-            "perPhoto": 1259,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 5,
+            "perPhoto": 1111,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "井上 和",
+          "rank": "A+",
+          "market": {
+            "median": 3167,
+            "low": 2555,
+            "high": 5222,
+            "n": 4,
+            "perPhoto": 1056,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "川﨑 桜",
           "rank": "A+",
           "market": {
-            "median": 3333,
-            "low": 2999,
+            "median": 3166,
+            "low": 2333,
             "high": 4111,
-            "n": 3,
-            "perPhoto": 1111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 4,
+            "perPhoto": 1055,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -588,7 +1756,7 @@
             "high": 3800,
             "n": 5,
             "perPhoto": 1037,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -598,9 +1766,9 @@
             "median": 2999,
             "low": 2222,
             "high": 5111,
-            "n": 7,
+            "n": 8,
             "perPhoto": 1000,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -608,11 +1776,11 @@
           "rank": "A",
           "market": {
             "median": 2666,
-            "low": 2600,
+            "low": 1999,
             "high": 3333,
-            "n": 5,
+            "n": 6,
             "perPhoto": 889,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -624,7 +1792,7 @@
             "high": 2999,
             "n": 4,
             "perPhoto": 889,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -636,19 +1804,19 @@
             "high": 2777,
             "n": 2,
             "perPhoto": 879,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "五百城 茉央",
           "rank": "A",
           "market": {
-            "median": 2399,
-            "low": 2222,
+            "median": 2333,
+            "low": 1999,
             "high": 3333,
-            "n": 9,
-            "perPhoto": 800,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 11,
+            "perPhoto": 778,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -656,35 +1824,35 @@
           "rank": "A",
           "market": {
             "median": 2111,
-            "low": 1888,
+            "low": 1666,
             "high": 2444,
-            "n": 6,
+            "n": 8,
             "perPhoto": 704,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "中西 アルノ",
-          "rank": "A",
+          "rank": "A-",
           "market": {
-            "median": 2100,
+            "median": 1999,
             "low": 1999,
-            "high": 2200,
-            "n": 2,
-            "perPhoto": 700,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "high": 2300,
+            "n": 6,
+            "perPhoto": 666,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "海邉 朱莉",
           "rank": "A-",
           "market": {
-            "median": 1999,
-            "low": 1400,
+            "median": 1944,
+            "low": 1333,
             "high": 2333,
-            "n": 7,
-            "perPhoto": 666,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 10,
+            "perPhoto": 648,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -696,43 +1864,7 @@
             "high": 1666,
             "n": 2,
             "perPhoto": 555,
-            "asOf": "2026-12-27T11:30:58.799Z"
-          }
-        },
-        {
-          "memberName": "矢田 萌華",
-          "rank": "B+",
-          "market": {
-            "median": 1450,
-            "low": 1111,
-            "high": 2666,
-            "n": 4,
-            "perPhoto": 483,
-            "asOf": "2026-12-27T11:30:58.799Z"
-          }
-        },
-        {
-          "memberName": "増田 三莉音",
-          "rank": "B+",
-          "market": {
-            "median": 1444,
-            "low": 1333,
-            "high": 1777,
-            "n": 3,
-            "perPhoto": 481,
-            "asOf": "2026-12-27T11:30:58.799Z"
-          }
-        },
-        {
-          "memberName": "林 瑠奈",
-          "rank": "B+",
-          "market": {
-            "median": 1389,
-            "low": 1200,
-            "high": 2222,
-            "n": 10,
-            "perPhoto": 463,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -744,19 +1876,31 @@
             "high": 1555,
             "n": 4,
             "perPhoto": 453,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
-          "memberName": "筒井 あやめ",
+          "memberName": "増田 三莉音",
           "rank": "B+",
           "market": {
-            "median": 1305,
-            "low": 1111,
+            "median": 1333,
+            "low": 1290,
+            "high": 1777,
+            "n": 5,
+            "perPhoto": 444,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "林 瑠奈",
+          "rank": "B+",
+          "market": {
+            "median": 1333,
+            "low": 888,
             "high": 2222,
-            "n": 4,
-            "perPhoto": 435,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 12,
+            "perPhoto": 444,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -766,33 +1910,57 @@
             "median": 1111,
             "low": 999,
             "high": 1222,
-            "n": 6,
+            "n": 7,
             "perPhoto": 370,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
-          "memberName": "田村 真佑",
+          "memberName": "筒井 あやめ",
           "rank": "B+",
           "market": {
             "median": 1111,
-            "low": 888,
-            "high": 2200,
+            "low": 1111,
+            "high": 2222,
+            "n": 5,
+            "perPhoto": 370,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "矢田 萌華",
+          "rank": "B+",
+          "market": {
+            "median": 1111,
+            "low": 666,
+            "high": 2666,
             "n": 7,
             "perPhoto": 370,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "鈴木 佑捺",
           "rank": "B+",
           "market": {
-            "median": 1099,
+            "median": 1111,
             "low": 999,
             "high": 1666,
-            "n": 3,
-            "perPhoto": 366,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 5,
+            "perPhoto": 370,
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "田村 真佑",
+          "rank": "B+",
+          "market": {
+            "median": 999,
+            "low": 555,
+            "high": 2200,
+            "n": 10,
+            "perPhoto": 333,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -804,19 +1972,19 @@
             "high": 1111,
             "n": 4,
             "perPhoto": 315,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "岩本 蓮加",
           "rank": "B",
           "market": {
-            "median": 888,
+            "median": 894,
             "low": 777,
             "high": 1111,
-            "n": 3,
-            "perPhoto": 296,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 4,
+            "perPhoto": 298,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -828,7 +1996,7 @@
             "high": 999,
             "n": 6,
             "perPhoto": 283,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -840,7 +2008,7 @@
             "high": 800,
             "n": 4,
             "perPhoto": 185,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -852,19 +2020,19 @@
             "high": 600,
             "n": 5,
             "perPhoto": 185,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
           "memberName": "長嶋 凛桜",
           "rank": "B-",
           "market": {
-            "median": 500,
+            "median": 528,
             "low": 499,
             "high": 555,
-            "n": 3,
-            "perPhoto": 167,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "n": 4,
+            "perPhoto": 176,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -876,7 +2044,7 @@
             "high": 555,
             "n": 6,
             "perPhoto": 148,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -888,7 +2056,7 @@
             "high": 700,
             "n": 8,
             "perPhoto": 148,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -900,7 +2068,7 @@
             "high": 333,
             "n": 1,
             "perPhoto": 111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -908,11 +2076,11 @@
           "rank": "B-",
           "market": {
             "median": 333,
-            "low": 333,
+            "low": 300,
             "high": 333,
-            "n": 2,
+            "n": 3,
             "perPhoto": 111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -925,7 +2093,7 @@
       "saleDate": "2026-12",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%206%E6%9C%9F%E7%94%9F%E3%82%B9%E3%83%9A%E3%82%B7%E3%83%A3%E3%83%AB3%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+6%E6%9C%9F%E7%94%9F%E3%82%B9%E3%83%9A%E3%82%B7%E3%83%A3%E3%83%AB3+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 3,
       "rates": [
         {
@@ -937,7 +2105,7 @@
             "high": 5800,
             "n": 7,
             "perPhoto": 1333,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -949,7 +2117,7 @@
             "high": 5222,
             "n": 11,
             "perPhoto": 1259,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -961,7 +2129,7 @@
             "high": 3888,
             "n": 4,
             "perPhoto": 1250,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -973,7 +2141,7 @@
             "high": 11111,
             "n": 5,
             "perPhoto": 1111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -985,7 +2153,7 @@
             "high": 3999,
             "n": 4,
             "perPhoto": 852,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -997,7 +2165,7 @@
             "high": 3333,
             "n": 4,
             "perPhoto": 772,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1009,7 +2177,7 @@
             "high": 3888,
             "n": 3,
             "perPhoto": 617,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1021,7 +2189,7 @@
             "high": 1888,
             "n": 4,
             "perPhoto": 592,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1033,7 +2201,22 @@
             "high": 888,
             "n": 4,
             "perPhoto": 265,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "長嶋 凛桜",
+          "rank": "B",
+          "market": {
+            "source": "listing",
+            "median": 768,
+            "mean": 768,
+            "listingMedian": 749,
+            "low": 666,
+            "high": 888,
+            "n": 3,
+            "perPhoto": 256,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1045,7 +2228,7 @@
             "high": 3777,
             "n": 3,
             "perPhoto": 233,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -1058,7 +2241,7 @@
       "saleDate": "2026-12",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%206%E6%9C%9F%E7%94%9F%E3%82%B9%E3%83%9A%E3%82%B7%E3%83%A3%E3%83%AB3%206%E6%9E%9A&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+6%E6%9C%9F%E7%94%9F%E3%82%B9%E3%83%9A%E3%82%B7%E3%83%A3%E3%83%AB3+6%E6%9E%9A&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 6,
       "rates": [
         {
@@ -1070,7 +2253,7 @@
             "high": 18888,
             "n": 6,
             "perPhoto": 2767,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1082,7 +2265,7 @@
             "high": 19999,
             "n": 7,
             "perPhoto": 1417,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1094,7 +2277,7 @@
             "high": 8888,
             "n": 5,
             "perPhoto": 1296,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1106,7 +2289,7 @@
             "high": 5555,
             "n": 6,
             "perPhoto": 880,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1118,7 +2301,7 @@
             "high": 12222,
             "n": 9,
             "perPhoto": 717,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1130,7 +2313,7 @@
             "high": 11000,
             "n": 9,
             "perPhoto": 667,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1142,7 +2325,7 @@
             "high": 10400,
             "n": 10,
             "perPhoto": 667,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1154,7 +2337,7 @@
             "high": 4555,
             "n": 6,
             "perPhoto": 574,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1166,7 +2349,7 @@
             "high": 2444,
             "n": 3,
             "perPhoto": 333,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1178,7 +2361,7 @@
             "high": 1999,
             "n": 4,
             "perPhoto": 250,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1190,7 +2373,7 @@
             "high": 1555,
             "n": 7,
             "perPhoto": 204,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -1203,7 +2386,7 @@
       "saleDate": "2026-12",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%20%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%87%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%87+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 3,
       "rates": [
         {
@@ -1215,7 +2398,7 @@
             "high": 3444,
             "n": 5,
             "perPhoto": 1000,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1227,7 +2410,7 @@
             "high": 3333,
             "n": 5,
             "perPhoto": 1000,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1239,7 +2422,7 @@
             "high": 3333,
             "n": 6,
             "perPhoto": 944,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1251,7 +2434,7 @@
             "high": 1999,
             "n": 1,
             "perPhoto": 666,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1263,7 +2446,7 @@
             "high": 2111,
             "n": 3,
             "perPhoto": 600,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1275,7 +2458,7 @@
             "high": 2777,
             "n": 3,
             "perPhoto": 500,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1287,7 +2470,7 @@
             "high": 1999,
             "n": 5,
             "perPhoto": 481,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1299,7 +2482,7 @@
             "high": 2222,
             "n": 5,
             "perPhoto": 433,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1311,7 +2494,7 @@
             "high": 777,
             "n": 2,
             "perPhoto": 241,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1323,7 +2506,7 @@
             "high": 666,
             "n": 2,
             "perPhoto": 222,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1335,7 +2518,7 @@
             "high": 666,
             "n": 3,
             "perPhoto": 148,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -1348,7 +2531,7 @@
       "saleDate": "2026-12",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%206%E6%9C%9F%E7%94%9F%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC%20FINAL%20%E3%83%A9%E3%82%A4%E3%83%96T%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+6%E6%9C%9F%E7%94%9F%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC+FINAL+%E3%83%A9%E3%82%A4%E3%83%96T+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 3,
       "rates": [
         {
@@ -1360,7 +2543,7 @@
             "high": 3555,
             "n": 1,
             "perPhoto": 1185,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1372,7 +2555,22 @@
             "high": 3555,
             "n": 3,
             "perPhoto": 1111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "海邉 朱莉",
+          "rank": "A-",
+          "market": {
+            "source": "listing",
+            "median": 1744,
+            "mean": 1744,
+            "listingMedian": 1744,
+            "low": 1600,
+            "high": 1888,
+            "n": 2,
+            "perPhoto": 581,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1384,7 +2582,7 @@
             "high": 1666,
             "n": 3,
             "perPhoto": 518,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1396,7 +2594,7 @@
             "high": 1666,
             "n": 3,
             "perPhoto": 481,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1408,7 +2606,7 @@
             "high": 1333,
             "n": 2,
             "perPhoto": 422,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1420,7 +2618,7 @@
             "high": 888,
             "n": 1,
             "perPhoto": 296,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1432,7 +2630,7 @@
             "high": 666,
             "n": 1,
             "perPhoto": 222,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1444,7 +2642,7 @@
             "high": 666,
             "n": 1,
             "perPhoto": 222,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1456,7 +2654,7 @@
             "high": 555,
             "n": 2,
             "perPhoto": 176,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -1469,7 +2667,7 @@
       "saleDate": "2026-12",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%20%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%87%20%E3%83%A9%E3%82%A4%E3%83%96T%E3%82%B7%E3%83%A3%E3%83%84%206%E7%A8%AE&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%87+%E3%83%A9%E3%82%A4%E3%83%96T%E3%82%B7%E3%83%A3%E3%83%84+6%E7%A8%AE&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 6,
       "rates": [
         {
@@ -1481,7 +2679,7 @@
             "high": 6666,
             "n": 1,
             "perPhoto": 1111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1493,7 +2691,7 @@
             "high": 6222,
             "n": 2,
             "perPhoto": 982,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1505,7 +2703,7 @@
             "high": 5300,
             "n": 3,
             "perPhoto": 833,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1517,7 +2715,7 @@
             "high": 6666,
             "n": 6,
             "perPhoto": 741,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1529,7 +2727,7 @@
             "high": 3900,
             "n": 1,
             "perPhoto": 650,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1541,7 +2739,7 @@
             "high": 3999,
             "n": 2,
             "perPhoto": 630,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1553,7 +2751,7 @@
             "high": 4444,
             "n": 3,
             "perPhoto": 450,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1565,7 +2763,7 @@
             "high": 2444,
             "n": 2,
             "perPhoto": 407,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1577,7 +2775,7 @@
             "high": 2222,
             "n": 4,
             "perPhoto": 250,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1589,7 +2787,22 @@
             "high": 1555,
             "n": 2,
             "perPhoto": 241,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
+          }
+        },
+        {
+          "memberName": "長嶋 凛桜",
+          "rank": "B-",
+          "market": {
+            "source": "listing",
+            "median": 1111,
+            "mean": 1111,
+            "listingMedian": 1111,
+            "low": 1111,
+            "high": 1111,
+            "n": 1,
+            "perPhoto": 185,
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -1602,7 +2815,7 @@
       "saleDate": "2026-12",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%206%E6%9C%9F%20%E3%83%96%E3%83%AC%E3%82%B6%E3%83%BC%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+6%E6%9C%9F+%E3%83%96%E3%83%AC%E3%82%B6%E3%83%BC+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 3,
       "rates": [
         {
@@ -1614,7 +2827,7 @@
             "high": 3555,
             "n": 14,
             "perPhoto": 1000,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1626,7 +2839,7 @@
             "high": 3100,
             "n": 17,
             "perPhoto": 733,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1638,7 +2851,7 @@
             "high": 2400,
             "n": 16,
             "perPhoto": 683,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1650,7 +2863,7 @@
             "high": 2333,
             "n": 17,
             "perPhoto": 407,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1662,7 +2875,7 @@
             "high": 1699,
             "n": 21,
             "perPhoto": 407,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1674,7 +2887,7 @@
             "high": 1500,
             "n": 23,
             "perPhoto": 367,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1686,7 +2899,7 @@
             "high": 2777,
             "n": 21,
             "perPhoto": 333,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1698,7 +2911,7 @@
             "high": 1400,
             "n": 14,
             "perPhoto": 317,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1710,7 +2923,7 @@
             "high": 1222,
             "n": 16,
             "perPhoto": 184,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1722,7 +2935,7 @@
             "high": 555,
             "n": 8,
             "perPhoto": 141,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1734,7 +2947,7 @@
             "high": 700,
             "n": 7,
             "perPhoto": 133,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -1747,7 +2960,7 @@
       "saleDate": "2026-12",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%20%E3%83%93%E3%83%83%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%B3%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%93%E3%83%83%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%B3+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 3,
       "rates": [
         {
@@ -1759,7 +2972,7 @@
             "high": 8599,
             "n": 5,
             "perPhoto": 1852,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1771,7 +2984,7 @@
             "high": 6444,
             "n": 4,
             "perPhoto": 1833,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1783,7 +2996,7 @@
             "high": 5200,
             "n": 5,
             "perPhoto": 1666,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1795,7 +3008,7 @@
             "high": 4699,
             "n": 6,
             "perPhoto": 1474,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1807,7 +3020,7 @@
             "high": 4444,
             "n": 11,
             "perPhoto": 1259,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1819,7 +3032,7 @@
             "high": 4444,
             "n": 9,
             "perPhoto": 1259,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1831,7 +3044,7 @@
             "high": 3999,
             "n": 6,
             "perPhoto": 1255,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1843,7 +3056,7 @@
             "high": 4444,
             "n": 5,
             "perPhoto": 1166,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1855,7 +3068,7 @@
             "high": 3333,
             "n": 2,
             "perPhoto": 1111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1867,7 +3080,7 @@
             "high": 3333,
             "n": 8,
             "perPhoto": 966,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1879,7 +3092,7 @@
             "high": 3222,
             "n": 9,
             "perPhoto": 774,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1891,7 +3104,7 @@
             "high": 5999,
             "n": 5,
             "perPhoto": 767,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1903,7 +3116,7 @@
             "high": 2444,
             "n": 5,
             "perPhoto": 741,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1915,7 +3128,7 @@
             "high": 2500,
             "n": 6,
             "perPhoto": 685,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1927,7 +3140,7 @@
             "high": 2999,
             "n": 9,
             "perPhoto": 592,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1939,7 +3152,7 @@
             "high": 1999,
             "n": 10,
             "perPhoto": 463,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1951,7 +3164,7 @@
             "high": 2000,
             "n": 4,
             "perPhoto": 461,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1963,7 +3176,7 @@
             "high": 2555,
             "n": 8,
             "perPhoto": 437,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1975,7 +3188,7 @@
             "high": 1999,
             "n": 10,
             "perPhoto": 426,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1987,7 +3200,7 @@
             "high": 1433,
             "n": 4,
             "perPhoto": 422,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -1999,7 +3212,7 @@
             "high": 2777,
             "n": 15,
             "perPhoto": 407,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2011,7 +3224,7 @@
             "high": 1555,
             "n": 12,
             "perPhoto": 377,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2023,7 +3236,7 @@
             "high": 1555,
             "n": 7,
             "perPhoto": 370,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2035,7 +3248,7 @@
             "high": 1222,
             "n": 8,
             "perPhoto": 333,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2047,7 +3260,7 @@
             "high": 1222,
             "n": 6,
             "perPhoto": 265,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2059,7 +3272,7 @@
             "high": 1200,
             "n": 10,
             "perPhoto": 259,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2071,7 +3284,7 @@
             "high": 1222,
             "n": 9,
             "perPhoto": 259,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2083,7 +3296,7 @@
             "high": 444,
             "n": 1,
             "perPhoto": 148,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2095,7 +3308,7 @@
             "high": 666,
             "n": 7,
             "perPhoto": 133,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2107,7 +3320,7 @@
             "high": 1111,
             "n": 12,
             "perPhoto": 133,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2119,7 +3332,7 @@
             "high": 999,
             "n": 11,
             "perPhoto": 133,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2131,7 +3344,7 @@
             "high": 880,
             "n": 11,
             "perPhoto": 111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -2144,7 +3357,7 @@
       "saleDate": "2026-12",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%20%E3%83%80%E3%83%AA%E3%82%A2%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%80%E3%83%AA%E3%82%A2+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 3,
       "rates": [
         {
@@ -2156,7 +3369,7 @@
             "high": 33333,
             "n": 18,
             "perPhoto": 4891,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2168,7 +3381,7 @@
             "high": 9500,
             "n": 10,
             "perPhoto": 2678,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2180,7 +3393,7 @@
             "high": 12222,
             "n": 17,
             "perPhoto": 1666,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2192,7 +3405,7 @@
             "high": 5000,
             "n": 13,
             "perPhoto": 1481,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2204,7 +3417,7 @@
             "high": 5000,
             "n": 11,
             "perPhoto": 1296,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2216,7 +3429,7 @@
             "high": 3888,
             "n": 12,
             "perPhoto": 1176,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2228,7 +3441,7 @@
             "high": 4200,
             "n": 9,
             "perPhoto": 1111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2240,7 +3453,7 @@
             "high": 4444,
             "n": 14,
             "perPhoto": 1074,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2252,7 +3465,7 @@
             "high": 4444,
             "n": 12,
             "perPhoto": 1067,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2264,7 +3477,7 @@
             "high": 5444,
             "n": 10,
             "perPhoto": 1000,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2276,7 +3489,7 @@
             "high": 4111,
             "n": 10,
             "perPhoto": 1000,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2288,7 +3501,7 @@
             "high": 3444,
             "n": 10,
             "perPhoto": 981,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2300,7 +3513,7 @@
             "high": 4444,
             "n": 12,
             "perPhoto": 926,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2312,7 +3525,7 @@
             "high": 3333,
             "n": 14,
             "perPhoto": 741,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2324,7 +3537,7 @@
             "high": 2555,
             "n": 8,
             "perPhoto": 666,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2336,7 +3549,7 @@
             "high": 2199,
             "n": 8,
             "perPhoto": 544,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2348,7 +3561,7 @@
             "high": 1899,
             "n": 19,
             "perPhoto": 518,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2360,7 +3573,7 @@
             "high": 1999,
             "n": 13,
             "perPhoto": 518,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2372,7 +3585,7 @@
             "high": 2222,
             "n": 9,
             "perPhoto": 433,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2384,7 +3597,7 @@
             "high": 1222,
             "n": 5,
             "perPhoto": 407,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2396,7 +3609,7 @@
             "high": 1888,
             "n": 8,
             "perPhoto": 389,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2408,7 +3621,7 @@
             "high": 2222,
             "n": 13,
             "perPhoto": 370,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2420,7 +3633,7 @@
             "high": 2222,
             "n": 12,
             "perPhoto": 367,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2432,7 +3645,7 @@
             "high": 1111,
             "n": 6,
             "perPhoto": 352,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2444,7 +3657,7 @@
             "high": 1555,
             "n": 6,
             "perPhoto": 352,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2456,7 +3669,7 @@
             "high": 1180,
             "n": 11,
             "perPhoto": 333,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2468,7 +3681,7 @@
             "high": 999,
             "n": 2,
             "perPhoto": 333,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2480,7 +3693,7 @@
             "high": 1999,
             "n": 9,
             "perPhoto": 333,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2492,7 +3705,7 @@
             "high": 888,
             "n": 1,
             "perPhoto": 296,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2504,7 +3717,7 @@
             "high": 855,
             "n": 1,
             "perPhoto": 285,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
@@ -2517,7 +3730,7 @@
       "saleDate": "2026-12",
       "saleYear": 2026,
       "source": "mercari-sold",
-      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82%20%E7%94%9F%E5%86%99%E7%9C%9F%20%E3%83%80%E3%83%AA%E3%82%A2%20%E3%83%93%E3%83%83%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%B3%20%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
+      "sourceUrl": "https://jp.mercari.com/search?keyword=%E4%B9%83%E6%9C%A8%E5%9D%82+%E7%94%9F%E5%86%99%E7%9C%9F+%E3%83%80%E3%83%AA%E3%82%A2+%E3%83%93%E3%83%83%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%B3+%E3%82%B3%E3%83%B3%E3%83%97&status=sold_out&sort=created_time&order=desc",
       "cutsPerSet": 6,
       "rates": [
         {
@@ -2529,7 +3742,7 @@
             "high": 33333,
             "n": 10,
             "perPhoto": 2831,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2541,7 +3754,7 @@
             "high": 15555,
             "n": 6,
             "perPhoto": 2019,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2553,7 +3766,7 @@
             "high": 12222,
             "n": 12,
             "perPhoto": 1852,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2565,7 +3778,7 @@
             "high": 10500,
             "n": 10,
             "perPhoto": 1526,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2577,7 +3790,7 @@
             "high": 8111,
             "n": 6,
             "perPhoto": 1333,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2589,7 +3802,7 @@
             "high": 11111,
             "n": 7,
             "perPhoto": 1317,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2601,7 +3814,7 @@
             "high": 12000,
             "n": 7,
             "perPhoto": 1315,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2613,7 +3826,7 @@
             "high": 8888,
             "n": 10,
             "perPhoto": 1296,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2625,7 +3838,7 @@
             "high": 8300,
             "n": 9,
             "perPhoto": 1250,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2637,7 +3850,7 @@
             "high": 8888,
             "n": 5,
             "perPhoto": 1111,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2649,7 +3862,7 @@
             "high": 10000,
             "n": 6,
             "perPhoto": 917,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2661,7 +3874,7 @@
             "high": 5800,
             "n": 12,
             "perPhoto": 903,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2673,7 +3886,7 @@
             "high": 7888,
             "n": 11,
             "perPhoto": 900,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2685,7 +3898,7 @@
             "high": 8222,
             "n": 10,
             "perPhoto": 833,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2697,7 +3910,7 @@
             "high": 4555,
             "n": 14,
             "perPhoto": 667,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2709,7 +3922,7 @@
             "high": 5300,
             "n": 7,
             "perPhoto": 648,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2721,7 +3934,7 @@
             "high": 4099,
             "n": 17,
             "perPhoto": 556,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2733,7 +3946,7 @@
             "high": 3844,
             "n": 12,
             "perPhoto": 556,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2745,7 +3958,7 @@
             "high": 4444,
             "n": 12,
             "perPhoto": 526,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2757,7 +3970,7 @@
             "high": 3888,
             "n": 8,
             "perPhoto": 491,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2769,7 +3982,7 @@
             "high": 3333,
             "n": 10,
             "perPhoto": 431,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2781,7 +3994,7 @@
             "high": 3555,
             "n": 9,
             "perPhoto": 400,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2793,7 +4006,7 @@
             "high": 3999,
             "n": 12,
             "perPhoto": 350,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2805,7 +4018,7 @@
             "high": 3111,
             "n": 12,
             "perPhoto": 350,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2817,7 +4030,7 @@
             "high": 2599,
             "n": 6,
             "perPhoto": 333,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2829,7 +4042,7 @@
             "high": 3900,
             "n": 11,
             "perPhoto": 315,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2841,7 +4054,7 @@
             "high": 1999,
             "n": 10,
             "perPhoto": 236,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2853,7 +4066,7 @@
             "high": 1111,
             "n": 2,
             "perPhoto": 185,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2865,7 +4078,7 @@
             "high": 1600,
             "n": 12,
             "perPhoto": 167,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2875,9 +4088,9 @@
             "median": 1000,
             "low": 888,
             "high": 1555,
-            "n": 17,
+            "n": 18,
             "perPhoto": 167,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2889,7 +4102,7 @@
             "high": 1599,
             "n": 11,
             "perPhoto": 167,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         },
         {
@@ -2901,7 +4114,7 @@
             "high": 1222,
             "n": 13,
             "perPhoto": 159,
-            "asOf": "2026-12-27T11:30:58.799Z"
+            "asOf": "2026-12-27T12:55:50.039Z"
           }
         }
       ]
