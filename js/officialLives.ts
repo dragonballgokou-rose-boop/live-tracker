@@ -527,7 +527,8 @@ export function applyNewTourChildren(
       dateStart:  c.dateStart,
       dateEnd:    c.dateEnd ?? c.dateStart,
       eventType:  'live',
-      iconImg:    official.iconImg      ?? null,
+      // ツアーに画像があれば、会場はそれを引き継ぐ（自分で付けた画像の下に、公式の画像の会場が混ざらないように）
+      iconImg:    parent.iconImg ? null : official.iconImg ?? null,
       parentId:   parent.id,
       openTime:   c.openTime            ?? null,
       startTime:  c.startTime           ?? null,
@@ -557,7 +558,7 @@ export function applyAdditionAsChild(official: OfficialLive, parentTour: Live): 
     dateStart:  official.dateStart    ?? null,
     dateEnd:    official.dateEnd      ?? null,
     eventType:  'live',
-    iconImg:    official.iconImg      ?? null,
+    iconImg:    parentTour.iconImg ? null : official.iconImg ?? null,
     parentId:   parentTour.id,
     openTime:   official.openTime     ?? null,
     startTime:  official.startTime    ?? null,
@@ -827,7 +828,8 @@ export function mergeIntoExisting(localLive: Live, official: OfficialLive): Live
   fillIfEmpty('dateStart',  official.dateStart);
   fillIfEmpty('dateEnd',    official.dateEnd);
   fillIfEmpty('eventType',  official.eventType);
-  fillIfEmpty('iconImg',    official.iconImg);
+  // 会場の画像が無いのは、ツアーの画像を引き継いでいる時。公式の画像で埋めない
+  if (!localLive.parentId) fillIfEmpty('iconImg', official.iconImg);
 
   updates.memo       = appendEvidenceMemo(localLive.memo, official);
   updates.officialId = localLive.officialId || official.officialId || null;

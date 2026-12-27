@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 import {
   buildMemberMatchers, classifyItems, findSeriesCandidates, mergeUnmatched, matchSingleMember, normalizeText, mergeObservations, dropUnfitObservations, buildSeries, applyToRatesFile, parsePrice,
   looksBlocked,
-  mergeListings, planListingSearches, titleFitsSeries,
+  mergeListings, planListingSearches, titleFitsSeries, listingExcludeReason, dropBundleListings,
 } from './lib.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -249,10 +249,12 @@ async function main() {
     if (!member) continue;
     const s = config.series.find(sr => titleFitsSeries(it.title, sr, config.globalExclude || []) && it.price >= (sr.priceRange || [1])[0] && it.price <= (sr.priceRange || [0, Infinity])[1]);
     if (!s) continue;
+    if (listingExcludeReason(it.title, s, config.series, config.globalExclude || [])) continue;
     listingFresh.push({ id: it.id, seriesId: s.id, member, price: it.price, title: String(it.title).slice(0, 120) });
   }
   const prevListings = await readJson(P.listings, { items: [] });
-  const listings = config.listings ? mergeListings(prevListings.items, listingFresh, { now, soldIds: soldIdsAll, keepHours: config.listings.keepHours ?? 72 }) : [];
+  const prevKept = dropBundleListings(prevListings.items, config.series, config.globalExclude || []).kept;
+  const listings = config.listings ? mergeListings(prevKept, listingFresh, { now, soldIds: soldIdsAll, keepHours: config.listings.keepHours ?? 72 }) : [];
   diag.listingsFresh = listingFresh.length;
   diag.listingsKept = listings.length;
 

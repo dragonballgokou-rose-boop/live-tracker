@@ -7,6 +7,7 @@ import { formatDateRange, extractPrefecture, getLiveIconHtml } from './lives.js'
 import { seatRowsHtml, unsortedSeatsHtml, bindSeatRows } from './seat.js';
 import { calendarShows, dayShowsHtml, showsHeadHtml } from '../calendarShows.js';
 import { ticketRowsHtml, bindTicketRows } from './ticket.js';
+import { setlistRowsHtml, bindSetlistRows } from './setlist.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
@@ -306,6 +307,7 @@ export function showLiveDetailsModal(liveId, day = undefined) {
                 if (slot) html += `</div>`;
             });
             if (slots.length) html += unsortedSeatsHtml({ liveId: childForDay?.id ?? liveId, date: dateStr });
+            html += setlistRowsHtml(childForDay?.id ?? liveId, dateStr);
             return html;
         };
         dates.forEach(d => { html += `<div class="live-day" data-day-block="${d.dateStr}">${dayInner(d)}</div>`; });
@@ -324,9 +326,11 @@ export function showLiveDetailsModal(liveId, day = undefined) {
         if (!done) return;
         box.innerHTML = dayInner(dates.find(d => d.dateStr === box.dataset.dayBlock), done);
         bindSeatRows(liveId, box);
+        bindSetlistRows(liveId, box);
         if (/^#\/tally/.test(window.location.hash)) window.dispatchEvent(new CustomEvent('livetracker:slots-picked'));
     }));
     bindTicketRows(liveId);
+    bindSetlistRows(liveId);
 }
 
 // ============================================

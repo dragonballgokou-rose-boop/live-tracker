@@ -884,7 +884,8 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   line-height: 1.5;
   color: var(--text-secondary);
 }
-.tally-card-line svg { flex: none; margin-right: -4px; }
+.tally-card-venue { min-width: 0; }
+.tally-card-venue svg { margin-right: 4px; vertical-align: -1px; }
 .tally-card-line b { font-weight: 700; color: var(--text-primary); }
 .tally-card-line .badge { font-size: 11px; }
 
@@ -2544,8 +2545,9 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .bottom-nav {
   position: fixed;
   /* iOS 26 のシステムタブバー実測: 左右20pt / 下端から20pt。
-     セーフエリアを足すと実機で浮きすぎるため足さない（ホームインジケータはこの帯に収まる） */
-  bottom: var(--tabbar-inset);
+     セーフエリアを足すと実機で浮きすぎるため足さない（ホームインジケータはこの帯に収まる）。
+     --screen-drop は、キーボードの後に iOS が下端を見失った時だけ入る（js/screenBottom.ts） */
+  bottom: calc(var(--tabbar-inset) - var(--screen-drop, 0px));
   left: var(--tabbar-inset);
   right: var(--tabbar-inset);
   max-width: 480px;
@@ -5108,7 +5110,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 
 /* 昼夜2公演の日（js/daySlots.ts、js/views/slotAsk.ts） */
 .slot-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; font-size: 13px; font-weight: 500; color: var(--text-primary); }
-.slot-name { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 800; }
+.slot-name { white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 800; }
 .slot-gone, .slot-count { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
 .tally-table .slot-line { margin-top: 5px; }
 .live-day { margin-bottom: 12px; padding: 12px; background: rgba(0, 0, 0, 0.2); border-radius: 14px; }
@@ -5127,6 +5129,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .slot-ask-avatar { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; font-size: 14px; font-weight: 800; color: #fff; }
 .slot-ask-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .slot-ask-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.slot-ask-who b, .slot-ask-who small, .slot-ask-picks button { white-space: nowrap; }
 .slot-ask-picks button { min-width: 52px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; font: inherit; font-size: 14px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, .13); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 12px rgba(0, 0, 0, .18); cursor: pointer; transition: transform 160ms ease; }
 .slot-ask-picks button:active { transform: scale(1.06); }
 .slot-ask-picks button:focus-visible, .slot-link:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: 2px; }
@@ -5162,7 +5165,40 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .cal-event-past .cal-band { background: color-mix(in srgb, var(--c) 20%, transparent); }
 .cal-event-past .cal-band-name b { color: #c3c9e6; }
 .cal-event-past .live-mark { opacity: .85; }
+/* 横長の画像は、真四角に切らずに見せる */
+.cal-band-name .live-mark.is-wide { width: 40px; }
+.cal-band-name .live-mark.is-wide img { object-fit: contain; border-radius: 4px; }
+.cal-band:has(.is-wide) .cal-band-name { font-size: clamp(8px, calc((100cqw * var(--n) - 51px) / var(--em)), 11.5px); }
+.cal-cap > .in-cap.is-wide { width: 72px; }
+.cal-cap:has(> .in-cap.is-wide) { padding-left: 84px; }
+.cal-cap > .in-cap.is-wide img { object-fit: contain; border-radius: 6px; }
 
+/* ロゴの画像を付ける（js/logoPick.ts） */
+.logo-pick { margin-top: 24px; }
+.logo-link-row { position: relative; }
+.logo-link-row > svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: #aab2dc; pointer-events: none; }
+.logo-link-row .form-input { padding-left: 42px; font-size: 16px; }
+.logo-msg { margin: 10px 4px 0; font-size: 13px; line-height: 1.6; color: var(--text-primary); }
+.logo-how { margin: 8px 4px 0; font-size: 12px; line-height: 1.6; color: #aab2dc; }
+.logo-big { margin-top: 14px; text-align: center; }
+.logo-big img { max-width: 100%; max-height: 170px; border-radius: 14px; vertical-align: top; }
+.logo-title { margin: 16px 4px 4px; font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.logo-place { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 6px 10px 6px 6px; border-radius: 16px; font: inherit; text-align: left; color: var(--text-primary); background: none; }
+.logo-place[aria-checked="true"] { background: rgba(167, 139, 250, .18); }
+.logo-place:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: -2px; }
+.live-mark.in-place { width: 72px; height: 44px; display: grid; place-items: center; }
+.live-mark.in-place svg { width: 40px; height: 40px; }
+.live-mark.in-place svg + svg { inset: auto; width: 22px; height: 22px; }
+.live-mark.in-place img { object-fit: contain; border-radius: 8px; }
+.logo-place-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.logo-place-name small { display: block; font-size: 12px; font-weight: 500; color: #aab2dc; }
+.logo-place-name i { font-style: normal; margin-left: 10px; color: #cdbcff; }
+.logo-check { flex: none; width: 26px; height: 26px; padding: 5px; border-radius: 50%; color: transparent; background: rgba(150, 148, 190, .22); }
+.logo-check svg { display: block; width: 100%; height: 100%; }
+[aria-checked="true"] > .logo-check { color: #1b1238; background: #cdbcff; }
+.logo-act { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+.logo-act .btn { min-height: 44px; }
+.logo-act .btn:disabled { opacity: .4; }
 
 /* ================================================================
    推しメンの予定（js/views/memberCalendar.ts）— マスは上のカレンダーの公演と同じ札
@@ -5279,6 +5315,8 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .ask-yen { margin: 6px 0 2px; font-size: 34px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .ask-yen small { margin-right: 8px; font-size: 14px; font-weight: 700; color: var(--text-secondary); vertical-align: 6px; }
 .ask-none { margin: 8px 0 4px; font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--text-primary); }
+/* 調べて見つかったら、「まだ無い」は消す */
+.ask-card:has(.ask-look[data-state="done"]) .ask-none { display: none; }
 .ask-day { margin: 4px 0 2px; font-size: 30px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .ask-lines em { display: block; white-space: pre-line; font-size: 13px; font-weight: 500; font-style: normal; line-height: 1.5; color: var(--text-secondary); }
 .ask-say { font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--text-primary); }
@@ -5310,3 +5348,51 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .ask-proof a span { flex: 1; min-width: 0; }
 .ask-proof a b { font-variant-numeric: tabular-nums; color: var(--text-primary); }
 @media (prefers-reduced-motion: reduce) { .ask-dots i { animation: none; } .ask-button, .ask-button.is-away { transition: opacity 120ms; transform: none; } }
+/* ============================================
+   セトリと聴いた曲（js/views/setlist.ts）。行や注の形は「席」の節と同じ
+   ============================================ */
+/* 中身を入れる前に高さを測るので、開いた直後に縮んで見えないように */
+.set-view.is-filling { min-height: 120vh; }
+.set-title { margin: 2px 0 10px; font-size: 20px; font-weight: 800; line-height: 1.4; color: var(--text-primary); overflow-wrap: anywhere; text-wrap: balance; }
+.set-title.is-song { font-size: 24px; margin-bottom: 4px; }
+.set-slots { margin: 0 0 10px; }
+.set-head { margin: 18px 0 2px; font-size: 13px; font-weight: 700; color: var(--tabbar-accent); }
+.set-list { display: grid; margin: 0 -8px; padding: 0; list-style: none; }
+.set-song, .set-inst, .set-medley { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 6px 12px 6px 8px; }
+.set-song {
+  border: 0;
+  border-radius: 23px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms;
+}
+.set-song:active { background: rgba(150, 148, 190, 0.22); }
+.set-song:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: -2px; }
+.set-list i { flex: none; width: 26px; font-style: normal; font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; color: var(--text-tertiary); }
+.set-song.is-total { padding-left: 12px; }
+.set-song > span { flex: 1; min-width: 0; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.set-song small { display: block; font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--text-secondary); }
+.set-song em { flex: none; font-style: normal; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.set-song.is-total em { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.set-song em.is-first { font-weight: 700; color: var(--tabbar-accent); }
+.set-inst, .set-medley { min-height: 34px; font-size: 13px; color: var(--text-secondary); }
+.set-count { margin: 0; font-size: 15px; font-weight: 700; color: var(--text-secondary); }
+.set-count b { margin-right: 3px; font-size: 36px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.set-find { margin: 6px 0 8px; }
+.set-text { min-height: 240px; font-size: 16px; line-height: 1.7; resize: vertical; }
+.set-src a { display: inline-block; padding: 6px 0; margin-right: 16px; color: var(--tabbar-accent); text-decoration: none; font-weight: 600; }
+.set-rows { margin-top: 2px; }
+.set-rows small { font-weight: 400; }
+.seat-acts .btn[hidden] { display: none; }
+.heard-card { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 10px; font-family: inherit; text-align: left; color: var(--text-primary); cursor: pointer; }
+.heard-card svg { flex: none; color: var(--tabbar-accent); }
+.heard-card span:nth-of-type(1) { flex: 1; min-width: 0; }
+.heard-card b { display: block; font-size: 14px; font-weight: 700; }
+.heard-card small { display: block; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+.heard-open { flex: none; font-size: 12px; color: var(--text-secondary); }

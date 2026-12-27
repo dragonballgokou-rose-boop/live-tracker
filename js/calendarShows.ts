@@ -153,10 +153,13 @@ export function markHtml(l: Live, cls = ''): string {
   const icon = [l.icon, topOf(l).icon].find(x => x && !['note', 'map-pin'].includes(liveIconId(x)));
   const color = esc(markColor(l));
   // 外側は星形の角を落とした形、内側に細い輪。文字は幅に合わせて大きさを変える
-  return `<span class="live-mark ${cls}${img ? ' has-img' : ''}" style="--m:${color}"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="m-base" d="M20 1.5c4.6 0 6.3 3 10.2 4.1S36.900 9.800 37.200 14 38.500 17.400 38.500 20s-1 3.800-1.300 6-3.100 7.300-7 8.400S24.600 38.500 20 38.500s-6.300-3-10.200-4.100-6.700-4.200-7-8.400S1.500 22.600 1.500 20s1-3.800 1.300-6 3.100-7.300 7-8.400S15.400 1.500 20 1.500z"/><circle class="m-ring" cx="20" cy="20" r="14.500"/>${icon ? '' : `<text x="20" y="20" dy=".36em" text-anchor="middle" font-size="${Math.min(21, 24 / Math.max(1, w)).toFixed(1)}">${esc(t)}</text>`}</svg>${icon ? liveIconSvg(icon, 20) : ''}${img ? `<img src="${esc(img)}" alt="" onerror="this.parentNode.classList.remove('has-img');this.remove()">` : ''}</span>`;
+  return `<span class="live-mark ${cls}${img ? ' has-img' : ''}" style="--m:${color}"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="m-base" d="M20 1.5c4.6 0 6.3 3 10.2 4.1S36.900 9.800 37.200 14 38.500 17.400 38.500 20s-1 3.800-1.300 6-3.100 7.300-7 8.400S24.600 38.500 20 38.500s-6.300-3-10.200-4.100-6.700-4.200-7-8.400S1.500 22.600 1.500 20s1-3.800 1.300-6 3.100-7.300 7-8.400S15.400 1.500 20 1.500z"/><circle class="m-ring" cx="20" cy="20" r="14.500"/>${icon ? '' : `<text x="20" y="20" dy=".36em" text-anchor="middle" font-size="${Math.min(21, 24 / Math.max(1, w)).toFixed(1)}">${esc(t)}</text>`}</svg>${icon ? liveIconSvg(icon, 20) : ''}${img ? `<img src="${esc(img)}" alt="" onload="this.parentNode.classList.toggle('is-wide',this.naturalWidth>this.naturalHeight*1.4)" onerror="this.parentNode.classList.remove('has-img');this.remove()">` : ''}</span>`;
 }
 
 // ---------- カレンダー ----------
+/** 帯。n … 続く日の数（前の日から続く日は0で、帯だけ） */
+const bandOf = (live: Live, n: number, end: boolean, text: string) => `<span class="cal-band${n ? ' is-start' : ''}${end ? ' is-end' : ''}" style="--c:${esc(markColor(live))};--n:${Math.max(1, n)};--em:${Math.max(1, em(text)).toFixed(2)}">${n ? `<span class="cal-band-name">${markHtml(live)}${text ? `<b>${esc(text)}</b>` : ''}</span>` : ''}</span>`;
+
 export interface CalendarShows {
   /** その日に出す公演（公式に日程が全部出ている長い期間は、公演の無い日を外す。開演の早い順） */
   on(ds: string, lives: Live[]): Live[];
@@ -224,7 +227,7 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
       const top = topOf(live), name = shortLiveName(top.name.normalize('NFKC'), live.artist);
       // 長い名前が入る幅がある時だけ全部書く（1マスは全角で約4.6文字）。1日だけの時は印だけにして、名前は下の枠に書く
       const text = n < 2 ? '' : em(name) <= n * 4.6 - 1.9 ? name : shortTitle(top).replace(/\s+/g, ' ');
-      const band = `<span class="cal-band${go ? '' : ' is-start'}${end ? ' is-end' : ''}" style="--c:${esc(markColor(live))};--n:${Math.max(1, n)};--em:${Math.max(1, em(text)).toFixed(2)}">${go ? '' : `<span class="cal-band-name">${markHtml(live)}${text ? `<b>${esc(text)}</b>` : ''}</span>`}</span>`;
+      const band = bandOf(live, n, end, text);
       return `<div class="cal-event cal-show${go ? '' : ' has-name'}${o.past ? ' cal-event-past' : ''}" role="button" data-live-id="${esc(live.id)}" data-day="${ds}"${o.click === false ? '' : ` onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"`} aria-label="${esc(full)}" title="${esc(full)}"${o.ring ? ` data-ring style="--ring:${o.ring}"` : ''}>${band}${slots}${o.dots ? `<div class="cal-member-dots">${o.dots}</div>` : ''}</div>`;
     },
     caption() {

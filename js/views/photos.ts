@@ -487,13 +487,13 @@ function renderRateRow(
         <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
           ${escapeHtml(r.memberName)}${nickHtml}
         </div>
-        <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">${escapeHtml(r.seriesLabel)}</div>
+        <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.seriesLabel)}</div>
       </div>
       <div style="text-align:right;min-width:110px;">
         ${r.market ? `
           ${r.market.source === 'listing' ? `
           <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text-secondary);"><span style="font-size:10px;font-weight:600;color:var(--text-tertiary);margin-right:4px;">出品中</span>¥${r.market.median.toLocaleString()}</div>
-          <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">売れた例なし・出品${r.market.n}件の平均${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}</div>
+          <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">出品${r.market.n}件${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}</div>
           ` : `
           <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">¥${r.market.median.toLocaleString()}</div>
           <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">売れた${r.market.n}件${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}${r.market.excluded ? `（高値${r.market.excluded}件除く）` : ''}</div>

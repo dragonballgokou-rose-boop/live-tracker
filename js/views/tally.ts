@@ -432,8 +432,7 @@ function cardHtml(row, members) {
           <span class="tally-card-name">${liveIconHtml(live, 18)}<span>${escapeHtml(shortLiveName(live.name, live.artist))}</span></span>
           ${slot ? slotLine(slot) : ''}
           <span class="tally-card-line"><b>${d.getMonth() + 1}/${d.getDate()}(${weekdays[d.getDay()]})</b>${row.isMultiDay ? `<span>Day${row.dayNum}</span>` : ''}${getEventTypeBadgeExport(live)}${badge}</span>
-          ${venue ? `<span class="tally-card-line">${PIN}<span>${venue}</span></span>` : ''}
-          <span class="tally-card-count">参戦 <b class="tally-card-total">${total}</b> 人</span>
+          <span class="tally-card-line"><span class="tally-card-count">参戦 <b class="tally-card-total">${total}</b> 人</span>${venue ? `<span class="tally-card-venue">${PIN}${venue}</span>` : ''}</span>
         </div>
         <div class="tally-card-members">${buttons}</div>
       </div>

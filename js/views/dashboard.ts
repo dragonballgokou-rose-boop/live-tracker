@@ -5,6 +5,7 @@
 import { getLives, getMembers, getStats, getDayAttendanceStatus, getDatesForLive, buildAttendanceLookup, lookupDayAttendance } from '../store.js';
 import { formatDateRange, getLiveIconHtml, getEventTypeBadgeExport } from './lives.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
+import { openHeard } from './setlist.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 import { isJapaneseHoliday, memberAvatarHtml, resolveDefaultArtistFilter, shortLiveName } from '../utils.js';
 import { calendarShows } from '../calendarShows.js';
@@ -98,8 +99,13 @@ export function renderDashboard() {
       </a>
     </div>
 
-    <!-- 真夏の全国ツアー2026 セトリまとめ -->
+    <!-- 聴いた曲・真夏の全国ツアー2026 セトリまとめ -->
     <div class="upcoming-section">
+      ${members.length > 0 ? `<button type="button" class="card heard-card" id="open-heard">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11M3 11h11M3 16h6"/><path d="M17 17V7l4 2"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+        <span><b>聴いた曲</b><small>参戦した公演のセトリから、曲ごとの回数を数えます</small></span>
+        <span class="heard-open">開く →</span>
+      </button>` : ''}
       <a href="setlist-natsu-2026.html?app=1" class="card" style="display:flex;align-items:center;gap:12px;text-decoration:none;background:linear-gradient(135deg,rgba(23,162,154,.18),rgba(232,119,34,.18));">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--accent-amber);"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <div style="min-width:0;">
@@ -167,6 +173,7 @@ export function renderDashboard() {
 
   if (artistPick) bindGlassPick(artistPick);
   bindTicketSection();
+  document.getElementById('open-heard')?.addEventListener('click', openHeard);
 
   if (lives.length > 0 && members.length > 0) {
     // View toggle

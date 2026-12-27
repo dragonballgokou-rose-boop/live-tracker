@@ -1,0 +1,1837 @@
+@ 2025-09-04
+name: 乃木坂46 真夏の全国ツアー2025 東京 DAY1
+venue: 明治神宮野球場
+src: https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2025/
+src: https://hinatafan.com/4607/
+full: yes
+note: 「I see..」 is printed this way on the first source; the second prints 「I see…」.
+1 君に叱られた
+2 ジコチューで行こう！
+3 裸足でSummer
+4 ガールズルール
+5 好きというのはロックだぜ！
+6 ネーブルオレンジ
+7 なぜ 僕たちは走るのか？
+8 君と猫
+9 不道徳な夏
+10 命は美しい
+11 君は僕と会わない方がよかったのかな
+12 そんなバカな…
+13 Against
+14 無口なライオン
+15 隙間
+16 僕のこと、知ってる？
+17 Sing Out!
+18 真夏日よ
+19 Monopoly
+20 ありがちな恋愛
+21 制服のマネキン
+22 Actually…
+23 夏のFree&Easy
+24 おひとりさま天国
+25 I see..
+26 Same numbers
+= ENCORE
+27 チートデイ
+28 他人のそら似
+29 三番目の風
+30 乃木坂の詩
+
+@ 2025-09-05
+name: 乃木坂46 真夏の全国ツアー2025 東京 DAY2
+venue: 明治神宮野球場
+src: https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2025/
+src: https://hinatafan.com/4607/
+full: yes
+note: 「I see..」 is printed this way on the first source; the second prints 「I see…」.
+note: song 15 is printed 「雪の降る日にまた会おう」 on the second source.
+1 君に叱られた
+2 ジコチューで行こう！
+3 裸足でSummer
+4 ガールズルール
+5 好きというのはロックだぜ！
+6 ネーブルオレンジ
+7 なぜ 僕たちは走るのか？
+8 ってかさ
+9 不道徳な夏
+10 君の名は希望
+11 錆びたコンパス
+12 革命の馬
+13 あんなに好きだったのに…
+14 僕たちのサヨナラ
+15 雪が降る日にまた会おう
+16 僕がいる場所
+17 Sing Out!
+18 真夏日よ
+19 Monopoly
+20 ありがちな恋愛
+21 制服のマネキン
+22 Actually…
+23 夏のFree&Easy
+24 おひとりさま天国
+25 I see..
+26 Same numbers
+= ENCORE
+27 チートデイ
+28 他人のそら似
+29 Never say never
+30 乃木坂の詩
+
+@ 2025-09-06
+name: 乃木坂46 真夏の全国ツアー2025 東京 DAY3
+venue: 明治神宮野球場
+src: https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2025/
+src: https://hinatafan.com/4607/
+full: yes
+note: 「I see..」 is printed this way on the first source; the second prints 「I see…」.
+1 君に叱られた
+2 ジコチューで行こう！
+3 裸足でSummer
+4 ガールズルール
+5 好きというのはロックだぜ！
+6 ネーブルオレンジ
+7 なぜ 僕たちは走るのか？
+8 君と猫
+9 不道徳な夏
+10 命は美しい
+11 君は僕と会わない方がよかったのかな
+12 ごめんね、スムージー
+13 Against
+14 行くあてのない僕たち
+15 ショパンの嘘つき
+16 悲しみの忘れ方
+17 Sing Out!
+18 真夏日よ
+19 Monopoly
+20 ありがちな恋愛
+21 制服のマネキン
+22 Actually…
+23 夏のFree&Easy
+24 おひとりさま天国
+25 I see..
+26 Same numbers
+= ENCORE
+27 チートデイ
+28 他人のそら似
+29 バンドエイド剥がすような別れ方
+30 乃木坂の詩
+
+@ 2025-09-07
+name: 乃木坂46 真夏の全国ツアー2025 東京 DAY4
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/639308
+src: https://www.thefirsttimes.jp/report/0000681975/
+src: https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2025/
+full: yes
+1 君に叱られた
+2 ジコチューで行こう!
+3 裸足でSummer
+4 ガールズルール
+5 好きというのはロックだぜ!
+6 ネーブルオレンジ
+7 なぜ 僕たちは走るのか?
+8 ってかさ
+9 不道徳な夏
+10 君の名は希望
+11 錆びたコンパス
+12 ぼっち党
+13 あんなに好きだったのに…
+14 ボーダー
+15 ごめんねFingers crossed
+16 ひと夏の長さより…
+17 Sing Out!
+18 真夏日よ
+19 Monopoly
+20 ありがちな恋愛
+21 制服のマネキン
+22 Actually...
+23 夏のFree & Easy
+24 おひとりさま天国
+25 I see...
+26 Same numbers
+= ENCORE
+27 チートデイ
+28 他人のそら似
+29 ジャンピングジョーカーフラッシュ
+30 乃木坂の詩
+= W ENCORE
+31 君に叱られた
+
+@ 2025-10-07
+name: 乃木坂46 39thSGアンダーライブ DAY1
+venue: 横浜BUNTAI
+src: https://nogizaka46.u-ff.com/setlist-39th-underlive/
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_39thSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: yes
+note: songs 18-26 are the 「Hot! Cool! Sexy! メドレー」; this source numbers them one by one, so they are kept that way (2025-10-09 has it on one line, as its source prints it).
+note: hinatafan.com/5288 differs at song 7 (prints 「あの日 僕は咄嗟に嘘をついた」, which it prints again at 14); the two sources here both have 「滑走路」.
+1 Under’s Love
+2 My rule
+3 Hard to say
+4 マシンガンレイン
+5 落とし物
+6 ～Do my best～じゃ意味はない
+7 滑走路
+8 交感神経優位
+9 音が出ないギター
+10 空気感
+11 今、話したい誰かがいる
+12 僕が手を叩く方へ
+13 さざ波は戻らない
+14 あの日 僕は咄嗟に嘘をついた
+15 三角の空き地
+16 嫉妬の権利
+17 踏んでしまった
+18 バレッタ
+19 深読み
+20 悪い成分
+21 Wilderness world
+22 命は美しい
+23 ここにいる理由
+24 太陽ノック
+25 狼に口笛を
+26 ジャンピングジョーカーフラッシュ
+27 不道徳な夏
+= ENCORE
+28 自惚れビーチ
+29 車道側
+30 左胸の勇気
+
+@ 2025-10-08
+name: 乃木坂46 39thSGアンダーライブ DAY2
+venue: 横浜BUNTAI
+src: https://nogizaka46.u-ff.com/setlist-39th-underlive/
+src: https://hinatafan.com/5288/
+full: yes
+note: songs 18-26 are the 「Hot! Cool! Sexy! メドレー」; this source numbers them one by one, so they are kept that way (2025-10-09 has it on one line, as its source prints it).
+1 Under’s Love
+2 My rule
+3 Hard to say
+4 マシンガンレイン
+5 落とし物
+6 ～Do my best～じゃ意味はない
+7 滑走路
+8 交感神経優位
+9 大嫌いなはずだった。
+10 Against
+11 泣いたっていいじゃないか？
+12 誰よりそばにいたい
+13 さざ波は戻らない
+14 あの日 僕は咄嗟に嘘をついた
+15 三角の空き地
+16 嫉妬の権利
+17 踏んでしまった
+18 バレッタ
+19 深読み
+20 悪い成分
+21 Wilderness world
+22 命は美しい
+23 ここにいる理由
+24 太陽ノック
+25 狼に口笛を
+26 ジャンピングジョーカーフラッシュ
+27 不道徳な夏
+= ENCORE
+28 ダンケシェーン
+29 車道側
+30 左胸の勇気
+
+@ 2025-10-09
+name: 乃木坂46 39thSGアンダーライブ DAY3
+venue: 横浜BUNTAI
+src: https://www.thefirsttimes.jp/report/0000701253/
+src: https://nogizaka46.u-ff.com/setlist-39th-underlive/
+src: https://hinatafan.com/5288/
+full: yes
+note: song 18 is printed as 「Hot! Cool! Sexy!メドレー」 with these 9 songs under it.
+1 Under’s Love
+2 My rule
+3 Hard to say
+4 マシンガンレイン
+5 落とし物
+6 ～Do my best～じゃ意味はない
+7 滑走路
+8 交感神経優位
+9 絶望の一秒前
+10 君に贈る花がない
+11 シンクロニシティ
+12 サヨナラの意味
+13 さざ波は戻らない
+14 あの日 僕は咄嗟に嘘をついた
+15 三角の空き地
+16 嫉妬の権利
+17 踏んでしまった
+18 バレッタ / 深読み / 悪い成分 / Wilderness world / 命は美しい / ここにいる理由 / 太陽ノック / 狼に口笛を / ジャンピングジョーカーフラッシュ
+19 不道徳な夏
+= ENCORE
+20 ロマンスのスタート
+21 車道側
+22 左胸の勇気
+23 錆びたコンパス
+= W ENCORE
+24 不道徳な夏
+
+@ 2025-11-08 昼
+name: 新参者 二〇二五 LIVE at THEATER MILANO-Za（乃木坂46 6期生）
+venue: THEATER MILANO-Za
+src: https://nogizaka46.u-ff.com/setlist-sinzanmono2025/
+src: https://hinatafan.com/5662/
+full: yes
+1 君の名は希望
+2 制服のマネキン
+3 走れ！Bicycle
+4 おいでシャンプー
+5 ぐるぐるカーテン
+6 タイムリミット片想い
+7 なぜ　僕たちは走るのか？
+8 ハウス！
+9 狼に口笛を
+10 おひとりさま天国
+11 僕だけの光
+12 未来の答え
+13 キスの手裏剣
+14 いつの日にか、あの歌を…
+15 設定温度
+16 シンクロニシティ
+17 帰り道は遠回りしたくなる
+18 ごめんねFingers crossed
+19 Same numbers
+20 きっかけ
+21 市営ダンスホール
+= ENCORE
+22 裸足でSummer
+23 あらかじめ語られるロマンス
+24 乃木坂の詩
+
+@ 2025-11-08 夜
+name: 新参者 二〇二五 LIVE at THEATER MILANO-Za（乃木坂46 6期生）
+venue: THEATER MILANO-Za
+src: https://nogizaka46.u-ff.com/setlist-sinzanmono2025/
+src: https://hinatafan.com/5662/
+full: yes
+1 君の名は希望
+2 制服のマネキン
+3 走れ！Bicycle
+4 おいでシャンプー
+5 ぐるぐるカーテン
+6 タイムリミット片想い
+7 なぜ　僕たちは走るのか？
+8 ハウス！
+9 狼に口笛を
+10 おひとりさま天国
+11 水玉模様
+12 三番目の風
+13 4番目の光
+14 いつの日にか、あの歌を…
+15 設定温度
+16 シンクロニシティ
+17 帰り道は遠回りしたくなる
+18 ごめんねFingers crossed
+19 Same numbers
+20 きっかけ
+21 市営ダンスホール
+= ENCORE
+22 好きというのはロックだぜ！
+23 ロマンスのスタート
+24 乃木坂の詩
+
+@ 2025-11-09 昼
+name: 新参者 二〇二五 LIVE at THEATER MILANO-Za（乃木坂46 6期生）
+venue: THEATER MILANO-Za
+src: https://nogizaka46.u-ff.com/setlist-sinzanmono2025/
+src: https://hinatafan.com/5662/
+full: yes
+1 君の名は希望
+2 制服のマネキン
+3 走れ！Bicycle
+4 おいでシャンプー
+5 ぐるぐるカーテン
+6 タイムリミット片想い
+7 なぜ　僕たちは走るのか？
+8 ハウス！
+9 狼に口笛を
+10 おひとりさま天国
+11 Sing Out！
+12 未来の答え
+13 キスの手裏剣
+14 いつの日にか、あの歌を…
+15 設定温度
+16 シンクロニシティ
+17 帰り道は遠回りしたくなる
+18 ごめんねFingers crossed
+19 Same numbers
+20 きっかけ
+21 市営ダンスホール
+= ENCORE
+22 裸足でSummer
+23 あらかじめ語られるロマンス
+24 乃木坂の詩
+
+@ 2025-11-09 夜
+name: 新参者 二〇二五 LIVE at THEATER MILANO-Za（乃木坂46 6期生）
+venue: THEATER MILANO-Za
+src: https://nogizaka46.u-ff.com/setlist-sinzanmono2025/
+src: https://hinatafan.com/5662/
+full: yes
+1 君の名は希望
+2 制服のマネキン
+3 走れ！Bicycle
+4 おいでシャンプー
+5 ぐるぐるカーテン
+6 タイムリミット片想い
+7 なぜ　僕たちは走るのか？
+8 ハウス！
+9 狼に口笛を
+10 おひとりさま天国
+11 歩道橋
+12 三番目の風
+13 4番目の光
+14 いつの日にか、あの歌を…
+15 設定温度
+16 シンクロニシティ
+17 帰り道は遠回りしたくなる
+18 ごめんねFingers crossed
+19 Same numbers
+20 きっかけ
+21 市営ダンスホール
+= ENCORE
+22 好きというのはロックだぜ！
+23 ロマンスのスタート
+24 乃木坂の詩
+
+@ 2025-11-17
+name: 新参者 二〇二五 LIVE at THEATER MILANO-Za（乃木坂46 6期生）
+venue: THEATER MILANO-Za
+src: https://nogizaka46.u-ff.com/setlist-sinzanmono2025/
+src: https://hinatafan.com/5662/
+full: yes
+1 君の名は希望
+2 制服のマネキン
+3 走れ！Bicycle
+4 おいでシャンプー
+5 ぐるぐるカーテン
+6 タイムリミット片想い
+7 なぜ　僕たちは走るのか？
+8 ハウス！
+9 狼に口笛を
+10 おひとりさま天国
+11 硬い殻のように抱きしめたい
+12 三番目の風
+13 4番目の光
+14 いつの日にか、あの歌を…
+15 設定温度
+16 シンクロニシティ
+17 帰り道は遠回りしたくなる
+18 ごめんねFingers crossed
+19 Same numbers
+20 きっかけ
+21 市営ダンスホール
+= ENCORE
+22 好きというのはロックだぜ！
+23 ロマンスのスタート
+24 乃木坂の詩
+
+@ 2025-11-18
+name: 新参者 二〇二五 LIVE at THEATER MILANO-Za（乃木坂46 6期生）
+venue: THEATER MILANO-Za
+src: https://nogizaka46.u-ff.com/setlist-sinzanmono2025/
+src: https://hinatafan.com/5662/
+full: yes
+1 君の名は希望
+2 制服のマネキン
+3 走れ！Bicycle
+4 おいでシャンプー
+5 ぐるぐるカーテン
+6 タイムリミット片想い
+7 なぜ　僕たちは走るのか？
+8 ハウス！
+9 狼に口笛を
+10 おひとりさま天国
+11 気づいたら片想い
+12 未来の答え
+13 キスの手裏剣
+14 いつの日にか、あの歌を…
+15 設定温度
+16 シンクロニシティ
+17 帰り道は遠回りしたくなる
+18 ごめんねFingers crossed
+19 Same numbers
+20 きっかけ
+21 市営ダンスホール
+= ENCORE
+22 裸足でSummer
+23 あらかじめ語られるロマンス
+24 乃木坂の詩
+
+@ 2025-11-19
+name: 新参者 二〇二五 LIVE at THEATER MILANO-Za（乃木坂46 6期生）
+venue: THEATER MILANO-Za
+src: https://nogizaka46.u-ff.com/setlist-sinzanmono2025/
+src: https://hinatafan.com/5662/
+full: yes
+1 君の名は希望
+2 制服のマネキン
+3 走れ！Bicycle
+4 おいでシャンプー
+5 ぐるぐるカーテン
+6 タイムリミット片想い
+7 なぜ　僕たちは走るのか？
+8 ハウス！
+9 狼に口笛を
+10 おひとりさま天国
+11 僕は僕を好きになる
+12 三番目の風
+13 4番目の光
+14 いつの日にか、あの歌を…
+15 設定温度
+16 シンクロニシティ
+17 帰り道は遠回りしたくなる
+18 ごめんねFingers crossed
+19 Same numbers
+20 きっかけ
+21 市営ダンスホール
+= ENCORE
+22 好きというのはロックだぜ！
+23 ロマンスのスタート
+24 乃木坂の詩
+
+@ 2025-11-21
+name: 新参者 二〇二五 LIVE at THEATER MILANO-Za（乃木坂46 6期生）
+venue: THEATER MILANO-Za
+src: https://nogizaka46.u-ff.com/setlist-sinzanmono2025/
+src: https://hinatafan.com/5662/
+full: yes
+1 君の名は希望
+2 制服のマネキン
+3 走れ！Bicycle
+4 おいでシャンプー
+5 ぐるぐるカーテン
+6 タイムリミット片想い
+7 なぜ　僕たちは走るのか？
+8 ハウス！
+9 狼に口笛を
+10 おひとりさま天国
+11 羽根の記憶
+12 三番目の風
+13 4番目の光
+14 いつの日にか、あの歌を…
+15 設定温度
+16 シンクロニシティ
+17 帰り道は遠回りしたくなる
+18 ごめんねFingers crossed
+19 Same numbers
+20 きっかけ
+21 市営ダンスホール
+= ENCORE
+22 好きというのはロックだぜ！
+23 ロマンスのスタート
+24 乃木坂の詩
+
+@ 2025-11-26
+name: 乃木坂46 久保史緒里 卒業コンサート DAY1
+venue: 横浜アリーナ
+src: https://www.oricon.co.jp/news/2420620/full/
+src: https://nogizaka46.u-ff.com/setlist-kubosiorigraduation/
+full: yes
+1 不等号
+2 生まれたままで
+3 13日の金曜日
+4 My rule
+5 あの日僕は咄嗟に嘘をついた
+6 なぜ 僕たちは走るのか？
+7 熱狂の捌け口
+8 I see...
+9 毎日がBrand new day
+10 Hard to say
+11 意外BREAK
+12 せっかちなかたつむり
+13 光合成希望
+14 言霊砲
+15 シンクロニシティ
+16 ごめんねFingers crossed
+17 Actually...
+18 涙がまだ悲しみだった頃
+19 孤独な青空
+20 好きというのはロックだぜ！
+21 ビリヤニ
+22 未来の答え
+23 泣いたっていいじゃないか？
+24 帰り道は遠回りしたくなる
+25 羽根の記憶
+26 君の名は希望
+= ENCORE
+27 歳月の轍
+28 サヨナラ Stay with me
+29 甘いエビデンス
+30 ひと夏の長さより…
+
+@ 2025-11-27
+name: 乃木坂46 久保史緒里 卒業コンサート DAY2
+venue: 横浜アリーナ
+src: https://www.oricon.co.jp/news/2420620/full/
+src: https://nogizaka46.u-ff.com/setlist-kubosiorigraduation/
+full: yes
+1 不眠症
+2 何度目の青空か？
+3 走れ！Bicycle
+4 太陽ノック
+5 錆びたコンパス
+6 Never say never
+7 平行線
+8 雲になればいい
+9 価値あるもの
+10 今、話したい誰かがいる
+11 嫉妬の権利
+12 ありがちな恋愛
+13 人は夢を二度見る
+14 狼に口笛を
+15 私のために 誰かのために
+16 日常
+17 タイムリミット片想い
+18 絶望の一秒前
+19 4番目の光
+20 設定温度
+21 Against
+22 アナスターシャ
+23 三番目の風
+24 きっかけ
+25 最後のTight Hug
+26 君は僕と会わない方がよかったのかな
+27 シンクロニシティ
+28 僕が手を叩く方へ
+= ENCORE
+29 夢の匂い
+30 キャラバンは眠らない
+31 ダンケシェーン
+32 乃木坂の詩
+33 思い出ファースト
+
+@ 2025-11-30 昼
+name: 新参者 二〇二五 LIVE at THEATER MILANO-Za（乃木坂46 6期生）
+venue: THEATER MILANO-Za
+src: https://nogizaka46.u-ff.com/setlist-sinzanmono2025/
+src: https://hinatafan.com/5662/
+full: yes
+1 君の名は希望
+2 制服のマネキン
+3 走れ！Bicycle
+4 おいでシャンプー
+5 ぐるぐるカーテン
+6 タイムリミット片想い
+7 なぜ　僕たちは走るのか？
+8 ハウス！
+9 狼に口笛を
+10 おひとりさま天国
+11 ここにはないもの
+12 未来の答え
+13 キスの手裏剣
+14 いつの日にか、あの歌を…
+15 設定温度
+16 シンクロニシティ
+17 帰り道は遠回りしたくなる
+18 ごめんねFingers crossed
+19 Same numbers
+20 きっかけ
+21 市営ダンスホール
+= ENCORE
+22 裸足でSummer
+23 あらかじめ語られるロマンス
+24 乃木坂の詩
+
+@ 2025-11-30 夜
+name: 新参者 二〇二五 LIVE at THEATER MILANO-Za（乃木坂46 6期生） 千秋楽
+venue: THEATER MILANO-Za
+src: https://nogizaka46.u-ff.com/setlist-sinzanmono2025/
+src: https://www.thefirsttimes.jp/report/0000727614/
+src: https://hinatafan.com/5662/
+full: yes
+note: thefirsttimes prints song 11 as 「いつかでいるから今日できる」 (looks like a typo) and says 千秋楽 without 昼/夜.
+1 君の名は希望
+2 制服のマネキン
+3 走れ！Bicycle
+4 おいでシャンプー
+5 ぐるぐるカーテン
+6 タイムリミット片想い
+7 なぜ　僕たちは走るのか？
+8 ハウス！
+9 狼に口笛を
+10 おひとりさま天国
+11 いつかできるから今日できる
+12 未来の答え
+13 キスの手裏剣
+14 いつの日にか、あの歌を…
+15 設定温度
+16 シンクロニシティ
+17 帰り道は遠回りしたくなる
+18 ごめんねFingers crossed
+19 Same numbers
+20 きっかけ
+21 市営ダンスホール
+= ENCORE
+22 裸足でSummer
+23 あらかじめ語られるロマンス
+24 ビリヤニ
+25 乃木坂の詩
+= W ENCORE
+26 なぜ　僕たちは走るのか？
+
+@ 2025-12-19
+name: 乃木坂46 40thSGアンダーライブ DAY1
+venue: 日本武道館
+src: https://nogizaka46.u-ff.com/setlist-40th-underlive/
+src: https://hinatafan.com/6146/
+full: yes
+note: encore = 松尾美佑 卒業セレモニー (second source).
+1 ここにいる理由
+2 生まれたままで
+3 狼に口笛を
+4 さざ波は戻らない
+5 落とし物
+6 その女
+7 涙がまだ悲しみだった頃
+8 ～Do my best～じゃ意味はない
+9 路面電車の街
+10 キスのシルエット
+11 銭湯ラプソディー
+12 初恋の人を今でも
+13 ここにはないもの
+14 全部 夢のまま
+15 歩道橋
+16 それまでの猶予
+17 思い出が止まらなくなる
+18 交感神経優位
+19 不道徳な夏
+20 「じゃあね」が切ない
+21 風船は生きている
+22 踏んでしまった
+23 日常
+24 純粋とは何か？
+= ENCORE
+25 君は僕と会わない方がよかったのかな
+26 人は夢を二度見る
+27 錆びたコンパス
+
+@ 2025-12-20
+name: 乃木坂46 40thSGアンダーライブ DAY2
+venue: 日本武道館
+src: https://nogizaka46.u-ff.com/setlist-40th-underlive/
+src: https://hinatafan.com/6146/
+full: yes
+note: encore = 矢久保美緒 卒業セレモニー (second source).
+1 ここにいる理由
+2 生まれたままで
+3 狼に口笛を
+4 さざ波は戻らない
+5 落とし物
+6 その女
+7 涙がまだ悲しみだった頃
+8 ～Do my best～じゃ意味はない
+9 黄昏はいつも
+10 その先の出口
+11 ごめんね、スムージー
+12 初恋の人を今でも
+13 気づいたら片想い
+14 雪が降る日にまた会おう
+15 歩道橋
+16 それまでの猶予
+17 思い出が止まらなくなる
+18 交感神経優位
+19 不道徳な夏
+20 「じゃあね」が切ない
+21 風船は生きている
+22 踏んでしまった
+23 日常
+24 純粋とは何か？
+= ENCORE
+25 さ～ゆ～Ready？
+26 友情ピアス
+27 きっかけ
+
+@ 2025-12-21
+name: 乃木坂46 40thSGアンダーライブ DAY3
+venue: 日本武道館
+src: https://www.thefirsttimes.jp/?p=739026
+src: https://www.crank-in.net/news/178783/3
+src: https://nogizaka46.u-ff.com/setlist-40th-underlive/
+full: yes
+note: crank-in prints song 15 as 「歩道」 (cut short); the other two have 「歩道橋」.
+1 ここにいる理由
+2 生まれたままで
+3 狼に口笛を
+4 さざ波は戻らない
+5 落とし物
+6 その女（ひと）
+7 涙がまだ悲しみだった頃
+8 〜Do my best〜じゃ意味はない
+9 サルビアの花を覚えているかい？
+10 欲望のリインカーネーション
+11 乃木坂饅頭
+12 初恋の人を今でも
+13 Monopoly
+14 やさしさとは
+15 歩道橋
+16 それまでの猶予
+17 思い出が止まらなくなる
+18 交感神経優位
+19 不道徳な夏
+20 「じゃあね」が切ない
+21 風船は生きている
+22 踏んでしまった
+23 日常
+24 純粋とは何か？
+= ENCORE
+25 Am I loving?
+26 僕だけの光
+27 乃木坂の詩
+
+@ 2026-02-20
+name: 乃木坂46 Coupling Collection 2022-2025 DAY1
+venue: 有明アリーナ
+src: https://www.thefirsttimes.jp/report/0000768712/
+src: https://nogizaka46.u-ff.com/setlist-couplingcollection/
+src: https://hinatafan.com/6435/
+full: yes
+note: thefirsttimes prints one list for 2月20日・21日; the other two list each day and both days are the same.
+1 真夏日よ
+2 車道側
+3 あの光
+4 君にDitto
+5 命の冒涜
+6 パッションフルーツの食べ方
+7 ぶんぶくちゃがま
+8 懐かない仔猫
+9 君と猫
+10 甘いエビデンス
+11 銭湯ラプソディー
+12 アトノマツリ / あと7曲 / ってかさ
+13 深読み
+14 雪が降る日にまた会おう
+15 踏んでしまった
+16 交感神経優位
+17 新宿バックオフ
+18 マグカップとシンク
+19 不道徳な夏
+20 夕陽は何色か？
+21 価値あるもの
+22 Spark a revolution!
+23 Never say never
+24 思い出が止まらなくなる
+25 懐かしさの先
+26 誰かの肩
+= ENCORE
+27 乃木坂饅頭
+28 好きになってみた
+29 僕たちのサヨナラ
+
+@ 2026-02-21
+name: 乃木坂46 Coupling Collection 2022-2025 DAY2
+venue: 有明アリーナ
+src: https://www.thefirsttimes.jp/report/0000768712/
+src: https://nogizaka46.u-ff.com/setlist-couplingcollection/
+src: https://hinatafan.com/6435/
+full: yes
+note: thefirsttimes prints one list for 2月20日・21日; the other two list each day and both days are the same.
+1 真夏日よ
+2 車道側
+3 あの光
+4 君にDitto
+5 命の冒涜
+6 パッションフルーツの食べ方
+7 ぶんぶくちゃがま
+8 懐かない仔猫
+9 君と猫
+10 甘いエビデンス
+11 銭湯ラプソディー
+12 アトノマツリ / あと7曲 / ってかさ
+13 深読み
+14 雪が降る日にまた会おう
+15 踏んでしまった
+16 交感神経優位
+17 新宿バックオフ
+18 マグカップとシンク
+19 不道徳な夏
+20 夕陽は何色か？
+21 価値あるもの
+22 Spark a revolution!
+23 Never say never
+24 思い出が止まらなくなる
+25 懐かしさの先
+26 誰かの肩
+= ENCORE
+27 乃木坂饅頭
+28 好きになってみた
+29 僕たちのサヨナラ
+
+@ 2026-02-22
+name: 乃木坂46 5th ALBUM MEMORIAL LIVE 『My respect』 DAY1
+venue: 有明アリーナ
+src: https://nogizaka46.u-ff.com/setlist-myrespect/
+src: https://nekojitachamo.livedoor.blog/archives/34043538.html
+full: yes
+note: songs 17-25 are the 3期生 medley; both sources number them one by one, so they are kept that way (2026-02-23 has it on one line, as its source prints it).
+1 タイムリミット片想い
+2 なぜ　僕たちは走るのか？
+3 ぐるぐるカーテン（6期生ver.）
+4 全力ラップタイム
+5 市営ダンスホール
+6 バンドエイド剥がすような別れ方
+7 いつの日にか、あの歌を…
+8 考えないようにする
+9 17分間
+10 Just a sec.
+11 I see…
+12 Out of the blue
+13 4番目の光
+14 猫舌カモミールティー
+15 Fake Doctor
+16 世界はここにある
+17 思い出ファースト
+18 未来の答え
+19 自分じゃない感じ
+20 トキトキメキメキ
+21 毎日がBrand new day
+22 大人たちには指示されない
+23 僕の衝動
+24 三番目の風
+25 僕が手を叩く方へ
+26 My respect
+27 チートデイ
+28 チャンスは平等
+29 Monopoly
+30 ネーブルオレンジ
+31 歩道橋
+32 好きというのはロックだぜ！
+= ENCORE
+33 ガールズルール
+34 夏のFree&Easy
+35 乃木坂の詩
+
+@ 2026-02-23
+name: 乃木坂46 5th ALBUM MEMORIAL LIVE 『My respect』 DAY2
+venue: 有明アリーナ
+src: https://natalie.mu/music/news/661288
+src: https://www.oricon.co.jp/news/2438143/full/
+src: https://thetv.jp/news/detail/1328874/p4/
+full: yes
+note: song 9: natalie prints 「異議」, oricon and thetv print 「異論」. Oricon and thetv cover 2/22-23 without saying which day their list is.
+1 タイムリミット片想い
+2 なぜ 僕たちは走るのか?
+3 ぐるぐるカーテン
+4 全力ラップタイム
+5 市営ダンスホール
+6 心にもないこと
+7 「じゃあね」が切ない
+8 熱狂の捌け口
+9 相対性理論に異議を唱える
+10 絶望の一秒前
+11 I see...
+12 ジャンピングジョーカーフラッシュ
+13 キスの手裏剣
+14 図書室の君へ
+15 Fake Doctor
+16 世界はここにある
+17 思い出ファースト / 未来の答え / 自分じゃない感じ / トキトキメキメキ / 毎日がBrand new day / 大人たちには指示されない / 僕の衝動 / 三番目の風 / 僕が手を叩く方へ
+18 My respect
+19 ここにはないもの
+20 人は夢を二度見る
+21 Actually...
+22 Same numbers
+23 ビリヤニ
+24 おひとりさま天国
+= ENCORE
+25 裸足でSummer
+26 ジコチューで行こう!
+27 乃木坂の詩
+
+@ 2026-03-17
+name: 乃木坂46 41stSGアンダーライブ DAY1
+venue: ぴあアリーナMM
+src: https://nogizaka46.u-ff.com/setlist-41st-underlive/
+src: https://hinatafan.com/6503/
+full: yes
+1 新しい世界
+2 風船は生きている
+3 自惚れビーチ
+4 口ほどにもないKISS
+5 錆びたコンパス
+6 車道側
+7 純粋とは何か？
+8 踏んでしまった
+9 もしも心が透明なら
+10 Threefold choice
+11 のような存在
+12 無口なライオン
+13 落とし物
+14 交感神経優位
+15 思い出が止まらなくなる
+16 不道徳な夏
+17 狼に口笛を
+18 日常
+19 Under’s Love
+20 ～Do my best～じゃ意味はない
+21 相対性理論に異議を唱える
+22 愛って羨ましい
+= ENCORE
+23 夏のFree&Easy
+24 春のメロディー
+25 左胸の勇気
+
+@ 2026-03-18
+name: 乃木坂46 41stSGアンダーライブ DAY2
+venue: ぴあアリーナMM
+src: https://nogizaka46.u-ff.com/setlist-41st-underlive/
+src: https://hinatafan.com/6503/
+full: yes
+1 新しい世界
+2 風船は生きている
+3 自惚れビーチ
+4 口ほどにもないKISS
+5 錆びたコンパス
+6 車道側
+7 純粋とは何か？
+8 踏んでしまった
+9 まあいいか？
+10 雲になればいい
+11 Another Ghost
+12 隙間
+13 落とし物
+14 交感神経優位
+15 思い出が止まらなくなる
+16 不道徳な夏
+17 狼に口笛を
+18 日常
+19 Under’s Love
+20 ～Do my best～じゃ意味はない
+21 相対性理論に異議を唱える
+22 愛って羨ましい
+= ENCORE
+23 好きというのはロックだぜ！
+24 ハルジオンが咲く頃
+25 左胸の勇気
+
+@ 2026-03-19
+name: 乃木坂46 41stSGアンダーライブ DAY3
+venue: ぴあアリーナMM
+src: https://nogizaka46.u-ff.com/setlist-41st-underlive/
+src: https://hinatafan.com/6503/
+full: yes
+note: encore = 佐藤璃果 卒業セレモニー (second source).
+1 新しい世界
+2 風船は生きている
+3 自惚れビーチ
+4 口ほどにもないKISS
+5 錆びたコンパス
+6 車道側
+7 純粋とは何か？
+8 踏んでしまった
+9 もしも心が透明なら
+10 Threefold choice
+11 のような存在
+12 無口なライオン
+13 落とし物
+14 交感神経優位
+15 思い出が止まらなくなる
+16 不道徳な夏
+17 狼に口笛を
+18 日常
+19 Under’s Love
+20 ～Do my best～じゃ意味はない
+21 相対性理論に異議を唱える
+22 愛って羨ましい
+= ENCORE
+23 自分のこと
+24 帰り道は遠回りしたくなる
+25 価値あるもの
+
+@ 2026-05-19
+name: 乃木坂46 14th YEAR BIRTHDAY LIVE DAY1
+venue: 東京ドーム
+src: https://www.thefirsttimes.jp/report/0000814113/
+src: https://nogizaka46.u-ff.com/setlist-14th-birthdaylive/
+full: yes
+note: song 6 is printed as 6-a to 6-h; the second source numbers those 8 songs one by one.
+1 他人のそら似
+2 おいでシャンプー
+3 ジコチューで行こう！
+4 チートデイ
+5 君に叱られた
+6 ぐるぐるカーテン / 今、話したい誰かがいる / Route 246 / でこぴん / 他の星から / サヨナラの意味 / インフルエンサー / 制服のマネキン
+7 あの日　僕は咄嗟に嘘をついた
+8 生まれたままで
+9 錆びたコンパス
+10 愛って羨ましい
+11 Monopoly
+12 ネーブルオレンジ
+13 逃げ水
+14 ビリヤニ
+15 ジャンピングジョーカーフラッシュ
+16 ハウス！
+17 好きというのはロックだぜ！
+18 ガールズルール
+19 きっかけ
+20 Same numbers
+21 夜明けまで強がらなくてもいい
+22 Sing Out!
+23 最後に階段を駆け上がったのはいつだ？
+= ENCORE
+24 ロマンスのスタート
+25 思い出が止まらなくなる
+26 君ばかり
+27 懐かしさの先
+
+@ 2026-05-20
+name: 乃木坂46 14th YEAR BIRTHDAY LIVE DAY2
+venue: 東京ドーム
+src: https://natalie.mu/music/news/672795
+src: https://www.thefirsttimes.jp/report/0000814113/
+src: https://www.oricon.co.jp/news/2455926/full/
+full: yes
+1 制服のマネキン
+2 チャンスは平等
+3 夏のFree&Easy
+4 スカイダイビング
+5 太陽ノック
+6 Wilderness world
+7 命は美しい
+8 Actually...
+9 インフルエンサー
+10 誰よりそばにいたい
+11 私のために 誰かのために
+12 Rewindあの日
+13 悲しみの忘れ方
+14 ロマンスのスタート / 白米様 / 嫉妬の権利 / 魚たちのLOVE SONG / あらかじめ語られるロマンス
+15 I see...
+16 裸足でSummer
+17 不道徳な夏
+18 真夏日よ
+19 君の名は希望
+20 人は夢を二度見る
+21 ごめんねFingers crossed
+22 おひとりさま天国
+23 最後に階段を駆け上がったのはいつだ?
+= ENCORE
+24 指望遠鏡
+25 ダンケシェーン
+26 キャラバンは眠らない
+27 乃木坂の詩
+
+@ 2026-05-21
+name: 乃木坂46 14th YEAR BIRTHDAY LIVE DAY3 ～梅澤美波 卒業コンサート～
+venue: 東京ドーム
+src: https://www.oricon.co.jp/news/2456187/full/
+src: https://www.thefirsttimes.jp/report/0000814855/
+full: yes
+1 空扉
+2 孤独な青空
+3 狼に口笛を
+4 僕は僕を好きになる
+5 ハルジオンが咲く頃
+6 新しい世界
+7 ジコチューで行こう！
+8 失恋お掃除人
+9 ファンタスティック3色パン
+10 悪い成分
+11 踏んでしまった
+12 急斜面
+13 歩道橋
+14 失いたくないから
+15 タイムリミット片想い
+16 泣いたっていいじゃないか？
+17 日常
+18 世界はここにある
+19 三番目の風
+20 人はなぜ走るのか？
+21 インフルエンサー
+22 帰り道は遠回りしたくなる
+23 シンクロニシティ
+24 My respect
+= ENCORE
+25 もう一つの太陽
+26 僕だけの光
+27 転がった鐘を鳴らせ！
+28 ガールズルール
+29 乃木坂の詩
+
+@ 2026-08-20
+name: 乃木坂46 真夏の全国ツアー2026 東京 DAY1
+venue: 明治神宮野球場
+src: https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2026/
+src: https://muhoric.com/nogizaka46summer2026-meijijingu/
+src: https://hinatafan.com/6892/
+full: yes
+note: no press list found for this day; the sources are fan sites that agree with each other.
+1 ガールズルール
+2 ジコチューで行こう！
+3 好きというのはロックだぜ！
+4 自惚れビーチ
+5 告白したい病
+6 逃げ水
+7 太陽ノック
+8 オフショアガール
+9 不道徳な夏
+10 夏のFree&Easy
+11 ロマンティックいか焼き
+12 チートデイ
+13 タイムリミット片想い
+14 命の色
+15 ひとつ手前のインターチェンジ
+16 フォルテシモ
+17 日常
+18 Actually…
+19 最後に階段を駆け上がったのはいつだ？
+20 ひと夏の長さより…
+21 My respect
+22 真夏日よ
+23 裸足でSummer
+24 スカイダイビング
+25 おひとりさま天国
+26 是非に及ばず
+= ENCORE
+27 光合成希望
+28 I see…
+29 ビリヤニ
+30 君ばかり
+31 乃木坂の詩
+
+@ 2026-08-21
+name: 乃木坂46 真夏の全国ツアー2026 東京 DAY2
+venue: 明治神宮野球場
+src: https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2026/
+src: https://muhoric.com/nogizaka46summer2026-meijijingu/
+src: https://tinpanblog.com/nogizaka46-jingu-day2-setlist-august21-2026/
+full: yes
+note: no press list found for this day; the sources are fan sites that agree with each other.
+note: hinatafan.com/6892 differs: タイムリミット片想い at 13 (moving 命の色, 君が扇いでくれた and Kissのタイミング down one), no フォルテシモ, and My respect at 21. Three other pages agree on the list below.
+1 ガールズルール
+2 ジコチューで行こう！
+3 好きというのはロックだぜ！
+4 自惚れビーチ
+5 告白したい病
+6 逃げ水
+7 太陽ノック
+8 オフショアガール
+9 不道徳な夏
+10 夏のFree&Easy
+11 ロマンティックいか焼き
+12 チートデイ
+13 命の色
+14 君が扇いでくれた
+15 Kissのタイミング
+16 フォルテシモ
+17 日常
+18 Actually…
+19 最後に階段を駆け上がったのはいつだ？
+20 ひと夏の長さより…
+21 設定温度
+22 真夏日よ
+23 裸足でSummer
+24 スカイダイビング
+25 おひとりさま天国
+26 是非に及ばず
+= ENCORE
+27 バンドエイド剥がすような別れ方
+28 I see…
+29 ビリヤニ
+30 君ばかり
+31 乃木坂の詩
+
+@ 2026-08-22
+name: 乃木坂46 真夏の全国ツアー2026 東京 DAY3
+venue: 明治神宮野球場
+src: https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2026/
+src: https://nekojitachamo.livedoor.blog/archives/34960990.html
+src: https://muhoric.com/nogizaka46summer2026-meijijingu/
+full: yes
+note: no press list found for this day; the sources are fan sites that agree with each other.
+note: hinatafan.com/6892 differs at song 21 only (prints My respect); three other pages have 「きっかけ」.
+1 ガールズルール
+2 ジコチューで行こう！
+3 好きというのはロックだぜ！
+4 自惚れビーチ
+5 告白したい病
+6 逃げ水
+7 太陽ノック
+8 オフショアガール
+9 不道徳な夏
+10 夏のFree&Easy
+11 ロマンティックいか焼き
+12 チートデイ
+13 命の色
+14 Against
+15 僕だけの光
+16 フォルテシモ
+17 日常
+18 Actually…
+19 最後に階段を駆け上がったのはいつだ？
+20 ひと夏の長さより…
+21 きっかけ
+22 真夏日よ
+23 裸足でSummer
+24 スカイダイビング
+25 おひとりさま天国
+26 是非に及ばず
+= ENCORE
+27 あらかじめ語られるロマンス
+28 I see…
+29 ビリヤニ
+30 君ばかり
+31 乃木坂の詩
+
+@ 2026-08-23
+name: 乃木坂46 真夏の全国ツアー2026 東京 DAY4
+venue: 明治神宮野球場
+src: https://www.oricon.co.jp/news/2474632/full/
+src: https://www.thefirsttimes.jp/report/0000869392/
+src: https://nogizaka46.u-ff.com/setlist-manatunozenkokutour2026/
+full: yes
+1 ガールズルール
+2 ジコチューで行こう！
+3 好きというのはロックだぜ！
+4 自惚れビーチ
+5 告白したい病
+6 逃げ水
+7 太陽ノック
+8 オフショアガール
+9 不道徳な夏
+10 夏のFree&Easy
+11 ロマンティックいか焼き
+12 チートデイ
+13 命の色
+14 おまえら
+15 マグカップとシンク
+16 フォルテシモ
+17 日常
+18 Actually…
+19 最後に階段を駆け上がったのはいつだ？
+20 ひと夏の長さより…
+21 君の名は希望
+22 真夏日よ
+23 裸足でSummer
+24 スカイダイビング
+25 おひとりさま天国
+26 是非に及ばず
+= ENCORE
+27 空扉
+28 I see…
+29 ビリヤニ
+30 君ばかり
+31 乃木坂の詩
+
+@ 2026-09-29
+name: 乃木坂46 42ndSGアンダーライブ DAY1
+venue: 東京体育館
+src: https://nogizaka46.u-ff.com/setlist-42nd-underlive/
+src: https://hinatafan.com/7129/
+full: yes
+1 錆びたコンパス
+2 狼に口笛を
+3 愛って羨ましい
+4 届かなくたって…
+5 自由の彼方
+6 いつの日にか、あの歌を…
+7 純粋とは何か？
+8 あの日 僕は咄嗟に嘘をついた
+9 別れ際、もっと好きになる
+10 マシンガンレイン
+11 君は僕と会わない方がよかったのかな
+12 Hard to say
+13 風船は生きている
+14 車道側
+15 交感神経優位
+16 ブランコ
+17 思い出が止まらなくなる
+18 不道徳な夏
+19 誰よりそばにいたい
+20 アンダー
+21 ここにいる理由
+22 Under's Love
+23 踏んでしまった
+24 日常
+25 是非に及ばず
+26 フォルテシモ
+= ENCORE
+27 チートデイ
+28 ハウス！
+29 それまでの猶予
+30 乃木坂の詩
+
+@ 2026-09-30
+name: 乃木坂46 42ndSGアンダーライブ DAY2
+venue: 東京体育館
+src: https://www.thefirsttimes.jp/report/0000891155/
+src: https://nogizaka46.u-ff.com/setlist-42nd-underlive/
+src: https://hinatafan.com/7129/
+full: yes
+1 錆びたコンパス
+2 狼に口笛を
+3 愛って羨ましい
+4 届かなくたって…
+5 自由の彼方
+6 いつの日にか、あの歌を…
+7 純粋とは何か？
+8 あの日 僕は咄嗟に嘘をついた
+9 別れ際、もっと好きになる
+10 マシンガンレイン
+11 君は僕と会わない方がよかったのかな
+12 Hard to say
+13 風船は生きている
+14 車道側
+15 交感神経優位
+16 ブランコ
+17 思い出が止まらなくなる
+18 不道徳な夏
+19 誰よりそばにいたい
+20 アンダー
+21 ここにいる理由
+22 Under's Love
+23 踏んでしまった
+24 日常
+25 是非に及ばず
+26 フォルテシモ
+= ENCORE
+27 チートデイ
+28 ロマンスのスタート
+29 落とし物
+30 乃木坂の詩
+
+@ 2026-10-26
+name: 乃木坂46 6期生全国ツアー2026 神奈川 DAY1
+venue: KT Zepp Yokohama
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+src: https://motoryokoblog.com/?p=44570
+full: yes
+1 僕のこと、知ってる？
+2 なぜ　僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 トキトキメキメキ
+9 君に叱られた
+10 ネーブルオレンジ
+11 悪い成分
+12 僕が行かなきゃ誰が行くんだ？
+13 タイムリミット片想い
+14 桜橋を教えてくれた
+15 全力ラップタイム
+16 命の色
+17 日常
+18 命は美しい
+19 僕は僕を好きになる
+20 チートデイ
+21 Sing Out!
+= ENCORE
+22 ガールズルール
+23 一度好きになった人
+24 乃木坂の詩
+
+@ 2026-10-27
+name: 乃木坂46 6期生全国ツアー2026 神奈川 DAY2
+venue: KT Zepp Yokohama
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+src: https://motoryokoblog.com/?p=44570
+full: yes
+1 僕のこと、知ってる？
+2 なぜ　僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 トキトキメキメキ
+9 君に叱られた
+10 ネーブルオレンジ
+11 悪い成分
+12 僕が行かなきゃ誰が行くんだ？
+13 タイムリミット片想い
+14 桜橋を教えてくれた
+15 全力ラップタイム
+16 命の色
+17 日常
+18 命は美しい
+19 僕は僕を好きになる
+20 是非に及ばず
+21 Sing Out!
+= ENCORE
+22 おひとりさま天国
+23 一度好きになった人
+24 乃木坂の詩
+
+@ 2026-11-10
+name: 乃木坂46 6期生全国ツアー2026 北海道 DAY1
+venue: Zepp Sapporo
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+src: https://motoryokoblog.com/?p=44570
+full: yes
+1 僕のこと、知ってる？
+2 なぜ　僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 トキトキメキメキ
+9 君に叱られた
+10 ネーブルオレンジ
+11 悪い成分
+12 僕が行かなきゃ誰が行くんだ？
+13 タイムリミット片想い
+14 桜橋を教えてくれた
+15 全力ラップタイム
+16 命の色
+17 日常
+18 命は美しい
+19 僕は僕を好きになる
+20 チートデイ
+21 Sing Out!
+= ENCORE
+22 ガールズルール
+23 一度好きになった人
+24 乃木坂の詩
+
+@ 2026-11-11
+name: 乃木坂46 6期生全国ツアー2026 北海道 DAY2
+venue: Zepp Sapporo
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+src: https://motoryokoblog.com/?p=44570
+full: yes
+1 僕のこと、知ってる？
+2 なぜ　僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 トキトキメキメキ
+9 君に叱られた
+10 ネーブルオレンジ
+11 悪い成分
+12 僕が行かなきゃ誰が行くんだ？
+13 タイムリミット片想い
+14 桜橋を教えてくれた
+15 全力ラップタイム
+16 命の色
+17 日常
+18 命は美しい
+19 僕は僕を好きになる
+20 是非に及ばず
+21 Sing Out!
+= ENCORE
+22 おひとりさま天国
+23 一度好きになった人
+24 乃木坂の詩
+
+@ 2026-11-17
+name: 乃木坂46 6期生全国ツアー2026 大阪 DAY1
+venue: Zepp Osaka Bayside
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+src: https://motoryokoblog.com/?p=44570
+full: yes
+1 僕のこと、知ってる？
+2 なぜ　僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 トキトキメキメキ
+9 君に叱られた
+10 ぐるぐるカーテン（6期生ver.）
+11 悪い成分
+12 僕が行かなきゃ誰が行くんだ？
+13 タイムリミット片想い
+14 桜橋を教えてくれた
+15 全力ラップタイム
+16 命の色
+17 日常
+18 命は美しい
+19 僕は僕を好きになる
+20 チートデイ
+21 Sing Out!
+= ENCORE
+22 ガールズルール
+23 一度好きになった人
+24 乃木坂の詩
+
+@ 2026-11-18
+name: 乃木坂46 6期生全国ツアー2026 大阪 DAY2
+venue: Zepp Osaka Bayside
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+src: https://motoryokoblog.com/?p=44570
+full: yes
+1 僕のこと、知ってる？
+2 なぜ　僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 トキトキメキメキ
+9 君に叱られた
+10 ぐるぐるカーテン（6期生ver.）
+11 悪い成分
+12 僕が行かなきゃ誰が行くんだ？
+13 タイムリミット片想い
+14 桜橋を教えてくれた
+15 全力ラップタイム
+16 命の色
+17 日常
+18 命は美しい
+19 僕は僕を好きになる
+20 是非に及ばず
+21 Sing Out!
+= ENCORE
+22 おひとりさま天国
+23 一度好きになった人
+24 乃木坂の詩
+
+@ 2026-11-24
+name: 乃木坂46 6期生全国ツアー2026 愛知 DAY1
+venue: Zepp Nagoya
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+src: https://motoryokoblog.com/?p=44570
+full: yes
+1 僕のこと、知ってる？
+2 なぜ　僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 トキトキメキメキ
+9 君に叱られた
+10 ネーブルオレンジ
+11 悪い成分
+12 僕が行かなきゃ誰が行くんだ？
+13 タイムリミット片想い
+14 桜橋を教えてくれた
+15 全力ラップタイム
+16 命の色
+17 日常
+18 命は美しい
+19 僕は僕を好きになる
+20 チートデイ
+21 Sing Out!
+= ENCORE
+22 ガールズルール
+23 一度好きになった人
+24 乃木坂の詩
+
+@ 2026-11-25
+name: 乃木坂46 6期生全国ツアー2026 愛知 DAY2
+venue: Zepp Nagoya
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+src: https://motoryokoblog.com/?p=44570
+full: yes
+1 僕のこと、知ってる？
+2 なぜ　僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 トキトキメキメキ
+9 君に叱られた
+10 ネーブルオレンジ
+11 悪い成分
+12 僕が行かなきゃ誰が行くんだ？
+13 タイムリミット片想い
+14 桜橋を教えてくれた
+15 全力ラップタイム
+16 命の色
+17 日常
+18 命は美しい
+19 僕は僕を好きになる
+20 是非に及ばず
+21 Sing Out!
+= ENCORE
+22 おひとりさま天国
+23 一度好きになった人
+24 乃木坂の詩
+
+@ 2026-12-01
+name: 乃木坂46 6期生全国ツアー2026 福岡 DAY1
+venue: Zepp Fukuoka
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+src: https://motoryokoblog.com/?p=44570
+full: yes
+1 僕のこと、知ってる？
+2 なぜ　僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 トキトキメキメキ
+9 君に叱られた
+10 ネーブルオレンジ
+11 悪い成分
+12 僕が行かなきゃ誰が行くんだ？
+13 タイムリミット片想い
+14 桜橋を教えてくれた
+15 全力ラップタイム
+16 命の色
+17 日常
+18 命は美しい
+19 僕は僕を好きになる
+20 チートデイ
+21 Sing Out!
+= ENCORE
+22 ガールズルール
+23 一度好きになった人
+24 乃木坂の詩
+
+@ 2026-12-02
+name: 乃木坂46 6期生全国ツアー2026 福岡 DAY2
+venue: Zepp Fukuoka
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+src: https://motoryokoblog.com/?p=44570
+full: yes
+1 僕のこと、知ってる？
+2 なぜ　僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 トキトキメキメキ
+9 君に叱られた
+10 ネーブルオレンジ
+11 悪い成分
+12 僕が行かなきゃ誰が行くんだ？
+13 タイムリミット片想い
+14 桜橋を教えてくれた
+15 全力ラップタイム
+16 命の色
+17 日常
+18 命は美しい
+19 僕は僕を好きになる
+20 是非に及ばず
+21 Sing Out!
+= ENCORE
+22 おひとりさま天国
+23 一度好きになった人
+24 乃木坂の詩
+
+@ 2026-12-16
+name: 乃木坂46 6期生全国ツアー2026 FINAL
+venue: 日本武道館
+src: https://www.thefirsttimes.jp/report/0000939313/
+src: https://www.oricon.co.jp/news/2500334/full/?anc=284
+src: https://nogizaka46.u-ff.com/setlist-6thgentour/
+full: yes
+1 僕のこと、知ってる？
+2 なぜ 僕たちは走るのか？
+3 ビリヤニ
+4 市営ダンスホール
+5 世界で一番 孤独なLover
+6 Route 246
+7 夜明けまで強がらなくてもいい
+8 太陽ノック
+9 好きというのはロックだぜ！
+10 チートデイ
+11 トキトキメキメキ
+12 君に叱られた
+13 ネーブルオレンジ
+14 悪い成分
+15 僕が行かなきゃ誰が行くんだ？
+16 タイムリミット片想い
+17 桜橋を教えてくれた
+18 全力ラップタイム
+19 命の色
+20 日常
+21 命は美しい
+22 僕は僕を好きになる
+23 是非に及ばず
+24 Sing Out!
+= ENCORE
+25 一度好きになった人
+26 おひとりさま天国
+27 乃木坂の詩
+
+@ 2026-12-17
+name: 乃木坂46 43rdSGアンダーライブ DAY1
+venue: 日本武道館
+src: https://nogizaka46.u-ff.com/setlist-43rd-underlive/
+src: https://ameblo.jp/jeyayu/entry-12987868485.html
+src: https://hinatafan.com/7383/
+full: yes
+1 人は夢を二度見る
+2 左胸の勇気
+3 交感神経優位
+4 車道側
+5 ～Do my best～じゃ意味はない
+6 Under's Love
+7 Threefold choice
+8 踏んでしまった
+9 猫舌カモミールティー
+10 Hard to say
+11 口ほどにもないKISS
+12 13日の金曜日
+13 思い出が止まらなくなる
+14 さざ波は戻らない
+15 僕の衝動
+16 思い出ファースト
+17 新しい世界
+18 純粋とは何か？
+19 錆びたコンパス
+20 フォルテシモ
+21 涙がまだ悲しみだった頃
+22 編集
+= ENCORE
+23 好きになってみた
+24 ダンケシェーン
+25 乃木坂の詩
+
+@ 2026-12-18
+name: 乃木坂46 43rdSGアンダーライブ DAY2
+venue: 日本武道館
+src: https://nogizaka46.u-ff.com/setlist-43rd-underlive/
+src: https://ameblo.jp/jeyayu/entry-12987868485.html
+src: https://hinatafan.com/7383/
+full: yes
+note: encore = 伊藤理々杏 卒業セレモニー (third source).
+1 三番目の風
+2 左胸の勇気
+3 交感神経優位
+4 車道側
+5 ～Do my best～じゃ意味はない
+6 Under's Love
+7 Just a sec.
+8 サヨナラ Stay with me
+9 Actually…
+10 大人たちには指示されない
+11 口ほどにもないKISS
+12 13日の金曜日
+13 思い出が止まらなくなる
+14 さざ波は戻らない
+15 僕の衝動
+16 僕が手を叩く方へ
+17 新しい世界
+18 純粋とは何か？
+19 錆びたコンパス
+20 フォルテシモ
+21 涙がまだ悲しみだった頃
+22 編集
+= ENCORE
+23 硬い殻のように抱きしめたい
+24 帰り道は遠回りしたくなる
+25 My respect
+
+@ 2026-12-19
+name: 乃木坂46 大感謝祭2026
+venue: 日本武道館
+src: https://www.thefirsttimes.jp/report/0000941662/
+src: https://barks.jp/news/1111265/
+src: https://nogizaka46.u-ff.com/setlist-daikanshasai2026/
+full: yes
+note: no encore on any of the three pages.
+1 My respect
+2 最後に階段を駆け上がったのはいつだ？
+3 愛って羨ましい
+4 フォルテシモ
+5 是非に及ばず
+6 編集
+7 君ロス
+8 乃木坂の詩
