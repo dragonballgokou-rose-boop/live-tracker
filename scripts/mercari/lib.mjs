@@ -442,14 +442,15 @@ export function mergeUnmatched(existing, fresh, { now, windowDays, max = 3000 })
  * その人の全部の枠の出品をまとめて拾い、題名で枠に分ける。1回に perRun 人まで。
  * 新しい枠で値段の無い枠が多い人を毎回（3人まで）、残りは回ごとに順番に回す。
  */
-export function planMemberListingSearches(matchers, { perRun = 11, query = '乃木坂46 生写真 {name} コンプ', now = null, needByMember = {}, onlyMembers = null } = {}) {
-  let rows = (matchers || []).map(m => ({ name: m.name, need: needByMember[m.name] || 0 }));
+export function planMemberListingSearches(matchers, { perRun = 11, query = '乃木坂46 生写真 {name} コンプ', now = null, needByMember = {}, onlyMembers = null, alwaysMembers = [] } = {}) {
+  let rows = (matchers || []).map(m => ({ name: m.name, need: needByMember[m.name] || 0, always: alwaysMembers.includes(m.name) }));
   if (onlyMembers && onlyMembers.length) rows = rows.filter(r => onlyMembers.includes(r.name));
-  rows.sort((a, b) => b.need - a.need || a.name.localeCompare(b.name, 'ja'));
+  // alwaysMembers（こうへいさんが毎回と決めた人）を先頭に、次に値段の無い枠が多い人
+  rows.sort((a, b) => (b.always - a.always) || b.need - a.need || a.name.localeCompare(b.name, 'ja'));
   let picked = rows;
   if (!onlyMembers && rows.length > perRun) {
     // 毎回探すのは、新しい枠で値段の無い枠が2つ以上ある人だけ（3人まで）。残りは順番に回し、1日でほぼ全員を一巡する
-    const fixed = Math.min(3, rows.filter(r => r.need >= 2).length);
+    const fixed = Math.min(perRun, rows.filter(r => r.always).length + Math.min(3, rows.filter(r => !r.always && r.need >= 2).length));
     const rest = rows.slice(fixed);
     const take = perRun - fixed;
     // 取得は1日3回（8:30・14:30・21:30）なので、日本時間の朝・昼・夜で1つずつ進める

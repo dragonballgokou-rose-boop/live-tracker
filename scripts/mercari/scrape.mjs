@@ -134,7 +134,7 @@ async function main() {
       const ms = config.listings.memberSearch;
       if (ms && ms.perRun > 0) {
         plan.push(...planMemberListingSearches(matchers, {
-          perRun: ms.perRun, query: ms.query, now: startedAt,
+          perRun: ms.perRun, query: ms.query, now: startedAt, alwaysMembers: ms.alwaysMembers || [],
           needByMember: listingNeedByMember(config.series, prevEv.items, matchers, ms.prioritySeries ?? 4),
         }));
       }

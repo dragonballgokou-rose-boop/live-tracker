@@ -324,3 +324,14 @@ console.log('mercari lib: all tests passed');
   if (c.series.filter(s => L.titleFitsSeries(t, s, c.globalExclude || [])).length !== 1) throw new Error('枠が1つでない');
   console.log('member listing search: ok');
 }
+
+// 毎回探す人（alwaysMembers）
+{
+  const L = await import('./lib.mjs');
+  const ms = Array.from({ length: 33 }, (_, i) => ({ name: `メンバー${String(i).padStart(2, '0')}` }));
+  for (const h of [-0.5, 5.5, 12.5]) {
+    const p = L.planMemberListingSearches(ms, { perRun: 11, now: new Date(Date.UTC(2026, 11, 28) + h * 3600000).toISOString(), needByMember: { 'メンバー05': 3 }, alwaysMembers: ['メンバー30'] });
+    if (p.length !== 11 || p[0].member !== 'メンバー30' || p[1].member !== 'メンバー05') throw new Error('毎回の人が先頭');
+  }
+  console.log('always members: ok');
+}
