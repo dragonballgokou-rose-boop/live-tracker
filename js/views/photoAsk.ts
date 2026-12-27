@@ -170,7 +170,7 @@ export async function showPhotoAsk(open?: string | null): Promise<void> {
     const t = { member: a.member, costume: a.costume, what: a.query.what, cuts: a.query.cuts };
     const p = a.price;
     return `<p class="ask-head">${esc(a.member)}<span>${esc(a.costume)}・${esc(a.thing)}</span></p>
-      ${p.state === 'none' ? `<p class="ask-none">${a.query.what !== 'comp' && !cutFile ? '1枚や2枚の値段は、まだ集めていません' : 'まだ売れた例がありません'}</p>${a.lookup ? '<div class="ask-look"></div>' : ''}${goNow(t)}`
+      ${p.state === 'none' ? `<p class="ask-none">${a.query.what !== 'comp' ? 'まだ値段のデータがありません' : 'まだ売れた例がありません'}</p>${a.lookup ? '<div class="ask-look"></div>' : ''}${goNow(t)}`
         : `<p class="ask-yen">${p.state === 'listing' ? '<small>出品中</small>' : ''}${short(p)}</p><p class="ask-sub">${a.place ? `${esc(a.place)}。` : ''}${explain(p)}</p>`}
       ${a.listing ? linesHtml([{ label: '今の出品', price: a.listing }]) : ''}
       ${a.refs.length ? `<p class="ask-ref">売れた例のある物</p>${linesHtml(a.refs)}` : ''}
