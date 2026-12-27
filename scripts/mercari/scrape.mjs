@@ -119,7 +119,7 @@ async function main() {
   try {
     // 登録済みの枠の検索に加えて、新しい衣装を見つけるための広い検索を少しだけ（config.discovery）
     const plan = [
-      ...config.series.map(sr => ({ queries: sr.queries, pages: config.maxPagesPerQuery || 1 })),
+      ...config.series.map(sr => ({ queries: sr.queries, pages: sr.pages ?? config.maxPagesPerQuery ?? 1 })),
       ...(disc.queries?.length ? [{ queries: disc.queries, pages: disc.maxPages ?? 1 }] : []),
     ];
     outer:

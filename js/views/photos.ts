@@ -45,7 +45,8 @@ interface RatesFile {
 type Rank = 'S+' | 'S' | 'S-' | 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C';
 
 // ── State ──────────────────────────────────────────────────────
-let activeSeriesFilter: string | null = null;
+/** null = すべてのシリーズ、undefined = まだ選んでいない（いちばん新しい生写真で開く） */
+let activeSeriesFilter: string | null | undefined = undefined;
 /** activeSeriesFilter がイベント単位の絞り込みであることを示す接頭辞 */
 const EVENT_PREFIX = 'event:';
 let watchlistOnly = false;
@@ -125,6 +126,8 @@ const RANK_ORDER: Record<Rank, number> = {
 export async function renderPhotos(): Promise<void> {
   const content = document.getElementById('page-content');
   if (!content) return;
+  // 画面を開くたびに、いちばん新しい生写真で開く（「すべてのシリーズ」はメニューに残す）
+  activeSeriesFilter = undefined;
 
   content.innerHTML = `
     <section class="photos-section">
@@ -200,6 +203,16 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
     if (s.saleYear) return `${s.saleYear}-06`;
     return '0000-00';
   };
+
+  // まだ選んでいなければ、発売がいちばん新しく値段のあるシリーズを選ぶ（同じ月なら一覧の上にある方。新しい枠は上に足される）
+  if (activeSeriesFilter === undefined) {
+    let best: SeriesEntry | null = null;
+    for (const s of data.series) {
+      if (!s.rates.length) continue;
+      if (!best || effectiveSaleDate(s) > effectiveSaleDate(best)) best = s;
+    }
+    activeSeriesFilter = best ? best.id : null;
+  }
 
   // フラット化: 全シリーズの全 rates に seriesId/seriesLabel/saleDate を付与
   const flat = data.series.flatMap(s =>
