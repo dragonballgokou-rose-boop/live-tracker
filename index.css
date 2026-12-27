@@ -2568,8 +2568,9 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .bottom-nav {
   position: fixed;
   /* iOS 26 のシステムタブバー実測: 左右20pt / 下端から20pt。
-     セーフエリアを足すと実機で浮きすぎるため足さない（ホームインジケータはこの帯に収まる） */
-  bottom: var(--tabbar-inset);
+     セーフエリアを足すと実機で浮きすぎるため足さない（ホームインジケータはこの帯に収まる）。
+     --screen-drop は、キーボードの後に iOS が下端を見失った時だけ入る（js/screenBottom.ts） */
+  bottom: calc(var(--tabbar-inset) - var(--screen-drop, 0px));
   left: var(--tabbar-inset);
   right: var(--tabbar-inset);
   max-width: 480px;
