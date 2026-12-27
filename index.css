@@ -5253,6 +5253,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .mc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 6px 0; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
 .mc-key span { display: inline-flex; align-items: center; gap: 5px; }
 .mc-key i { flex: none; }
+.mc-key .mc-hid { display: block; opacity: .8; }
 .mc-key .mc-dim { font-style: normal; font-weight: 700; color: #cbb8ff; opacity: 0.66; }
 .mc-list.card { margin-top: 12px; padding: 16px 14px 12px; }
 .mc-list.card:active { transform: none; }
