@@ -80,6 +80,16 @@ function extractInPage() {
 
 // 1ページの読み込みが何回続けて失敗したら、その回を打ち切るか
 const MAX_CONSECUTIVE_PAGE_ERRORS = 3;
+// 1回の取得の時間の上限（分）。超えたらそこで止めて、取れた分を保存する（いつもは15分ほど）
+const DEFAULT_MAX_RUN_MINUTES = 40;
+// ページの中で文字を読む処理（evaluate）にも上限を付ける。Playwright の evaluate には上限が無いため
+function withTimeout(promise, ms, label) {
+  let t;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => { t = setTimeout(() => reject(new Error(`${label}: ${ms / 1000}秒で終わらなかった`)), ms); }),
+  ]).finally(() => clearTimeout(t));
+}
 
 // 診断用: MERCARI_DEBUG_DIR を指定すると、最初のページの HTML と見えている文字を保存する
 const DEBUG_DIR = process.env.MERCARI_DEBUG_DIR || '';
@@ -101,6 +111,8 @@ async function main() {
     viewport: { width: 1280, height: 1800 },
   });
   const page = await context.newPage();
+  page.setDefaultTimeout(60000);
+  const deadline = Date.parse(startedAt) + (config.maxRunMinutes ?? DEFAULT_MAX_RUN_MINUTES) * 60000;
 
   const disc = config.discovery || {};
   const rawItems = [];
@@ -114,6 +126,11 @@ async function main() {
     for (const step of plan) {
       for (const q of step.queries) {
         for (let p = 0; p < step.pages; p++) {
+          if (Date.now() > deadline) {
+            diag.error = `時間の上限（${config.maxRunMinutes ?? DEFAULT_MAX_RUN_MINUTES}分）を超えたので、取れた分で打ち切り`;
+            diag.timedOut = true;
+            break outer;
+          }
           const url = searchUrl(q, p);
           let res;
           try {
@@ -140,7 +157,7 @@ async function main() {
             await page.mouse.wheel(0, 1500);
             await sleep(600);
           }
-          const visibleText = await page.evaluate(() => document.body ? document.body.innerText : '');
+          const visibleText = await withTimeout(page.evaluate(() => document.body ? document.body.innerText : ''), 30000, '画面の文字の読み取り');
           const cellCount = await page.locator('li[data-testid="item-cell"]').count();
           if (DEBUG_DIR && diag.pages.length === 0) {
             await writeFile(resolve(DEBUG_DIR, 'mercari-page0.html'), await page.content());
@@ -151,7 +168,7 @@ async function main() {
             diag.pages.push({ q, page: p, status, cells: cellCount, blocked: true });
             break outer;
           }
-          const items = (await page.evaluate(extractInPage)).map(it => ({
+          const items = (await withTimeout(page.evaluate(extractInPage), 30000, '商品の読み取り')).map(it => ({
             id: it.id,
             title: it.title,
             sold: it.sold,
