@@ -28,7 +28,7 @@ export interface Pick {
   id: string;
   label: string;
   options: PickOption[];
-  /** 何も選んでいない時の言葉（すべて・全員） */
+  /** 何も選んでいない時の言葉（すべて・全員）。空なら「すべて」の行を出さず、必ずどれか1つを選ぶ */
   allLabel: string;
   /** 選ばれている値。空なら「すべて」 */
   selected: string[];
@@ -91,7 +91,7 @@ function open(p: Pick): void {
       <div class="glass-menu-glass" aria-hidden="true"></div>
       <div class="glass-menu-scroll">
         <div class="glass-menu-list" role="listbox" aria-label="${esc(p.label)}"${p.multi ? ' aria-multiselectable="true"' : ''}>
-          ${[{ value: '', label: p.allLabel }, ...p.options].map((o: PickOption, i, all) => `
+          ${[...(p.allLabel ? [{ value: '', label: p.allLabel }] : []), ...p.options].map((o: PickOption, i, all) => `
             ${o.group && o.group !== all[i - 1]?.group ? `<div class="glass-menu-group" role="presentation">${esc(o.group)}</div>` : ''}<button type="button" class="glass-menu-item" role="option" data-value="${esc(o.value)}">
               ${CHECK}
               ${o.color ? `<span class="glass-menu-dot" style="background:${esc(o.color)};"></span>` : ''}

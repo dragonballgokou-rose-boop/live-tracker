@@ -1,0 +1,88 @@
+// ============================================
+// memberCalendar — 推しメン（賀喜遥香など）の予定とブログ
+//
+//   元は scripts/scrape-member-calendar.mjs が公式の一覧から作る public/member-calendar/。
+//   1人1ファイルなので、見ている人の分だけ読む。
+//
+//   公演に「出る」とするのは、公式にその人の名前がある時だけ（チーム分けか、予定の一覧の出演メンバー）。
+//   出演者の記載が無い公演は group として分ける。出ると決めつけない。
+//   こちらの参戦（行く・行かない）は別の話なので、ここでは混ぜない。
+// ============================================
+import { entryOf, showsOn, type Show } from './calendarShows.js';
+import type { Live } from './types.js';
+
+export type PlanKind = 'live' | 'stage' | 'event' | 'tv' | 'radio' | 'web' | 'book' | 'movie' | 'other';
+/** d 日付, s 開始, e 終わり, k 種類, c 公式の分類名, t 題名, id 公式の番号, all グループ全体の予定, m 名前が書かれた人の番号, news 休演の案内の番号（見せる時に足す） */
+export interface Plan { d: string; s: string | null; e: string | null; k: PlanKind; c: string; t: string; id: string; all?: 1; m?: string[]; news?: string }
+/** [番号, 日時, 題名] */
+export type BlogPost = [string, string, string];
+export interface CalendarPerson { key: string; group: 'nogi' | 'saku'; code: string; name: string; blogs: number; from: string | null; full?: 1 }
+export interface CalendarIndex { version: number; updatedAt: string; months: Record<string, string[]>; members: CalendarPerson[] }
+/** off … 休演の案内 [日付, 案内の番号] */
+export interface PersonCalendar { name: string; blog: BlogPost[]; plans: Plan[]; off?: [string, string][] }
+
+const BASE = './member-calendar';
+const kept = new Map<string, Promise<any>>();
+/** 1回読めば覚えておく。読めなかった時は、次に開いた時に読み直す */
+function once<T>(name: string): Promise<T | null> {
+  if (!kept.has(name)) {
+    kept.set(name, fetch(`${BASE}/${name}.json?v=${Date.now()}`, { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null), () => null)
+      .then(v => { if (!v) kept.delete(name); return v; }));
+  }
+  return kept.get(name)!;
+}
+export const loadIndex = () => once<CalendarIndex>('index');
+export const loadPerson = (key: string) => once<PersonCalendar>(key);
+/** グループの公演の一覧（出演者の記載が無い物も入っている） */
+export const loadLives = (group: string) => once<{ plans: Plan[] }>(`${group}-group`);
+/** 次に開いた時に読み直す */
+export const forget = () => kept.clear();
+
+export const plainName = (s: string | null | undefined) => (s || '').normalize('NFKC').replace(/\s+/g, '');
+export const ARTIST: Record<string, string> = { nogi: '乃木坂46', saku: '櫻坂46' };
+
+export function planUrl(group: string, p: Plan): string {
+  const [y, m, d] = p.d.split('-');
+  return group === 'nogi'
+    ? `https://www.nogizaka46.com/s/n46/media/detail/${p.id}?pri1=${y}${m}&wd00=${y}&wd01=${m}&wd02=${d}`
+    : `https://sakurazaka46.com/s/s46/media/list?ima=0000&dy=${y}${m}`;
+}
+export const newsUrl = (id: string) => `https://www.nogizaka46.com/s/n46/news/detail/${id}`;
+export const blogUrl = (group: string, id: string) => (group === 'nogi'
+  ? `https://www.nogizaka46.com/s/n46/diary/detail/${id}?cd=MEMBER`
+  : `https://sakurazaka46.com/s/s46/diary/detail/${id}?cd=blog`);
+
+export type Cast =
+  | { state: 'yes'; only?: (s: Show) => boolean }   // 公式に名前がある。only は、その人の出る回
+  | { state: 'group' }                              // グループの公演。一人ひとりの名前は無い
+  | { state: 'off'; news: string }                  // 休演の案内がある
+  | { state: 'no' };                                // ほかの人たちの公演
+
+const key = (s: string) => plainName(s).toLowerCase().replace(/乃木坂46|櫻坂46|[「」『』"'’!~〜\-_:・.,&]/g, '');
+/** 登録してある公演と、公式の予定の行が同じ公演か（予定の行には「福岡公演」などが付く） */
+export const sameShow = (live: Live, p: Plan) => { const a = key(live.name), b = key(p.t); return a.length > 3 && b.length > 3 && (b.includes(a) || a.includes(b)); };
+
+/** 「6期生全国ツアー」のように一部の人のツアーで、ほかの日の出演者に名前が無い */
+function othersTour(person: CalendarPerson, title: string, lives: Plan[]): boolean {
+  const t = title.normalize('NFKC').match(/\d期生[^\s!]*ツアー/)?.[0];
+  const listed = t ? lives.filter(x => x.m?.length && x.t.normalize('NFKC').includes(t)) : [];
+  return listed.length > 0 && !listed.some(x => x.m!.includes(person.code));
+}
+
+/** 登録してある公演に、その日、その人が出るか */
+export function castOf(p: CalendarPerson, live: Live, ds: string, lives: Plan[], off: PersonCalendar['off'] = []): Cast {
+  const e = entryOf(live), shows = showsOn(live, ds), news = off.find(x => x[0] === ds)?.[1];
+  if (e && shows.some(s => s.team)) {
+    const mine = (s: Show) => !!s.team && (e.teams[s.team] ?? []).some(n => plainName(n) === plainName(p.name));
+    if (shows.some(mine)) return news ? { state: 'off', news } : { state: 'yes', only: mine };
+    return news ? { state: 'off', news } : { state: 'no' };
+  }
+  const listed = lives.filter(x => x.d === ds && x.m?.length && sameShow(live, x));
+  const named = listed.some(x => x.m!.includes(p.code));
+  if (!named && ((listed.length && !listed.some(x => x.m!.includes('group'))) || othersTour(p, live.name, lives))) return { state: 'no' };
+  return news ? { state: 'off', news } : { state: named ? 'yes' : 'group' };
+}
+
+/** 登録していない公演を、公式の予定から出す時の行。再配信と、ほかの人たちの公演は出さない */
+export const unlisted = (p: CalendarPerson, lives: Plan[]) => lives.filter(x => (!x.m?.length) && !/リピート配信|見逃し/.test(x.t) && !othersTour(p, x.t, lives));
