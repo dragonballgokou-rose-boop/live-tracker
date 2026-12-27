@@ -110,6 +110,21 @@ export function parseSakuMembers(html) {
   }).filter(x => x.code && x.name);
 }
 
+/**
+ * 乃木坂46: メンバーの番号が付いていない予定の行き先を決める
+ *   題名に名前が書かれている … その人たち（番号の付け忘れ）
+ *   名前の無いテレビ番組     … グループの出演（紅白歌合戦、年越しの音楽番組など）。毎週の冠番組と、期で分かれる物は入れない
+ *   ほか                     … 誰の予定にもしない。ライブは公演の一覧の方で扱う
+ */
+export function placeUnnamed(events, people) {
+  return events.map(e => {
+    if (e.codes.length || e.kind === 'live' || e.kind === 'birthday') return e;
+    const t = squash(e.title), named = people.filter(p => t.includes(squash(p.name))).map(p => p.code);
+    if (named.length) return { ...e, codes: named };
+    return e.kind === 'tv' && !/乃木坂工事中|\d期生/.test(t) ? { ...e, codes: ['group'] } : e;
+  });
+}
+
 /** 1人分の予定。グループ全体の行（櫻坂46 と書かれた物）は all を付けて分ける */
 export function plansFor(code, events) {
   return events.filter(e => e.kind !== 'birthday' && (e.codes.includes(code) || e.codes.includes('group')))

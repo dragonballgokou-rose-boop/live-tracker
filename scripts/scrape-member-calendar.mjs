@@ -20,7 +20,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers,
-  parseSakuNewest, parseAbsences, plansFor, liveShows, mergeMonths, mergeBlog, squash,
+  parseSakuNewest, parseAbsences, placeUnnamed, plansFor, liveShows, mergeMonths, mergeBlog, squash,
 } from './lib/member-calendar.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -84,7 +84,7 @@ if (!byHand) {
 const plans = { nogi: [], saku: [] }, done = { nogi: [], saku: [] };
 for (const m of months) {
   const dy = m.replace('-', '');
-  const n = await step(`乃木坂46 ${m}`, async () => some(parseNogiSchedule(await get(`${N}/api/list/schedule?dy=${dy}`))));
+  const n = await step(`乃木坂46 ${m}`, async () => some(placeUnnamed(parseNogiSchedule(await get(`${N}/api/list/schedule?dy=${dy}`)), people.filter(p => p.group === 'nogi'))));
   if (n) { plans.nogi.push(...n.filter(x => x.date.startsWith(m))); done.nogi.push(m); }
   const s = await step(`櫻坂46 ${m}`, async () => some(parseSakuSchedule(await get(`${S}/media/list?ima=0000&dy=${dy}`))));
   if (s) { plans.saku.push(...s.filter(x => x.date.startsWith(m))); done.saku.push(m); }

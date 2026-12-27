@@ -275,7 +275,7 @@ async function openOshiModal(memberId: string): Promise<void> {
       <span class="oshi-sched-day"><b>${+p.d.slice(5, 7)}/${+p.d.slice(8)}</b><small>${'日月火水木金土'[new Date(`${p.d}T00:00:00`).getDay()]}</small></span>
       <span class="oshi-sched-body">
         <span class="oshi-sched-title">${escapeHtml(p.t)}</span>
-        <small>${[timeOf(p), KINDS[p.k] ?? p.c, p.all ? 'グループ全体' : ''].filter(Boolean).map(escapeHtml).join('　')}</small>
+        <small>${[timeOf(p), KINDS[p.k] ?? p.c, p.all ? 'グループの予定' : ''].filter(Boolean).map(escapeHtml).join('　')}</small>
       </span>
     </a></li>
   `;
