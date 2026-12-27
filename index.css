@@ -5173,18 +5173,35 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .cal-band-name .live-mark.is-wide { width: 40px; }
 .cal-band-name .live-mark.is-wide img { object-fit: contain; border-radius: 4px; }
 .cal-band:has(.is-wide) .cal-band-name { font-size: clamp(8px, calc((100cqw * var(--n) - 51px) / var(--em)), 11.5px); }
+.cal-cap > .in-cap.is-wide { width: 72px; }
+.cal-cap:has(> .in-cap.is-wide) { padding-left: 84px; }
 .cal-cap > .in-cap.is-wide img { object-fit: contain; border-radius: 6px; }
 
-/* 画像をリンクで付ける（js/iconLink.ts） */
-.icon-link-row { position: relative; }
-.icon-link-row > svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: #aab2dc; pointer-events: none; }
-.icon-link-row .form-input { padding-left: 42px; font-size: 16px; }
-.icon-link-msg { margin: 10px 4px 0; font-size: 13px; line-height: 1.6; color: var(--text-primary); }
-.icon-link-how { margin: 6px 4px 0; font-size: 12px; line-height: 1.6; color: #aab2dc; }
-.icon-link-big { margin-top: 14px; display: grid; place-items: center; }
-.icon-link-big img { display: block; max-width: 100%; max-height: 180px; border-radius: 14px; }
-.icon-link-band { width: 210px; max-width: 100%; margin: 14px auto 0; container-type: inline-size; }
-.icon-link-act { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+/* ロゴの画像を付ける（js/logoPick.ts） */
+.logo-link-row { position: relative; }
+.logo-link-row > svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: #aab2dc; pointer-events: none; }
+.logo-link-row .form-input { padding-left: 42px; font-size: 16px; }
+.logo-msg { margin: 10px 4px 0; font-size: 13px; line-height: 1.6; color: var(--text-primary); }
+.logo-how { margin: 8px 4px 0; font-size: 12px; line-height: 1.6; color: #aab2dc; }
+.logo-big { margin-top: 14px; text-align: center; }
+.logo-big img { max-width: 100%; max-height: 170px; border-radius: 14px; vertical-align: top; }
+.logo-title { margin: 16px 4px 4px; font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.logo-place { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 6px 10px 6px 6px; border-radius: 16px; font: inherit; text-align: left; color: var(--text-primary); background: none; }
+.logo-place[aria-checked="true"] { background: rgba(167, 139, 250, .18); }
+.logo-place:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: -2px; }
+.live-mark.in-place { width: 72px; height: 44px; display: grid; place-items: center; }
+.live-mark.in-place svg { width: 40px; height: 40px; }
+.live-mark.in-place svg + svg { inset: auto; width: 22px; height: 22px; }
+.live-mark.in-place img { object-fit: contain; border-radius: 8px; }
+.logo-place-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.logo-place-name small { display: block; font-size: 12px; font-weight: 500; color: #aab2dc; }
+.logo-place-name i { font-style: normal; margin-left: 10px; color: #cdbcff; }
+.logo-check { flex: none; width: 26px; height: 26px; padding: 5px; border-radius: 50%; color: transparent; background: rgba(150, 148, 190, .22); }
+.logo-check svg { display: block; width: 100%; height: 100%; }
+[aria-checked="true"] > .logo-check { color: #1b1238; background: #cdbcff; }
+.logo-act { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+.logo-act .btn { min-height: 44px; }
+.logo-act .btn:disabled { opacity: .4; }
 
 /* ================================================================
    推しメンの予定（js/views/memberCalendar.ts）— マスは上のカレンダーの公演と同じ札

@@ -2,13 +2,13 @@
 // ============================================
 // Lives Management View
 // ============================================
-import { getLives, addLive, updateLive, deleteLive, dropTourCopies, getMembers, getDayAttendanceStatus, setDayAttendance, getDatesForLive } from '../store.js';
+import { getLives, getLiveById, addLive, updateLive, deleteLive, dropTourCopies, getMembers, getDayAttendanceStatus, setDayAttendance, getDatesForLive } from '../store.js';
 import { showModal, closeModal, showToast, showConfirm, isJapaneseHoliday, resizeImageToBase64, DEFAULT_ARTIST, resolveDefaultArtistFilter, shortLiveName, nearestFirst } from '../utils.js';
 import { LIVE_ICONS, DEFAULT_LIVE_ICON, liveIconId, liveIconSvg } from '../liveIcons.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
-import { calendarShows, bandHtml } from '../calendarShows.js';
-import { iconLinkHtml, bindIconLink } from '../iconLink.js';
+import { calendarShows, markHtml } from '../calendarShows.js';
+import { bindLogoPick, logoPickHtml } from '../logoPick.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -858,7 +858,7 @@ export function getLiveIconHtml(live, size = 22) {
     }
   }
   if (eff.iconImg) {
-    return `<img src="${eff.iconImg}" class="live-icon-img" data-live-logo="${eff.iconImg}" style="width:${size}px;height:${size}px;border-radius:5px;object-fit:cover;flex-shrink:0;margin-right:5px;vertical-align:middle;cursor:zoom-in;" />`;
+    return `<img src="${eff.iconImg}" class="live-icon-img" data-live-logo="${eff.iconImg}" style="width:auto;min-width:${size}px;max-width:${Math.round(size * 2.6)}px;height:${size}px;border-radius:5px;object-fit:cover;flex-shrink:0;margin-right:5px;vertical-align:middle;cursor:zoom-in;" />`;
   }
   if (eff.icon) {
     return `<span style="width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:5px;color:${eff.color || 'currentColor'};">${liveIconSvg(eff.icon, size)}</span>`;
@@ -921,7 +921,7 @@ function openTourModal(tour = null) {
             </div>
             <div class="avatar-upload-actions" style="display:flex;flex-direction:column;gap:6px;">
               <button type="button" class="btn btn-secondary btn-sm" id="live-icon-upload-btn">画像を選択</button>
-              ${tour?.iconImg ? `<button type="button" class="btn btn-sm btn-danger" id="live-icon-remove-btn">削除</button>` : ''}
+              
             </div>
           </div>
           <input type="file" id="live-icon-file-input" accept="image/*" style="display:none;" />
@@ -942,7 +942,7 @@ function openTourModal(tour = null) {
           </div>
         </div>
       </div>
-      ${iconLinkHtml()}
+      ${logoPickHtml()}
       <div class="form-group">
         <label class="form-label" for="live-artist">アーティスト</label>
         <input type="text" id="live-artist" class="form-input" placeholder="例: 乃木坂46" value="${isEdit ? escapeAttr(tour.artist || '') : escapeAttr(DEFAULT_ARTIST)}" />
@@ -1033,6 +1033,50 @@ function openTourModal(tour = null) {
   });
 }
 
+/** 編集している物が入っているツアー（ツアーの編集なら、それ自身） */
+const tourOf = item => (item ? (item.eventType === 'tour' ? getLiveById(item.id) : getLives().find(l => l.id === item.parentId && l.eventType === 'tour')) : undefined);
+
+/** ロゴの画像を付ける先。会場の画像がツアーと同じ物なら、ツアーから引き継いでいるとみなす */
+function logoPlaces(item, setIcon, clearIcon) {
+  const parts = () => { const tour = tourOf(item); return tour && { tour, kids: getLives().filter(l => l.parentId === tour.id).sort((a, b) => (a.dateStart || '').localeCompare(b.dateStart || '')) }; };
+  const usable = src => (src && !/\/none\.png/.test(src) && /^(?:https:|data:image)/.test(src) ? src : '');
+  const own = (l, tour) => (l.iconImg !== tour.iconImg ? usable(l.iconImg) : '');
+  const day = l => (l.dateStart ? formatDateRange(l) : '');
+  /** 編集の画面の絵と、保存の時に使う欄を、今の中身に合わせる */
+  const follow = () => {
+    const now = getLiveById(item.id), p = parts();
+    const mine = now?.iconImg || '', shown = mine || p?.tour.iconImg || '';
+    if (shown) setIcon(shown); else clearIcon();
+    document.getElementById('live-iconImg').value = mine;
+    renderLives();
+  };
+  /** ツアーの画像を替える前に、同じ画像を写して持っている会場は、引き継ぐ形にする */
+  const inherit = ({ tour, kids }, ids) => kids.filter(k => k.iconImg && k.iconImg === tour.iconImg && !ids.includes(k.id)).forEach(k => updateLive(k.id, { iconImg: '' }));
+  return {
+    current: item?.id,
+    places() {
+      const p = parts();
+      return p ? { tour: { id: p.tour.id, name: p.tour.name, when: '', own: usable(p.tour.iconImg) }, venues: p.kids.map(k => ({ id: k.id, name: k.venue || k.name, when: day(k), own: own(k, p.tour) })) } : null;
+    },
+    save(ids, src) {
+      if (!item) { setIcon(src); return; }
+      const p = parts();
+      if (p && ids.includes(p.tour.id)) inherit(p, ids);
+      for (const id of p ? ids : [item.id]) updateLive(id, { iconImg: src });
+      showToast('画像を付けました', 'success');
+      follow();
+    },
+    remove(id) {
+      const p = parts();
+      if (p && id === p.tour.id) inherit(p, []);
+      updateLive(id, { iconImg: '' });
+      showToast('画像を外しました', 'success');
+      follow();
+    },
+    thumb: (id, src) => markHtml({ ...(getLiveById(id) ?? item), parentId: null, iconImg: src }, 'in-place'),
+  };
+}
+
 // アイコン・カラーピッカーの共通セットアップ
 function setupIconColorPickers(existingItem = null) {
   document.getElementById('live-icon-upload-btn')?.addEventListener('click', () => {
@@ -1041,14 +1085,16 @@ function setupIconColorPickers(existingItem = null) {
   document.getElementById('live-icon-file-input')?.addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    resizeImageToBase64(file, 200, setIcon);
+    // ツアーと会場は、付ける先を選んでから。ほかは今まで通り、すぐ入れる
+    resizeImageToBase64(file, 200, src => (tourOf(existingItem) ? pick.offer(src) : setIcon(src)));
+    e.target.value = '';
   });
   function setIcon(src) {
     document.getElementById('live-iconImg').value = src;
     const img = document.createElement('img');
     img.id = 'live-icon-preview-img'; img.src = src; img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
     document.getElementById('live-icon-preview').replaceChildren(img);
-    if (!document.getElementById('live-icon-remove-btn')) {
+    if (!document.getElementById('live-icon-remove-btn') && !tourOf(existingItem)) {
       const btn = document.createElement('button');
       btn.type = 'button'; btn.id = 'live-icon-remove-btn'; btn.className = 'btn btn-sm';
       btn.style.cssText = 'color:#ff8f8f;';
@@ -1057,7 +1103,7 @@ function setupIconColorPickers(existingItem = null) {
       document.querySelector('.avatar-upload-actions').appendChild(btn);
     }
   }
-  bindIconLink(setIcon, src => bandHtml({ ...(existingItem ?? {}), id: existingItem?.id ?? '', artist: document.getElementById('live-artist')?.value ?? '', name: document.getElementById('live-name').value || 'ライブの名前', color: document.getElementById('live-color').value, iconImg: src }));
+  const pick = bindLogoPick(logoPlaces(existingItem, setIcon, removeLiveIconFn));
   function removeLiveIconFn() {
     document.getElementById('live-iconImg').value = '';
     document.getElementById('live-icon-preview').innerHTML = iconPreviewHtml(document.getElementById('live-icon').value, document.getElementById('live-color').value || '#C9B8F7');
@@ -1073,7 +1119,7 @@ function setupIconColorPickers(existingItem = null) {
       btn.classList.add('selected');
       const icon = 'svg:' + btn.dataset.svgIcon;
       document.getElementById('live-icon').value = icon;
-      if (!document.getElementById('live-iconImg').value) {
+      if (!document.getElementById('live-icon-preview-img')) {
         document.getElementById('live-icon-preview').innerHTML = iconPreviewHtml(icon, document.getElementById('live-color').value || '#C9B8F7');
       }
     });
@@ -1084,7 +1130,7 @@ function setupIconColorPickers(existingItem = null) {
       opt.classList.add('selected');
       document.getElementById('live-color').value = opt.dataset.color;
       document.getElementById('live-icon-preview').style.borderColor = opt.dataset.color;
-      if (!document.getElementById('live-iconImg').value) {
+      if (!document.getElementById('live-icon-preview-img')) {
         const el = document.getElementById('live-icon-preview-emoji');
         if (el) el.style.color = opt.dataset.color;
       }
@@ -1116,8 +1162,9 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
     const y = (t.dateStart || allLives.find(l => l.parentId === t.id)?.dateStart || '').slice(0, 4);
     return y && !t.name.includes(y) ? `（${y}年）` : '';
   };
-  const previewContent = live?.iconImg
-    ? `<img id="live-icon-preview-img" src="${live.iconImg}" style="width:100%;height:100%;object-fit:cover;" />`
+  const shownImg = live?.iconImg || tourOf(live)?.iconImg;
+  const previewContent = shownImg
+    ? `<img id="live-icon-preview-img" src="${shownImg}" style="width:100%;height:100%;object-fit:cover;" />`
     : iconPreviewHtml(selIcon, selColor);
 
   const title = isEdit
@@ -1160,7 +1207,7 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
             </div>
             <div class="avatar-upload-actions" style="display:flex;flex-direction:column;gap:6px;">
               <button type="button" class="btn btn-secondary btn-sm" id="live-icon-upload-btn">画像を選択</button>
-              ${live?.iconImg ? `<button type="button" class="btn btn-sm btn-danger" id="live-icon-remove-btn">削除</button>` : ''}
+              ${live?.iconImg && !tourOf(live) ? `<button type="button" class="btn btn-sm btn-danger" id="live-icon-remove-btn">削除</button>` : ''}
             </div>
           </div>
           <input type="file" id="live-icon-file-input" accept="image/*" style="display:none;" />
@@ -1181,7 +1228,7 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
           </div>
         </div>
       </div>
-      ${iconLinkHtml()}
+      ${logoPickHtml()}
       <!-- アーティスト -->
       <div class="form-group">
         <label class="form-label" for="live-artist">アーティスト</label>

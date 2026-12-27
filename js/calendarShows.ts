@@ -159,8 +159,6 @@ export function markHtml(l: Live, cls = ''): string {
 // ---------- カレンダー ----------
 /** 帯。n … 続く日の数（前の日から続く日は0で、帯だけ） */
 const bandOf = (live: Live, n: number, end: boolean, text: string) => `<span class="cal-band${n ? ' is-start' : ''}${end ? ' is-end' : ''}" style="--c:${esc(markColor(live))};--n:${Math.max(1, n)};--em:${Math.max(1, em(text)).toFixed(2)}">${n ? `<span class="cal-band-name">${markHtml(live)}${text ? `<b>${esc(text)}</b>` : ''}</span>` : ''}</span>`;
-/** 編集の画面で、画像を付ける前に見せる帯 */
-export const bandHtml = (live: Live): string => bandOf(live, 1, true, shortTitle(live).replace(/\s+/g, ' '));
 
 export interface CalendarShows {
   /** その日に出す公演（公式に日程が全部出ている長い期間は、公演の無い日を外す。開演の早い順） */
