@@ -280,3 +280,20 @@ console.log('mercari lib: all tests passed');
   for (const t of ng) if (titleFitsSeries(t, d, cfg.globalExclude || [])) throw new Error('入らないはず: ' + t);
   console.log('kobetsu 3comp: ok');
 }
+
+// 出品中から外すまとめ売り・おまけ付き
+{
+  const L = await import('./lib.mjs');
+  const s3 = { id: 'x3', cutsPerSet: 3, requireAny: ['バブーシュカ'] };
+  const s6 = { id: 'x6', cutsPerSet: 6, requireAll: ['ダリア', 'リボン'] };
+  const sB = { id: 'xb', cutsPerSet: 3, requireAny: ['リボン'] };
+  const all = [s3, s6, sB];
+  const r = (t, s) => L.listingExcludeReason(t, s, all);
+  if (r('乃木坂46 筒井あやめ バブーシュカ生写真コンプ&缶バッチセット', s3) !== 'goods') throw new Error('缶バッチ');
+  if (r('乃木坂46 奥田いろは 生写真 2コンプ 全国ツアー2026衣装 バブーシュカ', s3) !== 'multi-set') throw new Error('2コンプ');
+  if (r('乃木坂46 小津玲奈 生写真 ダリア ビックリボン 2コンプ', s6) !== null) throw new Error('6種の2コンプは残す');
+  if (r('乃木坂46 川端晃菜 生写真 ビックリボン バブーシュカ 3種コンプ', sB) !== 'multi-costume') throw new Error('2衣装');
+  if (r('乃木坂46 生写真 井上和 バブーシュカ 3種 コンプ', s3) !== null) throw new Error('普通の3種は残す');
+  if (r('岩本蓮加　コンプ　② デニムセットアップ　生写真', s3) !== null) throw new Error('②は残す');
+  console.log('listing bundles: ok');
+}

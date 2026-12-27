@@ -437,6 +437,29 @@ function topLabel(labels) {
 export function mergeUnmatched(existing, fresh, { now, windowDays, max = 3000 }) {
   return mergeObservations(existing, fresh, { now, windowDays }).slice(0, max);
 }
+// ── 出品中から外すまとめ売り・おまけ付き ───────────────────────
+// 3種の枠で「2コンプ」（2組や2衣装分）や、缶バッジなど写真以外が付いた出品は、1人3種の値段にならないので出品中の平均に入れない。
+// 6種の枠（2衣装のコンプ）の「2コンプ」はその枠の中身なので外さない。売れた方の値段はこれでは変えない。
+const BUNDLE_COUNT_RE = /(?:[2２二]\s*(?:コンプ|組|セット)|コンプ\s*[×xX✕]\s*[2２])/;
+const BUNDLE_GOODS_RE = /(缶バッ[ジチ]|バッジ|アクスタ|アクリルスタンド|キーホルダー|タオル|うちわ|ステッカー|ポストカード|クリアファイル|ペンライト)/;
+export function listingExcludeReason(title, series, allSeries = [], globalExclude = []) {
+  const t = String(title || '');
+  if (BUNDLE_GOODS_RE.test(t)) return 'goods';
+  if ((series?.cutsPerSet ?? 3) <= 3 && BUNDLE_COUNT_RE.test(t)) return 'multi-set';
+  // 2つ以上の3種の枠に当てはまる題名（別の衣装の名前も入っている）は、どちらの3種か分からないので外す
+  if ((series?.cutsPerSet ?? 3) <= 3 && (allSeries || []).filter(s => (s.cutsPerSet ?? 3) <= 3 && titleFitsSeries(t, s, globalExclude)).length > 1) return 'multi-costume';
+  return null;
+}
+export function dropBundleListings(items, seriesDefs, globalExclude = []) {
+  const byId = new Map((seriesDefs || []).map(s => [s.id, s]));
+  const kept = [], dropped = [];
+  for (const l of items || []) {
+    const r = listingExcludeReason(l.title, byId.get(l.seriesId), seriesDefs, globalExclude);
+    (r ? dropped : kept).push(r ? { ...l, reason: r } : l);
+  }
+  return { kept, dropped };
+}
+
 // ── 出品中（売れていない）の出品 ──────────────────────────────
 /**
  * 出品中の観測を貯める。今回見えた物は値段と lastSeenAt を新しくする。
