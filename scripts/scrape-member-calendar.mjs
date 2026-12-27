@@ -1,40 +1,124 @@
 #!/usr/bin/env node
-// 公式ページの形を確かめるための、一度だけの読み取り（枝の中だけ。後で本物の取り込みに置き換える）
+// ============================================
+// メンバーのカレンダー用のデータを作る
+// ============================================
+// 読む物（どれも公式サイトで公開されている一覧。記事の本文や写真は残さない）
+//   予定   … 月ごとの一覧を、グループごとに1回ずつ
+//   ブログ … 毎回は全員分の新着1ページずつ。過去分は BACKFILL を渡した時だけ、少しずつ
+// 出す物: public/member-calendar/index.json と、1人1ファイル（nogi-48008.json など）
+//
+//   PLAN_MONTHS=2026-09..2027-02   読む月（無ければ今月と次の2か月）
+//   BACKFILL=nogi-48008,saku-47    過去のブログを最後までさかのぼる人（all で全員）
+
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers,
+  plansFor, groupShows, mergeMonths, mergeBlog, squash,
+} from './lib/member-calendar.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
+const OUT = resolve(ROOT, 'member-calendar');
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
 const N = 'https://www.nogizaka46.com/s/n46', S = 'https://sakurazaka46.com/s/s46';
-const get = async url => {
-  const api = url.includes('/api/');
-  const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'ja-JP,ja;q=0.9', Referer: url.startsWith(N) ? N : S, ...(api ? { 'X-Requested-With': 'XMLHttpRequest' } : {}) } });
-  await new Promise(f => setTimeout(f, 1500));
-  return { status: r.status, body: await r.text() };
-};
-// 本文は出さず、タグの形だけを見る
-const shape = s => s.replace(/>([^<]{40})[^<]*</g, '>$1…<').replace(/\s+/g, ' ');
-const around = (s, re, before, after) => { const i = s.search(re); return i < 0 ? '(なし)' : shape(s.slice(Math.max(0, i - before), i + after)); };
+const WAIT_MS = 1500, NOGI_ROWS = 30, MAX_REQUESTS = Number(process.env.MAX_REQUESTS || 60);
 
-for (const u of [`${N}/api/list/blog?ima=0000&rw=3&st=0&ct=48008`, `${N}/api/list/blog?ima=0000&rw=3&st=0&ct=48008&dy=202609`, `${N}/api/list/schedule?dy=202609&list[]=48008`]) {
-  const { status, body } = await get(u);
-  console.log('==', u, status, body.length);
-  try {
-    const d = JSON.parse(body.trim().replace(/^[\w$]+\(|\);?$/g, ''));
-    console.log('count', d.count, 'len', d.data?.length);
-    for (const x of (d.data || []).slice(0, 40)) console.log(JSON.stringify({ ...x, text: x.text ? `(${x.text.length}字)` : x.text }));
-  } catch (e) { console.log('parse', e.message, shape(body.slice(0, 400))); }
+let requests = 0, bytes = 0;
+async function get(url) {
+  if (++requests > MAX_REQUESTS) throw new Error(`読む回数の上限 ${MAX_REQUESTS} に届いた`);
+  const r = await fetch(url, { headers: {
+    'User-Agent': UA, 'Accept-Language': 'ja-JP,ja;q=0.9', Referer: url.startsWith(N) ? N : S,
+    ...(url.includes('/api/') ? { 'X-Requested-With': 'XMLHttpRequest' } : {}),
+  } });
+  const body = await r.text();
+  bytes += body.length;
+  await new Promise(f => setTimeout(f, WAIT_MS));
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return body;
 }
-{
-  const { status, body } = await get(`${S}/media/list?ima=0000&dy=202701`);
-  console.log('== media', status, body.length);
-  console.log(around(body, /THE TIME/, 2500, 1500));
-  console.log('-- live'); console.log(around(body, /卒業コンサート/, 900, 900));
+const read = async f => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return null; } };
+const step = async (name, run) => { try { return await run(); } catch (e) { console.log(`✘ ${name}: ${e.message}`); return null; } };
+
+function monthsToRead() {
+  const [a, b] = (process.env.PLAN_MONTHS || '').split('..');
+  const now = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 7);
+  const out = [];
+  let [y, m] = (a || now).split('-').map(Number);
+  for (let i = 0; i < 60; i++) {
+    const s = `${y}-${String(m).padStart(2, '0')}`;
+    out.push(s);
+    if (b ? s >= b : a ? true : out.length === 3) break;
+    if (++m > 12) { m = 1; y++; }
+  }
+  return out;
 }
-{
-  const { status, body } = await get(`${S}/diary/blog/list?ima=0000&ct=47`);
-  console.log('== blog', status, body.length);
-  console.log(around(body, /diary\/detail\/\d+/, 1500, 3500));
-  console.log('-- 見出し'); console.log(around(body, /公式ブログ/, 500, 500));
+
+const months = monthsToRead();
+const names = (await read(resolve(ROOT, 'official-members.json')))?.members || [];
+const index = (await read(resolve(OUT, 'index.json'))) || { version: 1, members: [], months: { nogi: [], saku: [] } };
+await mkdir(OUT, { recursive: true });
+
+// 櫻坂46 の番号と名前は公式の一覧から読む（official-members.json は番号がずれている）
+const saku = await step('櫻坂46 メンバー', async () => parseSakuMembers(await get(`${S}/search/artist?ima=0000`))) || index.members.filter(m => m.group === 'saku');
+const people = [
+  ...names.filter(m => m.group === 'nogi' && !m.graduated).map(m => ({ group: 'nogi', code: m.code, name: m.name })),
+  ...saku.map(m => ({ group: 'saku', code: m.code, name: m.name })),
+];
+
+const plans = { nogi: [], saku: [] }, done = { nogi: [], saku: [] };
+for (const m of months) {
+  const dy = m.replace('-', '');
+  const n = await step(`乃木坂46 ${m}`, async () => parseNogiSchedule(await get(`${N}/api/list/schedule?dy=${dy}`)));
+  if (n) { plans.nogi.push(...n.filter(x => x.date.startsWith(m))); done.nogi.push(m); }
+  const s = await step(`櫻坂46 ${m}`, async () => parseSakuSchedule(await get(`${S}/media/list?ima=0000&dy=${dy}`)));
+  if (s) { plans.saku.push(...s.filter(x => x.date.startsWith(m))); done.saku.push(m); }
+  console.log(m, '乃木坂46', n?.length, '櫻坂46', s?.length);
 }
-{
-  const { status, body } = await get(`${S}/search/artist?ima=0000`);
-  console.log('== artist', status, body.length);
-  console.log(around(body, /\/artist\/47/, 1200, 1500));
+
+const fresh = new Map(); // key → [{id,date,title}]
+const add = (key, items) => fresh.set(key, [...(fresh.get(key) || []), ...items]);
+const newest = await step('乃木坂46 新着ブログ', async () => parseNogiBlog(await get(`${N}/api/list/blog?rw=${NOGI_ROWS}&st=0`)));
+newest?.items.forEach(b => add(`nogi-${b.code}`, [b]));
+console.log('乃木坂46 ブログの全件数', newest?.count);
+
+const want = process.env.BACKFILL === 'all' ? people.map(p => `${p.group}-${p.code}`) : (process.env.BACKFILL || '').split(',').filter(Boolean);
+for (const p of people.filter(p => want.includes(`${p.group}-${p.code}`))) {
+  const key = `${p.group}-${p.code}`;
+  await step(`${p.name} 過去のブログ`, async () => {
+    if (p.group === 'nogi') {
+      for (let st = 0, count = 1; st < count; st += NOGI_ROWS) {
+        const r = parseNogiBlog(await get(`${N}/api/list/blog?rw=${NOGI_ROWS}&st=${st}&ct=${p.code}`));
+        count = r.count;
+        add(key, r.items.filter(b => b.code === p.code));
+        if (!r.items.length) break;
+      }
+    } else {
+      for (let page = 0; page < 60; page++) {
+        const r = parseSakuBlog(await get(`${S}/diary/blog/list?ima=0000&page=${page}&ct=${p.code}`));
+        if (squash(r.owner) !== squash(p.name)) throw new Error(`名前が合わない（${r.owner}）`);
+        if (!r.items.length) break;
+        add(key, r.items);
+        if (r.items.length < 12) break;
+      }
+    }
+  });
 }
+
+const list = [];
+for (const p of people) {
+  const key = `${p.group}-${p.code}`, file = resolve(OUT, `${key}.json`), old = await read(file);
+  const blog = mergeBlog(old?.blog, fresh.get(key) || []);
+  const next = { v: 1, name: p.name, blog, plans: mergeMonths(old?.plans, plansFor(p.code, plans[p.group]), done[p.group]) };
+  if (JSON.stringify(next) !== JSON.stringify(old)) await writeFile(file, JSON.stringify(next) + '\n');
+  // full … 過去のブログを最後まで読み終えた人
+  const full = index.members.find(m => m.key === key)?.full || want.includes(key);
+  list.push({ key, ...p, blogs: blog.length, from: blog.at(-1)?.[1].slice(0, 10) || null, ...(full ? { full: 1 } : {}) });
+}
+for (const g of ['nogi', 'saku']) {
+  const file = resolve(OUT, `${g}-group.json`), old = await read(file);
+  await writeFile(file, JSON.stringify({ v: 1, plans: mergeMonths(old?.plans, groupShows(plans[g]), done[g]) }) + '\n');
+}
+const span = g => [...new Set([...(index.months?.[g] || []), ...done[g]])].sort();
+await writeFile(resolve(OUT, 'index.json'), JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), months: { nogi: span('nogi'), saku: span('saku') }, members: list }) + '\n');
+console.log(`読んだ回数 ${requests}、${Math.round(bytes / 1024)}KB、${list.length}人`);
