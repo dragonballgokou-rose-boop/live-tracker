@@ -212,6 +212,8 @@ const live = { officialId: 'S', artist: '櫻坂46', name: 'アリーナツアー
 const F = (close, more = {}) => ({ src: 's-arenatour2027', live, kind: 'lottery', name: 'オフィシャル先行', dates: { close: { d: close, t: '23:59' } }, quote: '', url: 'u', ...more });
 const a = mergeRounds([], [F('2027-01-03')], '2026-12-27T00:00:00Z'), b = mergeRounds(a, [F('2027-01-05')], '2026-12-28T00:00:00Z');
 check('変わっても id は同じ、前の日時が残る', [b.length, b[0].id === a[0].id, b[0].was, b[0].at], [1, true, [{ close: { d: '2027-01-03', t: '23:59' } }], '2026-12-28T00:00:00Z']);
+const fes = (name, src) => F('2027-01-11', { src, url: src, live: { officialId: null, artist: '乃木坂46', name, dateStart: '2027-04-03', dateEnd: '2027-04-03' }, name: 'モバイル会員先行' });
+check('公式の一覧に無い公演どうしを混ぜない', mergeRounds(mergeRounds([], [fes('フェスA', 'n1')], '2026-12-27T00:00:00Z'), [fes('フェスA', 'n1'), fes('舞台B', 'n2')], '2026-12-28T00:00:00Z').map(x => [x.live.name, x.at.slice(0, 10)]), [['フェスA', '2026-12-27'], ['舞台B', '2026-12-28']]);
 check('変わらなければ見つけた時刻もそのまま', mergeRounds(a, [F('2027-01-03')], '2026-12-29T00:00:00Z')[0].at, a[0].at);
 check('一覧から外れても残る', mergeRounds(a, [], '2027-01-01T00:00:00Z').length, 1);
 check('公演が終わったら外す', mergeRounds(a, [], '2027-04-23T00:00:00Z').length, 0);

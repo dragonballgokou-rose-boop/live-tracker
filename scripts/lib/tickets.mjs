@@ -234,7 +234,7 @@ export function mergeRounds(before, found, now) {
     const days = JSON.stringify(f.live.days ?? null), area = f.name.match(/\([^)]*\)$/)?.[0] ?? '';
     const key = x => x.kind === f.kind && roundKey(x.name) === roundKey(f.name) && (x.name.match(/\([^)]*\)$/)?.[0] ?? '') === area;
     const old = out.find(x => x.url === f.url && key(x))
-      ?? out.find(x => x.live.artist === f.live.artist && key(x) && JSON.stringify(x.live.days ?? null) === days && (x.live.officialId === f.live.officialId || x.live.name === f.live.name));
+      ?? out.find(x => x.live.artist === f.live.artist && key(x) && JSON.stringify(x.live.days ?? null) === days && (x.live.name === f.live.name || (!!f.live.officialId && x.live.officialId === f.live.officialId)));
     if (!old) { out.push({ id: `of${f.src}-${hash(`${f.kind}|${roundKey(f.name)}|${area}`)}`, ...f, src: undefined, at: now }); continue; }
     const { src: _, ...next } = f;
     // 後の案内に当落の日が書いてなくても、前に分かった日は残す
