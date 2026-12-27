@@ -47,6 +47,8 @@ type Rank = 'S+' | 'S' | 'S-' | 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C';
 // ── State ──────────────────────────────────────────────────────
 /** null = すべてのシリーズ、undefined = まだ選んでいない（いちばん新しい生写真で開く） */
 let activeSeriesFilter: string | null | undefined = undefined;
+/** 今開いている枠（値段を聞く画面が引き継ぐ）。null は「すべて」 */
+export const openPhotoSeries = (): string | null | undefined => activeSeriesFilter;
 /** activeSeriesFilter がイベント単位の絞り込みであることを示す接頭辞 */
 const EVENT_PREFIX = 'event:';
 let watchlistOnly = false;
