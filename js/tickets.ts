@@ -94,7 +94,7 @@ interface TicketRow {
 
 /**
  * unknown … まだ確かめていない / off … 合言葉が無い、つながらない / missing … 設定がまだ /
- * stopped … 設定はあるが、送る仕組みが10分以上動いていない / ok … 通知が届く
+ * stopped … 設定はあるが、送る仕組みが2時間以上動いていない / ok … 通知が届く
  */
 export type TicketCloud = 'unknown' | 'off' | 'missing' | 'stopped' | 'ok';
 let cloud: TicketCloud = 'unknown';
