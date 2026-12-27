@@ -5223,7 +5223,8 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .ask-button {
   position: fixed;
   right: max(var(--tabbar-inset), calc(50vw - 240px));
-  bottom: calc(var(--tabbar-inset) + var(--tabbar-height) + var(--ask-gap));
+  /* --screen-drop は、キーボードの後に iOS が下端を見失った時だけ入る（下のタブと同じ直し） */
+  bottom: calc(var(--tabbar-inset) + var(--tabbar-height) + var(--ask-gap) - var(--screen-drop, 0px));
   z-index: 100;
   display: grid;
   place-items: center;
