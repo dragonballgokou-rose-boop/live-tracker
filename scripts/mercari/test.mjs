@@ -256,3 +256,24 @@ assert.equal(looksBlocked({ status: 429, visibleText: '', cellCount: 30 }), true
 }
 
 console.log('mercari lib: all tests passed');
+
+// 候補: 公演名・今ある枠の言い換え・ばら売りは候補にしない。頭の数字（6期生）は落とさない
+{
+  const { findSeriesCandidates, candidateTokens } = await import('./lib.mjs');
+  const cfg = JSON.parse((await import('node:fs')).readFileSync(new URL('./config.json', import.meta.url), 'utf8'));
+  const keys = candidateTokens('乃木坂46 矢田萌華 6期生全国ツアー 生写真 3種コンプ', '矢田 萌華').map(t => t.label);
+  if (!keys.includes('6期生全国ツアー')) throw new Error('頭の数字が落ちた: ' + keys.join(','));
+  const names = ['矢田 萌華', '森平 麗心', '瀬戸口 心月', '増田 三莉音', '愛宕 心響', '大越 ひなの'];
+  const mk = (tpl) => names.map((m, i) => ({ id: `${tpl}-${i}`, member: m, price: 1000 + i, title: tpl.replace('M', m.replace(' ', '')) }));
+  const unmatched = [
+    ...mk('乃木坂46 M 6期生全国ツアー Tシャツ ブレザー 6種コンプ'),
+    ...mk('乃木坂46 M 大感謝祭2026 生写真 6種コンプ'),
+    ...mk('乃木坂46 M 6期生Special 3種コンプ'),
+    ...mk('乃木坂46 M 2026.December-III ダリア 3種コンプ'),
+    ...mk('乃木坂46 M 6期生スペシャル2 ヨリ2種'),
+    ...mk('乃木坂46 生写真 M デニムセットアップ 3種コンプ'),
+  ];
+  const got = findSeriesCandidates(unmatched, cfg.series, cfg.discovery).map(c => c.label);
+  if (got.length !== 1 || got[0] !== 'デニムセットアップ') throw new Error('候補が想定と違う: ' + got.join(','));
+  console.log('mercari candidates filter: ok');
+}
