@@ -5164,8 +5164,56 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .cal-band.is-start.is-end .cal-band-name { inset: 0; width: auto; justify-content: center; }
 .cal-band-name b { font-weight: 700; }
 .cal-band-name .live-mark { width: 15px; height: 15px; }
+.cal-band-name .live-mark.has-img { width: 17px; height: 17px; }
 .cal-band ~ .cal-slot { margin-inline: 1px; }
-.cal-event-past .live-mark, .cal-event-past .cal-band { opacity: .6; }
+.cal-event-past .cal-band { background: color-mix(in srgb, var(--c) 20%, transparent); }
+.cal-event-past .cal-band-name b { color: #c3c9e6; }
+.cal-event-past .live-mark { opacity: .85; }
+
+
+/* ================================================================
+   推しメンの予定（js/views/memberCalendar.ts）— マスは上のカレンダーの公演と同じ札
+   ================================================================ */
+.mc-tabs { margin-bottom: 14px; }
+.mc-head { display: flex; align-items: center; gap: 10px; }
+.mc-head .glass-picks { flex: 1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); margin: 0; }
+.mc-face { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; }
+.mc-filter.history-filter { display: flex; margin: 6px 0 4px; padding-block: 6px; }
+.mc-chip { min-height: 40px; }
+.mc-chip:not(.history-chip-active) { opacity: 0.62; }
+.mc-card.card { padding: var(--space-md) 8px !important; }
+.mc-card .cal-nav { padding: 0 4px; }
+.mc-card .cal-nav-btn:disabled { opacity: 0.25; }
+.mc-day { min-height: 58px; padding: 4px 0 5px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.mc-day.is-picked { background: var(--lens-rest); }
+.mc-day:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: -2px; }
+.mc-day .cal-day-num { display: flex; align-items: center; justify-content: space-between; min-height: 15px; padding-right: 4px; }
+.mc-us { display: inline-flex; color: var(--accent-amber); }
+.mc-marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 4px; margin-top: 3px; color: #cfd4f3; }
+.mc-mark { display: inline-flex; font-style: normal; font-size: 11px; line-height: 13px; }
+.mc-mark.is-blog, .mc-row.is-blog .seat-row-icon, .mc-chip.is-blog.history-chip-active svg { color: #7fe3bf; }
+/* 一人ひとりの名前が公式に無い公演は、札の地を消して字だけにする */
+.mc-faint .cal-slot { background: none; box-shadow: none; opacity: 0.66; }
+.mc-faint .cal-band { background: color-mix(in srgb, var(--c) 14%, transparent); }
+.mc-faint .cal-band-name { opacity: 0.72; }
+.mc-faint.is-off .cal-slot { --t: var(--accent-amber); opacity: 0.9; }
+.mc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 6px 0; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+.mc-key span { display: inline-flex; align-items: center; gap: 5px; }
+.mc-key i { flex: none; }
+.mc-key .mc-dim { font-style: normal; font-weight: 700; color: #cbb8ff; opacity: 0.66; }
+.mc-list.card { margin-top: 12px; padding: 16px 14px 12px; }
+.mc-list.card:active { transform: none; }
+.mc-date { display: flex; align-items: baseline; gap: 8px; margin: 0 4px 6px; font-size: 17px; font-weight: 800; color: var(--text-primary); }
+.mc-date small { font-size: 12px; font-weight: 600; color: var(--tabbar-accent); }
+.mc-none { margin: 4px; font-size: 14px; color: var(--text-secondary); }
+.mc-row.seat-row { align-items: flex-start; padding: 9px 8px; border-radius: 18px; text-decoration: none; }
+.mc-row > svg { margin-top: 4px; }
+.mc-row.is-live .seat-row-icon { color: #c4b2ff; }
+.mc-row.is-group .seat-row-icon { opacity: 0.6; }
+.mc-row small.mc-why.is-yes { color: #c4b2ff; }
+.mc-row small.mc-why.is-off { font-weight: 700; color: var(--accent-amber); }
+.mc-us-line { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--accent-amber); }
+.mc-note { margin: 12px 6px 0; font-size: 12px; line-height: 1.7; color: var(--text-secondary); }
 
 /* ================================================================
    アプリに聞く（丸いボタン js/components/AskButton.ts、画面 js/views/photoAsk.ts）

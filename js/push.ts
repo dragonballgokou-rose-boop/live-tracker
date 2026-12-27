@@ -7,6 +7,7 @@
 // UI からは getCurrentStatus / enable / disable / updatePrefs を呼べば OK
 
 import { supabase } from './supabase.js';
+import { savedCode } from './sakuCodes.js';
 
 export interface PushPrefs {
   blog: boolean;
@@ -226,7 +227,7 @@ async function enable(args: EnableArgs): Promise<PushPrefs> {
     p_p256dh:     bufferToBase64Url(rawKey),
     p_auth:       bufferToBase64Url(rawAuth),
     p_member_id:  args.memberId,
-    p_oshi_code:  args.oshiCode ?? null,
+    p_oshi_code:  savedCode(args.oshiCode, args.oshiGroup) ?? null,
     p_oshi_group: args.oshiGroup ?? null,
     p_prefs:      DEFAULT_PREFS,
     p_user_agent: navigator.userAgent,
@@ -293,7 +294,7 @@ export async function syncOshiToSubscription(args: {
     p_endpoint:   sub.endpoint,
     p_prefs:      null,
     p_member_id:  args.memberId,
-    p_oshi_code:  args.oshiCode  ?? null,
+    p_oshi_code:  savedCode(args.oshiCode, args.oshiGroup) ?? null,
     p_oshi_group: args.oshiGroup ?? null,
     p_set_oshi:   true,
   });

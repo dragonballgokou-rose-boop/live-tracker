@@ -25,6 +25,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import webpush from 'web-push';
 import { createClient } from '@supabase/supabase-js';
+import { trueCode } from './lib/saku-codes.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const FEEDS_PATH = resolve(__dirname, '..', 'public', 'official-member-feeds.json');
@@ -167,6 +168,8 @@ async function runFeedsDiffInner(pushLog) {
   const prev = await loadPrevFeeds();
   pushLog.prevAvailable = !!prev;
   if (!prev) return;  // log は finally で書く
+  // 読み取り方を変えた回は、前からある記事や予定まで「新しい」に見えるので送らない
+  if (prev.version !== next.version) { pushLog.skipped = `version ${prev.version} → ${next.version}`; return; }
 
   // 購読者一覧（oshi_code / oshi_group でマッチ）
   const { data: subs, error } = await sb.from('push_subscriptions').select('*');
@@ -195,7 +198,7 @@ async function runFeedsDiffInner(pushLog) {
     if (newBlogs.length === 0 && newScheds.length === 0) continue;
 
     const targets = subs.filter(s =>
-      s.oshi_code === code && s.oshi_group === group
+      trueCode(s.oshi_code, s.oshi_group) === code && s.oshi_group === group
     );
     const feedRow = {
       feedKey: key,

@@ -13,6 +13,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseSakuMembers } from './lib/member-calendar.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH  = resolve(__dirname, '..', 'public', 'official-members.json');
@@ -225,6 +226,15 @@ function extractHtmlMembers(html, src) {
   return [...results.values()];
 }
 
+/** 櫻坂46 は1人の箱ごとに読む（周りの文字を拾う上の読み方では、番号と名前がずれる） */
+function sakuMembers(html, src) {
+  return parseSakuMembers(html).map(m => ({
+    code: m.code, group: src.group, artist: src.artist,
+    name: m.name, kana: m.kana, eng: null, imgUrl: absoluteUrl(m.img, src.host), generation: null, graduated: m.hidden,
+    detailUrl: `${src.detailBase}${m.code}`, blogUrl: `${src.blogBase}${m.code}`,
+  }));
+}
+
 // ---------- scrape per source ----------
 
 async function scrapeGroup(src) {
@@ -257,7 +267,7 @@ async function scrapeGroup(src) {
   try {
     const { body, finalUrl } = await fetchAnyCandidate(src.htmlCandidates, { referer: src.referer, kind: 'html' });
     htmlUrl = finalUrl;
-    htmlMembers = extractHtmlMembers(body, src);
+    htmlMembers = src.group === 'saku' ? sakuMembers(body, src) : extractHtmlMembers(body, src);
     for (const m of htmlMembers) activeCodes.add(m.code);
     console.log(`  [HTML] extracted ${htmlMembers.length} active members`);
   } catch (e) {

@@ -17,6 +17,7 @@ import {
   isPushSupported, hasVapidKey, getCurrentStatus,
   enablePush, disablePush, updatePrefs, DEFAULT_PREFS,
 } from '../push.js';
+import { renderMemberCalendar } from './memberCalendar.js';
 
 // ── セクション見出し用 SVG アイコン（feather スタイル / 14px / stroke=currentColor）
 const ICON_ATTR = 'width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
@@ -49,8 +50,30 @@ const MEMBER_COLORS = [
   '#A21CAF', '#D946EF', '#E879F9', '#F0ABFC',
 ];
 
+/** メンバーのタブの中の画面: 'team' 参戦メンバー / 'oshi' 推しメンの予定 */
+let membersTab = 'team';
+
 export function renderMembers() {
   const content = document.getElementById('page-content');
+  const tabsHtml = `
+    <div class="event-type-tabs mc-tabs">
+      <button type="button" class="event-type-tab${membersTab === 'team' ? ' active' : ''}" data-members-tab="team">参戦メンバー</button>
+      <button type="button" class="event-type-tab${membersTab === 'oshi' ? ' active' : ''}" data-members-tab="oshi">推しメンの予定</button>
+    </div>`;
+  const bindTabs = () => content.querySelectorAll('[data-members-tab]').forEach(b => b.addEventListener('click', () => {
+    if (membersTab === b.dataset.membersTab) return;
+    membersTab = b.dataset.membersTab;
+    renderMembers();
+  }));
+  if (membersTab === 'oshi') {
+    // 裏の同期で呼び直されても、見ている月と日はそのまま（中身だけ描き直す）
+    if (!content.querySelector('#member-calendar')) {
+      content.innerHTML = `${tabsHtml}<div id="member-calendar"></div>`;
+      bindTabs();
+    }
+    void renderMemberCalendar(content.querySelector('#member-calendar'));
+    return;
+  }
   const members = getMembers();
   const allLives = getLives();
   // ツアー親は子公演がある場合のみ除外（子公演のない単体ツアーは集計対象）
@@ -69,6 +92,7 @@ export function renderMembers() {
   }
 
   content.innerHTML = `
+    ${tabsHtml}
     <div class="section-header">
       <div style="display: flex; align-items: center; gap: 12px;">
         <span style="color: var(--text-secondary); font-size: 14px;">全 ${members.length} 名</span>
@@ -159,6 +183,7 @@ export function renderMembers() {
   `;
 
   // Events
+  bindTabs();
   document.getElementById('add-member-btn')?.addEventListener('click', () => openMemberModal());
 
   content.querySelectorAll('[data-action="open-oshi"]').forEach(btn => {
