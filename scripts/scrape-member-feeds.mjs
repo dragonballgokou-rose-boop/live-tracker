@@ -19,6 +19,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseNogiBlog, parseSakuBlog } from './lib/member-calendar.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const MEMBERS_PATH = resolve(__dirname, '..', 'public', 'official-members.json');
@@ -26,6 +27,8 @@ const OUT_PATH     = resolve(__dirname, '..', 'public', 'official-member-feeds.j
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
 const THROTTLE_MS = 120;           // 連続リクエスト間の待ち
+const VERSION     = '2';           // 読み取り方を変えたら上げる（その回は通知を送らない）
+const MAX_BLOGS   = 15;            // 1人あたりのブログ
 const MAX_ITEMS   = 30;            // 1 候補あたりの上限（merge 後に再制限）
 const MAX_TOTAL   = 30;            // 最終的な schedule 配列の上限
 
@@ -33,7 +36,7 @@ const GROUP_CONFIG = {
   nogi: {
     host: 'https://www.nogizaka46.com',
     referer: 'https://www.nogizaka46.com/s/n46',
-    blogList: code => `https://www.nogizaka46.com/s/n46/diary/MEMBER/list?ima=0000&ct=${encodeURIComponent(code)}`,
+    blogList: code => `https://www.nogizaka46.com/s/n46/api/list/blog?rw=15&st=0&ct=${encodeURIComponent(code)}`,
     // 確認済: SPA が叩いている本物の API は
     //   /api/list/schedule?list[]=<code>&dy=YYYYMM
     // （PHP 配列形式のパラメータ。ct= ではない）
@@ -147,66 +150,17 @@ function normalizeDateTime(s) {
 // ---------- blog parser ----------
 
 /**
- * Sony Music CMS blog list HTML から エントリを抽出する。
- * 構造例 (乃木坂):
- *   <article class="a-bl__item">
- *     <a href="/s/n46/diary/detail/XXX?..."><img src="..."></a>
- *     <p class="ttl">...</p>
- *     <time datetime="2026.04.12 17:40">2026.04.12 17:40</time>
- *   </article>
- * CSS class は変わりがちなので、a[href*="/diary/detail/"] を
- * アンカーにして周辺をスキャンする。
+ * 1記事ずつ区切って読む（scripts/lib/member-calendar.mjs）。
+ * 前は記事のリンクの周りの文字を拾っていたので、2件目から隣の記事の題名と写真が付いていた。
  */
-function parseBlogList(html, host) {
-  const results = [];
-  const linkRe = /<a[^>]+href=["']([^"']*\/diary\/detail\/[^"']+)["'][^>]*>/g;
-  const seenUrls = new Set();
-  let m;
-  while ((m = linkRe.exec(html)) !== null) {
-    const url = absoluteUrl(m[1], host);
-    if (!url || seenUrls.has(url)) continue;
-    seenUrls.add(url);
-
-    // 周辺 ~3000 文字を取得（image が anchor の前後どちらにあっても拾えるよう）
-    const start = Math.max(0, m.index - 1000);
-    const end   = Math.min(html.length, m.index + 2500);
-    const chunk = html.slice(start, end);
-
-    // タイトル候補（class 属性バリエーション）
-    let title = null;
-    const titleMatch =
-      chunk.match(/class=["'][^"']*(?:ttl|title|bl__ttl|a-list__name|name)[^"']*["'][^>]*>([^<]+)</i) ||
-      chunk.match(/<h[1-6][^>]*>([^<]+)<\/h[1-6]>/);
-    if (titleMatch) title = cleanText(titleMatch[1]);
-
-    // 日付候補
-    let date = null;
-    const dateMatch =
-      chunk.match(/<time[^>]*datetime=["']([^"']+)["']/i) ||
-      chunk.match(/<time[^>]*>([^<]+)<\/time>/i) ||
-      chunk.match(/class=["'][^"']*(?:date|bl__date|a-list__date)[^"']*["'][^>]*>([^<]+)</i) ||
-      chunk.match(/(\d{4}[\.\/\-]\d{1,2}[\.\/\-]\d{1,2}(?:[ T]+\d{1,2}:\d{2})?)/);
-    if (dateMatch) date = normalizeDateTime(dateMatch[1]);
-
-    // サムネイル: <img> の src/data-src/data-original or background-image:url(...)
-    // Sony Music CMS は lazyload で多種属性を使うので幅広に
-    let thumbnail = null;
-    const imgMatch =
-      chunk.match(/<img[^>]+(?:src|data-src|data-original|data-lazy-src|data-image)=["']([^"']+)["']/i)
-      || chunk.match(/background(?:-image)?:\s*url\(["']?([^"')]+)["']?\)/i);
-    if (imgMatch) {
-      const candidate = imgMatch[1];
-      // 1x1 pixel placeholder や spacer は除外
-      if (!/spacer|blank|loading|placeholder/i.test(candidate)) {
-        thumbnail = absoluteUrl(candidate, host);
-      }
-    }
-
-    if (!title) continue;
-    results.push({ url, title, date, thumbnail });
-    if (results.length >= MAX_ITEMS) break;
-  }
-  return results;
+function parseBlogs(body, group) {
+  const { items } = group === 'nogi' ? parseNogiBlog(body) : parseSakuBlog(body);
+  return items.slice(0, MAX_BLOGS).map(b => ({
+    url: group === 'nogi' ? `https://www.nogizaka46.com/s/n46/diary/detail/${b.id}?ima=0000&cd=MEMBER` : `https://sakurazaka46.com/s/s46/diary/detail/${b.id}?ima=0000&cd=blog`,
+    title: b.title || '（無題）',
+    date: b.date.length > 10 ? `${b.date}:00` : b.date,
+    thumbnail: absoluteUrl(b.img, GROUP_CONFIG[group].host),
+  }));
 }
 
 // ---------- schedule parser ----------
@@ -568,23 +522,15 @@ async function scrapeMemberFeeds(m, cfg) {
   // ブログ一覧
   try {
     const html = await fetchHtml(cfg.blogList(m.code), cfg.referer);
-    const raw = parseBlogList(html, cfg.host);
-    // title + date が完全一致するものは 1 件のみ保持（パーサが同じ記事を
-    // 異なる URL で複数回拾うケース対策）
-    const seen = new Set();
-    entry.blog = raw.filter(b => {
-      const k = `${b.title ?? ''}|${b.date ?? ''}`;
-      if (seen.has(k)) return false;
-      seen.add(k);
-      return true;
-    });
+    entry.blog = parseBlogs(html, m.group);
   } catch (e) {
     entry.errors.push(`blog: ${e.message}`);
+    entry.blog = null; // 読めなかった。前の一覧を残す（空にすると、次の回に全部が新着になる）
   }
   await sleep(THROTTLE_MS);
 
   // サムネが無いエントリは全件、詳細ページから og:image を取りに行く
-  const needThumb = entry.blog.filter(b => !b.thumbnail);
+  const needThumb = (entry.blog || []).filter(b => !b.thumbnail);
   for (const b of needThumb) {
     await enrichThumbnailFromDetail(b, cfg);
     await sleep(THROTTLE_MS);
@@ -730,6 +676,7 @@ async function main() {
     process.stdout.write(`  [${i + 1}/${targets.length}] ${m.name || m.code} ... `);
     try {
       const entry = await scrapeMemberFeeds(m, cfg);
+      entry.blog ??= (existing?.version === VERSION && existing.feeds?.[key]?.blog) || [];
       feedsByKey[key] = entry;
       if (entry.errors.length > 0) {
         console.log(`partial (${entry.blog.length}B / ${entry.schedule.length}S; err: ${entry.errors.join('; ')})`);
@@ -745,14 +692,14 @@ async function main() {
   }
 
   // 取れなかったメンバーは既存値をキープ
-  if (existing && existing.feeds) {
+  if (existing && existing.feeds && existing.version === VERSION) {
     for (const [k, v] of Object.entries(existing.feeds)) {
       if (!feedsByKey[k]) feedsByKey[k] = v;
     }
   }
 
   const out = {
-    version: '1',
+    version: VERSION,
     updatedAt: new Date().toISOString(),
     feeds: feedsByKey,
   };

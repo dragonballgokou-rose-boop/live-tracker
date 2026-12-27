@@ -165,13 +165,14 @@ export const bandHtml = (live: Live): string => bandOf(live, 1, true, shortTitle
 export interface CalendarShows {
   /** その日に出す公演（公式に日程が全部出ている長い期間は、公演の無い日を外す。開演の早い順） */
   on(ds: string, lives: Live[]): Live[];
-  event(live: Live, ds: string, o?: { past?: boolean; dots?: string; ring?: string; click?: boolean }): string;
+  /** only … その日のうち、出す回を絞る（推しメンの出る回だけなど） */
+  event(live: Live, ds: string, o?: { past?: boolean; dots?: string; ring?: string; click?: boolean; only?: (s: Show) => boolean }): string;
   /** 下に置く、その月の公演の一覧 */
   caption(): string;
 }
 
-/** items … カレンダーに出す公演。who … 絞り込んでいる人（その人の推しメンの出る日に印を付ける） */
-export function calendarShows(items: Live[], year: number, month: number, who: Member[] = []): CalendarShows {
+/** items … カレンダーに出す公演。who … 絞り込んでいる人（その人の推しメンの出る日に印を付ける）。hide … 出さない日（帯もそこで切る） */
+export function calendarShows(items: Live[], year: number, month: number, who: Member[] = [], hide?: (live: Live, ds: string) => boolean): CalendarShows {
   const all = getLives(), ym = `${year}-${String(month + 1).padStart(2, '0')}`;
   const kids = new Map<string, Live[]>();
   for (const l of all) if (l.parentId) kids.set(l.parentId, [...(kids.get(l.parentId) ?? []), l]);
@@ -189,6 +190,7 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
   const labelOf = (l: Live, s: Show) => (s.team ? teamLabel(s.team) : place(l, s) || shortTitle(l));
   /** 長い期間（アリーナツアーなど）で、公式に初日から最終日まで日程が出ている時だけ、無い日がわかる */
   const off = (l: Live, ds: string) => {
+    if (hide?.(l, ds)) return true;
     const e = entryOf(l), ds0 = e ? Object.keys(e.days) : [];
     if (!e || e.days[ds] || l.eventType === 'tour' || getDatesForLive(l).length <= 7 || ds0[0] !== startOf(l) || ds0.at(-1) !== endOf(l)) return false;
     return !getMembers().some(m => ['going', 'planned'].includes(getDayAttendanceStatus(l.id, ds, m.id)));
@@ -214,7 +216,8 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
       const go = joined(live, ds), n = go ? 0 : run(live, ds), end = !joined(live, shift(ds, 1));
       /** 帯に名前が書いてある日は、下の枠には日ごとに違う所だけを出す */
       const named = go || n > 1;
-      const slots = showsOn(live, ds).map(s => {
+      const shown = showsOn(live, ds).filter(o.only ?? (() => true));
+      const slots = shown.map(s => {
         const parts = chunks(named && !s.team && !place(live, s) ? '' : labelOf(live, s)), time = [s.slot, s.start].filter(Boolean).join(' ');
         if (!parts.length && !time && !many) return '';
         const color = teamColor(e, s.team) ?? markColor(live);
@@ -222,7 +225,7 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
         const wide = Math.max(2, ...parts.map(em), ...(s.team ? Object.values(e?.days ?? {}).flat().map(x => (x.team ? em(teamLabel(x.team)) : 0)) : []));
         return `<span class="cal-slot" style="--c:${esc(color)};--em:${wide.toFixed(2)}">${s.team && love.has(s.team) ? HEART : ''}${many ? `<i>${esc((live.artist || '').replace(/46$/, ''))}</i>` : ''}${parts.length ? `<b>${parts.map(esc).join('<br>')}</b>` : ''}${time ? `<small>${esc(time)}</small>` : ''}</span>`;
       }).join('');
-      const full = `${live.name}${showsOn(live, ds).map(s => ` ${[s.slot && `${s.slot}公演`, s.team, s.start && `${s.start}開演`].filter(Boolean).join(' ')}`).join('、')}`;
+      const full = `${live.name}${shown.map(s => ` ${[s.slot && `${s.slot}公演`, s.team, s.start && `${s.start}開演`].filter(Boolean).join(' ')}`).join('、')}`;
       const top = topOf(live), name = shortLiveName(top.name.normalize('NFKC'), live.artist);
       // 長い名前が入る幅がある時だけ全部書く（1マスは全角で約4.6文字）。1日だけの時は印だけにして、名前は下の枠に書く
       const text = n < 2 ? '' : em(name) <= n * 4.6 - 1.9 ? name : shortTitle(top).replace(/\s+/g, ' ');
