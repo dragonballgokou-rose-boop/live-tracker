@@ -7,6 +7,15 @@ on:
     # 12:20 / 16:20 / 18:20 / 21:20 JST（案内は 12時か18時に出ることが多い）
     - cron: '20 3,7,9,12 * * *'
   workflow_dispatch:
+  # 読み取りを直した時は、その枝で動かして、本物の案内での結果を見る（update-official-lives.yml と同じ）
+  push:
+    branches:
+      - main
+      - 'claude/**'
+    paths:
+      - '.github/workflows/update-official-tickets.yml'
+      - 'scripts/scrape-tickets.mjs'
+      - 'scripts/lib/tickets.mjs'
 
 permissions:
   contents: write
