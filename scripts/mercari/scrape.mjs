@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 import {
   buildMemberMatchers, classifyItems, findSeriesCandidates, mergeUnmatched, matchSingleMember, normalizeText, mergeObservations, dropUnfitObservations, buildSeries, applyToRatesFile, parsePrice,
   looksBlocked,
-  mergeListings, planListingSearches, titleFitsSeries, listingExcludeReason, dropBundleListings,
+  mergeListings, planListingSearches, titleFitsSeries, listingExcludeReason, dropBundleListings, planMemberListingSearches, listingNeedByMember,
 } from './lib.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -130,6 +130,20 @@ async function main() {
       const soldMembersBySeries = {};
       for (const s of config.series) soldMembersBySeries[s.id] = new Set(prevEv.items.filter(o => o.seriesId === s.id).map(o => o.member)).size;
       plan.push(...planListingSearches(config.series, soldMembersBySeries, config.listings));
+      // メンバーごとの出品中の検索（config.listings.memberSearch）。1人1回で、全部の枠の出品をまとめて拾う
+      const ms = config.listings.memberSearch;
+      if (ms && ms.perRun > 0) {
+        plan.push(...planMemberListingSearches(matchers, {
+          perRun: ms.perRun, query: ms.query, now: startedAt,
+          needByMember: listingNeedByMember(config.series, prevEv.items, matchers, ms.prioritySeries ?? 4),
+        }));
+      }
+    }
+    // 試験用: MERCARI_ONLY_MEMBERS="賀喜 遥香,黒見 明香" と --dry-run で、その人たちの出品中の検索だけをする（公開ファイルは触らない）
+    if (DRY && process.env.MERCARI_ONLY_MEMBERS) {
+      const only = process.env.MERCARI_ONLY_MEMBERS.split(',').map(s => s.trim()).filter(Boolean);
+      plan.length = 0;
+      plan.push(...planMemberListingSearches(matchers, { onlyMembers: only, query: config.listings?.memberSearch?.query }));
     }
     outer:
     for (const step of plan) {
@@ -276,7 +290,7 @@ async function main() {
   if (DRY) {
     // 診断用: MERCARI_DRY_OUT を指定すると、今回振り分けた商品とシリーズ別の結果を書き出す（公開ファイルは触らない）
     if (process.env.MERCARI_DRY_OUT) {
-      await writeFile(process.env.MERCARI_DRY_OUT, JSON.stringify({ fresh, built }, null, 2) + '\n');
+      await writeFile(process.env.MERCARI_DRY_OUT, JSON.stringify({ fresh, built, listingFresh }, null, 2) + '\n');
     }
     return;
   }

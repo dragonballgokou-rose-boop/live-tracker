@@ -297,3 +297,30 @@ console.log('mercari lib: all tests passed');
   if (r('岩本蓮加　コンプ　② デニムセットアップ　生写真', s3) !== null) throw new Error('②は残す');
   console.log('listing bundles: ok');
 }
+
+// メンバーごとの出品中の検索
+{
+  const L = await import('./lib.mjs');
+  const fs = await import('node:fs');
+  const c = JSON.parse(fs.readFileSync(new URL('./config.json', import.meta.url), 'utf8'));
+  const ms = Array.from({ length: 33 }, (_, i) => ({ name: `メンバー${String(i).padStart(2, '0')}` }));
+  const need = { 'メンバー05': 3, 'メンバー20': 2 };
+  const seen = new Set();
+  for (const h of [-0.5, 5.5, 12.5]) {
+    const p = L.planMemberListingSearches(ms, { perRun: 11, now: new Date(Date.UTC(2026, 11, 28) + h * 3600000).toISOString(), needByMember: need });
+    if (p.length !== 11) throw new Error('1回11人');
+    if (p[0].member !== 'メンバー05' || p[1].member !== 'メンバー20') throw new Error('足りない人が先');
+    if (!p.every(s => s.status === 'on_sale' && s.pages === 1)) throw new Error('出品中1ページ');
+    p.forEach(s => seen.add(s.member));
+  }
+  if (seen.size < 25) throw new Error('3回で広く回る: ' + seen.size);
+  const only = L.planMemberListingSearches(ms, { onlyMembers: ['メンバー01'], query: '乃木坂46 生写真 {name} コンプ' });
+  if (only.length !== 1 || only[0].queries[0] !== '乃木坂46 生写真 メンバー01 コンプ') throw new Error('試験用');
+  // 賀喜遥香のデニムは、メンバーの検索で拾えば題名からデニムの枠に入る
+  const denim = c.series.find(s => s.id === 'mercari-2026-11-denim-setup-comp');
+  const t = '乃木坂46 生写真 デニムセットアップ 賀喜遥香 コンプ';
+  if (!L.titleFitsSeries(t, denim, c.globalExclude || [])) throw new Error('デニムに入らない');
+  if (L.listingExcludeReason(t, denim, c.series, c.globalExclude || [])) throw new Error('外れてしまう');
+  if (c.series.filter(s => L.titleFitsSeries(t, s, c.globalExclude || [])).length !== 1) throw new Error('枠が1つでない');
+  console.log('member listing search: ok');
+}
