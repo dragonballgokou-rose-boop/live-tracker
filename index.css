@@ -5092,3 +5092,77 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .ticket-when label span { display: block; margin: 0 0 3px 4px; font-size: 11px; color: var(--text-secondary); }
 .ticket-when .form-input { min-width: 0; min-height: 48px; padding: 10px 12px; font-size: 16px; }
 .ticket-picks { grid-template-columns: minmax(0, 1fr); }
+
+
+/* ================================================================
+   カレンダーの公演（js/calendarShows.ts）
+   --c … チームか公演の色   --em … いちばん長い塊の幅（全角1文字 = 1）
+   文字の大きさは、マスの幅から決める。色が見分けにくくても、文字だけで読める
+   ================================================================ */
+.cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px 2px; }
+.card:has(> #cal-container) { padding: var(--space-md) 8px !important; }
+.cal-day { container-type: inline-size; padding: 4px 0; border-radius: 10px; }
+.cal-day-num { padding-left: 5px; font-size: 12px; }
+.cal-event.cal-show { display: block; margin: 0 0 3px; padding: 0; border-radius: 8px; background: none; overflow: visible; }
+.cal-slot { --t: color-mix(in srgb, var(--c) 42%, #fff); position: relative; display: block; padding: 4px 1px; border-radius: 8px; text-align: center; color: var(--t); background: color-mix(in srgb, var(--c) 30%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+.cal-slot + .cal-slot { margin-top: 2px; }
+.cal-slot :is(b, small, i) { display: block; }
+.cal-slot b { font-size: 10px; font-size: clamp(8px, calc((100cqw - 6px) / var(--em)), 12.5px); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap; }
+.cal-slot small { font-size: 9.5px; font-size: clamp(8.5px, calc((100cqw - 4px) / 4.5), 10.5px); font-weight: 600; line-height: 1.25; white-space: nowrap; color: #e7eaff; font-variant-numeric: tabular-nums; }
+.cal-slot i { font-style: normal; font-size: 9.5px; font-weight: 600; line-height: 1.1; color: #cdd3f5; }
+.cal-oshi { width: 10px; height: 10px; color: #ff8fc4; }
+.cal-slot .cal-oshi { position: absolute; top: -2px; right: -1px; width: 12px; height: 12px; filter: drop-shadow(0 0 1.5px #14122c) drop-shadow(0 0 1.5px #14122c); }
+.cal-event-past .cal-slot { --t: #b3b9d8; background: rgba(255, 255, 255, .07); }
+.cal-event-past .cal-slot small, .cal-event-past .cal-slot i { color: #9aa2c8; }
+.cal-show[data-ring] .cal-slot { box-shadow: inset 0 0 0 1.5px var(--ring); }
+.cal-show .cal-member-dots { justify-content: center; gap: 2px; margin: 1px 0 2px; }
+.cal-caps { display: flex; flex-direction: column; gap: 14px; margin: 16px 6px 4px; }
+.cal-cap { display: block; min-height: 44px; cursor: pointer; color: var(--text-primary); }
+.cal-cap > * { display: block; margin-top: 3px; }
+.cal-cap strong { font-size: 14px; font-weight: 700; line-height: 1.4; }
+.cal-cap small { font-size: 12px; font-weight: 600; color: #aab2dc; }
+.cal-cap-venue { font-size: 13px; color: var(--text-secondary); }
+.cal-cap-row { display: block; font-size: 13px; line-height: 1.6; color: #d5daf7; }
+.cal-cap-row > b { margin-right: 10px; font-weight: 700; color: color-mix(in srgb, var(--c, #a78bfa) 55%, #fff); }
+.cal-cap-row > span > span { white-space: nowrap; }
+.cal-cap-row em { display: inline-block; margin-left: 10px; font-style: normal; font-size: 12px; color: #ffc2de; }
+.cal-cap-row em .cal-oshi { margin-right: 4px; vertical-align: -1px; }
+.show-head { display: grid; gap: 14px; margin-bottom: 20px; }
+.show-day { display: grid; gap: 6px; }
+.show-day strong { font-size: 20px; font-weight: 800; }
+.show-lines { display: grid; gap: 6px; margin: 4px 0; }
+.show-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.show-team { padding: 3px 9px; border-radius: 9px; font-size: 13px; font-weight: 800; line-height: 1.3; color: color-mix(in srgb, var(--c) 42%, #fff); background: color-mix(in srgb, var(--c) 28%, transparent); }
+.show-roster { display: grid; justify-items: start; gap: 6px; }
+.show-roster p { margin: 0; font-size: 13px; line-height: 1.75; color: #d5daf7; }
+.show-roster p span, .show-roster mark { white-space: nowrap; }
+.show-roster mark { background: none; color: #ffb3d6; font-weight: 700; }
+.show-roster mark .cal-oshi { margin-right: 2px; vertical-align: -1px; }
+.show-src { justify-self: start; font-size: 13px; color: var(--accent-cyan); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ライブごとの印（--m … ライブの色） */
+.live-mark { position: relative; display: inline-block; flex: none; width: 1.5em; height: 1.5em; line-height: 0; }
+.live-mark svg + svg { position: absolute; inset: 21%; width: 58%; height: 58%; color: #1b1238; }
+.live-mark svg { display: block; width: 100%; height: 100%; }
+.live-mark img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 30%; }
+.live-mark.has-img svg { display: none; }
+.live-mark .m-base { fill: color-mix(in srgb, var(--m) 88%, #fff); }
+.live-mark .m-ring { fill: none; stroke: rgba(20, 14, 48, .22); stroke-width: 1; }
+.live-mark text { fill: #1b1238; font-weight: 800; letter-spacing: -.03em; }
+.cal-cap { position: relative; }
+.cal-cap:has(> .in-cap) { padding-left: 46px; }
+.cal-cap > .in-cap { position: absolute; left: 0; top: 2px; margin: 0; width: 34px; height: 34px; }
+
+/* 続く日を1本の帯でつなぐ。帯の頭に印とライブの名前 */
+.cal-day:has(.cal-band) { overflow: visible; }
+.cal-day:has(.has-name) { position: relative; z-index: 1; }
+.cal-band { display: block; height: 19px; margin: 0 -2px 2px; position: relative; background: color-mix(in srgb, var(--c) 34%, transparent); }
+.cal-band.is-start { margin-left: 1px; border-radius: 10px 0 0 10px; }
+.cal-band.is-end { margin-right: 1px; border-radius: 0 10px 10px 0; }
+.cal-band.is-start.is-end { border-radius: 10px; }
+.cal-band-name { position: absolute; inset: 0 auto 0 3px; display: flex; align-items: center; gap: 4px; width: calc(100cqw * var(--n) - 6px); white-space: nowrap; color: #fff; font-size: 10px; font-size: clamp(8px, calc((100cqw * var(--n) - 28px) / var(--em)), 11.5px); }
+.cal-band.is-start.is-end .cal-band-name { inset: 0; width: auto; justify-content: center; }
+.cal-band-name b { font-weight: 700; }
+.cal-band-name .live-mark { width: 15px; height: 15px; }
+.cal-band ~ .cal-slot { margin-inline: 1px; }
+.cal-event-past .live-mark, .cal-event-past .cal-band { opacity: .6; }

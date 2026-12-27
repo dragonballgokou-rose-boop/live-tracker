@@ -12,9 +12,11 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { ticketText, readNews, readPage, showDays, findLive, legsOf, mergeRounds, roundKey } from './lib/tickets.mjs';
+import { readShows, mergeShows } from './lib/shows.mjs';
 
 const OUT = new URL('../public/official-tickets.json', import.meta.url);
 const LIVES = new URL('../public/official-lives.json', import.meta.url);
+const SHOWS = new URL('../public/official-shows.json', import.meta.url);
 const UA = 'live-tracker-tickets/1.0 (personal ticket calendar)';
 const NOGI = 'https://www.nogizaka46.com', SAKU = 'https://sakurazaka46.com';
 const TICKET = /先行|一般発売|最終販売|追加販売|トレード|リセール|機材席/;
@@ -25,6 +27,14 @@ const today = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const ago = n => new Date(Date.now() + 9 * 3_600_000 - n * 86_400_000).toISOString().slice(0, 10);
 const notes = [];
 const note = s => { notes.push(s); console.log(s); };
+
+// 読んだ案内から、日ごとのチーム・昼夜・開演も集める（カレンダー用。新しく読みに行くページは無い）
+const showDocs = [];
+function keepShows(live, text, url, day) {
+  const { days, teams } = live ? readShows(text, day) : { days: {} };
+  const inside = Object.entries(days).filter(([d]) => live.dateStart <= d && d <= (live.dateEnd || live.dateStart));
+  if (inside.length) showDocs.push({ live: liveOf(live), url, day, days: Object.fromEntries(inside), teams });
+}
 
 let last = 0;
 async function get(url) {
@@ -64,7 +74,9 @@ async function nogizaka(lives) {
   const list = JSON.parse(body).data ?? [], out = [];
   for (const n of list) {
     const day = String(n.date || '').slice(0, 10).replaceAll('/', '-'), text = ticketText(n.text), title = strip(n.title);
-    if (!/^\d{4}-\d\d-\d\d$/.test(day) || !TICKET.test(title)) continue;
+    if (!/^\d{4}-\d\d-\d\d$/.test(day)) continue;
+    keepShows(findLive(lives, '乃木坂46', title, text, showDays(text, day), day), text, `${NOGI}/s/n46/news/detail/${n.code}`, day);
+    if (!TICKET.test(title)) continue;
     const rounds = readNews(title, text, day);
     if (!rounds.length) { note(`乃木坂46 ${n.code}: 受付の日時なし「${title.slice(0, 50)}」`); continue; }
     const days = showDays(text, day), live = findLive(lives, '乃木坂46', title, text, days, today) ?? other('乃木坂46', title, days);
@@ -89,7 +101,8 @@ async function sakurazaka(lives, seen) {
   }
   for (const [slug, live] of [...pages].slice(0, 8)) {
     try {
-      const rounds = readPage(ticketText(await get(`${SAKU}/s/s46/page/${slug}?ima=0000`)), today);
+      const text = ticketText(await get(`${SAKU}/s/s46/page/${slug}?ima=0000`)), rounds = readPage(text, today);
+      keepShows(live, text, `${SAKU}/s/s46/page/${slug}`, today);
       note(`櫻坂46 ${slug}: 受付 ${rounds.length}件`);
       for (const r of rounds) out.push({ ...r, src: `s${slug.replace(/_/g, '-')}`, live: liveOf(live), url: `${SAKU}/s/s46/page/${slug}`, found: today });
     } catch (e) { note(`櫻坂46 ${slug}: ${e.message}`); }
@@ -132,4 +145,9 @@ const next = { version: 1, updatedAt: now, rounds, seen: [...seen].slice(-60), n
 if (dry) console.log(JSON.stringify(next, null, 1));
 else if (body(before) === body(next)) console.log('変わりなし');
 else { await writeFile(OUT, `${JSON.stringify(next, null, 1)}\n`); console.log(`${rounds.length}件を書きました`); }
+// 日ごとの公演。変わった時だけ書く
+const had = (await read(SHOWS, { lives: [] })).lives, shows = mergeShows(had, showDocs);
+console.log(`日ごとの公演: ${shows.length}件（今回の案内 ${showDocs.length}件）`);
+if (dry) console.log(JSON.stringify(shows, null, 1));
+else if (JSON.stringify(had) !== JSON.stringify(shows)) await writeFile(SHOWS, `${JSON.stringify({ version: 1, updatedAt: now, lives: shows }, null, 1)}\n`);
 if (failed.length === 2) process.exit(1);

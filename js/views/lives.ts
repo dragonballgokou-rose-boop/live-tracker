@@ -7,6 +7,7 @@ import { showModal, closeModal, showToast, showConfirm, isJapaneseHoliday, resiz
 import { LIVE_ICONS, DEFAULT_LIVE_ICON, liveIconId, liveIconSvg } from '../liveIcons.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
+import { calendarShows } from '../calendarShows.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -1619,10 +1620,11 @@ function renderLivesCalendar(filteredLives, members, now, content) {
     });
   }
 
+  const cal = calendarShows(calItems, year, month, members.filter(m => activeFilterMemberIds.has(m.id)));
   let cells = Array(firstDow).fill('<div class="cal-day cal-day-empty"></div>').join('');
   for (let d = 1; d <= daysInMonth; d++) {
     const ds = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const dayLives = dayMap[ds] || [];
+    const dayLives = cal.on(ds, dayMap[ds] || []);
     const isToday = ds === nowStr;
     const isMemberHighlight = memberHighlightDays.has(ds);
     const dow = new Date(year, month, d).getDay();
@@ -1637,25 +1639,7 @@ function renderLivesCalendar(filteredLives, members, now, content) {
           ? `<img src="${m.avatar}" style="width:6px;height:6px;border-radius:50%;object-fit:cover;" />`
           : `<span style="width:5px;height:5px;border-radius:50%;background:${m.color};display:inline-block;flex-shrink:0;"></span>`)
         .join('');
-      const evColor = live.color || 'rgba(139,92,246,0.4)';
-      const evBg = isPast ? 'rgba(255,255,255,0.05)' : `${evColor}28`;
-      // 親ツアーの iconImg を子公演に継承（getLiveIconHtml と同じロジックを小サイズで）
-      let eff = live;
-      if (live.parentId && !live.iconImg) {
-        const parent = allLivesData.find(l => l.id === live.parentId);
-        if (parent?.iconImg) eff = { ...live, iconImg: parent.iconImg };
-        else if (parent?.icon && !live.icon) eff = { ...live, icon: parent.icon };
-      }
-      let evIconHtml = '';
-      if (eff.iconImg) {
-        evIconHtml = `<img src="${eff.iconImg}" style="width:10px;height:10px;border-radius:2px;object-fit:cover;flex-shrink:0;vertical-align:middle;margin-right:2px;" />`;
-      } else if (eff.icon) {
-        evIconHtml = `<span style="display:inline-flex;flex-shrink:0;margin-right:2px;color:${eff.color || 'currentColor'};">${liveIconSvg(eff.icon, 10)}</span>`;
-      }
-      return `<div class="cal-event${isPast ? ' cal-event-past' : ''}" onclick="window.showLiveDetailsModal('${live.id}')" title="${escapeAttr(live.name)}" style="background:${evBg};--tint:${evColor};">
-        <span class="cal-event-name" style="display:flex;align-items:center;">${evIconHtml}${escapeHtml(live.name)}</span>
-        ${goingDots ? `<div class="cal-member-dots">${goingDots}</div>` : ''}
-      </div>`;
+      return cal.event(live, ds, { past: isPast, dots: goingDots });
     }).join('');
     const cellHighlightStyle = isMemberHighlight
       ? (isToday ? 'box-shadow:inset 0 0 0 2px #facc15;' : 'border-color:#facc15;border-width:2px;')
@@ -1674,6 +1658,7 @@ function renderLivesCalendar(filteredLives, members, now, content) {
     </div>
     <div class="cal-weekdays">${['日','月','火','水','木','金','土'].map((w,i)=>`<div class="cal-wd${i===0?' weekend':i===6?' saturday':''}">${w}</div>`).join('')}</div>
     <div class="cal-grid">${cells}</div>
+    ${cal.caption()}
   `;
 
   const container = content.querySelector('#cal-container');
