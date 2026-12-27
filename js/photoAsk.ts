@@ -23,6 +23,8 @@ export interface AskContext {
   data: RatesFile;
   cuts: CutStat[];
   cutsAsOf?: string;
+  /** 出品中のコンプ（public/mercari-listings.json の items） */
+  listings?: { seriesId: string; member: string; price: number; lastSeenAt?: string }[];
   members: AskMember[];
   /** 今開いている枠。null は「すべて」、'event:名前' はイベントごと */
   open: string | null;
@@ -54,7 +56,7 @@ export interface LookupTarget { seriesId: string; member: string; what: What; cu
 export interface Choice { label: string; sub?: string; query: Query; }
 
 export type Answer =
-  | { type: 'one'; query: Query; member: string; costume: string; thing: string; seriesId: string; price: Price; refs: Line[]; place?: string; lookup: LookupTarget | null }
+  | { type: 'one'; query: Query; member: string; costume: string; thing: string; seriesId: string; price: Price; /** 売れた値段と別に、今の出品の平均 */ listing?: Price; refs: Line[]; place?: string; lookup: LookupTarget | null }
   | { type: 'list'; query: Query; title: string; lines: Line[]; note?: string; more?: number }
   | { type: 'choose'; field: 'member' | 'costume'; text: string; choices: Choice[]; all: Choice[] }
   | { type: 'sorry'; text: string; examples: string[] };
@@ -328,6 +330,13 @@ export function cutPrice(ctx: AskContext, list: SeriesEntry[], member: string, w
   return { state: 'none' };
 }
 
+/** 今出品中のコンプの平均。売れた値段とは混ぜない */
+export function listingPrice(ctx: AskContext, seriesId: string, member: string): Price | undefined {
+  const l = (ctx.listings || []).filter(i => i.seriesId === seriesId && sameName(i.member, member)), p = l.map(i => i.price);
+  if (!p.length) return undefined;
+  return { state: 'listing', yen: Math.round(p.reduce((a, b) => a + b, 0) / p.length), low: Math.min(...p), high: Math.max(...p), n: p.length, asOf: l.map(i => i.lastSeenAt || '').sort().pop() || undefined };
+}
+
 const RANKS = ['S+', 'S', 'S-', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C'];
 function order(a: Price, b: Price, cheap: boolean): number {
   const known = (p: Price) => (p.yen != null ? 0 : p.state === 'rank' ? 1 : 2);
@@ -496,7 +505,8 @@ export function answer(q: Query, ctx: AskContext): Answer {
   if (q.what === 'comp' && list.length > 1 && !q.count && q.intent === 'price') {
     return { type: 'list', query: q, title: `${m}・${names}`, lines: list.map(x => ({ label: `${x.cutsPerSet}枚コンプ`, member: m, seriesId: x.id, price: compPrice(x, m) })) };
   }
-  const price = q.what === 'comp' ? compPrice(s, m) : cutPrice(ctx, list, m, q.what, q.cuts);
+  let price = q.what === 'comp' ? compPrice(s, m) : cutPrice(ctx, list, m, q.what, q.cuts);
+  if (q.what === 'comp' && price.state === 'none') price = listingPrice(ctx, s.id, m) || price;
   let place: string | undefined;
   if (q.intent === 'rank' && price.state === 'sold' && q.what === 'comp') {
     const sold = s.rates.map(r => compPrice(s, r.memberName)).filter(x => x.state === 'sold');
@@ -504,6 +514,7 @@ export function answer(q: Query, ctx: AskContext): Answer {
   }
   return {
     type: 'one', query: q, member: m, costume: q.what === 'comp' ? costumesOf(s).join('＋') : names, thing: thingOf(q, size), seriesId: s.id, price, place,
+    listing: q.what === 'comp' && price.state === 'sold' ? listingPrice(ctx, s.id, m) : undefined,
     refs: price.state === 'none' || q.what !== 'comp' ? refs(ctx, q, list, m) : [],
     lookup: price.state === 'none' || price.state === 'listing' ? { seriesId: s.id, member: m, what: q.what, cuts: q.cuts } : null,
   };

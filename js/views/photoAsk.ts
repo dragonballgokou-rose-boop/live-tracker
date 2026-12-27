@@ -57,13 +57,13 @@ export async function mountPhotoAsk(host: HTMLElement, opt: Options): Promise<vo
     <div class="ask-answer" aria-live="polite"></div>`;
   const input = host.querySelector<HTMLInputElement>('input')!, box = host.querySelector<HTMLElement>('.ask-answer')!;
   const quiet = async <T,>(u: string): Promise<T | null> => { try { const r = await fetch(`${u}?v=${Date.now()}`, { cache: 'no-store' }); return r.ok ? await r.json() as T : null; } catch { return null; } };
-  const [cutFile, official] = await Promise.all([quiet<CutFile>('./photo-cuts.json'), fetchOfficialMembers().catch(() => null)]);
+  const [cutFile, listed, official] = await Promise.all([quiet<CutFile>('./photo-cuts.json'), quiet<{ items: AskContext['listings'] }>('./mercari-listings.json'), fetchOfficialMembers().catch(() => null)]);
   const nick = new Map(getMembers().map((m: { name?: string; nickname?: string | null }) => [String(m.name || '').replace(/\s/g, ''), m.nickname]));
   const members = (official?.members || []).filter(m => m.name).map(m => ({ name: m.name!, kana: m.kana, graduated: m.graduated, group: m.group, nickname: nick.get(m.name!.replace(/\s/g, '')) }));
 
   const context = (): AskContext => {
     const open = opt.open() ?? null;
-    return { data: opt.data, cuts: cutFile?.stats || [], cutsAsOf: cutFile?.updatedAt, members, open, prev: last && last.open === open ? last.query : null };
+    return { data: opt.data, cuts: cutFile?.stats || [], cutsAsOf: cutFile?.updatedAt, listings: listed?.items, members, open, prev: last && last.open === open ? last.query : null };
   };
 
   const show = (a: Answer) => {
@@ -107,6 +107,7 @@ export async function mountPhotoAsk(host: HTMLElement, opt: Options): Promise<vo
     return `<p class="ask-head">${esc(a.member)}<span>${esc(a.costume)}・${esc(a.thing)}</span></p>
       ${p.state === 'none' ? `<p class="ask-none">まだ売れた例がありません</p>${a.lookup ? '<div class="ask-look"></div>' : ''}`
         : `<p class="ask-yen">${p.state === 'listing' ? '<small>出品中</small>' : ''}${short(p)}</p><p class="ask-sub">${a.place ? `${esc(a.place)}。` : ''}${explain(p)}</p>`}
+      ${a.listing ? linesHtml([{ label: '今の出品', price: a.listing }]) : ''}
       ${a.refs.length ? `<p class="ask-ref">売れた例のある物</p>${linesHtml(a.refs)}` : ''}
       ${evidence(a.seriesId, a.member, p)}
       <p class="ask-foot">${p.asOf || a.refs[0]?.price.asOf ? `${when(p.asOf || a.refs[0].price.asOf)}に取得` : ''}${link(t)}</p>`;
