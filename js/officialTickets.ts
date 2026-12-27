@@ -90,7 +90,9 @@ function apply(): number {
   let added = 0;
   for (const r of known().values()) {
     const t = have.get(r.id);
-    if (t) {
+    // 公演ごと消した後に、その公演を入れ直した時は、日時も入れ直す（受付だけを消した時は、戻さない）
+    const again = !!t?.deleted && !lives.some(l => l.id === shownLiveId(t.liveId));
+    if (t && !again) {
       // 公式の日時が変わった。前の日時のままの物（本人が直していない物）だけを直す
       if (t.deleted || r.check || sameDates(r.kind, t.dates, r.dates) || !r.was?.some(w => sameDates(r.kind, t.dates, w))) continue;
       put.push({ ...t, dates: { ...r.dates, ...(t.dates.pay ? { pay: t.dates.pay } : {}) }, updatedAt: new Date(Math.max(Date.parse(r.at), Date.parse(t.updatedAt) + 1)).toISOString() });
@@ -99,7 +101,7 @@ function apply(): number {
     if (r.check || !ahead(r)) continue;
     const home = homeOf(r, lives);
     if (!home || byHand(r, home.live.id, mine)) continue;
-    put.push(toTicket(r, home, r.at));
+    put.push(toTicket(r, home, again ? new Date().toISOString() : r.at));
     added++;
   }
   if (put.length) putTickets(put);
