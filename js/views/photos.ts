@@ -592,14 +592,14 @@ function renderRateRow(
         </div>
         <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.seriesLabel)}</div>
       </div>
-      <div style="text-align:right;min-width:110px;">
+      <div style="text-align:right;flex:none;white-space:nowrap;">
         ${r.market ? `
           ${r.market.source === 'listing' ? `
           <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text-secondary);"><span style="font-size:10px;font-weight:600;color:var(--text-tertiary);margin-right:4px;">出品中</span>¥${r.market.median.toLocaleString()}</div>
-          <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">出品${r.market.n}件${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}</div>
+          <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">出品${r.market.n}件</div>
           ` : `
           <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">¥${r.market.median.toLocaleString()}</div>
-          <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">売れた${r.market.n}件${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}${r.market.excluded ? `（高値${r.market.excluded}件除く）` : ''}</div>
+          <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">売れた${r.market.n}件${r.market.excluded ? `（高値${r.market.excluded}件除く）` : ''}</div>
           ${(() => { const L = listingSummary(r.seriesId, r.memberName); return L ? `<div style="font-size:10px;color:var(--text-tertiary);margin-top:1px;">出品中 ¥${L.mean.toLocaleString()}・${L.n}件</div>` : ''; })()}
           `}
         ` : `
@@ -785,7 +785,7 @@ function renderSoldEvidence(seriesId: string, memberName: string, market: Market
     <div class="rate-evidence">
       ${splusReason(market)}
       <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
-        まだ売れた例が無いので、メルカリで出品中の${market.n}件の平均を出しています。売れたら売れた値段に変わります。集計 ${escapeHtml(fmtDate(market.asOf))}
+        まだ売れた例が無いので、メルカリで出品中の${market.n}件${market.n > 1 ? `（¥${market.low.toLocaleString()}〜¥${market.high.toLocaleString()}）` : ''}の平均を出しています。売れたら売れた値段に変わります。集計 ${escapeHtml(fmtDate(market.asOf))}
       </div>
       ${rowsL || '<div style="font-size:11px;color:var(--text-tertiary);">根拠データを読み込めませんでした。</div>'}
     </div>`;
@@ -807,7 +807,7 @@ function renderSoldEvidence(seriesId: string, memberName: string, market: Market
     <div class="rate-evidence">
       ${splusReason(market)}
       <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
-        メルカリで売り切れ（直近30日・${market.n}件）の中央値。${market.excluded ? `中央値の2.5倍（¥${(market.outlierCutoff ?? 0).toLocaleString()}）以上の高値${market.excluded}件は除いています。` : ''}確認日は売れた日時ではなく、売り切れを初めて確認した日時です。集計 ${escapeHtml(fmtDate(market.asOf))}
+        メルカリで売り切れ（直近30日・${market.n}件${market.n > 1 ? `・¥${market.low.toLocaleString()}〜¥${market.high.toLocaleString()}` : ''}）の中央値。${market.excluded ? `中央値の2.5倍（¥${(market.outlierCutoff ?? 0).toLocaleString()}）以上の高値${market.excluded}件は除いています。` : ''}確認日は売れた日時ではなく、売り切れを初めて確認した日時です。集計 ${escapeHtml(fmtDate(market.asOf))}
       </div>
       ${rows || '<div style="font-size:11px;color:var(--text-tertiary);">根拠データを読み込めませんでした。</div>'}
       ${(() => { const ls = listingsFor(seriesId, memberName); return ls.length ? `
