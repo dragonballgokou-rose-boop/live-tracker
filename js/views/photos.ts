@@ -18,7 +18,9 @@ import { fetchOfficialMembers } from '../officialMembers.js';
 import type { OfficialMember } from '../types.js';
 
 // ── 型（ローカル参照用） ─────────────────────────────────────
-interface MarketStats  { median: number; low: number; high: number; n: number; perPhoto?: number; asOf: string; source?: 'listing'; mean?: number; excluded?: number; outlierCutoff?: number; }
+interface MarketStats  { median: number; low: number; high: number; n: number; perPhoto?: number; asOf: string; source?: 'listing'; mean?: number; excluded?: number; outlierCutoff?: number;
+  splus?: { perPhoto?: number; ratio?: number; slotMedian?: number; fewSales?: boolean };
+  splusSkipped?: { ratio: number; slotMedian: number; n: number; minCount: number }; }
 interface RateEntry    { memberName: string; rank: Rank; market?: MarketStats; }
 interface SeriesEntry  {
   id: string;
@@ -246,10 +248,16 @@ function renderBody(data: RatesFile, body: HTMLElement): void {
     return true;
   });
 
-  // 並び替え: 発売日 新しい順 → ランク → 名前
+  // 並び替え: 発売日 新しい順 → 枠ごと → 売れた値段（中央値）の高い順（出品中だけの人はその下）。値段の無い枠はランク → 名前
   filtered.sort((a, b) => {
     const dd = b.saleDate.localeCompare(a.saleDate);
     if (dd !== 0) return dd;
+    if (a.seriesId !== b.seriesId) return a.seriesLabel.localeCompare(b.seriesLabel, 'ja');
+    if (a.market && b.market) {
+      const la = a.market.source === 'listing' ? 1 : 0, lb = b.market.source === 'listing' ? 1 : 0;
+      if (la !== lb) return la - lb;
+      if (a.market.median !== b.market.median) return b.market.median - a.market.median;
+    } else if (a.market || b.market) return a.market ? -1 : 1;
     const rd = RANK_ORDER[a.rank] - RANK_ORDER[b.rank];
     if (rd !== 0) return rd;
     return a.memberName.localeCompare(b.memberName, 'ja');
@@ -660,11 +668,27 @@ function renderListingRows(ls: ListingItem[]): string {
     </a>`).join('');
 }
 
+/** S+ の理由（または S+ にしなかった理由）を1行で */
+function splusReason(market: MarketStats): string {
+  const s = market.splus;
+  if (s) {
+    const parts: string[] = [];
+    if (s.perPhoto) parts.push(`1枚あたり¥${(market.perPhoto ?? 0).toLocaleString()}で、${s.perPhoto.toLocaleString()}円以上`);
+    if (s.ratio && s.slotMedian) parts.push(`枠の真ん中¥${Math.round(s.slotMedian).toLocaleString()}の${s.ratio}倍`);
+    const why = `S+の理由: ${parts.join('、')}。${s.fewSales ? `売れたのは${market.n}件だけです。` : ''}`;
+    return `<div style="font-size:12px;font-weight:700;color:var(--accent-color, #b48cff);margin-bottom:6px;">${escapeHtml(why)}</div>`;
+  }
+  const k = market.splusSkipped;
+  if (k) return `<div style="font-size:12px;color:var(--text-tertiary);margin-bottom:6px;">${escapeHtml(`枠の真ん中の${k.ratio}倍ですが、売れたのが${k.n}件だけなので、S+にしていません（${k.minCount}件以上で使います）。`)}</div>`;
+  return '';
+}
+
 function renderSoldEvidence(seriesId: string, memberName: string, market: MarketStats): string {
   if (market.source === 'listing') {
     const rowsL = renderListingRows(listingsFor(seriesId, memberName));
     return `
     <div class="rate-evidence">
+      ${splusReason(market)}
       <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
         まだ売れた例が無いので、メルカリで出品中の${market.n}件の平均を出しています。売れたら売れた値段に変わります。集計 ${escapeHtml(fmtDate(market.asOf))}
       </div>
@@ -686,6 +710,7 @@ function renderSoldEvidence(seriesId: string, memberName: string, market: Market
   }).join('');
   return `
     <div class="rate-evidence">
+      ${splusReason(market)}
       <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
         メルカリで売り切れ（直近30日・${market.n}件）の中央値。${market.excluded ? `中央値の2.5倍（¥${(market.outlierCutoff ?? 0).toLocaleString()}）以上の高値${market.excluded}件は除いています。` : ''}確認日は売れた日時ではなく、売り切れを初めて確認した日時です。集計 ${escapeHtml(fmtDate(market.asOf))}
       </div>

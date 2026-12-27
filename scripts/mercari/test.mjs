@@ -363,3 +363,18 @@ console.log('mercari lib: all tests passed');
   if (!denim || denim.topCut !== 'yori' || !denim.single.yori.few || denim.pair['chu+yori'].n !== 1) throw new Error('まとめ');
   console.log('cuts: ok');
 }
+
+// ── S+ の決め方（2,500円以上 or 枠の真ん中の5倍以上・3件以上） ──
+{
+  const L = await import('./lib.mjs');
+  const mk = (memberName, median, n, perPhoto, source) => ({ memberName, rank: 'A', market: { median, n, perPhoto, ...(source ? { source } : {}) } });
+  const rates = [...['a','b','c','h','i','j','k'].map(x => mk(x, 1000, 5, 333)), mk('d', 6000, 4, 2000), mk('e', 6000, 2, 2000), mk('f', 8000, 2, 2700), mk('g', 9000, 3, 3000, 'listing')];
+  L.applySplus(rates, { perPhoto: 2500, ratio: 5, minCount: 3 });
+  const by = Object.fromEntries(rates.map(r => [r.memberName, r]));
+  if (by.d.rank !== 'S+' || !by.d.market.splus.ratio) throw new Error('splus ratio');
+  if (by.e.rank === 'S+' || !by.e.market.splusSkipped) throw new Error('splus few skipped');
+  if (by.f.rank !== 'S+' || !by.f.market.splus.fewSales) throw new Error('splus price few');
+  if (by.a.rank !== 'A') throw new Error('splus none');
+  if (by.g.rank !== 'S+' || by.g.market.splus.ratio) throw new Error('splus listing price only');
+  console.log('splus: ok');
+}
