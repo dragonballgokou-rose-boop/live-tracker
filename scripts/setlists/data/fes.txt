@@ -1,0 +1,434 @@
+@ 2021-08-27
+name: @JAM EXPO 2020-2021（乃木坂46 4期生）
+fes: @JAM、アットジャム
+venue: 横浜アリーナ
+src: https://thetv.jp/news/detail/1048219/
+src: https://natalie.mu/music/news/443874
+full: yes
+1 ガールズルール
+2 I see...
+3 キスの手裏剣
+4 猫舌カモミールティー
+5 図書室の君へ
+6 4番目の光
+7 Out of the blue
+
+@ 2021-10-03
+name: TOKYO IDOL FESTIVAL 2021
+fes: TIF、アイドルフェスティバル
+venue: お台場・青海周辺エリア（HOT STAGE）
+src: https://mdpr.jp/music/detail/2800024
+src: https://thetv.jp/news/detail/1053116/
+full: yes
+1 インフルエンサー
+2 シンクロニシティ
+3 制服のマネキン
+4 ごめんねFingers crossed
+5 ありがちな恋愛
+6 ガールズルール
+7 君に叱られた
+
+@ 2022-03-21
+name: 第34回 マイナビ 東京ガールズコレクション 2022 SPRING/SUMMER
+fes: TGC
+venue: 国立代々木競技場第一体育館
+src: https://tgc.girlswalker.com/22ss/report_stage/
+src: https://natalie.mu/music/news/470492
+full: yes
+1 ごめんねFingers crossed
+2 ジコチューで行こう！
+3 Actually...
+
+@ 2022-08-07
+name: TOKYO IDOL FESTIVAL 2022（乃木坂46 5期生）
+fes: TIF、アイドルフェスティバル
+venue: お台場・青海周辺エリア（HOT STAGE）
+src: https://mdpr.jp/music/detail/3291241
+src: https://thetv.jp/news/detail/1097185/
+full: yes
+1 絶望の一秒前
+2 ぐるぐるカーテン
+3 君の名は希望
+4 おいでシャンプー
+5 ガールズルール
+6 バンドエイド剥がすような別れ方
+
+@ 2022-10-08
+name: Rakuten GirlsAward 2022 AUTUMN/WINTER
+fes: ガールズアワード、ガルアワ
+venue: 幕張メッセ
+src: https://mdpr.jp/music/detail/3395238
+src: https://thetv.jp/news/detail/1106317/
+full: yes
+1 ガールズルール
+2 裸足でSummer
+3 好きというのはロックだぜ！
+
+@ 2022-12-20
+name: 日中国交回復50周年記念 ASIA EMOTIONAL MUSIC FES 2022
+fes: ASIA EMOTIONAL
+venue: 有明アリーナ
+src: https://mdpr.jp/music/detail/3516370
+full: yes
+1 好きというのはロックだぜ！
+2 おいでシャンプー
+3 シンクロニシティ
+4 インフルエンサー
+5 ごめんねFingers crossed
+6 ここにはないもの
+
+@ 2023-05-04
+name: Rakuten GirlsAward 2023 SPRING/SUMMER
+fes: ガールズアワード、ガルアワ
+venue: 国立代々木競技場第一体育館
+src: https://mdpr.jp/music/detail/3730876
+src: https://www.oricon.co.jp/news/2277595/full/
+full: yes
+1 インフルエンサー
+2 帰り道は遠回りしたくなる
+3 人は夢を二度見る
+
+@ 2023-09-30
+name: Rakuten GirlsAward 2023 AUTUMN/WINTER
+fes: ガールズアワード、ガルアワ
+venue: 幕張メッセ
+src: https://mdpr.jp/music/detail/3977235
+src: https://thetv.jp/news/detail/1159885/
+full: yes
+1 裸足でSummer
+2 ジコチューで行こう！
+3 おひとりさま天国
+
+@ 2023-11-04
+name: バズリズム LIVE 2023
+fes: バズリズム
+venue: 横浜アリーナ
+src: https://www.thefirsttimes.jp/report/0000347134/
+src: https://natalie.mu/music/news/547930
+src: https://nogizaka46.u-ff.com/setlist-buzzrhythm/
+full: yes
+1 ガールズルール
+2 ジコチューで行こう！
+3 好きというのはロックだぜ！
+4 僕は僕を好きになる
+5 ごめんねFingers crossed
+6 シンクロニシティ
+7 インフルエンサー
+8 おひとりさま天国
+
+@ 2023-11-22
+name: MTV VMAJ 2023
+fes: VMAJ、MTV
+venue: Kアリーナ横浜
+src: https://encount.press/archives/546144/
+src: https://natalie.mu/music/news/541997
+full: yes
+1 おひとりさま天国
+2 Monopoly
+
+@ 2024-03-30
+name: 風とロック さいしょでさいごの スーパーアリーナ “FURUSATO”
+fes: 風とロック
+venue: さいたまスーパーアリーナ
+src: https://nogizaka46.u-ff.com/setlist-kazetorock/
+full: yes
+1 ガールズルール
+2 インフルエンサー
+3 シンクロニシティ
+4 キスの手裏剣
+5 猫舌カモミールティー
+6 ジャンピングジョーカーフラッシュ
+7 I see...
+8 三番目の風
+9 トキトキメキメキ
+10 僕の衝動
+11 僕が手を叩く方へ
+12 チャンスは平等
+13 ごめんねFingers crossed
+14 好きというのはロックだぜ！
+
+@ 2024-05-03
+name: Rakuten GirlsAward 2024 SPRING/SUMMER
+fes: ガールズアワード、ガルアワ
+venue: 国立代々木競技場第一体育館
+src: https://mdpr.jp/music/detail/4268101
+src: https://www.oricon.co.jp/news/2325349/full/
+full: yes
+1 Monopoly
+2 おひとりさま天国
+3 チャンスは平等
+
+@ 2024-05-21
+name: Mrs. TAIBAN LIVE 2024
+fes: Mrs.、ミセス、TAIBAN
+venue: 横浜アリーナ
+src: https://lp.p.pia.jp/article/series/202961/371530/index.html
+src: https://nogizaka46.u-ff.com/setlist-mrstaibanlive2024/
+full: yes
+1 おひとりさま天国
+2 ガールズルール
+3 裸足でSummer
+4 Monopoly
+5 シンクロニシティ
+6 制服のマネキン
+7 ごめんねFingers crossed
+8 春愁
+9 きっかけ
+10 好きというのはロックだぜ！
+11 帰り道は遠回りしたくなる
+12 Sing Out!
+
+@ 2024-08-04
+name: TOKYO IDOL FESTIVAL 2024（乃木坂46 4期生）
+fes: TIF、アイドルフェスティバル
+venue: お台場・青海周辺エリア（HOT STAGE）
+src: https://natalie.mu/music/news/585235
+src: https://thetv.jp/news/detail/1210960/
+src: https://nogizaka46.u-ff.com/setlist-tif2024/
+full: yes
+1 ジャンピングジョーカーフラッシュ
+2 裸足でSummer
+3 好きというのはロックだぜ！
+4 インフルエンサー
+5 Monopoly
+6 きっかけ
+7 I see...
+
+@ 2024-08-31
+name: Song for 能登！24時間テレビチャリティーライブ
+fes: 24時間テレビ
+venue: ぴあアリーナMM
+src: https://nogizaka46.u-ff.com/setlist-24hourstv2024/
+full: unknown
+1 インフルエンサー
+2 おひとりさま天国
+3 夏のFree&Easy
+4 好きというのはロックだぜ！
+5 チートデイ
+6 シンクロニシティ
+7 君の名は希望
+8 Sing Out!
+note: song 1 was a separate TV segment at the same arena
+
+@ 2024-10-19
+name: Rakuten GirlsAward 2024 AUTUMN/WINTER
+fes: ガールズアワード、ガルアワ
+venue: 幕張メッセ
+src: https://mdpr.jp/music/detail/4404027
+src: https://www.tokyo-sports.co.jp/articles/-/320769
+full: yes
+1 チートデイ
+2 Monopoly
+3 おひとりさま天国
+
+@ 2025-03-19
+name: MTV VMAJ 2025
+fes: VMAJ、MTV
+venue: Kアリーナ横浜
+src: https://realsound.jp/2025/03/post-1968266.html
+src: https://www.oricon.co.jp/news/2375007/full/
+src: https://mdpr.jp/music/detail/4524222
+full: yes
+1 歩道橋
+2 おひとりさま天国
+
+@ 2025-04-04
+name: CENTRAL MUSIC & ENTERTAINMENT FESTIVAL 2025
+fes: CENTRAL、セントラル
+venue: Kアリーナ横浜
+src: https://www.thefirsttimes.jp/report/0000595936/
+src: https://nogizaka46.u-ff.com/setlist-centralstage/
+full: yes
+1 おひとりさま天国
+2 Monopoly
+3 好きというのはロックだぜ！
+4 夜明けまで強がらなくてもいい
+5 制服のマネキン
+6 インフルエンサー
+7 Actually...
+8 ごめんねFingers crossed
+9 きっかけ
+10 君の名は希望
+11 Sing Out!
+12 歩道橋
+13 シンクロニシティ
+14 ネーブルオレンジ
+
+@ 2025-04-12
+name: DayDay. SUPER LIVE 2025
+fes: DayDay
+venue: ぴあアリーナMM
+src: https://mdpr.jp/music/detail/4541609
+src: https://nogizaka46.u-ff.com/setlist-dayday/
+full: yes
+1 おひとりさま天国
+2 ガールズルール
+3 好きというのはロックだぜ！
+4 Monopoly
+5 インフルエンサー
+6 ごめんねFingers crossed
+7 チートデイ
+8 ネーブルオレンジ
+
+@ 2025-05-03
+name: Rakuten GirlsAward 2025 SPRING/SUMMER
+fes: ガールズアワード、ガルアワ
+venue: 国立代々木競技場 第一体育館
+src: https://www.oricon.co.jp/news/2382604/full/
+src: https://nogizaka46.u-ff.com/setlist-girlsaward2025ss/
+full: yes
+1 シンクロニシティ
+2 おひとりさま天国
+3 ネーブルオレンジ
+
+@ 2025-08-31
+name: Song for Children！ 24時間テレビチャリティーライブ
+fes: 24時間テレビ
+venue: 有明アリーナ
+src: https://nogizaka46.u-ff.com/setlist-24hourstv2025/
+full: unknown
+1 きっかけ
+2 Same numbers
+3 歩道橋
+4 帰り道は遠回りしたくなる
+5 インフルエンサー
+6 ネーブルオレンジ
+7 ガールズルール
+8 裸足でSummer
+9 おひとりさま天国
+10 真夏日よ
+note: song 1 was a separate TV segment at the same arena
+
+@ 2025-10-18
+name: Rakuten GirlsAward 2025 AUTUMN/WINTER
+fes: ガールズアワード、ガルアワ
+venue: 幕張メッセ 国際展示場 9-11ホール
+src: https://mdpr.jp/music/detail/4664450
+src: https://nogizaka46.u-ff.com/setlist-girlsaward2025aw/
+full: yes
+1 ごめんねFingers crossed
+2 おひとりさま天国
+3 Same numbers
+
+@ 2025-11-01
+name: テレビ朝日ドリームフェスティバル2025
+fes: ドリフェス、ドリームフェス
+venue: 幕張メッセ 国際展示場 4-6ホール
+src: https://nogizaka46.u-ff.com/setlist-tereasadreamfes2025/
+full: yes
+1 おひとりさま天国
+2 ガールズルール
+3 裸足でSummer
+4 インフルエンサー
+5 制服のマネキン
+6 Same numbers
+7 きっかけ
+8 シンクロニシティ
+9 Sing Out!
+
+@ 2026-03-15
+name: IDOL RUNWAY COLLECTION 2026
+fes: IRC、アイドルランウェイ
+venue: 国立代々木競技場 第一体育館
+src: https://nogizaka46.u-ff.com/setlist-irc2026/
+full: unknown
+1 おひとりさま天国
+2 ジコチューで行こう！
+3 インフルエンサー
+4 裸足でSummer
+5 ガールズルール
+
+@ 2026-04-03
+name: CENTRAL MUSIC & ENTERTAINMENT FESTIVAL 2026
+fes: CENTRAL、セントラル
+venue: Kアリーナ横浜
+src: https://www.thefirsttimes.jp/?p=789643
+src: https://nogizaka46.u-ff.com/setlist-central2026/
+full: yes
+= オープニングアクト（6期生）
+1 ビリヤニ
+2 全力ラップタイム
+3 市営ダンスホール
+= 本編
+4 Sing Out!
+5 シンクロニシティ
+6 おひとりさま天国
+7 ガールズルール
+8 裸足でSummer
+9 I see...
+10 Actually...
+11 Same numbers
+12 インフルエンサー
+13 最後に階段を駆け上がったのはいつだ？
+14 君の名は希望
+
+@ 2026-04-18
+name: Rakuten GirlsAward 2026 SPRING/SUMMER
+fes: ガールズアワード、ガルアワ
+venue: 国立代々木競技場 第一体育館
+src: https://www.oricon.co.jp/news/2449217/full/
+src: https://nogizaka46.u-ff.com/setlist-girlsaward2026ss/
+full: yes
+1 Same numbers
+2 帰り道は遠回りしたくなる
+3 最後に階段を駆け上がったのはいつだ？
+
+@ 2026-08-02
+name: TOKYO IDOL FESTIVAL 2026
+fes: TIF、アイドルフェスティバル
+venue: 青海臨時駐車場（HOT STAGE）
+src: https://mdpr.jp/news/detail/4823485
+src: https://www.oricon.co.jp/news/2471864/full/
+full: yes
+1 おひとりさま天国
+2 ビリヤニ
+3 おいでシャンプー
+4 裸足でSummer
+5 ごめんねFingers crossed
+6 Same numbers
+7 是非に及ばず
+8 バンドエイド剥がすような別れ方
+9 I see...
+10 チートデイ
+
+@ 2026-09-26
+name: Rakuten GirlsAward 2026 AUTUMN/WINTER
+fes: ガールズアワード、ガルアワ
+venue: 幕張メッセ 国際展示場 1-3ホール
+src: https://www.oricon.co.jp/news/2482622/full/
+src: https://nogizaka46.u-ff.com/setlist-girlsaward2026aw/
+full: yes
+1 ジコチューで行こう！
+2 好きというのはロックだぜ！
+3 是非に及ばず
+
+@ 2026-10-29
+name: MTV VMAJ 2026
+fes: VMAJ、MTV
+venue: 東京ドーム
+src: https://nogizaka46.u-ff.com/setlist-mtvvmaj2026/
+src: https://tinpanblog.com/vmaj-2026-winners-list-mrs-green-apple-five-awards-sixtones/
+full: yes
+1 最後に階段を駆け上がったのはいつだ？
+2 是非に及ばず
+
+@ 2026-11-29
+name: GIFT 〜Girls Idol Festival Tokyo〜
+fes: GIFT
+venue: TOYOTA ARENA TOKYO
+src: https://nogizaka46.u-ff.com/setlist-gift2026/
+src: https://oshikatsu.co.jp/news/nogizaka46-live-20261129-setlist/
+full: yes
+1 おひとりさま天国
+2 ジコチューで行こう！
+3 裸足でSummer
+4 好きというのはロックだぜ！
+5 ガールズルール
+6 歩道橋
+7 Actually...
+8 インフルエンサー
+9 制服のマネキン
+10 是非に及ばず
+11 君ロス
+12 シンクロニシティ
+13 きっかけ

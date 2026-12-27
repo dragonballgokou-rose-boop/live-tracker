@@ -7,6 +7,7 @@
 //     @ 2026-05-20            同じ日に2公演あれば「@ 2025-11-09 昼」「@ 2025-11-09 夜」
 //     name: 公演の名前
 //     venue: 会場
+//     fes: TIF、アイドルフェス  （フェスなど合同の公演だけ。ほかの呼び方を「、」で区切る）
 //     src: 出典のURL          （何行でも）
 //     full: yes | no | unknown （no … 一部だけ、unknown … 抜けがあるかもしれない）
 //     1 曲名                   （0 は OVERTURE など。メドレーは「A / B」）
@@ -42,7 +43,7 @@ const NOT_SONG = /overture|^ダンスパート|^danceナンバー|^dance inst|�
 /** 「（アレンジver.）」「～X'mas ver.～」などは曲名から分ける */
 const VERSION = /\s*(?:[（(]([^（()）]*(?:ver\.?|version|フルバージョン)[^（()）]*)[)）]|[～~〜]([^～~〜]*ver\.?)[～~〜])$/i;
 
-const FAN = /u-ff\.com|48pedia|hinatafan|motoryokoblog|zonosite|muhoric|ameblo|livedoor\.blog|tinpanblog|nogizaka46\.(?:pw|net)|3kisei\.club|hatenablog|plaza\.rakuten/;
+const FAN = /u-ff\.com|48pedia|hinatafan|motoryokoblog|zonosite|muhoric|ameblo|livedoor\.blog|tinpanblog|nogizaka46\.(?:pw|net)|3kisei\.club|hatenablog|plaza\.rakuten|oshikatsu/;
 const kindOf = src => (src.some(s => /www\.nogizaka46\.com/.test(s)) ? 'official' : src.some(s => !/^https?:/.test(s)) ? 'app' : src.some(s => !FAN.test(s)) ? 'press' : 'fan');
 
 export function build(text) {
@@ -80,6 +81,7 @@ export function build(text) {
       let m;
       if ((m = /^@ (\d{4}-\d\d-\d\d)(?: (.+))?$/.exec(l))) { s.date = m[1]; if (m[2]) s.slot = m[2]; }
       else if ((m = /^(name|venue): (.*)$/.exec(l))) s[m[1]] = m[2].trim();
+      else if ((m = /^fes: (.*)$/.exec(l))) s.fes = m[1].split('、').map(x => x.trim()).filter(Boolean);
       else if ((m = /^src: (.+)$/.exec(l))) s.src.push(m[1].trim());
       else if ((m = /^full: (\w+)$/.exec(l))) { if (m[1] !== 'yes') s.full = m[1]; }
       else if ((m = /^= (.+)$/.exec(l))) s.parts.push(part = { head: m[1], items: [] });
@@ -90,7 +92,7 @@ export function build(text) {
       } else if (l && !/^note:/.test(l)) throw new Error(`読めない行 (${s.date}): ${l}`);
     }
     if (!s.date || !s.src.length || !s.parts.length) throw new Error(`足りない公演: ${b.slice(0, 60)}`);
-    shows.push({ date: s.date, ...(s.slot ? { slot: s.slot } : {}), name: s.name, venue: s.venue, kind: kindOf(s.src), src: s.src, ...(s.full ? { full: s.full } : {}), parts: s.parts });
+    shows.push({ date: s.date, ...(s.slot ? { slot: s.slot } : {}), name: s.name, venue: s.venue, ...(s.fes ? { fes: s.fes } : {}), kind: kindOf(s.src), src: s.src, ...(s.full ? { full: s.full } : {}), parts: s.parts });
   }
   shows.sort((a, b) => a.date.localeCompare(b.date) || '昼夜'.indexOf(a.slot ?? '') - '昼夜'.indexOf(b.slot ?? ''));
   const seen = new Set();

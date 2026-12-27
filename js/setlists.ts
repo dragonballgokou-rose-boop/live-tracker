@@ -7,6 +7,7 @@
 //   聴いた回数は「参戦確定」の日だけを数える。推測では埋めない:
 //   - セトリが見つからない公演は missing
 //   - 同じ日に2公演あって、どちらに行ったか決まらない公演は choose
+//   - 終わったのに「参戦予定」のままの公演は planned
 // ============================================
 
 import { getLives, getEffectiveDatesForLive, buildAttendanceLookup, lookupDayAttendance, dayRecords, homeLiveId, setSlotAttendance } from './store.js';
@@ -24,6 +25,8 @@ export interface SetShow {
   slot?: string;
   name: string;
   venue: string;
+  /** フェスなど合同の公演なら、ほかの呼び方 */
+  fes?: string[];
   kind: SetKind;
   src: string[];
   /** no … 一部の曲だけ、unknown … 抜けがあるかもしれない */
@@ -117,6 +120,7 @@ export function parseSetlist(text: string): { parts: SetPart[]; count: number; u
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) continue;
+    if (/^(?:オープニングアクト|AFTER配信)/i.test(line)) { parts.push(part = { head: line, items: [] }); continue; }
     const h = HEAD.exec(line);
     if (h) {
       const name = h[1]!.normalize('NFKC').replace(/\s/g, '');
@@ -143,29 +147,48 @@ export function setlistText(s: SetShow): string {
 // ---------- 公演と結びつける ----------
 
 const norm = (s?: string | null) => (s || '').normalize('NFKC').replace(/[\s・'’!！]/g, '').toLowerCase();
+/** 会場の書き方の違い（TOYOTAアリーナ東京 と TOYOTA ARENA TOKYO） */
+const place = (s?: string | null) => norm(s).replace(/アリーナ/g, 'arena').replace(/トヨタ/g, 'toyota').replace(/東京/g, 'tokyo');
 const has = (a: string, b: string) => !!a && !!b && (a.includes(b) || b.includes(a));
 const bare = (s?: string | null) => norm(s).replace(/乃木坂46/g, '');
 
-/** セトリを出す対象の公演か */
+/** セトリを出す対象の公演か。見つからなければ「入れる」を出す */
 export const canHaveSetlist = (l: Live): boolean =>
   (norm(l.artist).includes(norm(ARTIST)) || (!l.artist && norm(l.name).includes('乃木坂'))) && !/^(?:event|stage|イベント|舞台)$/.test(String(l.eventType || ''));
+/** 日が同じセトリのうち、会場か名前の合う物。イベントとして登録した物やアーティストが空の物、
+    ほかのアーティスト名で登録したフェスは、名前まで合う時だけ */
+const fits = (l: Live, s: SetShow): boolean => {
+  const name = bare(l.name), sure = canHaveSetlist(l), title = name.replace(/20\d\d/g, '');
+  const called = !!s.fes && (s.fes.some(x => name.includes(norm(x))) || (title.length > 3 && !/^(?:live|festival|フェス|フェスティバル|ライブ|イベント)$/.test(title) && bare(s.name).includes(title)));
+  if (called) return true;
+  if (!sure) return (!l.artist || norm(l.artist).includes(norm(ARTIST))) && name.length > 3 && has(name, bare(s.name));
+  return has(place(l.venue), place(s.venue)) || (!!l.venue && !s.venue && s.kind === 'own') || has(name, bare(s.name));
+};
+const onDay = (l: Live, date: string) => (l.dateStart || l.date || '') <= date && date <= (l.dateEnd || l.dateStart || l.date || '');
 
 const startAt = (l: Live, date: string) => l.dayTimes?.find(t => t.date === date)?.startTime || l.startTime || '';
 const slotOf = (time: string) => (time ? (time.padStart(5, '0') < '15:30' ? '昼' : '夜') : '');
 
 /** その公演・その日のセトリ。2つ以上なら、昼と夜などのどちらかを選んでもらう */
 export function setlistsFor(live: Live, date: string, lives: Live[]): SetShow[] {
-  if (!file || !canHaveSetlist(live)) return [];
+  if (!file) return [];
   const own = ownSetlists(), byId = new Map(own.map(s => [s.id, s]));
   const all = [...file.filter(s => s.date === date).map(s => byId.get(s.id) ?? s), ...own.filter(s => s.date === date && !inFile(s.id))];
-  const found = all.filter(s => (live.venue ? has(norm(live.venue), norm(s.venue)) || (!s.venue && s.kind === 'own') : false) || has(bare(live.name), bare(s.name)));
+  let found = all.filter(s => fits(live, s));
+  // 会場が空で、名前も短く書いてある（「アンダラ」など）と、どちらも合わない。その日のセトリが1か所の公演だけで、
+  // ほかに合う公演も登録されていなければ、この公演の物とみなす
+  if (!found.length && canHaveSetlist(live)) {
+    const rest = all.filter(s => inFile(s.id));
+    if (new Set(rest.map(s => norm(s.venue))).size === 1
+      && !lives.some(l => l.id !== live.id && l.id !== live.parentId && onDay(l, date) && (canHaveSetlist(l) || fits(l, rest[0]!)))) found = rest;
+  }
   const added = found.filter(s => s.kind === 'own' && !inFile(s.id));
   if (added.length) return added;
   if (found.length < 2) return found;
   // アプリの中でも昼と夜が別の公演になっている時は、開演時刻で分ける
   const mine = slotOf(startAt(live, date));
   const twin = lives.some(l => l.id !== live.id && canHaveSetlist(l) && l.eventType !== 'tour' && has(norm(l.venue), norm(live.venue))
-    && (l.dateStart || l.date || '') <= date && date <= (l.dateEnd || l.dateStart || l.date || '') && slotOf(startAt(l, date)) && slotOf(startAt(l, date)) !== mine);
+    && onDay(l, date) && slotOf(startAt(l, date)) && slotOf(startAt(l, date)) !== mine);
   const one = mine && twin ? found.filter(s => s.slot === mine) : [];
   return one.length === 1 ? one : found;
 }
@@ -200,7 +223,7 @@ export const songsOf = (s: SetShow): Song[] => s.parts.flatMap(p => p.items.flat
 export interface Place { live: Live; date: string }
 export interface HeardShow extends Place { show: SetShow }
 export interface HeardSong { key: string; title: string; times: HeardShow[] }
-export interface Heard { shows: HeardShow[]; songs: HeardSong[]; missing: Place[]; choose: Place[] }
+export interface Heard { shows: HeardShow[]; songs: HeardSong[]; missing: Place[]; choose: Place[]; /** 終わったのに「参戦予定」のままの公演 */ planned: Place[] }
 
 export function todayStr(): string {
   const d = new Date();
@@ -211,13 +234,16 @@ export function todayStr(): string {
 export function heardBy(memberId: string): Heard {
   const lives = getLives(), map = buildAttendanceLookup(), today = todayStr();
   const parents = new Set(lives.map(l => l.parentId).filter(Boolean));
-  const out: Heard = { shows: [], songs: [], missing: [], choose: [] };
+  const out: Heard = { shows: [], songs: [], missing: [], choose: [], planned: [] };
   const seen = new Set<string>();
   for (const live of lives) {
-    if (!canHaveSetlist(live) || (live.eventType === 'tour' && parents.has(live.id))) continue;
+    if (live.eventType === 'tour' && parents.has(live.id)) continue;
     for (const { dateStr: date } of getEffectiveDatesForLive(live)) {
-      if (date > today || lookupDayAttendance(map, live.id, date, memberId) !== 'going') continue;
+      const status = date > today ? '' : lookupDayAttendance(map, live.id, date, memberId);
+      if (status !== 'going' && status !== 'planned') continue;
       const found = setlistsFor(live, date, lives);
+      if (!found.length && !canHaveSetlist(live)) continue;
+      if (status === 'planned') { if (date < today) out.planned.push({ live, date }); continue; }
       // セトリが片方の公演だけでも、昼夜を付けてあれば、行った方かを見る
       const one = found.length === 1 && !(found[0]!.slot && Object.keys(dayRecords(homeLiveId(live.id, date), date, memberId).slots).length);
       const went = one ? found : pickedShows(live, date, memberId, found);
@@ -231,6 +257,7 @@ export function heardBy(memberId: string): Heard {
   out.shows.sort((a, b) => old(a, b) || (order.get(a.show.id) ?? 0) - (order.get(b.show.id) ?? 0));
   out.missing.sort((a, b) => old(b, a));
   out.choose.sort((a, b) => old(b, a));
+  out.planned.sort((a, b) => old(b, a));
   const songs = new Map<string, HeardSong>();
   for (const h of out.shows) for (const s of songsOf(h.show)) {
     const x = songs.get(s.key) ?? { key: s.key, title: s.title, times: [] };

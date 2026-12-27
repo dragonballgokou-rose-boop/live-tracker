@@ -21,6 +21,7 @@ import type { Live, Member } from '../types.js';
 /** back は「公演の詳細」で戻る先（ツアーから開いた時はツアー） */
 interface Place { liveId: string; date: string; back?: string }
 
+const TO_GOING = '集計表で「参戦確定」にすると入ります。';
 const WHO_KEY = 'livetracker_setlist_member';
 const icon = (body: string, size = 16) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const LIST_ICON = icon('<path d="M3 6h11M3 11h11M3 16h6"/><path d="M17 17V7l4 2"/><circle cx="14.5" cy="17" r="2.5"/>');
@@ -70,7 +71,7 @@ function keepPlace(open: () => void): () => void {
 
 export function setlistRowsHtml(liveId: string, date: string): string {
   const live = getLiveById(liveId);
-  if (!live || !canHaveSetlist(live) || date > todayStr()) return '';
+  if (!live || date > todayStr() || (setlistsReady() && !canHaveSetlist(live) && !setlistsFor(live, date, getLives()).length)) return '';
   return `<div class="seat-rows set-rows" data-set-live="${esc(liveId)}" data-set-date="${esc(date)}">${setlistsReady() ? rowHtml(live, date) : ''}</div>`;
 }
 
@@ -81,6 +82,7 @@ const counts = (s: SetShow) => {
 
 function rowHtml(live: Live, date: string): string {
   const found = setlistsFor(live, date, getLives());
+  if (!found.length && !canHaveSetlist(live)) return '';
   if (!found.length) return `<button type="button" class="seat-row is-add"><span class="seat-row-icon">${LIST_ICON}</span><span>セトリを入れる<small>この日のセトリはまだありません</small></span></button>`;
   return `<button type="button" class="seat-row"><span class="seat-row-icon">${LIST_ICON}</span><span><b>セトリ</b><small>${
     esc(found.length > 1 ? found.map(s => `${s.slot ?? ''}${songsOf(s).length}曲`).join('、') : counts(found[0]!))}</small></span>${CHEVRON}</button>`;
@@ -152,7 +154,8 @@ export function openSetlist(place: Place, showId?: string): void {
   const draw = () => {
     const m = members.find(x => x.id === who), heard = m ? heardBy(who) : null, nth = heard && nthIn(heard, show);
     root.style.setProperty('--seat', color(m));
-    const going = !!m && (getDayAttendanceStatus(place.liveId, place.date, who) === 'going' || (!!place.back && getDayAttendanceStatus(place.back, place.date, who) === 'going'));
+    const is = (st: string) => !!m && [place.liveId, place.back].some(id => !!id && getDayAttendanceStatus(id, place.date, who) === st);
+    const going = is('going'), planned = !going && place.date < todayStr() && is('planned');
     const picks: Pick[] = members.length ? [whoPick(members, who, id => { who = id; draw(); })] : [];
     if (found.length > 1 && going) picks.push({
       id: 'set-pick-show', label: '行った公演', allLabel: '選んでください',
@@ -171,7 +174,9 @@ export function openSetlist(place: Place, showId?: string): void {
     const first = nth?.filter(n => n === 1).length ?? 0;
     $('set-note').textContent = !m || !heard ? '' : nth ? `${counts(show)}。${nick(m)}が初めて聴いた曲は${first}曲です。`
       : going && found.length > 1 && !pickedShows(live, place.date, who, found).length ? `${counts(show)}。行った公演を選ぶと、聴いた回数に入ります。`
-        : `${counts(show)}。${nick(m)}はこの公演に参戦していないので、いままでに聴いた回数を出しています。`;
+        : planned ? `${counts(show)}。${nick(m)}は「参戦予定」のままなので、聴いた回数に入っていません。${TO_GOING}`
+        : is('not_going') || is('not-going') ? `${counts(show)}。${nick(m)}はこの公演に参戦していないので、いままでに聴いた回数を出しています。`
+        : `${counts(show)}。${nick(m)}はこの公演が「参戦確定」になっていないので、この公演は回数に入っていません。行った時は、集計表で「参戦確定」にすると入ります。`;
     const src = sources(show), why = honest(show);
     $('set-body').innerHTML = `${listHtml(show, heard, nth)}
       <h4 class="seat-head">${show.kind === 'own' ? 'このセトリについて' : '出典'}</h4>
@@ -278,14 +283,17 @@ export function openHeard(): void {
       .sort((a, b) => (sort === 'count' ? b.times.length - a.times.length || last(b) - last(a) : sort === 'recent' ? last(b) - last(a) : 0) || a.title.localeCompare(b.title, 'ja'));
     const rest = (h: string, note: string, places: LivePlace[], attr: string) => (places.length && !q ? `<h4 class="seat-head">${h}</h4><p class="seat-note">${note}</p><div class="seat-list">${places.map((p, i) => showRow(p, i, attr)).join('')}</div>` : '');
     $('heard-list').innerHTML = `
+      ${rest('「参戦予定」のままの公演', `終わった公演ですが、回数に入っていません。${TO_GOING}`, heard.planned, 'data-planned')}
+      ${rest('行った公演を選ぶ', '同じ日に2公演あります。どちらに行ったかを選ぶと、回数に入ります。', heard.choose, 'data-choose')}
+      ${(heard.planned.length || heard.choose.length) && !q && list.length ? '<h4 class="seat-head">曲ごとの回数</h4>' : ''}
       ${list.length ? `<ol class="set-list">${list.map(s => `<li><button type="button" class="set-song is-total" data-song="${esc(s.key)}"><span>${esc(s.title)}<small>最後は${esc(dayText(s.times.at(-1)!.date, true))}</small></span><em>${s.times.length}回</em></button></li>`).join('')}</ol>`
       : `<p class="seat-note">${q ? '見つかりませんでした。' : '参戦した公演のセトリが入ると、ここに曲が並びます。'}</p>`}
-      ${rest('行った公演を選ぶ', '同じ日に2公演あります。どちらに行ったかを選ぶと、回数に入ります。', heard.choose, 'data-choose')}
       ${rest('セトリがまだない公演', '回数には入っていません。押すと、セトリを入れられます。', heard.missing, 'data-missing')}`;
     const go = (attr: string, places: LivePlace[]) => root.querySelectorAll<HTMLElement>(`[${attr}]`).forEach(b => b.addEventListener('click', () => {
       const p = places[+b.getAttribute(attr)!]!;
       openSetlist({ liveId: p.live.id, date: p.date });
     }));
+    go('data-planned', heard.planned);
     go('data-choose', heard.choose);
     go('data-missing', heard.missing);
     root.querySelectorAll<HTMLElement>('[data-song]').forEach(b => b.addEventListener('click', () => openSong(b.dataset.song!, who, keepPlace(openHeard))));
@@ -300,7 +308,7 @@ export function openHeard(): void {
     root.style.setProperty('--seat', color(members.find(m => m.id === who)));
     $('heard-picks').innerHTML = `<div class="glass-picks seat-picks">${picks.map(glassPickHtml).join('')}</div>`;
     picks.forEach(bindGlassPick);
-    $('heard-sum').innerHTML = `<p class="set-count"><b>${heard.songs.length}</b>曲</p><p class="seat-note">セトリのある参戦${heard.shows.length}公演から数えています。</p>`;
+    $('heard-sum').innerHTML = `<p class="set-count"><b>${heard.songs.length}</b>曲</p><p class="seat-note">セトリのある参戦${heard.shows.length}公演から数えています。${heard.missing.length ? `セトリがまだない${heard.missing.length}公演は、いちばん下にあります。` : ''}</p>`;
     drawList();
   };
   draw();

@@ -1787,6 +1787,8 @@ full: yes
 @ 2026-12-18
 name: 乃木坂46 43rdSGアンダーライブ DAY2
 venue: 日本武道館
+src: https://www.thefirsttimes.jp/report/0000941343/
+src: https://mdpr.jp/music/detail/4896677
 src: https://nogizaka46.u-ff.com/setlist-43rd-underlive/
 src: https://ameblo.jp/jeyayu/entry-12987868485.html
 src: https://hinatafan.com/7383/
