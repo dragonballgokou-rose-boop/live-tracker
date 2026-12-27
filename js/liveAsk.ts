@@ -16,7 +16,7 @@ export interface ShowEntry { live: { officialId: string | null; artist: string; 
 export interface LiveContext {
   lives: Live[]; entries: ShowEntry[]; tickets: Ticket[];
   mark: (t: Ticket) => Mark | null;
-  going: (liveId: string, day: string) => boolean;
+  going: (liveId: string, day: string, slot?: string) => boolean;
   /** 文の中のメンバー。候補が2人以上なら、その人たち。櫻坂など、いない人の名前は other */
   members: (text: string) => { found: string[][]; other?: string | null };
   now: number;
@@ -62,7 +62,9 @@ export function showsAhead(ctx: LiveContext): Show[] {
     for (const d of days) {
       if (d < today) continue;
       const mine = (live.dayTimes || []).find(t => t.date === d) ?? (days.length === 1 && live.startTime ? { openTime: live.openTime, startTime: live.startTime } : null);
-      const list = entry?.days[d] ?? [{}];
+      const own = (live.dayTimes || []).filter(t => t.date === d), known2 = entry?.days[d] ?? [{}];
+      // 自分で昼夜2公演にした日（公式がもう分かれていれば公式の方）
+      const list: OfficialShow[] = known2.length < 2 && own.length > 1 ? own.map((t, i) => ({ ...known2[0], slot: t.slot || '昼夜'[i], open: t.openTime, start: t.startTime })) : known2;
       for (const o of list) {
         const s = list.length === 1 && mine ? { ...o, open: mine.openTime || o.open, start: mine.startTime || o.start } : o;
         out.push({ d, live, name: shortLiveName(live.name, live.artist), entry, venue: (live.venue || o.venue || '').normalize('NFKC'), area: live.prefecture || o.area || '', s });
@@ -200,7 +202,7 @@ export function askLive(text: string, ctx: LiveContext, who?: string): LiveAnswe
   const at = place ? [...places.get(place)!] : [], inArea = at.find(s => s.area && [s.area, s.area.replace(/[都府県]$/, ''), ...Object.keys(CITY).filter(c => CITY[c] === s.area.replace(/県$/, ''))].some(x => kata(norm(x)) === place));
   const label = [artist && !nameIn && !place ? artist : '', when, inArea ? inArea.area.replace(/[都府県]$/, '') : at[0]?.venue ?? '', slot ? `${slot}公演` : '', wantTeam ? team(wantTeam) : ''].filter(Boolean).join(' ');
   if (!list.length) return { type: 'no', text: `${label ? `「${label}」の` : 'これからの'}ライブは、アプリに入っていません。` };
-  if (FROM.go.test(raw)) { list = list.filter(s => ctx.going(s.live.id, s.d)); if (!list.length) return { type: 'no', text: '行く予定にしているライブは、まだありません。' }; }
+  if (FROM.go.test(raw)) { list = list.filter(s => ctx.going(s.live.id, s.d, s.s.slot)); if (!list.length) return { type: 'no', text: '行く予定にしているライブは、まだありません。' }; }
   let note: string | undefined;
   if (member) {
     const known = list.filter(s => s.s.team && s.entry!.teams[s.s.team]);

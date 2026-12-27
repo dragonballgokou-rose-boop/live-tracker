@@ -2,8 +2,10 @@
 // ============================================
 // Tally View (集計表) - 日程別参戦対応
 // ============================================
-import { getLives, getMembers, getDatesForLive, setDayAttendance, getDayAttendanceStatus, buildAttendanceLookup, lookupDayAttendance } from '../store.js';
-import { showToast, resolveDefaultArtistFilter } from '../utils.js';
+import { getLives, getLiveById, getMembers, getDatesForLive, setDayAttendance, setSlotAttendance, buildAttendanceLookup, lookupDayAttendance } from '../store.js';
+import { showToast, resolveDefaultArtistFilter, shortLiveName } from '../utils.js';
+import { slotsOf, slotStatus, slotLine } from '../daySlots.js';
+import { STATUS_WORD, applySlotPick, slotAskHtml } from './slotAsk.js';
 import { formatDateRange, extractPrefecture, getLiveIconHtml, getEventTypeBadgeExport } from './lives.js';
 
 let tallyStatusFilter = 'upcoming'; // デフォルトは予定。大量ライブ時の負荷軽減
@@ -52,6 +54,32 @@ function safeGetDates(live) {
   }
   return getDatesForLive(live);
 }
+
+// ---- 昼夜2公演の日 ----
+
+const STATUS_MARK = { going: '✓', planned: '◯', not_going: '✕', undecided: '？' };
+const NEXT_STATUS = { undecided: 'planned', planned: 'going', going: 'not_going', not_going: 'undecided' };
+
+/** 1日の行を、昼夜2公演なら公演ごとの行に分ける。at … その人の状態と、昼夜未選択か */
+function splitRow(row, attMap) {
+  const slots = slotsOf(row.live, row.dateStr);
+  if (!slots.length) return [{ ...row, at: id => ({ status: lookupDayAttendance(attMap, row.live.id, row.dateStr, id), pending: null }) }];
+  const seen = new Map();
+  const of = id => { if (!seen.has(id)) seen.set(id, slotStatus(row.live, row.dateStr, id, slots)); return seen.get(id); };
+  return slots.map((slot, i) => ({ ...row, slot, isFirstDay: row.isFirstDay && i === 0, isLastDay: row.isLastDay && i === slots.length - 1,
+    at: id => ({ status: of(id).of[slot.key], pending: of(id).pending }) }));
+}
+
+/** 押した時の次の状態。昼夜未選択の人は、付けてあった状態をその公演に付ける */
+function tap(el) {
+  const { live, date, member, slot, status, pending } = el.dataset;
+  const next = pending && status === 'undecided' ? pending : NEXT_STATUS[status] || 'undecided';
+  if (slot) setSlotAttendance(live, date, member, { [slot]: next }); else setDayAttendance(live, date, member, next);
+  return next;
+}
+
+// 公演の詳細で昼夜を選んだら、後ろの表も合わせる
+window.addEventListener('livetracker:slots-picked', () => { if (document.getElementById('tally-cards-container')) renderTally(); });
 
 export function renderTally() {
   const content = document.getElementById('page-content');
@@ -217,6 +245,7 @@ function buildTallyTable(lives, members) {
   members.forEach(m => { colTotals[m.id] = 0; });
   let grandTotal = 0;
 
+  // 合計は、昼夜2公演の日も1回と数える（今までと同じ）
   rows.forEach(row => {
     members.forEach(member => {
       const status = lookupDayAttendance(attMap, row.live.id, row.dateStr, member.id);
@@ -248,7 +277,7 @@ function buildTallyTable(lives, members) {
         </tr>
       </thead>
       <tbody>
-        ${rows.map(row => {
+        ${rows.flatMap(row => splitRow(row, attMap)).map(row => {
     const d = row.date;
     const dayOfWeek = weekdays[d.getDay()];
     const isPast = d < now;
@@ -256,12 +285,12 @@ function buildTallyTable(lives, members) {
     let rowTotal = 0;
 
     const cells = members.map(member => {
-      const status = lookupDayAttendance(attMap, row.live.id, row.dateStr, member.id);
+      const { status, pending } = row.at(member.id);
       if (status === 'going') rowTotal++;
-      const display = status === 'going' ? '✓' : status === 'planned' ? '◯' : status === 'not_going' ? '✕' : '？';
+      const display = STATUS_MARK[status] || '？';
       return `
               <td>
-                <span class="tally-cell" data-status="${status}" data-live="${row.live.id}" data-date="${row.dateStr}" data-member="${member.id}" role="button" tabindex="0">
+                <span class="tally-cell" data-status="${status}" data-live="${row.live.id}" data-date="${row.dateStr}" data-member="${member.id}"${row.slot ? ` data-slot="${row.slot.key}"` : ''}${pending ? ` data-pending="${pending}" title="昼夜未選択（${STATUS_WORD[pending]}）"` : ''} role="button" tabindex="0">
                   ${display}
                 </span>
               </td>
@@ -320,7 +349,7 @@ function buildTallyTable(lives, members) {
     return `
             <tr class="${rowClasses}" data-live-name="${escapeAttr(row.live.name || '')}" data-date="${row.dateStr}" data-artist="${escapeAttr(row.live.artist || '')}">
               <td>
-                ${label}
+                ${label}${row.slot ? slotLine(row.slot) : ''}
               </td>
               ${cells}
               <td class="row-total">${rowTotal}</td>
@@ -344,9 +373,6 @@ function buildTallyTable(lives, members) {
 // ---- Mobile: Card layout ----
 
 function buildTallyCards(lives, members) {
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-
   const attMap = buildAttendanceLookup();
   const rows = [];
   lives.forEach(live => {
@@ -357,81 +383,61 @@ function buildTallyCards(lives, members) {
     });
   });
 
+  // 昼夜未選択の人がいる日は、その日のカードの上で選んでもらう
+  return rows.map(row => `${askCard(row.live, row.dateStr, members)}${splitRow(row, attMap).map(x => cardHtml(x, members)).join('')}`).join('');
+}
+
+const dataOf = (live, dateStr) => `data-live-name="${escapeAttr(live.name || '')}" data-date="${dateStr}" data-artist="${escapeAttr(live.artist || '')}"`;
+
+function askCard(live, dateStr, members, done) {
+  const html = slotAskHtml(live, dateStr, members, done);
+  return `<div class="slot-ask" ${dataOf(live, dateStr)} data-ask="${live.id}|${dateStr}"${html ? '' : ' hidden'}>${html}</div>`;
+}
+
+const PIN = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+function cardHtml(row, members) {
   const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const { live, slot, date: d } = row, isPast = d < now, isToday = d.getTime() === now.getTime();
+  const people = members.map(member => ({ member, ...row.at(member.id) }));
+  const total = people.filter(p => p.status === 'going').length;
+  const order = { going: 0, planned: 1, undecided: 2, not_going: 3 };
+  people.sort((a, b) => order[a.status] - order[b.status]);
 
-  return rows.map(row => {
-    const d = row.date;
-    const dayOfWeek = weekdays[d.getDay()];
-    const isPast = d < now;
-    let rowTotal = 0;
-
-    const memberData = members.map(member => ({
-      member,
-      status: lookupDayAttendance(attMap, row.live.id, row.dateStr, member.id)
-    }));
-    memberData.forEach(({ status }) => { if (status === 'going') rowTotal++; });
-    const statusOrder = { going: 0, planned: 1, undecided: 2, not_going: 3 };
-    memberData.sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
-
-    const memberBtns = memberData.map(({ member, status }) => {
-      const display = status === 'going' ? '✓' : status === 'planned' ? '◯' : status === 'not_going' ? '✕' : '？';
-      return `
-        <button class="tally-card-member"
+  const buttons = people.map(({ member, status, pending }) => `
+        <button type="button" class="tally-card-member"
           data-status="${status}"
-          data-live="${row.live.id}"
+          data-live="${live.id}"
           data-date="${row.dateStr}"
-          data-member="${member.id}"
+          data-member="${member.id}"${slot ? `
+          data-slot="${slot.key}"` : ''}${pending ? `
+          data-pending="${pending}"` : ''}
           title="${escapeAttr(member.name)}">
           <div class="tally-card-avatar-wrap">
             <div class="tally-card-avatar" style="background: ${member.color}">${member.avatar ? `<img src="${member.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;" />` : member.name.charAt(0)}</div>
-            <span class="tally-card-status-dot" data-status="${status}">${display}</span>
+            <span class="tally-card-status-dot" data-status="${status}">${STATUS_MARK[status] || '？'}</span>
           </div>
           <span class="tally-card-member-name">${escapeHtml(member.nickname || member.name)}</span>
         </button>
-      `;
-    }).join('');
+      `).join('');
 
-    const dateLine = `${d.getMonth() + 1}/${d.getDate()}(${dayOfWeek})`;
-    const dayBadge = row.isMultiDay ? `<span class="tally-card-day-badge">Day${row.dayNum}</span>` : '';
-    const pref = row.live.prefecture || (row.live.venue ? extractPrefecture(row.live.venue) : '');
-    const isToday = d.getTime() === now.getTime();
-    const statusBadge = isPast
-      ? '<span class="badge badge-past" style="font-size:10px;flex-shrink:0;">終了</span>'
-      : isToday
-      ? '<span class="badge badge-today" style="font-size:10px;flex-shrink:0;">今日！</span>'
-      : '<span class="badge badge-upcoming" style="font-size:10px;flex-shrink:0;">予定</span>';
-    const venuePart = row.live.venue
-      ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-1px;margin-right:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${escapeHtml(row.live.venue)}${pref ? `（${pref}）` : ''}`
-      : (pref ? `（${pref}）` : '');
-
-    const liveColor = row.live.color || '';
-    const cardBorderStyle = liveColor ? `--tint:${liveColor};` : '';
-    return `
-      <div class="tally-card ${isPast ? 'tally-card-past' : ''}"
-        data-live-name="${escapeAttr(row.live.name)}"
-        data-date="${row.dateStr}"
-        data-artist="${escapeAttr(row.live.artist || '')}"
-        style="${cardBorderStyle}">
-        <div class="tally-card-header" onclick="showLiveDetailsModal('${row.live.id}')">
-          <div class="tally-card-title-wrap">
-            <div style="display:flex;align-items:center;gap:4px;margin-bottom:2px;min-width:0;">
-              <span class="tally-card-name" style="margin-bottom:0;display:flex;align-items:center;gap:4px;flex:1;min-width:0;">${liveIconHtml(row.live, 16)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(row.live.name)}</span></span>
-              ${getEventTypeBadgeExport(row.live)}
-              ${dayBadge}
-              ${statusBadge}
-            </div>
-            ${venuePart ? `<div class="tally-card-date">${venuePart}</div>` : ''}
-            <div class="tally-card-date" style="margin-top:1px;">${dateLine}</div>
-          </div>
-          <div class="tally-card-total-wrap">
-            <span class="tally-card-total">${rowTotal}</span>
-            <span class="tally-card-total-label">人</span>
-          </div>
+  const pref = live.prefecture || (live.venue ? extractPrefecture(live.venue) : '');
+  const venue = live.venue ? `${escapeHtml(live.venue)}${pref ? `（${pref}）` : ''}` : pref;
+  const badge = isPast ? '<span class="badge badge-past">終了</span>' : isToday ? '<span class="badge badge-today">今日！</span>' : '<span class="badge badge-upcoming">予定</span>';
+  return `
+      <div class="tally-card ${isPast ? 'tally-card-past' : ''}" ${dataOf(live, row.dateStr)} data-card="${live.id}|${row.dateStr}" style="${live.color ? `--tint:${live.color};` : ''}">
+        <div class="tally-card-header" onclick="showLiveDetailsModal('${live.id}','${row.dateStr}')">
+          <span class="tally-card-name">${liveIconHtml(live, 18)}<span>${escapeHtml(shortLiveName(live.name, live.artist))}</span></span>
+          ${slot ? slotLine(slot) : ''}
+          <span class="tally-card-line"><b>${d.getMonth() + 1}/${d.getDate()}(${weekdays[d.getDay()]})</b>${row.isMultiDay ? `<span>Day${row.dayNum}</span>` : ''}${getEventTypeBadgeExport(live)}${badge}</span>
+          ${venue ? `<span class="tally-card-line">${PIN}<span>${venue}</span></span>` : ''}
+          <span class="tally-card-count">参戦 <b class="tally-card-total">${total}</b> 人</span>
         </div>
-        <div class="tally-card-members">${memberBtns}</div>
+        <div class="tally-card-members">${buttons}</div>
       </div>
     `;
-  }).join('');
 }
 
 // ---- Events ----
@@ -445,6 +451,24 @@ function setupTallyEvents(members, filteredLives) {
       renderTally();
     });
   });
+  /** その日のカードだけを描き直す */
+  const redrawCards = (liveId, dateStr) => {
+    const live = getLiveById(liveId), old = [...document.querySelectorAll('#tally-cards-container [data-card]')].filter(x => x.dataset.card === `${liveId}|${dateStr}`);
+    const dates = live ? safeGetDates(live) : [], at = dates.find(x => x.dateStr === dateStr);
+    if (!old.length || !at) return;
+    old[0].insertAdjacentHTML('beforebegin', splitRow({ live, dateStr, dayNum: at.dayNum, date: at.date, isMultiDay: dates.length > 1 }, buildAttendanceLookup()).map(x => cardHtml(x, members)).join(''));
+    old.forEach(x => x.remove());
+  };
+  /** 片方の公演を付けた後、もう片方の「昼夜未選択」の印を今の記録に合わせる */
+  const syncPending = (box, el, sel) => {
+    const live = getLiveById(el.dataset.live);
+    if (!live) return;
+    const { pending } = slotStatus(live, el.dataset.date, el.dataset.member, slotsOf(live, el.dataset.date));
+    box.querySelectorAll(sel).forEach(x => {
+      if (x.dataset.live !== el.dataset.live || x.dataset.date !== el.dataset.date || x.dataset.member !== el.dataset.member) return;
+      if (pending) x.dataset.pending = pending; else { delete x.dataset.pending; if (sel === '.tally-cell') x.removeAttribute('title'); }
+    });
+  };
   // Table cell clicks
   const tableContainer = document.getElementById('tally-table-container');
   if (tableContainer) {
@@ -452,17 +476,10 @@ function setupTallyEvents(members, filteredLives) {
       const cell = e.target.closest('.tally-cell');
       if (!cell) return;
 
-      const liveId = cell.dataset.live;
-      const dateStr = cell.dataset.date;
-      const memberId = cell.dataset.member;
-      const currentStatus = cell.dataset.status;
-
-      const nextStatus = { 'undecided': 'planned', 'planned': 'going', 'going': 'not_going', 'not_going': 'undecided' }[currentStatus] || 'undecided';
-      const display = { 'going': '✓', 'planned': '◯', 'not_going': '✕', 'undecided': '？' }[nextStatus];
-
-      setDayAttendance(liveId, dateStr, memberId, nextStatus);
+      const nextStatus = tap(cell);
       cell.dataset.status = nextStatus;
-      cell.textContent = display;
+      cell.textContent = STATUS_MARK[nextStatus];
+      if (cell.dataset.slot) syncPending(tableContainer, cell, '.tally-cell');
 
       cell.style.transform = 'scale(1.3)';
       setTimeout(() => { cell.style.transform = ''; }, 150);
@@ -474,25 +491,32 @@ function setupTallyEvents(members, filteredLives) {
   // Card member button clicks
   const cardsContainer = document.getElementById('tally-cards-container');
   if (cardsContainer) {
+    /** 上の「昼と夜のどちらに」を描き直す。done … 選び終えた人と、その答え */
+    const drawAsk = (liveId, dateStr, done = new Map()) => {
+      const box = [...cardsContainer.querySelectorAll('[data-ask]')].find(x => x.dataset.ask === `${liveId}|${dateStr}`), live = getLiveById(liveId);
+      if (!box || !live) return;
+      box.innerHTML = slotAskHtml(live, dateStr, members, done);
+      box.hidden = !box.innerHTML;
+    };
     cardsContainer.addEventListener('click', (e) => {
+      const pick = e.target.closest('[data-pick]');
+      if (pick) {
+        const done = applySlotPick(pick);
+        if (!done) return;
+        redrawCards(pick.dataset.live, pick.dataset.date);
+        drawAsk(pick.dataset.live, pick.dataset.date, done);
+        return;
+      }
       const btn = e.target.closest('.tally-card-member');
       if (!btn) return;
 
-      const liveId = btn.dataset.live;
-      const dateStr = btn.dataset.date;
-      const memberId = btn.dataset.member;
-      const currentStatus = btn.dataset.status;
-
-      const nextStatus = { 'undecided': 'planned', 'planned': 'going', 'going': 'not_going', 'not_going': 'undecided' }[currentStatus] || 'undecided';
-      const display = { 'going': '✓', 'planned': '◯', 'not_going': '✕', 'undecided': '？' }[nextStatus];
-
-      setDayAttendance(liveId, dateStr, memberId, nextStatus);
+      const nextStatus = tap(btn);
       btn.dataset.status = nextStatus;
 
       const dot = btn.querySelector('.tally-card-status-dot');
       if (dot) {
         dot.dataset.status = nextStatus;
-        dot.textContent = display;
+        dot.textContent = STATUS_MARK[nextStatus];
       }
 
       // Update card total
@@ -502,6 +526,7 @@ function setupTallyEvents(members, filteredLives) {
         const totalEl = card.querySelector('.tally-card-total');
         if (totalEl) totalEl.textContent = total;
       }
+      if (btn.dataset.slot) { syncPending(cardsContainer, btn, '.tally-card-member'); drawAsk(btn.dataset.live, btn.dataset.date); }
 
       btn.style.transform = 'scale(1.2)';
       setTimeout(() => { btn.style.transform = ''; }, 150);
@@ -541,7 +566,7 @@ function applyFilters() {
   document.querySelectorAll('.tally-table tbody tr').forEach(row => {
     row.style.display = match(row.dataset.liveName || '', row.dataset.date || '', row.dataset.artist || '') ? '' : 'none';
   });
-  document.querySelectorAll('.tally-card').forEach(card => {
+  document.querySelectorAll('.tally-card, .slot-ask').forEach(card => {
     card.style.display = match(card.dataset.liveName || '', card.dataset.date || '', card.dataset.artist || '') ? '' : 'none';
   });
 }
@@ -551,19 +576,20 @@ function updateTotals(members) {
   members.forEach(m => { colTotals[m.id] = 0; });
   let grandTotal = 0;
 
-  const rows = document.querySelectorAll('.tally-table tbody tr');
-  rows.forEach(row => {
-    let rowTotal = 0;
-    const cells = row.querySelectorAll('.tally-cell');
-    cells.forEach((cell, cIdx) => {
-      if (cell.dataset.status === 'going') {
-        rowTotal++;
-        if (members[cIdx]) colTotals[members[cIdx].id]++;
-        grandTotal++;
-      }
+  // 合計は日ごと（昼夜2公演の日も1回）
+  const attMap = buildAttendanceLookup(), seen = new Set();
+  document.querySelectorAll('.tally-table tbody tr').forEach(row => {
+    const cells = [...row.querySelectorAll('.tally-cell')];
+    cells.forEach(({ dataset: { live, date, member } }) => {
+      const key = `${live}|${date}|${member}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      if (lookupDayAttendance(attMap, live, date, member) !== 'going') return;
+      colTotals[member]++;
+      grandTotal++;
     });
     const rowTotalCell = row.querySelector('.row-total');
-    if (rowTotalCell) rowTotalCell.textContent = rowTotal;
+    if (rowTotalCell) rowTotalCell.textContent = cells.filter(c => c.dataset.status === 'going').length;
   });
 
   const footCells = document.querySelectorAll('.tally-table tfoot .col-total');

@@ -31,7 +31,8 @@ export interface Live {
   openTime?: string | null;
   startTime?: string | null;
   /** 日付別の開場・開演時刻マップ（JSON 文字列ではなくオブジェクトで保持） */
-  dayTimes?: { date: string; openTime?: string; startTime?: string }[] | null;
+  /** 同じ日が2つあれば昼と夜（slot は「昼」「夜」） */
+  dayTimes?: { date: string; openTime?: string; startTime?: string; slot?: string }[] | null;
   /** 公式データ由来の場合の stable ID。memo 内の `[official-id:xxx]` にも記録される */
   officialId?: string | null;
   createdAt?: string | null;

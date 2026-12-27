@@ -7,6 +7,7 @@
 // ============================================
 import { getDatesForLive, getDayAttendanceStatus, getFavoriteMemberId, getLives, getMembers, getOfficialLink } from '../store.js';
 import { fetchOfficialMembers, getOfficialMemberSync } from '../officialMembers.js';
+import { slotNote } from '../daySlots.js';
 import { calendarShows, loadShows, showsOn, type CalendarShows } from '../calendarShows.js';
 import { bindGlassPick, glassPickHtml, type Pick } from '../components/GlassMenu.js';
 import { isJapaneseHoliday, shortLiveName } from '../utils.js';
@@ -224,7 +225,7 @@ function dayHtml(person: CalendarPerson, ds: string, d: Day | undefined, today: 
   const head = `<h3 class="mc-date">${+ds.slice(5, 7)}月${+ds.slice(8)}日(${WD[new Date(`${ds}T00:00:00`).getDay()]})${ds === today ? '<small>今日</small>' : ''}</h3>`;
   if (!d) return `${head}<p class="mc-none">この日の予定はありません</p>`;
   const usHtml = (l: Live) => {
-    const list = getMembers().flatMap(m => { const s = getDayAttendanceStatus(l.id, ds, m.id); return s === 'going' || s === 'planned' ? [`${esc(m.nickname || m.name)}${s === 'planned' ? '（予定）' : ''}`] : []; });
+    const list = getMembers().flatMap(m => { const s = getDayAttendanceStatus(l.id, ds, m.id); return s === 'going' || s === 'planned' ? [`${esc(m.nickname || m.name)}${[slotNote(l, ds, m.id), s === 'planned' ? '予定' : ''].filter(Boolean).map((x, i, a) => `${i ? '・' : '（'}${esc(x)}${i === a.length - 1 ? '）' : ''}`).join('')}`] : []; });
     return list.length ? `<span class="mc-us-line">${svg(ICON.ticket!, 14)}自分たちの参戦: ${list.join('、')}</span>` : '';
   };
   const shows = d.shows.map(({ live, cast }) => {

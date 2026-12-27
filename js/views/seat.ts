@@ -12,11 +12,13 @@ import { showModal, showConfirm, showToast } from '../utils.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 import { getSeats, saveSeat, removeSeats, lastSeatMember, seatBackup, type Seat } from '../seats.js';
 import { findVenue, locate, outline, middle, seatText, seatDots, seatRun, type Pt, type SeatRecord, type SeatSection, type SeatSpot, type VenueMap } from '../seatMaps.js';
+import { seatKey, seatSlot, type SlotKey } from '../showSlots.js';
+import { slotsOf, slotStatus } from '../daySlots.js';
 import { bindSeatState, seatMark } from './seatBackup.js';
 import type { Member } from '../types.js';
 
 /** 席を開く場所。back は「公演の詳細」で戻る先（ツアーから開いた時はツアー） */
-export interface SeatPlace { liveId: string; date: string; back?: string }
+export interface SeatPlace { liveId: string; date: string; back?: string; slot?: SlotKey }
 
 export const esc = (s?: string | null) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const WEEK = '日月火水木金土';
@@ -33,20 +35,28 @@ export const CHEVRON = `<svg width="8" height="14" viewBox="0 0 8 14" fill="none
 // ---------- 記録を探す ----------
 
 /** src は、記録そのものの id（クラウドに残っているかを調べる時に使う） */
-export interface ShownSeat extends Seat { src: string }
+export interface ShownSeat extends Seat { src: string; slot?: SlotKey }
 
 /** 席の記録。まとめて隠している写しに付いた席も、見えている公演の物として扱う（同じ人の物が2つあれば新しい方） */
 export function shownSeats(): ShownSeat[] {
   const map = new Map<string, ShownSeat>();
   for (const s of getSeats()) {
-    const liveId = homeLiveId(s.liveId, s.date), k = `${liveId}|${s.date}|${s.memberId}`, old = map.get(k);
-    if (!old || old.updatedAt < s.updatedAt) map.set(k, { ...s, id: k, liveId, src: s.id });
+    const liveId = homeLiveId(s.liveId, s.date), slot = seatSlot(s.id), k = seatKey(liveId, s.date, s.memberId, slot), old = map.get(k);
+    if (!old || old.updatedAt < s.updatedAt) map.set(k, { ...s, id: k, liveId, src: s.id, slot });
   }
-  return [...map.values()];
+  // 1日単位で入れた席は、同じ人の昼か夜の席を後から入れたら、そちらを見せる（消さない）
+  const all = [...map.values()], latest = new Map<string, string>();
+  for (const s of all) if (s.slot) { const k = seatKey(s.liveId, s.date, s.memberId); if (s.updatedAt > (latest.get(k) ?? '')) latest.set(k, s.updatedAt); }
+  return all.filter(s => s.slot || !(latest.get(s.id)! >= s.updatedAt));
 }
-const seatsAt = (liveId: string, date: string): ShownSeat[] => {
+const seatsAt = (liveId: string, date: string, slot?: SlotKey): ShownSeat[] => {
   const home = homeLiveId(liveId, date);
-  return shownSeats().filter(s => s.liveId === home && s.date === date);
+  return shownSeats().filter(s => s.liveId === home && s.date === date && s.slot === slot);
+};
+/** 日付。昼夜2公演の日は、どちらの公演かも */
+export const whenText = (s: { liveId: string; date: string; slot?: SlotKey }, year = false): string => {
+  const live = s.slot ? getLiveById(s.liveId) : null, x = live && slotsOf(live, s.date).find(o => o.key === s.slot);
+  return `${dayText(s.date, year)}${x ? `　${x.name}${x.team ? ` ${x.team}` : ''}` : ''}`;
 };
 
 // ---------- 図 ----------
@@ -259,7 +269,7 @@ function bindZoom(root: HTMLElement, v: VenueMap, spot: () => SeatSpot | null): 
 // ---------- 見る ----------
 
 export function openSeat(place: SeatPlace, memberId?: string): void {
-  const found = seatsAt(place.liveId, place.date);
+  const found = seatsAt(place.liveId, place.date, place.slot);
   const s = memberId ? found.find(x => x.memberId === memberId) : undefined;
   if (s) showSeat(place, s); else editSeat(place, memberId);
 }
@@ -277,9 +287,11 @@ function showSeat(place: SeatPlace, s: ShownSeat): void {
     .sort((a, b) => b.date.localeCompare(a.date)) : [];
   const past = v ? others.map(o => locate(v, o.seat!)).filter((x): x is SeatSpot => !!x) : [];
 
+  const halves = s.slot ? [] : slotsOf(live, s.date);
+
   showModal('席', `
     <div class="seat-view" style="--seat:${color(who)};">
-      <p class="seat-sub">${esc(dayText(s.date, true))}　${esc(live.venue || live.name)}</p>
+      <p class="seat-sub">${esc(whenText(s, true))}　${esc(live.venue || live.name)}</p>
       <p class="seat-number">${esc(seatText(s.seat))}</p>
       <p class="seat-who"><i></i>${esc(nick(who))}<span>${esc(live.name)}</span></p>
       ${v ? `<div class="seat-canvas">${mapSvg(v, spot, spot?.level.id, past, false)}</div>${spot?.point ? tabs(v) : ''}
@@ -288,7 +300,9 @@ function showSeat(place: SeatPlace, s: ShownSeat): void {
       : '<p class="seat-note">この会場の席表はまだありません。番号だけを残しています。</p>'}
       ${others.length ? `<h4 class="seat-head">この会場で前に座った席</h4>
         <div class="seat-list">${others.map((o, i) => `<button type="button" class="seat-row" data-other="${i}">
-          <span><b>${esc(seatText(o.seat!))}</b><small>${esc(dayText(o.date, true))}　${esc(getLiveById(o.liveId)?.name)}</small></span>${CHEVRON}</button>`).join('')}</div>` : ''}
+          <span><b>${esc(seatText(o.seat!))}</b><small>${esc(whenText(o, true))}　${esc(getLiveById(o.liveId)?.name)}</small></span>${CHEVRON}</button>`).join('')}</div>` : ''}
+      ${halves.length ? `<h4 class="seat-head">昼と夜のどちらの席ですか？</h4><p class="seat-note">前に1日分として入れた席です。選ぶまで、そのまま残しています。</p>
+        <div class="slot-ask-picks">${halves.map(x => `<button type="button" data-half="${x.key}">${esc(x.name)}${x.team ? ` ${esc(x.team)}` : ''}</button>`).join('')}</div>` : ''}
       <div class="seat-list seat-state"></div>
       <div class="seat-acts">
         <button type="button" class="btn btn-secondary" id="seat-edit">直す</button>
@@ -304,14 +318,20 @@ function showSeat(place: SeatPlace, s: ShownSeat): void {
     if (spot?.dot) setTimeout(() => { if (root.isConnected && !zoom.level()) zoom.go(2); }, 900);
   }
   bindSeatState(root.querySelector<HTMLElement>('.seat-state')!, s.src, () => openSeat(place, s.memberId));
+  root.querySelectorAll<HTMLElement>('[data-half]').forEach(b => b.addEventListener('click', () => {
+    const slot = b.dataset.half as SlotKey;
+    saveSeat(s.liveId, s.date, s.memberId, s.seat!, slot);
+    showToast('席を分けて残しました', 'success');
+    openSeat({ ...place, slot }, s.memberId);
+  }));
   root.querySelector('#seat-edit')!.addEventListener('click', () => editSeat(place, s.memberId));
   root.querySelector('#seat-back')!.addEventListener('click', () => window.showLiveDetailsModal(place.back ?? place.liveId));
   root.querySelector('#seat-delete')!.addEventListener('click', () => showConfirm(
-    '席の記録を消す', `${esc(dayText(s.date))}の${esc(nick(who))}の席（${esc(seatText(s.seat!))}）を消しますか？`,
-    () => { removeSeats(x => x.memberId === s.memberId && x.date === s.date && homeLiveId(x.liveId, x.date) === s.liveId); showToast('席の記録を消しました', 'info'); refresh(place); }, '消す'));
+    '席の記録を消す', `${esc(whenText(s))}の${esc(nick(who))}の席（${esc(seatText(s.seat!))}）を消しますか？`,
+    () => { removeSeats(x => x.memberId === s.memberId && x.date === s.date && seatSlot(x.id) === s.slot && homeLiveId(x.liveId, x.date) === s.liveId); showToast('席の記録を消しました', 'info'); refresh(place); }, '消す'));
   root.querySelectorAll<HTMLElement>('[data-other]').forEach(b => b.addEventListener('click', () => {
     const o = others[+b.dataset.other!]!;
-    showSeat({ liveId: o.liveId, date: o.date }, o);
+    showSeat({ liveId: o.liveId, date: o.date, ...(o.slot ? { slot: o.slot } : {}) }, o);
   }));
 }
 
@@ -328,13 +348,15 @@ function editSeat(place: SeatPlace, memberId?: string): void {
   if (!live || !members.length) return;
   const v = findVenue(live.venue);
   const days = getEffectiveDatesForLive(live).map(d => d.dateStr);
-  const status = (d: string, m: Member) => getDayAttendanceStatus(place.back ?? place.liveId, d, m.id) === 'going' || getDayAttendanceStatus(place.liveId, d, m.id) === 'going';
+  let date = place.date, slot = place.slot;
+  /** 日と、昼夜2公演の日は公演。「2027-02-20#1」 */
+  const spots = days.flatMap(d => { const list = slotsOf(getLiveById(homeLiveId(live.id, d)) ?? live, d); return list.length ? list.map(x => ({ v: `${d}#${x.key}`, label: `${dayText(d, true)} ${x.short}${x.team ? ` ${x.team}` : ''}` })) : [{ v: d, label: dayText(d, true) }]; });
+  const status = (d: string, m: Member) => slot ? slotStatus(live, d, m.id, slotsOf(live, d)).of[slot] === 'going' : getDayAttendanceStatus(place.back ?? place.liveId, d, m.id) === 'going' || getDayAttendanceStatus(place.liveId, d, m.id) === 'going';
 
-  let date = place.date;
   const going = members.filter(m => status(date, m));
   const last = lastSeatMember();
   let who = memberId ?? (last && members.some(m => m.id === last) ? last : going.length === 1 ? going[0]!.id : '');
-  const load = (): SeatRecord => ({ ...(seatsAt(place.liveId, date).find(s => s.memberId === who)?.seat ?? {}) });
+  const load = (): SeatRecord => ({ ...(seatsAt(place.liveId, date, slot).find(s => s.memberId === who)?.seat ?? {}) });
   let seat = load();
 
   showModal('席を記録', `
@@ -380,10 +402,10 @@ function editSeat(place: SeatPlace, memberId?: string): void {
   const drawWho = () => {
     form.style.setProperty('--seat', color(members.find(m => m.id === who)));
     const list: Pick[] = [];
-    if (days.length > 1) list.push({
-      id: 'seat-pick-day', label: '日', allLabel: dayText(place.date), selected: [date],
-      options: days.map(d => ({ value: d, label: dayText(d, true) })),
-      onChange: ([d]) => { date = d ?? place.date; seat = load(); drawAll(); },
+    if (spots.length > 1) list.push({
+      id: 'seat-pick-day', label: '日', allLabel: dayText(place.date), selected: [`${date}${slot ? `#${slot}` : ''}`],
+      options: spots.map(x => ({ value: x.v, label: x.label })),
+      onChange: ([v]) => { const [d, k] = (v ?? '').split('#'); date = d || place.date; slot = (d ? k : place.slot) as SlotKey | undefined; seat = load(); drawAll(); },
     });
     list.push({
       id: 'seat-pick-who', label: 'だれの席', allLabel: '選んでください', selected: who ? [who] : [],
@@ -467,9 +489,9 @@ function editSeat(place: SeatPlace, memberId?: string): void {
     // 番号だけで場所が決まる席は、分かった区画も一緒に残す
     if (v && !keep.section) { const s = locate(v, keep); if (s?.section && !s.mismatch && s.level.sections.length > 1) keep.section = s.section.id; }
     if (v ? !keep.level : !keep.text) { showToast(v ? '席の種類を選んでください' : '席番号を入れてください', 'error'); return; }
-    saveSeat(place.liveId, date, who, JSON.parse(JSON.stringify(keep)));
+    saveSeat(place.liveId, date, who, JSON.parse(JSON.stringify(keep)), slot);
     showToast('席を記録しました', 'success');
-    openSeat({ ...place, date }, who);
+    openSeat({ ...place, date, slot }, who);
   });
 }
 
@@ -477,17 +499,25 @@ function editSeat(place: SeatPlace, memberId?: string): void {
 
 /** その日の席の一覧と、席を入れるボタン */
 export function seatRowsHtml(place: SeatPlace): string {
-  const members = getMembers(), found = seatsAt(place.liveId, place.date);
+  const members = getMembers(), found = seatsAt(place.liveId, place.date, place.slot);
   const rows = members.flatMap(m => found.filter(s => s.memberId === m.id).map(s => ({ m, s })));
-  const data = `data-seat-live="${esc(place.liveId)}" data-seat-date="${esc(place.date)}"`;
+  const data = `data-seat-live="${esc(place.liveId)}" data-seat-date="${esc(place.date)}"${place.slot ? ` data-seat-slot="${place.slot}"` : ''}`;
   return `<div class="seat-rows">${rows.map(({ m, s }) => `<button type="button" class="seat-row" ${data} data-seat-member="${esc(m.id)}" style="--seat:${color(m)};">
       <span class="seat-row-icon">${SEAT_ICON}</span><span><b>${esc(seatText(s.seat!))}</b><small>${esc(nick(m))}</small></span><span class="seat-marks" data-seat-mark="${esc(s.src)}">${seatMark(s.src)}</span>${CHEVRON}</button>`).join('')}
     <button type="button" class="seat-row is-add" ${data}><span class="seat-row-icon">${SEAT_ICON}</span><span>${rows.length ? 'ほかの人の席を入れる' : '席番号を入れる'}</span></button></div>`;
 }
 
-export function bindSeatRows(back: string): void {
-  document.querySelectorAll<HTMLElement>('.modal-body [data-seat-live]').forEach(b => b.addEventListener('click', () => {
-    const place = { liveId: b.dataset.seatLive!, date: b.dataset.seatDate!, back };
+/** 昼夜2公演の日に、1日分として入れてあった席 */
+export function unsortedSeatsHtml(place: SeatPlace): string {
+  const members = getMembers(), rows = seatsAt(place.liveId, place.date).flatMap(s => { const m = members.find(x => x.id === s.memberId); return m ? [{ m, s }] : []; });
+  if (!rows.length) return '';
+  return `<div class="slot-block"><span class="slot-count">昼か夜かを選んでいない席</span><div class="seat-rows">${rows.map(({ m, s }) => `<button type="button" class="seat-row" data-seat-live="${esc(place.liveId)}" data-seat-date="${esc(place.date)}" data-seat-member="${esc(m.id)}" style="--seat:${color(m)};">
+      <span class="seat-row-icon">${SEAT_ICON}</span><span><b>${esc(seatText(s.seat!))}</b><small>${esc(nick(m))}　押して昼か夜を選ぶ</small></span>${CHEVRON}</button>`).join('')}</div></div>`;
+}
+
+export function bindSeatRows(back: string, root: ParentNode | null = document.querySelector('.modal-body')): void {
+  root?.querySelectorAll<HTMLElement>('[data-seat-live]').forEach(b => b.addEventListener('click', () => {
+    const place = { liveId: b.dataset.seatLive!, date: b.dataset.seatDate!, back, ...(b.dataset.seatSlot ? { slot: b.dataset.seatSlot as SlotKey } : {}) };
     if (b.dataset.seatMember) openSeat(place, b.dataset.seatMember); else editSeat(place);
   }));
 }

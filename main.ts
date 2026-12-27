@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     openTicketFromHash();
     // カレンダーに、日ごとのチームと昼夜を重ねる。中身が変わった時だけ、開いているカレンダーを描き直す
     window.addEventListener(SHOWS_CHANGED, () => {
-        if (document.querySelector('.cal-grid') && document.getElementById('modal-container')?.classList.contains('hidden') !== false) { router.currentRoute = null; router.resolve(); }
+        if (document.querySelector('.cal-grid, .tally-cards-container') && document.getElementById('modal-container')?.classList.contains('hidden') !== false) { router.currentRoute = null; router.resolve(); }
     });
     void loadShows();
     // 公式の案内にある受付の日時を入れる。開いたままのアプリでは、前に出てきた時に読み直す

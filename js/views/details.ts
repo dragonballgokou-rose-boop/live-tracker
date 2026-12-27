@@ -1,8 +1,10 @@
 // @ts-nocheck — TODO: convert to strict TypeScript incrementally
+import { slotsOf, slotStatus, slotLine } from '../daySlots.js';
+import { applySlotPick, slotAskHtml } from './slotAsk.js';
 import { getLiveById, getMemberById, getMembers, getLives, getDatesForLive, getEffectiveDatesForLive, getDayAttendanceStatus, buildAttendanceLookup, lookupDayAttendance } from '../store.js';
 import { showModal, memberAvatarHtml, isJapaneseHoliday } from '../utils.js';
 import { formatDateRange, extractPrefecture, getLiveIconHtml } from './lives.js';
-import { seatRowsHtml, bindSeatRows } from './seat.js';
+import { seatRowsHtml, unsortedSeatsHtml, bindSeatRows } from './seat.js';
 import { calendarShows, dayShowsHtml, showsHeadHtml } from '../calendarShows.js';
 import { ticketRowsHtml, bindTicketRows } from './ticket.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
@@ -101,6 +103,51 @@ function formatSaleDate(s) {
 // ============================================
 // ライブ詳細モーダル
 // ============================================
+/** 参戦・予定・不参戦・未定の人 */
+function attendanceChips({ going, planned, notGoing, undecided }) {
+    let out = '';
+    // 参戦確定 ○
+    if (going.length > 0) {
+        out += `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">`;
+        going.forEach(m => {
+            out += `<span style="display:inline-flex;align-items:center;gap:4px;background:${m.color}18;color:${m.color};border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;">
+                <span style="width:6px;height:6px;border-radius:50%;background:${m.color};flex-shrink:0;"></span>${escapeHtml(m.nickname || m.name)}</span>`;
+        });
+        out += `</div>`;
+    }
+
+    // 参戦予定 △
+    if (planned.length > 0) {
+        out += `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">`;
+        planned.forEach(m => {
+            out += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(56,189,248,0.10);color:#38bdf8;border-radius:20px;padding:3px 10px;font-size:12px;">
+                <span style="font-size:11px;">◯</span>${escapeHtml(m.nickname || m.name)}</span>`;
+        });
+        out += `</div>`;
+    }
+
+    // 不参戦 ×
+    if (notGoing.length > 0) {
+        out += `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">`;
+        notGoing.forEach(m => {
+            out += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(239,68,68,0.08);color:var(--text-tertiary);border-radius:20px;padding:3px 10px;font-size:12px;">
+                <span style="font-size:11px;color:var(--accent-red);">✕</span>${escapeHtml(m.nickname || m.name)}</span>`;
+        });
+        out += `</div>`;
+    }
+
+    // 未定 ？
+    if (undecided.length > 0) {
+        out += `<div style="display:flex;flex-wrap:wrap;gap:5px;">`;
+        undecided.forEach(m => {
+            out += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.04);color:var(--text-tertiary);border-radius:20px;padding:3px 10px;font-size:12px;">
+                <span style="font-size:11px;">？</span>${escapeHtml(m.nickname || m.name)}</span>`;
+        });
+        out += `</div>`;
+    }
+    return out;
+}
+
 /** day … カレンダーで押した日。その日の公演をいちばん上に出す */
 export function showLiveDetailsModal(liveId, day = undefined) {
     const live = getLiveById(liveId);
@@ -168,6 +215,9 @@ export function showLiveDetailsModal(liveId, day = undefined) {
 
     html += ticketRowsHtml(live);
 
+    /** 日ごとの枠の中身。昼夜を選んだ時に、その日だけ描き直す */
+    let dayInner = null;
+
     // ── 参戦スケジュール（全メンバー × 全日程）──
     html += `<h4 style="margin-bottom:12px;font-size:14px;font-weight:700;color:var(--text-primary);">参戦スケジュール</h4>`;
 
@@ -199,7 +249,8 @@ export function showLiveDetailsModal(liveId, day = undefined) {
             });
         }
 
-        dates.forEach(dateObj => {
+        dayInner = (dateObj, done = undefined) => {
+            let html = '';
             const dateStr = dateObj.dateStr;
             const d = dateObj.date;
             const dateLabel = `${d.getMonth() + 1}/${d.getDate()}(${WEEKDAYS[d.getDay()]})`;
@@ -226,68 +277,38 @@ export function showLiveDetailsModal(liveId, day = undefined) {
                 ? `Day${dateObj.dayNum}　${dateLabel}${timeStr}`
                 : `${dateLabel}${timeStr}`;
 
-            const going = [];
-            const planned = [];
-            const notGoing = [];
-            const undecided = [];
-            members.forEach(m => {
-                // ツアーの場合、記録は中の公演に付いている
-                const onShow = childForDay ? getDayAttendanceStatus(childForDay.id, dateStr, m.id) : 'undecided';
-                const status = onShow !== 'undecided' ? onShow : getDayAttendanceStatus(liveId, dateStr, m.id);
-                if (status === 'going') going.push(m);
-                else if (status === 'planned') planned.push(m);
-                else if (status === 'not-going' || status === 'not_going') notGoing.push(m);
-                else undecided.push(m);
+            // 昼夜2公演の日は、公演ごとに分ける。ツアーの場合、記録は中の公演に付いている
+            const slotLive = childForDay ?? live, slots = slotsOf(slotLive, dateStr);
+            const parts = (slots.length ? slots : [null]).map(slot => {
+                const list = { going: [], planned: [], notGoing: [], undecided: [] };
+                members.forEach(m => {
+                    const onShow = childForDay ? getDayAttendanceStatus(childForDay.id, dateStr, m.id) : 'undecided';
+                    const { of, pending } = slot ? slotStatus(slotLive, dateStr, m.id, slots) : { of: {}, pending: null };
+                    const status = slot ? of[slot.key] : onShow !== 'undecided' ? onShow : getDayAttendanceStatus(liveId, dateStr, m.id);
+                    if (status === 'going') list.going.push(m);
+                    else if (status === 'planned') list.planned.push(m);
+                    else if (status === 'not-going' || status === 'not_going') list.notGoing.push(m);
+                    else if (!pending) list.undecided.push(m); // 昼夜未選択の人は、上の欄に出す
+                });
+                return { slot, list };
             });
+            const countText = l => `参戦確定 ${l.going.length}人　参戦予定 ${l.planned.length}人`;
 
-            html += `<div style="margin-bottom:12px;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;">`;
-            html += `<div style="font-weight:700;font-size:13px;color:var(--accent-purple-light);margin-bottom:10px;">${dayLabel}　<span style="font-weight:400;font-size:12px;color:var(--text-tertiary);">参戦確定 ${going.length}人　参戦予定 ${planned.length}人</span>${showLines}${venueStr}</div>`;
+            html += `<div style="font-weight:700;font-size:13px;color:var(--accent-purple-light);margin-bottom:10px;">${dayLabel}${slots.length ? '' : `　<span style="font-weight:400;font-size:12px;color:var(--text-tertiary);">${countText(parts[0].list)}</span>${showLines}`}${venueStr}</div>`;
 
-            // 参戦確定 ○
-            if (going.length > 0) {
-                html += `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">`;
-                going.forEach(m => {
-                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:${m.color}18;color:${m.color};border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;">
-                        <span style="width:6px;height:6px;border-radius:50%;background:${m.color};flex-shrink:0;"></span>${escapeHtml(m.nickname || m.name)}</span>`;
-                });
-                html += `</div>`;
-            }
-
-            // 参戦予定 △
-            if (planned.length > 0) {
-                html += `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">`;
-                planned.forEach(m => {
-                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(56,189,248,0.10);color:#38bdf8;border-radius:20px;padding:3px 10px;font-size:12px;">
-                        <span style="font-size:11px;">◯</span>${escapeHtml(m.nickname || m.name)}</span>`;
-                });
-                html += `</div>`;
-            }
-
-            // 不参戦 ×
-            if (notGoing.length > 0) {
-                html += `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">`;
-                notGoing.forEach(m => {
-                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(239,68,68,0.08);color:var(--text-tertiary);border-radius:20px;padding:3px 10px;font-size:12px;">
-                        <span style="font-size:11px;color:var(--accent-red);">✕</span>${escapeHtml(m.nickname || m.name)}</span>`;
-                });
-                html += `</div>`;
-            }
-
-            // 未定 ？
-            if (undecided.length > 0) {
-                html += `<div style="display:flex;flex-wrap:wrap;gap:5px;">`;
-                undecided.forEach(m => {
-                    html += `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.04);color:var(--text-tertiary);border-radius:20px;padding:3px 10px;font-size:12px;">
-                        <span style="font-size:11px;">？</span>${escapeHtml(m.nickname || m.name)}</span>`;
-                });
-                html += `</div>`;
-            }
-
-            // 席（ツアーでは、その日の公演に付ける）
-            html += seatRowsHtml({ liveId: childForDay?.id ?? liveId, date: dateStr });
-
-            html += `</div>`;
-        });
+            const ask = slotAskHtml(slotLive, dateStr, members, done);
+            if (ask) html += `<div class="slot-ask">${ask}</div>`;
+            parts.forEach(({ slot, list }) => {
+                if (slot) html += `<div class="slot-block">${slotLine(slot)}<span class="slot-count">${countText(list)}</span>`;
+                html += attendanceChips(list);
+                // 席（ツアーでは、その日の公演に付ける）
+                html += seatRowsHtml({ liveId: childForDay?.id ?? liveId, date: dateStr, ...(slot ? { slot: slot.key } : {}) });
+                if (slot) html += `</div>`;
+            });
+            if (slots.length) html += unsortedSeatsHtml({ liveId: childForDay?.id ?? liveId, date: dateStr });
+            return html;
+        };
+        dates.forEach(d => { html += `<div class="live-day" data-day-block="${d.dateStr}">${dayInner(d)}</div>`; });
     }
 
     html += `</div>`;
@@ -298,6 +319,13 @@ export function showLiveDetailsModal(liveId, day = undefined) {
         `ライブ詳細：${live.name}`;
     showModal(detailTitle, html);
     bindSeatRows(liveId);
+    document.querySelectorAll('.modal-body [data-day-block]').forEach(box => box.addEventListener('click', e => {
+        const pick = e.target.closest('[data-pick]'), done = pick && applySlotPick(pick);
+        if (!done) return;
+        box.innerHTML = dayInner(dates.find(d => d.dateStr === box.dataset.dayBlock), done);
+        bindSeatRows(liveId, box);
+        if (/^#\/tally/.test(window.location.hash)) window.dispatchEvent(new CustomEvent('livetracker:slots-picked'));
+    }));
     bindTicketRows(liveId);
 }
 

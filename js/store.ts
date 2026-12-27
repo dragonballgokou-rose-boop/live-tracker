@@ -13,6 +13,7 @@ import type {
   MemberOfficialLink,
 } from './types.js';
 import { savedCode, trueCode } from './sakuCodes.js';
+import { baseKey, dayIndex, type SlotKey } from './showSlots.js';
 
 // ---------- localStorage keys ----------
 
@@ -468,7 +469,7 @@ export function dropTourCopies(tourId: string): void {
   for (const l of lives) if (l.parentId === tourId) [l.id, ...copiesOf(l.id)].forEach(id => family.add(id));
 
   const rows = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
-  const base = (k: unknown) => String(k).replace(/_\d{4}-\d{2}-\d{2}$/, '');
+  const base = (k: unknown) => baseKey(String(k));
   if (rows.some(a => family.has(base(a.liveId)) && homeOf(String(a.liveId)) !== a.liveId)) {
     saveAll(STORAGE_KEYS.ATTENDANCE, [
       ...rows.filter(a => !family.has(base(a.liveId))),
@@ -510,7 +511,7 @@ export function deleteLive(id: string): boolean {
   for (const copy of copiesOf(id)) if (!visible.has(copy)) deleteItem<Live>(STORAGE_KEYS.LIVES, copy);
   const attendance = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
   const { homeOf } = collapsedLives();
-  const filtered = attendance.filter(a => homeOf(String(a.liveId)).replace(/_\d{4}-\d{2}-\d{2}$/, '') !== id);
+  const filtered = attendance.filter(a => baseKey(homeOf(String(a.liveId))) !== id);
   saveAll(STORAGE_KEYS.ATTENDANCE, filtered);
   return deleteItem<Live>(STORAGE_KEYS.LIVES, id);
 }
@@ -611,7 +612,16 @@ export function getAttendanceByMember(memberId: string): Attendance[] {
 }
 
 export function setAttendance(liveId: string, memberId: string, status: AttendanceStatus): void {
+  setAttendances([[liveId, memberId, status]]);
+}
+
+function setAttendances(list: [string, string, AttendanceStatus][]): void {
   const attendance = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
+  for (const [liveId, memberId, status] of list) putAttendance(attendance, liveId, memberId, status);
+  saveAll(STORAGE_KEYS.ATTENDANCE, attendance);
+}
+
+function putAttendance(attendance: Attendance[], liveId: string, memberId: string, status: AttendanceStatus): void {
   const existing = attendance.findIndex(a => a.liveId === liveId && a.memberId === memberId);
 
   if (existing !== -1) {
@@ -627,7 +637,6 @@ export function setAttendance(liveId: string, memberId: string, status: Attendan
       updatedAt: new Date().toISOString(),
     });
   }
-  saveAll(STORAGE_KEYS.ATTENDANCE, attendance);
 }
 
 export function getAttendanceStatus(liveId: string, memberId: string): AttendanceStatus | null {
@@ -729,13 +738,37 @@ export function setDayAttendance(liveId: string, dateStr: string, memberId: stri
   setAttendance(dayKey, memberId, status);
 }
 
+/** その日に行くか。昼夜2公演の日は、どちらかに行けば「行く」（履歴や人数は、今までどおり1日を1回と数える） */
 export function getDayAttendanceStatus(liveId: string, dateStr: string, memberId: string): AttendanceStatus {
-  const dayKey = `${liveId}_${dateStr}`;
-  let status = getAttendanceStatus(dayKey, memberId);
-  if (status === null) {
-    status = getAttendanceStatus(liveId, memberId);
-  }
-  return status || 'undecided';
+  return lookupDayAttendance(buildAttendanceLookup(), liveId, dateStr, memberId);
+}
+
+// ---------- 昼夜2公演の日 ----------
+// 公演ごとの参戦は、1日単位の記録とは別の行（'公演id_日付#1' など）に残す。1日単位の行は書き換えない（showSlots.ts）
+
+const slotRow = (liveId: string, dateStr: string, slot: SlotKey) => `${liveId}_${dateStr}#${slot}`;
+
+/** 公演ごとの参戦を付ける */
+export function setSlotAttendance(liveId: string, dateStr: string, memberId: string, picks: Partial<Record<SlotKey, AttendanceStatus>>): void {
+  setAttendances(Object.entries(picks).map(([k, s]) => [slotRow(liveId, dateStr, k as SlotKey), memberId, s]));
+}
+
+/** その日の記録。day … 1日単位の記録、slots … 公演ごとの記録 */
+export function dayRecords(liveId: string, dateStr: string, memberId: string): { day: Attendance | null; slots: Partial<Record<SlotKey, Attendance>> } {
+  const { rows, slots } = attendanceIndex(), day = `${liveId}_${dateStr}|${memberId}`;
+  return { day: rows.get(day) ?? rows.get(`${liveId}|${memberId}`) ?? null, slots: slots.get(day) ?? {} };
+}
+
+/** その日に、だれかが行く・行かないを付けてある回 */
+export function recordedSlots(liveId: string, dateStr: string): SlotKey[] {
+  return attendanceIndex().answered.get(`${liveId}_${dateStr}`) ?? [];
+}
+
+let indexed: (ReturnType<typeof dayIndex> & { from: Attendance[] }) | null = null;
+function attendanceIndex(): ReturnType<typeof dayIndex> {
+  const from = getAttendance();
+  if (indexed?.from !== from) indexed = { ...dayIndex(from), from };
+  return indexed;
 }
 
 /**
@@ -743,12 +776,7 @@ export function getDayAttendanceStatus(liveId: string, dateStr: string, memberId
  * localStorage の読み込み・JSON.parse を 1 回で済ませ Map を返す。
  */
 export function buildAttendanceLookup(): Map<string, AttendanceStatus> {
-  const all = getAttendance();
-  const map = new Map<string, AttendanceStatus>();
-  for (const a of all) {
-    map.set(`${a.liveId}|${a.memberId}`, a.status);
-  }
-  return map;
+  return attendanceIndex().status;
 }
 
 export function lookupDayAttendance(

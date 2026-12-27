@@ -1,6 +1,7 @@
 // ============================================
 // seats — 公演の日ごと・人ごとの席番号
 //
+//   昼夜2公演の日の席は、id の後ろに昼夜の番号を足して分ける（showSlots.ts）。
 //   席は必ず端末に保存する。クラウドに席の関数（lt_seats_sync）があり、この端末で「残す」を選んでいれば、
 //   クラウドにも残す。選ぶまでは1件も送らない（合言葉を知っている人にも見えるようになるため）。
 //   受け取るのは「残す」を選んでいなくても行う。新しい端末は、合言葉を入れるだけで席が戻る。
@@ -11,6 +12,7 @@
 import { supabase } from './supabase.js';
 import { getPassphrase, isInvalidPassphraseError } from './passphrase.js';
 import type { SeatRecord } from './seatMaps.js';
+import { seatKey, seatSlot, type SlotKey } from './showSlots.js';
 
 export interface Seat {
   id: string;
@@ -48,7 +50,6 @@ function read<T>(key: string, empty: T): T {
   try { return JSON.parse(localStorage.getItem(key) || '') as T; } catch { return empty; }
 }
 const allSeats = () => read<Seat[]>(KEY, []);
-const seatId = (liveId: string, date: string, memberId: string) => `${liveId}|${date}|${memberId}`;
 
 /** 席の記録をすべて（消した物は除く） */
 export function getSeats(): Seat[] {
@@ -71,9 +72,9 @@ function write(changed: Seat[]): void {
 const stamp = (after?: string): string => new Date(Math.max(Date.now(), after ? Date.parse(after) + 1 : 0)).toISOString();
 const gone = (s: Seat): Seat => ({ ...s, seat: null, deleted: true, updatedAt: stamp(s.base) });
 
-export function saveSeat(liveId: string, date: string, memberId: string, seat: SeatRecord): void {
+export function saveSeat(liveId: string, date: string, memberId: string, seat: SeatRecord, slot?: SlotKey): void {
   localStorage.setItem(LAST_MEMBER_KEY, memberId);
-  const id = seatId(liveId, date, memberId), base = allSeats().find(s => s.id === id)?.base;
+  const id = seatKey(liveId, date, memberId, slot), base = allSeats().find(s => s.id === id)?.base;
   write([{ id, liveId, date, memberId, seat, updatedAt: stamp(base), ...(base ? { base } : {}) }]);
 }
 
@@ -87,7 +88,7 @@ export function moveSeats(to: (s: Seat) => string): void {
   for (const s of getSeats()) {
     const liveId = to(s);
     if (liveId === s.liveId) continue;
-    const id = seatId(liveId, s.date, s.memberId), there = out.get(id) ?? now.get(id);
+    const id = seatKey(liveId, s.date, s.memberId, seatSlot(s.id)), there = out.get(id) ?? now.get(id);
     if (!there || there.deleted || there.updatedAt < s.updatedAt) out.set(id, { ...s, id, liveId, base: there?.base, updatedAt: stamp(there?.base) });
     out.set(s.id, gone(s));
   }

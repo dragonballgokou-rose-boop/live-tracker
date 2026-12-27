@@ -14,7 +14,8 @@ import {
   seatBackup, setSeatBackup, seatStates, seatConflicts, resolveSeat, seatBackupAsked, markSeatBackupAsked,
   SEATS_EVENT, type Seat, type SeatConflict, type SeatState,
 } from '../seats.js';
-import { shownSeats, openSeat, dayText, nick, color, esc, CHEVRON, type ShownSeat } from './seat.js';
+import { seatSlot } from '../showSlots.js';
+import { shownSeats, openSeat, whenText, nick, color, esc, CHEVRON, type ShownSeat } from './seat.js';
 
 const cloudIcon = (mark: string) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a5 5 0 0 1-.8-9.94 6.2 6.2 0 0 1 11.9 1.02A4.5 4.5 0 0 1 17.5 19z"/>${mark}</svg>`;
 const ICON: Record<SeatState, string> = {
@@ -39,7 +40,7 @@ const shownConflicts = (): SeatConflict[] => {
 
 const seatLine = (s: Seat, attr = '', small = '') => {
   const live = getLiveById(s.liveId), m = who(s);
-  const inner = `<span class="seat-who-dot"></span><span><b>${esc(seatText(s.seat!))}</b><small>${esc(`${dayText(s.date, true)}　${live?.venue || live?.name || ''}　${nick(m)}`)}${small ? `<br>${small}` : ''}</small></span>`;
+  const inner = `<span class="seat-who-dot"></span><span><b>${esc(seatText(s.seat!))}</b><small>${esc(`${whenText(s, true)}　${live?.venue || live?.name || ''}　${nick(m)}`)}${small ? `<br>${small}` : ''}</small></span>`;
   return attr ? `<button type="button" class="seat-row" ${attr} style="--seat:${color(m)};">${inner}${CHEVRON}</button>`
     : `<div class="seat-row is-still" style="--seat:${color(m)};">${inner}</div>`;
 };
@@ -120,7 +121,7 @@ function bindSheet(root: HTMLElement): void {
   root.querySelectorAll<HTMLElement>('[data-conflict]').forEach(b => b.addEventListener('click', () => showSeatConflict(b.dataset.conflict!)));
   root.querySelectorAll<HTMLElement>('[data-open]').forEach(b => b.addEventListener('click', () => {
     const s = listed().find(x => x.id === b.dataset.open);
-    if (s) openSeat({ liveId: s.liveId, date: s.date }, s.memberId);
+    if (s) openSeat({ liveId: s.liveId, date: s.date, ...(s.slot ? { slot: s.slot } : {}) }, s.memberId);
   }));
 }
 
@@ -134,7 +135,7 @@ export function showSeatConflict(id: string, then: () => void = showSeatBackup):
       <small>${title}</small><b>${esc(seatText(s.seat!))}</b><small>${clock(s.updatedAt)}に入れた席</small></button>`;
   showModal('どちらの席を残しますか', `
     <div class="seat-view" id="seat-conflict" style="--seat:${color(m)};">
-      <p class="seat-sub">${esc(dayText(c.mine.date, true))}　${esc(live?.venue || live?.name)}</p>
+      <p class="seat-sub">${esc(whenText({ ...c.mine, slot: seatSlot(c.mine.id) }, true))}　${esc(live?.venue || live?.name)}</p>
       <p class="seat-who"><i></i>${esc(nick(m))}<span>${esc(live?.name)}</span></p>
       <div class="seat-keeps">${card('mine', 'この端末の席', c.mine)}${card('cloud', 'クラウドの席（ほかの端末で入れた席）', c.cloud)}</div>
       <p class="seat-note">選んだ席が、どの端末にも出ます。選ばなかった方は消えます。</p>

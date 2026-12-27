@@ -2,7 +2,9 @@
 // ============================================
 // Lives Management View
 // ============================================
-import { getLives, addLive, updateLive, deleteLive, dropTourCopies, getMembers, getDayAttendanceStatus, setDayAttendance, getDatesForLive } from '../store.js';
+import { slotsOf, slotStatus, slotLine } from '../daySlots.js';
+import { STATUS_WORD } from './slotAsk.js';
+import { getLives, setSlotAttendance, addLive, updateLive, deleteLive, dropTourCopies, getMembers, getDayAttendanceStatus, setDayAttendance, getDatesForLive } from '../store.js';
 import { showModal, closeModal, showToast, showConfirm, isJapaneseHoliday, resizeImageToBase64, DEFAULT_ARTIST, resolveDefaultArtistFilter, shortLiveName, nearestFirst } from '../utils.js';
 import { LIVE_ICONS, DEFAULT_LIVE_ICON, liveIconId, liveIconSvg } from '../liveIcons.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
@@ -30,6 +32,14 @@ function getDateRange(dateStart, dateEnd) {
   return dates;
 }
 
+/** 日ごとの時間の欄に、今書いてある物。昼夜2公演の日は2行 */
+const readDayTimeRows = () => [...document.querySelectorAll('#live-day-times-section .day-time-row')].map(row => ({
+  date: row.dataset.date,
+  openTime: row.querySelector('.day-time-open')?.value || '',
+  startTime: row.querySelector('.day-time-start')?.value || '',
+  ...(row.dataset.slot ? { slot: row.dataset.slot } : {}),
+}));
+
 function renderDayTimesSection(dateStart, dateEnd, existingDayTimes, applyAllChecked = false) {
   const section = document.getElementById('live-day-times-section');
   if (!section) return;
@@ -40,10 +50,10 @@ function renderDayTimesSection(dateStart, dateEnd, existingDayTimes, applyAllChe
   }
   // 既存値をdateをキーにしたマップに
   const existingMap = {};
-  (existingDayTimes || []).forEach(dt => { existingMap[dt.date] = dt; });
+  (existingDayTimes || []).forEach(dt => { (existingMap[dt.date] ??= []).push(dt); });
 
   const multiDay = dates.length > 1;
-  const firstExisting = existingMap[dates[0]] || {};
+  const firstExisting = existingMap[dates[0]]?.[0] || {};
 
   let html = '';
 
@@ -75,30 +85,37 @@ function renderDayTimesSection(dateStart, dateEnd, existingDayTimes, applyAllChe
   }
 
   html += dates.map((dateStr, i) => {
+    const two = (existingMap[dateStr] || []).length > 1;
     const d = new Date(dateStr);
     const dateLabel = `${d.getMonth() + 1}/${d.getDate()}(${WEEKDAYS[d.getDay()]})`;
     const dayLabel = multiDay ? `Day${i + 1}　${dateLabel}` : dateLabel;
-    const existing = existingMap[dateStr] || {};
-    const openVal = existing.openTime || '';
-    const startVal = existing.startTime || '';
-    return `<div class="day-time-row" data-date="${dateStr}" style="padding:10px 0;border-bottom:1px solid var(--border-color);">
-      <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">${dayLabel}</div>
+    return (two ? existingMap[dateStr].slice(0, 2) : [existingMap[dateStr]?.[0] || {}]).map((existing, k) => `<div class="day-time-row" data-date="${dateStr}"${two ? ` data-slot="${'昼夜'[k]}"` : ''} style="padding:10px 0;border-bottom:1px solid var(--border-color);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;"><span>${dayLabel}${two ? `　${'昼夜'[k]}公演` : ''}</span>${k === 0 ? `<button type="button" class="slot-link" data-two-shows="${dateStr}">${two ? '1公演に戻す' : '昼夜2公演にする'}</button>` : ''}</div>
       <div style="display:flex;gap:12px;">
         <div style="flex:1;">
           <label style="font-size:11px;color:var(--text-tertiary);display:block;margin-bottom:4px;">開場</label>
-          <input type="time" class="form-input day-time-open" value="${openVal}" style="width:100%;box-sizing:border-box;" />
+          <input type="time" class="form-input day-time-open" value="${existing.openTime || ''}" style="width:100%;box-sizing:border-box;" />
         </div>
         <div style="flex:1;">
           <label style="font-size:11px;color:var(--text-tertiary);display:block;margin-bottom:4px;">開演</label>
-          <input type="time" class="form-input day-time-start" value="${startVal}" style="width:100%;box-sizing:border-box;" />
+          <input type="time" class="form-input day-time-start" value="${existing.startTime || ''}" style="width:100%;box-sizing:border-box;" />
         </div>
       </div>
-    </div>`;
+    </div>`).join('');
   }).join('');
 
   if (multiDay) html += `</div>`; // day-times-per-day を閉じる
 
   section.innerHTML = html;
+
+  // 昼夜2公演にする・戻す。書いてある時刻は残す
+  section.querySelectorAll('[data-two-shows]').forEach(b => b.addEventListener('click', () => {
+    const day = b.dataset.twoShows, rows = readDayTimeRows();
+    const mine = rows.filter(r => r.date === day), rest = rows.filter(r => r.date !== day);
+    const next = mine.length > 1 ? [{ ...mine[0], slot: undefined }] : [{ ...mine[0], slot: '昼' }, { date: day, openTime: '', startTime: '', slot: '夜' }];
+    renderDayTimesSection(dateStart, dateEnd, [...rest, ...next], false);
+    section.dispatchEvent(new CustomEvent('glass-change', { bubbles: true }));
+  }));
 
   // チェックボックスの切り替えイベント
   if (multiDay) {
@@ -1243,7 +1260,7 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
       ? [{ date: live.dateStart || live.date || '', openTime: live.openTime || '', startTime: live.startTime || '' }]
       : [])) : [];
     // 全日程が同じ時間の場合は「全日程に同じ時間を設定」を自動チェック
-    const initApplyAll = initDayTimes.length > 1 && initDayTimes.every(dt =>
+    const initApplyAll = initDayTimes.length > 1 && !initDayTimes.some(dt => dt.slot) && initDayTimes.every(dt =>
       dt.openTime === initDayTimes[0].openTime && dt.startTime === initDayTimes[0].startTime
     );
     renderDayTimesSection(
@@ -1255,29 +1272,17 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
     const refreshDayTimes = () => {
       // 現在入力済みの値を保持して再描画
       const applyAll = document.getElementById('day-times-apply-all')?.checked || false;
-      const currentVals = {};
-      if (applyAll) {
-        const commonOpen = document.getElementById('day-times-common-open')?.value || '';
-        const commonStart = document.getElementById('day-times-common-start')?.value || '';
-        getDateRange(
-          document.getElementById('live-date-start').value,
-          document.getElementById('live-date-end').value
-        ).forEach(dateStr => {
-          currentVals[dateStr] = { date: dateStr, openTime: commonOpen, startTime: commonStart };
-        });
-      } else {
-        document.querySelectorAll('#live-day-times-section .day-time-row').forEach(row => {
-          currentVals[row.dataset.date] = {
-            date: row.dataset.date,
-            openTime: row.querySelector('.day-time-open')?.value || '',
-            startTime: row.querySelector('.day-time-start')?.value || '',
-          };
-        });
-      }
+      const currentVals = applyAll
+        ? getDateRange(document.getElementById('live-date-start').value, document.getElementById('live-date-end').value).map(date => ({
+          date,
+          openTime: document.getElementById('day-times-common-open')?.value || '',
+          startTime: document.getElementById('day-times-common-start')?.value || '',
+        }))
+        : readDayTimeRows();
       renderDayTimesSection(
         document.getElementById('live-date-start').value,
         document.getElementById('live-date-end').value,
-        Object.values(currentVals),
+        currentVals,
         applyAll
       );
     };
@@ -1315,12 +1320,7 @@ function openLiveModal(live = null, defaultParentId = null, parentTour = null) {
         dayTimesData.push({ date: dateStr, openTime: commonOpen, startTime: commonStart });
       });
     } else {
-      document.querySelectorAll('#live-day-times-section .day-time-row').forEach(row => {
-        const date = row.dataset.date;
-        const openTime = row.querySelector('.day-time-open')?.value || '';
-        const startTime = row.querySelector('.day-time-start')?.value || '';
-        if (date) dayTimesData.push({ date, openTime, startTime });
-      });
+      dayTimesData.push(...readDayTimeRows());
     }
     // 後方互換: 1日目の値をトップレベルにも保持
     const firstDay = dayTimesData[0] || {};
@@ -1381,12 +1381,14 @@ function buildAttendanceSection(live) {
 
   const daysHtml = dates.map(d => {
     const wd = WEEKDAYS[d.date.getDay()];
-    const membersHtml = members.map(m => {
-      const status = getDayAttendanceStatus(live.id, d.dateStr, m.id);
+    const slots = slotsOf(live, d.dateStr);
+    const row = slot => members.map(m => {
+      const at = slot ? slotStatus(live, d.dateStr, m.id, slots) : null;
+      const status = slot ? at.of[slot.key].replace('_', '-') : getDayAttendanceStatus(live.id, d.dateStr, m.id);
       const s = sty(status);
       return `
         <button type="button" class="att-toggle-btn"
-          data-live-id="${live.id}" data-date="${d.dateStr}" data-member-id="${m.id}" data-status="${status}"
+          data-live-id="${live.id}" data-date="${d.dateStr}" data-member-id="${m.id}" data-status="${status}"${slot ? ` data-slot="${slot.key}"` : ''}${at?.pending ? ` data-pending="${at.pending}" title="昼夜未選択（${STATUS_WORD[at.pending]}）"` : ''}
           style="border-color:${s.border};">
           <span class="att-toggle-avatar" style="background:${m.color};">${m.avatar ? `<img src="${m.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;" />` : escapeHtml(m.name.charAt(0))}</span>
           <span class="att-toggle-label" style="color:${s.color};">${s.label}</span>
@@ -1394,13 +1396,14 @@ function buildAttendanceSection(live) {
         </button>
       `;
     }).join('');
+    const membersHtml = slots.length ? slots.map(x => `${slotLine(x)}<div class="att-members-row">${row(x)}</div>`).join('') : row(null);
 
     return isMulti
       ? `<div class="att-day-row">
           <span class="att-day-head">Day${d.dayNum}<br><small>${parseInt(d.dateStr.slice(5, 7))}/${parseInt(d.dateStr.slice(8))}(${wd})</small></span>
-          <div class="att-members-row">${membersHtml}</div>
+          <div class="${slots.length ? 'att-slots' : 'att-members-row'}">${membersHtml}</div>
         </div>`
-      : `<div class="att-members-row">${membersHtml}</div>`;
+      : `<div class="${slots.length ? 'att-slots' : 'att-members-row'}">${membersHtml}</div>`;
   }).join('');
 
   return `
@@ -1425,8 +1428,12 @@ function setupAttendanceToggles() {
   document.querySelectorAll('.att-toggle-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const { liveId, date, memberId } = btn.dataset;
-      const next = cycle[btn.dataset.status] || 'going';
-      setDayAttendance(liveId, date, memberId, next);
+      const { slot, pending } = btn.dataset;
+      const next = pending && btn.dataset.status === 'undecided' ? pending : cycle[btn.dataset.status] || 'going';
+      if (slot) {
+        setSlotAttendance(liveId, date, memberId, { [slot]: next.replace('-', '_') });
+        document.querySelectorAll('.att-toggle-btn').forEach(b => { if (b.dataset.date === date && b.dataset.memberId === memberId) delete b.dataset.pending; });
+      } else setDayAttendance(liveId, date, memberId, next);
       btn.dataset.status = next;
       const d = display[next];
       btn.querySelector('.att-toggle-label').textContent = d.label;

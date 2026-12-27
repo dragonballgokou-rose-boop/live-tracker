@@ -9,7 +9,9 @@ import {
 } from '../photoAsk.js';
 import { fetchOfficialMembers } from '../officialMembers.js';
 import { askLive, isLiveQuestion, type LiveAnswer, type LiveContext, type ShowEntry } from '../liveAsk.js';
-import { getDayAttendanceStatus, getLives, getMembers } from '../store.js';
+import { getDayAttendanceStatus, getLiveById, getLives, getMembers } from '../store.js';
+import { slotsOf, slotStatus } from '../daySlots.js';
+import { isYes, slotKeyOf } from '../showSlots.js';
 import { getTicketPrefs, getTickets, markOf } from '../tickets.js';
 import { fetchPhotoRates, type RatesFile } from '../photoRates.js';
 import { showModal } from '../utils.js';
@@ -91,7 +93,13 @@ export async function showPhotoAsk(open?: string | null): Promise<void> {
     return {
       lives: getLives(), entries: shows?.lives ?? [], tickets: getTickets(), now: Date.now(),
       mark: t => (me ? markOf(t, me) : null),
-      going: (id, d) => people.some((p: string) => ['going', 'planned'].includes(getDayAttendanceStatus(id, d, p))),
+      // 昼夜2公演の日は、行く方の公演だけ。昼夜未選択の人がいれば両方
+      going: (id, d, slot) => people.some((p: string) => {
+        const live = slot ? getLiveById(id) : null, slots = live ? slotsOf(live, d) : [];
+        if (!live || !slots.length) return isYes(getDayAttendanceStatus(id, d, p));
+        const { of, pending } = slotStatus(live, d, p, slots);
+        return isYes(pending) || isYes(of[slotKeyOf(slot, 0)]);
+      }),
       members: t => { const p = parse(t, context()); return { found: p.members, other: p.other }; },
     };
   };

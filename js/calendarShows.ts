@@ -60,7 +60,7 @@ export function entryOf(live: Live): Entry | null {
 /** その日の公演。登録してある時刻を優先し、チームと昼夜は公式の案内から */
 export function showsOn(live: Live, ds: string): Show[] {
   const official = entryOf(live)?.days[ds] ?? [];
-  const mine = (live.dayTimes || []).filter(t => t.date === ds && (t.startTime || t.openTime)).map(t => ({ open: t.openTime, start: t.startTime }));
+  const mine = (live.dayTimes || []).filter(t => t.date === ds && (t.startTime || t.openTime || t.slot)).map((t, i, all): Show => ({ ...(all.length > 1 ? { slot: t.slot || '昼夜'[i] } : {}), open: t.openTime, start: t.startTime }));
   if (!mine.length && startOf(live) === endOf(live) && (live.startTime || live.openTime)) mine.push({ open: live.openTime ?? undefined, start: live.startTime ?? undefined });
   if (official.length > 1 || !mine.length) return official.length ? official : [{}];
   return mine.length === 1 ? [{ ...official[0], ...JSON.parse(JSON.stringify(mine[0])) }] : mine;

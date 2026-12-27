@@ -853,12 +853,10 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
 }
 
 .tally-card-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px 10px;
   background: rgba(255, 255, 255, 0.02);
-  border-bottom: 1px solid var(--glass-border);
   cursor: pointer;
   transition: background var(--transition-fast);
 }
@@ -867,69 +865,47 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator {
   background: rgba(139, 92, 246, 0.1);
 }
 
-.tally-card-title-wrap {
-  flex: 1;
-  min-width: 0;
-}
-
 .tally-card-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 2px;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tally-card-day-badge {
-  display: inline-block;
-  background: var(--gradient-primary);
-  color: white;
-  font-size: 9px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: var(--radius-full);
-  vertical-align: middle;
-  margin-left: 4px;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.tally-card-date {
-  font-size: 11px;
-  color: var(--text-tertiary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tally-card-total-wrap {
   display: flex;
-  align-items: baseline;
-  gap: 2px;
-  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
 }
 
+.tally-card-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.tally-card-line svg { flex: none; margin-right: -4px; }
+.tally-card-line b { font-weight: 700; color: var(--text-primary); }
+.tally-card-line .badge { font-size: 11px; }
+
+/* 人数は左に置く（右下の丸いボタンに隠れないように） */
+.tally-card-count {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
 .tally-card-total {
   font-size: 22px;
   font-weight: 800;
+  line-height: 1.1;
   color: var(--accent-purple-light);
-  line-height: 1;
-}
-
-.tally-card-total-label {
-  font-size: 11px;
-  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
 }
 
 .tally-card-members {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 10px 14px;
+  padding: 4px 14px 12px;
 }
 
 .tally-card-member {
@@ -5129,6 +5105,33 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .show-roster mark { background: none; color: #ffb3d6; font-weight: 700; }
 .show-roster mark .cal-oshi { margin-right: 2px; vertical-align: -1px; }
 .show-src { justify-self: start; font-size: 13px; color: var(--accent-cyan); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 昼夜2公演の日（js/daySlots.ts、js/views/slotAsk.ts） */
+.slot-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.slot-name { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 800; }
+.slot-gone, .slot-count { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.tally-table .slot-line { margin-top: 5px; }
+.live-day { margin-bottom: 12px; padding: 12px; background: rgba(0, 0, 0, 0.2); border-radius: 14px; }
+.slot-block { display: grid; gap: 8px; padding: 12px 0 6px; }
+.slot-block + .slot-block { border-top: 1px solid rgba(255, 255, 255, .08); }
+.att-slots { display: grid; gap: 8px; min-width: 0; flex: 1; }
+.slot-ask { display: grid; gap: 10px; padding: 14px; border-radius: 22px; background: rgba(150, 148, 190, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+.slot-ask[hidden] { display: none; }
+.slot-ask > strong { font-size: 15px; font-weight: 700; line-height: 1.45; }
+.slot-ask > p { margin: -6px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
+.slot-ask-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.slot-ask-who { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.slot-ask-who b, .slot-ask-who small { display: block; line-height: 1.35; }
+.slot-ask-who b { font-size: 14px; font-weight: 700; }
+.slot-ask-who small { font-size: 12px; color: var(--text-secondary); }
+.slot-ask-avatar { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; font-size: 14px; font-weight: 800; color: #fff; }
+.slot-ask-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.slot-ask-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.slot-ask-picks button { min-width: 52px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; font: inherit; font-size: 14px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, .13); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 12px rgba(0, 0, 0, .18); cursor: pointer; transition: transform 160ms ease; }
+.slot-ask-picks button:active { transform: scale(1.06); }
+.slot-ask-picks button:focus-visible, .slot-link:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: 2px; }
+.slot-link { min-height: 44px; margin: -12px 0; padding: 0 4px; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--accent-purple-light); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .slot-ask-picks button { transition: none; } }
 
 /* ライブごとの印（--m … ライブの色） */
 .live-mark { position: relative; display: inline-block; flex: none; width: 1.5em; height: 1.5em; line-height: 0; }

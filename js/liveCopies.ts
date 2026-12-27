@@ -18,7 +18,7 @@ export interface CollapsedLives {
   lives: Live[];
   /** 見えている公演・ツアーの id → まとめた写しの id（ツアーの分には、公演として見せている物も入る） */
   hiddenBy: Map<string, string[]>;
-  /** 保存してある記録の宛先（'公演id' か '公演id_日付'）→ 見えている公演での宛先 */
+  /** 保存してある記録の宛先（'公演id'、'公演id_日付'、昼夜は '公演id_日付#1'）→ 見えている公演での宛先 */
   homeOf: (liveKey: string) => string;
   /** 宛先を見えている公演に直した参戦の記録 */
   attendance: Attendance[];
@@ -196,11 +196,11 @@ export function collapseCopies(raw: Live[], attendance: Attendance[]): Collapsed
   for (const l of out) if (l.parentId && !isTour(l)) byTour.set(l.parentId, [...(byTour.get(l.parentId) ?? []), l]);
   const startsAt = (tour: string, s: string) => raw.some(l => l.parentId === tour && !isTour(l) && startOf(l) === s);
   const homeOf = (liveKey: string): string => {
-    const m = /^(.*)_(\d{4}-\d{2}-\d{2})$/.exec(liveKey);
-    const id = m ? m[1]! : liveKey, date = m?.[2];
+    const m = /^(.*)_(\d{4}-\d{2}-\d{2})(#\d)?$/.exec(liveKey);
+    const id = m ? m[1]! : liveKey, date = m?.[2], slot = m?.[3] ?? '';
     const l = byId.get(id);
     if (!l) return liveKey;
-    const to = (x: string) => (date ? `${x}_${date}` : x);
+    const to = (x: string) => (date ? `${x}_${date}${slot}` : x);
     if (!isTour(l)) return to(shownFor.get(id) ?? id);
     const lead = leader.get(id)!;
     if (lead !== l && visible.has(id)) return liveKey;          // 公演として見せている
