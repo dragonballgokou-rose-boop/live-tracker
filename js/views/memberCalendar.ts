@@ -66,7 +66,8 @@ function firstPerson(index: CalendarIndex): { person: CalendarPerson | undefined
 export async function renderMemberCalendar(box: HTMLElement): Promise<void> {
   const me = ++drawing;
   if (!box.firstElementChild) box.innerHTML = '<p class="mc-note">読み込んでいます</p>';
-  const [index] = await Promise.all([loadIndex(), loadShows(), fetchOfficialMembers().catch(() => null)]);
+  const [index, , official] = await Promise.all([loadIndex(), loadShows(), fetchOfficialMembers().catch(() => null)]);
+  if (official) faces = new Map(official.members.filter(m => m.imgUrl).map(m => [`${m.group}${plainName(m.name)}`, m.imgUrl!]));
   if (me !== drawing || !box.isConnected) return;
   const { person, oshi } = index ? firstPerson(index) : { person: undefined, oshi: [] };
   const [data, group] = person ? await Promise.all([loadPerson(person.key), loadLives(person.group)]) : [null, null];
@@ -128,7 +129,7 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
   }
 
   // ── 選ぶ所 ──
-  const face = getOfficialMemberSyncByName(person);
+  const face = faces.get(`${person.group}${plainName(person.name)}`);
   const who: Pick = {
     id: 'mc-person', label: 'メンバー', allLabel: '', selected: [person.key],
     options: [...oshi.map(p => ({ p, group: '推しメン' })), ...index.members.filter(p => !oshi.includes(p)).map(p => ({ p, group: ARTIST[p.group]! }))]
@@ -210,11 +211,7 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
 }
 
 /** 顔写真は、今のメンバー一覧にある公式の写真の場所をそのまま使う */
-let faces: Map<string, string> | null = null;
-function getOfficialMemberSyncByName(p: CalendarPerson): string | null {
-  if (!faces) void fetchOfficialMembers().then(f => { faces = new Map(f.members.filter(m => m.imgUrl).map(m => [`${m.group}${plainName(m.name)}`, m.imgUrl!])); }, () => {});
-  return faces?.get(`${p.group}${plainName(p.name)}`) ?? null;
-}
+let faces = new Map<string, string>();
 
 // ── 押した日の一覧 ──
 const why = (state: keyof typeof WHY, title: string) => (state === 'group' && /アンダーライブ/.test(title) ? 'アンダーメンバーの公演です。出演者の名前は公式の予定にありません' : WHY[state]);
