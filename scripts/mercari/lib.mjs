@@ -439,6 +439,7 @@ export function findSeriesCandidates(unmatched, seriesDefs, { minMembers = 4, mi
       firstSeenAt: seen[0] || null,
       lastSeenAt: seen[seen.length - 1] || null,
       sampleIds: items.slice(0, 5).map(i => i.id),
+      allIds: items.slice(0, 300).map(i => i.id),
     };
   });
 }
@@ -450,4 +451,180 @@ function topLabel(labels) {
 /** 枠に入らなかった商品の記録を、今回の分と合わせて windowDays 日分だけ残す（同じ id は最初に見た日時を保つ） */
 export function mergeUnmatched(existing, fresh, { now, windowDays, max = 3000 }) {
   return mergeObservations(existing, fresh, { now, windowDays }).slice(0, max);
+}
+
+// ── ばら売り（ヨリ・チュウ・ヒキ） ─────────────────────────────
+// 題名の書き方の違いを拾う。「中」は名前（中西など）にも出るので、前後が区切りのときだけ数える
+export const CUT_LABELS = { yori: 'ヨリ', chu: 'チュウ', hiki: 'ヒキ' };
+const CUT_PATTERNS = {
+  yori: /ヨリ|寄り/,
+  chu: /チュウ|(^|[\s　、,・/【「(（])中([\s　、,・/】」)）]|1枚|$)/,
+  hiki: /ヒキ|引き/,
+};
+const CUT_MULTI_RE = /(\d+)\s*(種|枚)|セミコン|コンプ|まとめ|セット|おまけ|＋|\+|&|＆/;
+
+/**
+ * 題名がばら売りなら { kind: 'single', cuts: ['yori'] } か { kind: 'pair', cuts: ['yori','chu'] } を返す。
+ * 2種・複数枚・コンプ・まとめ・「座り」入りなど、1枚と言い切れない物は null（相場に入れない）。
+ */
+export function parseCut(title) {
+  const t = String(title ?? '').normalize('NFKC');
+  if (/座り/.test(t)) return null;
+  const cuts = Object.keys(CUT_PATTERNS).filter(k => CUT_PATTERNS[k].test(t));
+  if (!cuts.length || cuts.length > 2) return null;
+  const m = t.match(/(\d+)\s*(種|枚)/g) || [];
+  const counts = m.map(x => parseInt(x, 10));
+  if (cuts.length === 1) {
+    // 「ヨリ2種」「ヨリ 2枚」は同じカットの別テーマ。1枚と数えない
+    if (counts.some(n => n !== 1)) return null;
+    if (/セミコン|コンプ|まとめ|セット|おまけ/.test(t)) return null;
+    return { kind: 'single', cuts };
+  }
+  // 2カット: 「ヨリ チュウ」「ヨリ＋ヒキ」「セミコンプ」など。3枚以上や別の衣装との組み合わせは除く
+  if (counts.some(n => n !== 2)) return null;
+  if (/コンプ(?!.*セミ)|まとめ|おまけ/.test(t.replace(/セミコンプ|セミコン/g, ''))) return null;
+  return { kind: 'pair', cuts: cuts.sort() };
+}
+
+/** コンプの条件の語（コンプ・3種など）を除いた、衣装の条件だけで題名が枠に合うか */
+export function titleFitsCostume(title, series, globalExclude = []) {
+  const t = normalizeText(title);
+  const has = w => t.includes(normalizeText(w));
+  const full = new Set((series.fullSetAny || ['コンプ', '3種', '3枚']).map(w => normalizeText(w)));
+  const notFull = w => !full.has(normalizeText(w)) && !/^\d+(種|枚)$/.test(normalizeText(w));
+  if ((series.requireAll || []).filter(notFull).some(w => !has(w))) return false;
+  const any = (series.requireAny || []).filter(notFull);
+  if (any.length && !any.some(has)) return false;
+  for (const g of series.requireEach || []) {
+    const words = g.filter(notFull);
+    if (!words.length) continue;
+    if (!words.some(has)) return false;
+  }
+  if (!(series.requireAll || []).filter(notFull).length && !any.length && !(series.requireEach || []).some(g => g.filter(notFull).length)) return false;
+  const ex = (series.excludeAny || []).filter(w => !/^\d+(種|枚)$/.test(normalizeText(w)) && !/コンプ/.test(w));
+  if (ex.some(has)) return false;
+  if ((globalExclude || []).some(has)) return false;
+  return true;
+}
+
+/** ばら売りの売り切れ（{id,title,price,member,firstSeenAt}）を枠とカットに振り分ける。2つ以上の枠に合う物は入れない */
+export function classifyCuts(items, seriesDefs, globalExclude = []) {
+  const out = [];
+  for (const it of items || []) {
+    if (!it || !it.member || !it.price) continue;
+    const cut = parseCut(it.title);
+    if (!cut) continue;
+    const fits = (seriesDefs || []).filter(s => titleFitsCostume(it.title, s, globalExclude));
+    // 3種コンプと6種コンプのように同じ衣装の枠が複数あるときは、1人分の枚数が少ない方に寄せる。衣装の違う枠に2つ合う物は入れない
+    const sig = s => [...(s.requireEach || []).flat(), ...(s.requireAll || []), ...(s.requireAny || [])]
+      .filter(w => !/コンプ|^\d+(種|枚)$|フルコンプ/.test(w)).map(normalizeText).sort().join('|');
+    if (!fits.length) continue;
+    if (new Set(fits.map(sig)).size > 1) continue;
+    const byCostume = fits.sort((a, b) => (a.cutsPerSet || 3) - (b.cutsPerSet || 3));
+    out.push({ id: it.id, seriesId: byCostume[0].id, member: it.member, price: it.price, title: String(it.title).slice(0, 120), firstSeenAt: it.firstSeenAt, kind: cut.kind, cuts: cut.cuts });
+  }
+  return out;
+}
+
+/** 枠×メンバーごとに、カット別の1枚の値段と、2枚の組の値段をまとめる。件数が minCount 未満は few: true */
+export function buildCutStats(cutItems, { minCount = 3 } = {}) {
+  const map = new Map();
+  for (const it of cutItems || []) {
+    const k = `${it.seriesId}::${it.member}`;
+    if (!map.has(k)) map.set(k, { seriesId: it.seriesId, member: it.member, single: {}, pair: {} });
+    const e = map.get(k);
+    const bucket = it.kind === 'single' ? e.single : e.pair;
+    const ck = it.cuts.join('+');
+    (bucket[ck] ||= []).push(it);
+  }
+  const stat = list => {
+    const prices = list.map(x => x.price);
+    return { median: median(prices), n: prices.length, low: Math.min(...prices), high: Math.max(...prices), few: prices.length < minCount, ids: list.map(x => x.id) };
+  };
+  return [...map.values()].map(e => {
+    const single = Object.fromEntries(Object.entries(e.single).map(([k, v]) => [k, stat(v)]));
+    const pair = Object.fromEntries(Object.entries(e.pair).map(([k, v]) => [k, stat(v)]));
+    const top = Object.entries(single).sort((a, b) => b[1].median - a[1].median)[0];
+    return { seriesId: e.seriesId, member: e.member, single, pair, topCut: top ? top[0] : null };
+  });
+}
+
+// ── 新しい種類を自動で枠にする ─────────────────────────────────
+// 衣装の名前としては広すぎる語（どの衣装にも付く）
+const GENERIC_COSTUME = new Set(['私服', '制服', '衣装', 'スペシャル衣装', 'ライブ', 'ツアー', 'リアルミーグリ', 'リアミ', 'ミーグリ', '京都', '会場', 'webshop限定', '限定', 'ランダム'].map(w => normalizeText(w)));
+/**
+ * 候補（findSeriesCandidates の結果）のうち、次をすべて満たす物を自動の枠にする。
+ *  - 人数 minMembers 以上、売れた件数 minItems 以上
+ *  - 題名に枚数（3種・3枚など）が書かれた出品が半分以上あり、そのうち同じ枚数が 8 割以上
+ *  - 衣装名がカタカナ・漢字の語で、月や年だけの帯（2026.February など）ではない
+ * 満たさない物は候補のまま残す（相場には入れない）。
+ */
+export function promoteCandidates(candidates, unmatched, { minMembers = 6, minItems = 10, minCountedItems = 4, sameCountShare = 0.8, cutsAllowed = [3], today = new Date() } = {}) {
+  const byId = new Map((unmatched || []).map(u => [u.id, u]));
+  const auto = [], held = [];
+  for (const c of candidates || []) {
+    const reasons = [];
+    if (c.memberCount < minMembers) reasons.push(`人数が${minMembers}人に足りない`);
+    if (c.itemCount < minItems) reasons.push(`件数が${minItems}件に足りない`);
+    const plain = String(c.label).replace(/×/g, '');
+    if (!/[ァ-ヶ一-龠]{2,}/.test(plain) || MONTH_SERIES_RE.test(c.label) || GENERIC_COSTUME.has(normalizeText(plain))) reasons.push('衣装名がはっきりしない');
+    const items = (c.allIds || c.sampleIds || []).map(id => byId.get(id)).filter(Boolean);
+    // 題名に枚数（3種・3枚など）が書かれた出品で、1人何枚のセットかを決める。「コンプ」だけの出品は数えない
+    const counts = items.map(it => { const m = String(it.title).normalize('NFKC').match(/(\d+)\s*(種|枚)/); return m ? parseInt(m[1], 10) : null; }).filter(n => n != null);
+    let cuts = null;
+    if (counts.length < minCountedItems) reasons.push('枚数が書かれた出品が少ない');
+    else {
+      const freq = {}; for (const n of counts) freq[n] = (freq[n] || 0) + 1;
+      const [n, k] = Object.entries(freq).sort((a, b) => b[1] - a[1])[0];
+      if (k < counts.length * sameCountShare) reasons.push('枚数がそろっていない');
+      else if (!cutsAllowed.includes(Number(n))) reasons.push(`1人${n}種のセット（自動では${cutsAllowed.join('・')}種だけ）`);
+      else cuts = Number(n);
+    }
+    if (reasons.length) { held.push({ label: c.label, reasons }); continue; }
+    const slug = c.key.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || [...c.key].map(ch => ch.codePointAt(0).toString(36)).join('');
+    const sale = (c.firstSeenAt || today.toISOString()).slice(0, 7);
+    const words = [c.label.replace(/×/g, ''), ...(c.aliases || [])].filter(Boolean);
+    auto.push({
+      _auto: true,
+      _comment: `自動で足した枠（${today.toISOString().slice(0, 10)}、${c.memberCount}人・${c.itemCount}件）`,
+      id: `mercari-auto-${slug}-${cuts}comp`,
+      label: `${c.label} ${cuts}種コンプ`,
+      event: c.label,
+      saleDate: sale,
+      cutsPerSet: cuts,
+      pages: 1,
+      queries: [`乃木坂 生写真 ${c.label} コンプ`],
+      requireEach: [words, ['コンプ', `${cuts}種`, `${cuts}枚`]],
+      excludeAny: [3, 4, 5, 6, 9, 12].filter(x => x !== cuts).flatMap(x => [`${x}種`, `${x}枚`]).concat(['フルコンプ', 'まとめ', '個別', 'MV']),
+      partialAny: ['ヨリ', 'チュウ', 'ヒキ', '1種', '2種', '1枚', '2枚'],
+      fullSetAny: ['コンプ', `${cuts}種`, `${cuts}枚`],
+      priceRange: [300, 40000],
+    });
+  }
+  return { auto, held };
+}
+
+/**
+ * 1回の取得で開くページの上限の中で、どの枠を検索するか決める。
+ * 新しい枠（発売が新しい順）から先に。最後に売れてから staleDays 日たった枠は 3回に1回、deadDays 日たった枠は検索しない。
+ */
+export function planSearches(seriesDefs, { maxPages = 70, runIndex = 0, lastSoldBySeries = {}, now = new Date(), staleDays = 14, deadDays = 45, defaultPages = 3 } = {}) {
+  const day = 86400000;
+  const rows = (seriesDefs || []).map(s => {
+    const last = lastSoldBySeries[s.id] ? Date.parse(lastSoldBySeries[s.id]) : null;
+    const age = last == null ? 0 : (now - last) / day;
+    return { s, age, sale: s.saleDate || '0000-00' };
+  }).sort((a, b) => b.sale.localeCompare(a.sale));
+  const plan = [], skipped = [];
+  let used = 0;
+  for (const r of rows) {
+    const pages = r.s.pages ?? defaultPages;
+    const need = pages * (r.s.queries || []).length;
+    if (r.age >= deadDays) { skipped.push({ id: r.s.id, why: `${deadDays}日以上売れていない` }); continue; }
+    if (r.age >= staleDays && runIndex % 3 !== 0) { skipped.push({ id: r.s.id, why: '最近売れていないので3回に1回' }); continue; }
+    if (used + need > maxPages) { skipped.push({ id: r.s.id, why: 'ページの上限' }); continue; }
+    used += need;
+    plan.push({ id: r.s.id, queries: r.s.queries, pages });
+  }
+  return { plan, used, skipped };
 }
