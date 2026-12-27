@@ -9,7 +9,8 @@ import { calendarShows, dayShowsHtml, showsHeadHtml } from '../calendarShows.js'
 import { ticketRowsHtml, bindTicketRows } from './ticket.js';
 import { setlistRowsHtml, bindSetlistRows } from './setlist.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
-import { monthSwipe } from '../components/MonthSwipe.js';
+import { monthSwipe, showPane } from '../components/MonthSwipe.js';
+import { bindMonthPick, liveRange, monthButtonHtml, ymOf } from '../components/MonthPick.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -393,6 +394,15 @@ function buildMemberCalHtml(memberId, year, month) {
 
     return `<div class="cal-grid">${cells}</div>${cal.caption()}`;
 }
+/** 月の名前・曜日・マス */
+const memberCalHtml = memberId => `
+                <div class="cal-nav">
+                    <button class="cal-nav-btn" id="member-cal-prev">‹</button>
+                    ${monthButtonHtml('member-cal-month', memberCalLabel())}
+                    <button class="cal-nav-btn" id="member-cal-next">›</button>
+                </div>
+                <div class="cal-weekdays">${['日','月','火','水','木','金','土'].map((w,i)=>`<div class="cal-wd${i===0?' weekend':i===6?' saturday':''}">${w}</div>`).join('')}</div>
+                <div class="cal-swipe"><div class="cal-pane">${buildMemberCalHtml(memberId, memberCalDate.getFullYear(), memberCalDate.getMonth())}</div></div>`;
 const memberCalLabel = () => `${memberCalDate.getFullYear()}年${memberCalDate.getMonth() + 1}月`;
 
 // ============================================
@@ -483,13 +493,7 @@ export function showMemberDetailsModal(memberId) {
                 <span style="font-size:11px;font-weight:400;color:var(--text-tertiary);">黄枠 = 参戦日</span>
             </h4>
             <div id="member-cal-container">
-                <div class="cal-nav">
-                    <button class="cal-nav-btn" id="member-cal-prev">‹</button>
-                    <span class="cal-month-label">${memberCalLabel()}</span>
-                    <button class="cal-nav-btn" id="member-cal-next">›</button>
-                </div>
-                <div class="cal-weekdays">${['日','月','火','水','木','金','土'].map((w,i)=>`<div class="cal-wd${i===0?' weekend':i===6?' saturday':''}">${w}</div>`).join('')}</div>
-                <div class="cal-swipe"><div class="cal-pane">${buildMemberCalHtml(memberId, memberCalDate.getFullYear(), memberCalDate.getMonth())}</div></div>
+                ${memberCalHtml(memberId)}
             </div>
         </div>
     `;
@@ -577,11 +581,18 @@ export function showMemberDetailsModal(memberId) {
             if (at) showLiveDetailsModal(at.liveId, at.day);
         });
         const from = by => new Date(memberCalDate.getFullYear(), memberCalDate.getMonth() + by, 1);
-        const swipe = monthSwipe(calContainer.querySelector('.cal-swipe'), {
-            pane: by => buildMemberCalHtml(memberId, from(by).getFullYear(), from(by).getMonth()),
-            set: by => { memberCalDate = from(by); calContainer.querySelector('.cal-month-label').textContent = memberCalLabel(); },
-        });
-        calContainer.querySelector('#member-cal-prev')?.addEventListener('click', () => swipe.move(-1));
-        calContainer.querySelector('#member-cal-next')?.addEventListener('click', () => swipe.move(1));
+        const bindMonth = () => {
+            const swipe = monthSwipe(calContainer.querySelector('.cal-swipe'), {
+                pane: by => buildMemberCalHtml(memberId, from(by).getFullYear(), from(by).getMonth()),
+                set: by => { memberCalDate = from(by); calContainer.querySelector('.cal-month-label').textContent = memberCalLabel(); },
+            });
+            calContainer.querySelector('#member-cal-prev')?.addEventListener('click', () => swipe.move(-1));
+            calContainer.querySelector('#member-cal-next')?.addEventListener('click', () => swipe.move(1));
+            bindMonthPick('member-cal-month', {
+                value: () => ymOf(memberCalDate), range: liveRange,
+                onPick: ym => { memberCalDate = new Date(`${ym}-01T00:00:00`); calContainer.innerHTML = memberCalHtml(memberId); bindMonth(); showPane(calContainer); },
+            });
+        };
+        bindMonth();
     }
 }

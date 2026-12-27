@@ -10,7 +10,8 @@ import { fetchOfficialMembers, getOfficialMemberSync } from '../officialMembers.
 import { slotNote } from '../daySlots.js';
 import { calendarShows, loadShows, showsOn, type CalendarShows } from '../calendarShows.js';
 import { bindGlassPick, glassPickHtml, type Pick } from '../components/GlassMenu.js';
-import { monthSwipe } from '../components/MonthSwipe.js';
+import { monthSwipe, showPane } from '../components/MonthSwipe.js';
+import { bindMonthPick, monthButtonHtml } from '../components/MonthPick.js';
 import { isJapaneseHoliday, shortLiveName } from '../utils.js';
 import type { Live, Member } from '../types.js';
 import {
@@ -188,7 +189,7 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
     <div class="mc-head">${face ? `<img class="mc-face" src="${esc(face)}" alt="" referrerpolicy="no-referrer" />` : ''}<div class="glass-picks">${glassPickHtml(who)}${glassPickHtml(when)}</div></div>
     <div class="history-filter mc-filter" style="gap:4px;flex-wrap:wrap;">${chip('live', 'ライブ', ICON.live!)}${chip('media', '出演', ICON.tv!)}${chip('blog', 'ブログ', ICON.blog!)}</div>
     <div class="card mc-card">
-      <div class="cal-nav"><button type="button" class="cal-nav-btn" id="mc-prev" aria-label="前の月"${month <= first ? ' disabled' : ''}>‹</button><span class="cal-month-label">${label(month)}</span><button type="button" class="cal-nav-btn" id="mc-next" aria-label="次の月"${month >= last ? ' disabled' : ''}>›</button></div>
+      <div class="cal-nav"><button type="button" class="cal-nav-btn" id="mc-prev" aria-label="前の月"${month <= first ? ' disabled' : ''}>‹</button>${monthButtonHtml('mc-label', label(month))}<button type="button" class="cal-nav-btn" id="mc-next" aria-label="次の月"${month >= last ? ' disabled' : ''}>›</button></div>
       <div class="cal-weekdays">${[...WD].map((w, i) => `<div class="cal-wd${i === 0 ? ' weekend' : i === 6 ? ' saturday' : ''}">${w}</div>`).join('')}</div>
       <div class="cal-swipe"><div class="cal-pane">${html}</div></div>
       ${faint || going ? `<p class="mc-key">${going ? `<span><i class="mc-us">${svg(ICON.ticket!, 13)}</i>自分たちが行く日</span>` : ''}${faint ? '<span><i class="mc-dim">薄い字</i>出演者の名前が公式に無い公演</span>' : ''}</p>` : ''}
@@ -210,6 +211,7 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
   });
   box.querySelector('#mc-prev')?.addEventListener('click', () => swipe.move(-1));
   box.querySelector('#mc-next')?.addEventListener('click', () => swipe.move(1));
+  bindMonthPick('mc-label', { value: () => month, range: () => ({ first, last }), onPick: ym => { go(ym); showPane(box); } });
   box.querySelectorAll<HTMLElement>('[data-mc]').forEach(b => b.addEventListener('click', () => {
     const f = b.dataset.mc as Filter;
     if (off.has(f)) off.delete(f); else off.add(f);

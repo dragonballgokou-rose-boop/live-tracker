@@ -5428,3 +5428,26 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .cal-swipe.is-swiping { position: relative; box-sizing: content-box; overflow: hidden; margin: -6px calc(-1 * var(--pad)) 0; padding: 6px var(--pad) 0; }
 .cal-swipe.is-swiping > .cal-pane { position: absolute; top: 6px; left: var(--pad); width: calc(100% - 2 * var(--pad)); will-change: transform, opacity; }
 .card:has(.cal-swipe):is(:hover, :active) { transform: none; }      /* 払っている間に、カードが縮まない */
+
+/* ---- 年と月を選ぶ（js/components/MonthPick.ts） ---- */
+.cal-month-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 14px; border-radius: 22px; color: var(--text-primary); touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color 160ms; }
+.cal-month-btn svg { flex: none; color: var(--tabbar-accent); transition: transform 220ms; }
+.cal-month-btn:active, .cal-month-btn[aria-expanded="true"] { background: rgba(150, 148, 190, 0.26); }
+.cal-month-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.cal-month-btn:focus-visible, .month-pick button:focus-visible { outline: 2px solid var(--tabbar-accent); outline-offset: -2px; }
+#cal-month-label { font-size: 14px; font-weight: 600; min-width: 80px; text-align: center; }
+.month-pick { width: min(300px, calc(100vw - 24px)); padding: 10px 12px 12px; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.month-pick button { touch-action: manipulation; }
+.month-pick button:disabled { opacity: 0.28; }
+.mp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.mp-year { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 22px; font-size: 17px; font-weight: 700; color: rgba(255, 255, 255, 0.94); }
+.mp-year svg { color: var(--tabbar-accent); }
+.mp-year[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mp-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 46px; gap: 4px; height: 196px; }
+.mp-grid.is-years { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.mp-cell { border-radius: 23px; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.94); transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms; }
+.mp-cell.is-now { font-weight: 700; color: var(--tabbar-accent); }
+.mp-cell.is-on { font-weight: 700; color: #c4b2ff; background: var(--lens-rest); }
+.mp-cell:active:not(:disabled), .mp-year:active, .mp-today:active:not(:disabled) { transform: scale(1.05); background: rgba(150, 148, 190, 0.30); }
+.mp-today { display: block; min-height: 44px; margin: 6px auto 0; padding: 0 26px; border-radius: 22px; font-size: 15px; font-weight: 700; color: var(--tabbar-accent); }
+@media (prefers-reduced-motion: reduce) { .cal-month-btn svg, .mp-cell { transition: none; } .mp-cell:active:not(:disabled), .mp-year:active, .mp-today:active:not(:disabled) { transform: none; } }

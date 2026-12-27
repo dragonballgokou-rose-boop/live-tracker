@@ -11,7 +11,8 @@ import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 import { calendarShows, logoOf, markHtml, officialTourLogo } from '../calendarShows.js';
 import { bindLogoPick, logoPickHtml } from '../logoPick.js';
-import { monthSwipe } from '../components/MonthSwipe.js';
+import { monthSwipe, showPane } from '../components/MonthSwipe.js';
+import { bindMonthPick, liveRange, monthButtonHtml, ymOf } from '../components/MonthPick.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -1717,7 +1718,7 @@ function renderLivesCalendar(filteredLives, members, now, content) {
   container.innerHTML = `
     <div class="cal-nav">
       <button class="cal-nav-btn" id="cal-prev">‹</button>
-      <span class="cal-month-label">${label()}</span>
+      ${monthButtonHtml('cal-month', label())}
       <button class="cal-nav-btn" id="cal-next">›</button>
     </div>
     <div class="cal-weekdays">${['日','月','火','水','木','金','土'].map((w,i)=>`<div class="cal-wd${i===0?' weekend':i===6?' saturday':''}">${w}</div>`).join('')}</div>
@@ -1729,6 +1730,10 @@ function renderLivesCalendar(filteredLives, members, now, content) {
   });
   container.querySelector('#cal-prev')?.addEventListener('click', () => swipe.move(-1));
   container.querySelector('#cal-next')?.addEventListener('click', () => swipe.move(1));
+  bindMonthPick('cal-month', {
+    value: () => ymOf(livesCalendarDate), range: liveRange,
+    onPick: ym => { livesCalendarDate = new Date(`${ym}-01T00:00:00`); renderLivesCalendar(filteredLives, members, now, content); showPane(container); },
+  });
 }
 
 // ---- Utilities ----

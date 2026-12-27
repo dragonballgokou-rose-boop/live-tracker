@@ -11,7 +11,8 @@ import { isJapaneseHoliday, memberAvatarHtml, resolveDefaultArtistFilter, shortL
 import { calendarShows } from '../calendarShows.js';
 import { ticketSectionHtml, bindTicketSection } from './ticket.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
-import { monthSwipe } from '../components/MonthSwipe.js';
+import { monthSwipe, showPane } from '../components/MonthSwipe.js';
+import { bindMonthPick, liveRange, monthButtonHtml, ymOf } from '../components/MonthPick.js';
 
 let dashboardViewMode = 'tl';      // 'tl' | 'calendar'
 let dashboardCalendarDate = null;  // null = use current month on first load
@@ -127,7 +128,7 @@ export function renderDashboard() {
         </div>
         <div style="display:flex;gap:6px;align-items:center;">
           <button id="cal-prev" class="btn btn-secondary btn-sm">‹</button>
-          <span id="cal-month-label" style="font-weight:600;font-size:14px;min-width:80px;text-align:center;"></span>
+          ${monthButtonHtml('cal-month', '', 'cal-month-label')}
           <button id="cal-next" class="btn btn-secondary btn-sm">›</button>
         </div>
       </div>
@@ -213,6 +214,10 @@ export function renderDashboard() {
       if (swipe) { swipe.move(1); return; }
       dashboardCalendarDate = new Date(dashboardCalendarDate.getFullYear(), dashboardCalendarDate.getMonth() + 1, 1);
       updateSchedule();
+    });
+    bindMonthPick('cal-month', {
+      value: () => ymOf(dashboardCalendarDate), range: liveRange,
+      onPick: ym => { dashboardCalendarDate = new Date(`${ym}-01T00:00:00`); updateSchedule(); showPane(document.getElementById('date-schedule')); },
     });
 
     updateSchedule();

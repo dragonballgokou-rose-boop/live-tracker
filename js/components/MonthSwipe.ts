@@ -38,6 +38,11 @@ export interface MonthSwipeOptions {
   done?(pane: HTMLElement): void;
 }
 
+/** 離れた月へ移った時の見せ方。滑らせず、ふわっと替える */
+export function showPane(view: Element | null | undefined): void {
+  view?.querySelector('.cal-pane')?.animate?.([{ opacity: 0.15 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+}
+
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
