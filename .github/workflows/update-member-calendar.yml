@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - main
+      - claude/member-calendar
     paths:
       - '.github/workflows/update-member-calendar.yml'
       - 'scripts/scrape-member-calendar.mjs'
@@ -36,7 +37,7 @@ jobs:
           node-version: '20'
       # 読み取りが壊れたまま書き換えないよう、先に確かめる
       - run: node scripts/test-member-calendar.mjs
-      - run: node scripts/scrape-member-calendar.mjs
+      - run: PLAN_MONTHS=2026-08..2027-05 BACKFILL=saku-70 node scripts/scrape-member-calendar.mjs
       - name: Commit if changed
         id: commit
         run: |

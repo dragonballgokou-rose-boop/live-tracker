@@ -1,5 +1,7 @@
 // 公式ページの読み取りの確かめ（通信なし）: node scripts/test-member-calendar.mjs
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { SAKU_OLD, trueCode } from './lib/saku-codes.mjs';
 import { parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers, plansFor, liveShows, mergeMonths, mergeBlog, isoOf, clean, kindOf, datesIn, parseAbsences, parseSakuNewest } from './lib/member-calendar.mjs';
 let n = 0; const ok = (name, a, b) => { assert.deepEqual(a, b, name); n++; };
 
@@ -26,8 +28,10 @@ ok('グループ全体は all を付ける', plansFor('62', saku).map(p => [p.id
 const li = (id, name, date, title) => `<li class="box"><a href="/s/s46/diary/detail/${id}?ima=0000&cd=blog"><p class="name">${name}</p><p class="date wf-a">${date}</p><h3 class="title">${title}</h3><p class="lead">本文…</p></a></li>`;
 const blog = parseSakuBlog(`<h2 class="inner"> 藤吉 夏鈴 公式ブログ 一覧</h2><ul class="com-blog-part box3 fxpc">${li(71468, '藤吉 夏鈴', '2026/10/21', ' ')}${li(71142, '藤吉 夏鈴', '2026/9/27', '題名')}</ul><ul class="com-blog-part">${li(72312, '山﨑 天', '2026/12/25', '新着')}</ul>`);
 ok('本人の記事だけ（全員の新着を混ぜない）', blog.items.map(b => [b.id, b.date, b.title]), [['71468', '2026-10-21', ''], ['71142', '2026-09-27', '題名']]);
-ok('番号と名前', parseSakuMembers('<li class="box" data-member="47"> <a href="/s/s46/artist/47"> <p class="name">藤吉 夏鈴</p></a></li><li class="box" data-member="48"><p class="name">松田 里奈</p></li>'), [{ code: '47', name: '藤吉 夏鈴' }, { code: '48', name: '松田 里奈' }]);
-ok('乃木坂46 のブログ', parseNogiBlog('{"count":"112","data":[{"code":"105016","title":"光彩","date":"2026/11/17 14:09:00","arti_code":"48008","text":"本文"}]}'), { count: 112, items: [{ id: '105016', date: '2026-11-17T14:09', title: '光彩', code: '48008' }] });
+const person = (code, name, kana, img) => `<li class="box" data-member="${code}">\n  <a href="/s/s46/artist/${code}?ima=0000">\n <img src="${img}" alt="${name}">\n <p class="name">${name}</p>\n <p class="kana">${kana}</p></a>\n</li>`;
+ok('番号と名前（ページの指定で隠れている人は hidden）', parseSakuMembers(`<style>li[data-member="01"],\nli[data-member="06"]{\n  display: none !important;\n}</style><ul>${person('70', '浅井 恋乃未', 'あさい このみ', '/a.jpg')}${person('06', '小池 美波', 'こいけ みなみ', '')}${person('47', '藤吉 夏鈴', 'ふじよし かりん', '/f.jpg')}</ul>`), [
+  { code: '70', name: '浅井 恋乃未', kana: 'あさい このみ', img: '/a.jpg', hidden: false }, { code: '06', name: '小池 美波', kana: 'こいけ みなみ', img: null, hidden: true }, { code: '47', name: '藤吉 夏鈴', kana: 'ふじよし かりん', img: '/f.jpg', hidden: false }]);
+ok('乃木坂46 のブログ', parseNogiBlog('{"count":"112","data":[{"code":"105016","title":"光彩","date":"2026/11/17 14:09:00","arti_code":"48008","text":"本文"}]}'), { count: 112, items: [{ id: '105016', date: '2026-11-17T14:09', title: '光彩', code: '48008', img: null }] });
 
 const P = (d, id, s) => ({ d, id, s: s || null, k: 'tv', c: '', t: '', e: null });
 ok('読み直した月だけ入れ替える', mergeMonths([P('2026-11-01', 'a'), P('2026-12-01', 'b')], [P('2026-12-02', 'd', '22:00'), P('2026-12-02', 'c', '5:20')], ['2026-12']).map(p => p.id), ['a', 'c', 'd']);
@@ -44,4 +48,7 @@ const news = JSON.stringify({ data: [
 ] });
 ok('休演の案内だけ。代わりに出る人や振替は入れない', parseAbsences(news, ['森平 麗心', '中西 アルノ', '奥田 いろは']), [{ name: '森平 麗心', dates: ['2026-11-17', '2026-11-18'], id: '102422' }]);
 ok('櫻坂46 の新着', parseSakuNewest(li(72328, '山﨑 天', '2026/12/27', '冬なのに夏') + li(1, '知らない人', '2026/12/27', 'x'), [{ code: '58', name: '山﨑 天' }]), [{ id: '72328', code: '58', date: '2026-12-27', title: '冬なのに夏' }]);
+ok('櫻坂46 の番号の読み替え', [['65', 'saku'], ['v2:65', 'saku'], ['48008', 'nogi'], [null, 'saku']].map(([c, g]) => trueCode(c, g)), ['47', '65', '48008', null]);
+const table = s => [...s.matchAll(/^  '(\d+)': '(\d+)'/gm)].map(m => [m[1], m[2]]);
+ok('読み替えの表は画面側と同じ', table(await readFile(new URL('../js/sakuCodes.ts', import.meta.url), 'utf8')), Object.entries(SAKU_OLD).sort().map(x => x));
 console.log(`ok ${n}件`);

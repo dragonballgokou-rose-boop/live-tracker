@@ -72,7 +72,7 @@ export function parseNogiBlog(body) {
   const d = parseJsonp(body);
   return {
     count: Number(d.count) || 0,
-    items: (d.data || []).map(x => ({ id: String(x.code), date: isoOf(x.date), title: clean(x.title), code: String(x.arti_code || '') })).filter(x => x.date),
+    items: (d.data || []).map(x => ({ id: String(x.code), date: isoOf(x.date), title: clean(x.title), code: String(x.arti_code || ''), img: x.img || null })).filter(x => x.date),
   };
 }
 
@@ -86,14 +86,28 @@ export function parseSakuBlog(html) {
     id: li.match(/diary\/detail\/(\d+)/)?.[1], name: clean(li.match(/<p class="name">([\s\S]*?)<\/p>/)?.[1]),
     date: isoOf(clean(li.match(/<p class="date[^"]*">([\s\S]*?)<\/p>/)?.[1])),
     title: clean(li.match(/<h3 class="title">([\s\S]*?)<\/h3>/)?.[1]),
+    img: li.match(/class="img" style="background-image:\s*url\(["']?([^"')]+)/)?.[1] || null,
   })).filter(x => x.id && x.date && squash(x.name) === squash(owner));
   const pages = [...h.matchAll(/diary\/blog\/list\?[^"']*?page=(\d+)/g)].map(m => Number(m[1]));
   return { owner, items, lastPage: Math.max(0, ...pages) };
 }
 
-/** 櫻坂46: search/artist → [{ code, name }] */
+/**
+ * 櫻坂46: search/artist → [{ code, name, kana, img, hidden }]
+ * 1人の箱（li）の中だけを読む。離れた所の名前や写真を拾うと、番号と名前がずれる。
+ * hidden は、ページの指定で隠されている人（卒業した人の箱が残っている）
+ */
 export function parseSakuMembers(html) {
-  return [...String(html || '').matchAll(/data-member="(\d+)"[\s\S]*?<p class="name">([\s\S]*?)<\/p>/g)].map(m => ({ code: m[1], name: clean(m[2]) }));
+  const h = String(html || '');
+  const rule = h.match(/((?:li\[data-member="\d+"\]\s*,?\s*)+)\{\s*display:\s*none/)?.[1] || '';
+  const hidden = new Set([...rule.matchAll(/"(\d+)"/g)].map(m => m[1]));
+  return h.split(/(?=<li class="box" data-member=")/).slice(1).map(x => {
+    const li = x.slice(0, x.indexOf('</li>') + 1 || undefined), code = li.match(/data-member="(\d+)"/)?.[1];
+    return {
+      code, name: clean(li.match(/<p class="name">([\s\S]*?)<\/p>/)?.[1]), kana: clean(li.match(/<p class="kana">([\s\S]*?)<\/p>/)?.[1]) || null,
+      img: li.match(/<img[^>]+src="([^"]+)"/)?.[1] || null, hidden: hidden.has(code),
+    };
+  }).filter(x => x.code && x.name);
 }
 
 /** 1人分の予定。グループ全体の行（櫻坂46 と書かれた物）は all を付けて分ける */

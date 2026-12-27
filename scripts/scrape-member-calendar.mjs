@@ -67,8 +67,8 @@ const names = (await read(resolve(ROOT, 'official-members.json')))?.members || [
 const index = (await read(resolve(OUT, 'index.json'))) || { version: 1, members: [], months: { nogi: [], saku: [] } };
 await mkdir(OUT, { recursive: true });
 
-// 櫻坂46 の番号と名前は公式の一覧から読む（official-members.json は番号がずれている）
-const saku = await step('櫻坂46 メンバー', async () => some(parseSakuMembers(await get(`${S}/search/artist?ima=0000`)))) || index.members.filter(m => m.group === 'saku');
+// 櫻坂46 の番号と名前は公式の一覧から読む
+const saku = await step('櫻坂46 メンバー', async () => some(parseSakuMembers(await get(`${S}/search/artist?ima=0000`)).filter(m => !m.hidden))) || index.members.filter(m => m.group === 'saku');
 const people = [
   ...names.filter(m => m.group === 'nogi' && !m.graduated).map(m => ({ group: 'nogi', code: m.code, name: m.name })),
   ...saku.map(m => ({ group: 'saku', code: m.code, name: m.name })),
