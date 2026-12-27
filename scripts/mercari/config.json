@@ -831,5 +831,11 @@
         30000
       ]
     }
-  ]
+  ],
+  "listings": {
+    "_comment": "出品中の値段。売れた例が無いメンバーだけに使う。新しい枠と、売れた例のある人が minSoldMembers 人より少ない枠を、1ページずつ・1回に maxPages ページまで。72時間見えなくなった出品は外す",
+    "maxPages": 8,
+    "minSoldMembers": 10,
+    "keepHours": 72
+  }
 }

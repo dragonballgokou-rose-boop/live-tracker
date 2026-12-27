@@ -18,7 +18,7 @@ import { fetchOfficialMembers } from '../officialMembers.js';
 import type { OfficialMember } from '../types.js';
 
 // ── 型（ローカル参照用） ─────────────────────────────────────
-interface MarketStats  { median: number; low: number; high: number; n: number; perPhoto?: number; asOf: string; }
+interface MarketStats  { median: number; low: number; high: number; n: number; perPhoto?: number; asOf: string; source?: 'listing'; mean?: number; excluded?: number; outlierCutoff?: number; }
 interface RateEntry    { memberName: string; rank: Rank; market?: MarketStats; }
 interface SeriesEntry  {
   id: string;
@@ -68,6 +68,8 @@ interface OfficialCheck {
   };
 }
 let soldItemsCache: SoldItem[] | null = null;
+interface ListingItem { id: string; seriesId: string; member: string; price: number; title: string; firstSeenAt: string; lastSeenAt: string; }
+let listingItemsCache: ListingItem[] | null = null;
 let officialCheckCache: OfficialCheck | null = null;
 
 async function loadJsonQuiet<T>(path: string): Promise<T | null> {
@@ -153,13 +155,15 @@ export async function renderPhotos(): Promise<void> {
     officialMembersCache = (f.members || []).filter(m => !m.graduated);
   } catch { officialMembersCache = []; }
 
-  const [data, sold, official, cands] = await Promise.all([
+  const [data, sold, official, cands, listing] = await Promise.all([
     fetchPhotoRates({ noCache: true }),
     loadJsonQuiet<{ items: SoldItem[] }>('./mercari-sold.json'),
     loadJsonQuiet<OfficialCheck>('./official-photo-series.json'),
     loadJsonQuiet<CandidatesFile>('./mercari-candidates.json'),
+    loadJsonQuiet<{ items: ListingItem[] }>('./mercari-listings.json'),
   ]);
   soldItemsCache = sold?.items ?? null;
+  listingItemsCache = listing?.items ?? null;
   officialCheckCache = official;
   candidatesCache = cands;
   const body = document.getElementById('photos-body');
@@ -485,8 +489,13 @@ function renderRateRow(
       </div>
       <div style="text-align:right;min-width:110px;">
         ${r.market ? `
+          ${r.market.source === 'listing' ? `
+          <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text-secondary);"><span style="font-size:10px;font-weight:600;color:var(--text-tertiary);margin-right:4px;">出品中</span>¥${r.market.median.toLocaleString()}</div>
+          <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">売れた例なし・出品${r.market.n}件の平均${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}</div>
+          ` : `
           <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">¥${r.market.median.toLocaleString()}</div>
           <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">売れた${r.market.n}件${r.market.n > 1 ? `・¥${r.market.low.toLocaleString()}〜¥${r.market.high.toLocaleString()}` : ''}${r.market.excluded ? `（高値${r.market.excluded}件除く）` : ''}</div>
+          `}
         ` : `
           <div style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">${formatRankPrice(r.rank, rankPrices)}</div>
         `}
@@ -632,6 +641,24 @@ function fmtDate(iso: string): string {
 }
 
 function renderSoldEvidence(seriesId: string, memberName: string, market: MarketStats): string {
+  if (market.source === 'listing') {
+    const ls = (listingItemsCache || [])
+      .filter(i => i.seriesId === seriesId && normalizeName(i.member) === normalizeName(memberName))
+      .sort((a, b) => a.price - b.price).slice(0, 8);
+    const rowsL = ls.map(i => `
+    <a href="https://jp.mercari.com/item/${encodeURIComponent(i.id)}" target="_blank" rel="noopener"
+       style="display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border-color);color:var(--text-secondary);text-decoration:none;font-size:11px;">
+      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(i.title)}</span>
+      <span style="flex-shrink:0;font-variant-numeric:tabular-nums;">出品中・¥${i.price.toLocaleString()}・確認 ${escapeHtml(fmtDate(i.lastSeenAt))}</span>
+    </a>`).join('');
+    return `
+    <div class="rate-evidence">
+      <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
+        まだ売れた例が無いので、メルカリで出品中の${market.n}件の平均を出しています。売れたら売れた値段に変わります。集計 ${escapeHtml(fmtDate(market.asOf))}
+      </div>
+      ${rowsL || '<div style="font-size:11px;color:var(--text-tertiary);">根拠データを読み込めませんでした。</div>'}
+    </div>`;
+  }
   const items = (soldItemsCache || [])
     .filter(i => i.seriesId === seriesId && normalizeName(i.member) === normalizeName(memberName))
     .slice(0, 8);
