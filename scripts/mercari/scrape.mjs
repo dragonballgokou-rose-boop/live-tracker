@@ -224,7 +224,7 @@ async function main() {
       globalExclude: config.globalExclude || [], seenAt: now, itemSeries: config.itemSeries || {},
     }).length);
   const candidates = findSeriesCandidates(unmatched, config.series, {
-    minMembers: disc.minMembers ?? 4, minItems: disc.minItems ?? 6,
+    minMembers: disc.minMembers ?? 4, minItems: disc.minItems ?? 6, ignoreAny: disc.ignoreAny || [],
   });
   diag.unmatchedFresh = unmatchedFresh.length;
   diag.candidates = candidates.map(c => ({ label: c.label, members: c.memberCount, items: c.itemCount }));

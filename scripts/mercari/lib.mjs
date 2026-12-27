@@ -352,7 +352,10 @@ function knownSeriesWords(seriesDefs) {
  * 何人ものメンバーで同じ語が出ていることを条件にして、1人の出品者の言い回しや誤記を候補にしない。
  * いつも一緒に出る語（「アウタースカート」と「2026.December-IV」など）は 1 つの候補にまとめる。
  */
-export function findSeriesCandidates(unmatched, seriesDefs, { minMembers = 4, minItems = 6, mergeOverlap = 0.7 } = {}) {
+export function findSeriesCandidates(unmatched, seriesDefs, { minMembers = 4, minItems = 6, mergeOverlap = 0.7, ignoreAny = [] } = {}) {
+  // ランダムでない生写真（個別・クリスマスなど）は候補にしない
+  const ignore = ignoreAny.map(w => normalizeText(w));
+  if (ignore.length) unmatched = (unmatched || []).filter(it => { const t = normalizeText(it && it.title); return !ignore.some(w => t.includes(w)); });
   const known = knownSeriesWords(seriesDefs);
   const byKey = new Map();
   for (const it of unmatched || []) {
