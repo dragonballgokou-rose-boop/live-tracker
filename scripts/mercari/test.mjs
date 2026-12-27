@@ -256,3 +256,15 @@ assert.equal(looksBlocked({ status: 429, visibleText: '', cellCount: 30 }), true
 }
 
 console.log('mercari lib: all tests passed');
+
+// 是非に及ばず: 3種・3枚と書いた物だけ。5種・MV・枚数の無いコンプは入れない
+{
+  const { titleFitsSeries } = await import('./lib.mjs');
+  const cfg = JSON.parse((await import('node:fs')).readFileSync(new URL('./config.json', import.meta.url), 'utf8'));
+  const z = cfg.series.find(s => s.id === 'mercari-2026-zehini-3comp');
+  const ok = ['乃木坂46 遠藤さくら 是非に及ばず 3種コンプ', '是非に及ばず 生写真 3枚コンプ 井上和', '乃木坂46 個別 是非に及ばず 3種 コンプ 賀喜遥香'];
+  const ng = ['是非に及ばず 5種コンプ 遠藤さくら', '是非に及ばず MV 生写真 コンプ', '是非に及ばず 生写真 コンプ 井上和', '是非に及ばず ヨリ 1枚'];
+  for (const t of ok) if (!titleFitsSeries(t, z, cfg.globalExclude || [])) throw new Error('入るはず: ' + t);
+  for (const t of ng) if (titleFitsSeries(t, z, cfg.globalExclude || [])) throw new Error('入らないはず: ' + t);
+  console.log('zehini 3comp: ok');
+}
