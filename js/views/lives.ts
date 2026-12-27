@@ -7,7 +7,7 @@ import { showModal, closeModal, showToast, showConfirm, isJapaneseHoliday, resiz
 import { LIVE_ICONS, DEFAULT_LIVE_ICON, liveIconId, liveIconSvg } from '../liveIcons.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
-import { calendarShows, markHtml } from '../calendarShows.js';
+import { calendarShows, logoOf, markHtml, officialTourLogo } from '../calendarShows.js';
 import { bindLogoPick, logoPickHtml } from '../logoPick.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
@@ -443,7 +443,7 @@ export function renderLives() {
     const isPast    = sliceLastD < now;
     const isExpanded = tourExpandState.get(tour.id) !== false;
     // この月の会場がどれも同じ画像なら、その画像を見出しにも出す（会場ごとに違う月は、ツアーの画像のまま）
-    const imgs = [...new Set(children.map(c => c.iconImg || tour.iconImg || ''))];
+    const imgs = [...new Set(children.map(logoOf))];
     const iconHtml  = getLiveIconHtml(imgs.length === 1 && imgs[0] ? { ...tour, iconImg: imgs[0] } : tour, 18);
 
     // 日付範囲：各公演の日程を列挙（1公演1行）
@@ -849,16 +849,11 @@ const LIVE_COLORS = [
 // （子が 'svg:flag' 等のデフォルトアイコンを持っていても親の画像があればそちらを使う）
 export function getLiveIconHtml(live, size = 22) {
   let eff = live;
-  if (live.parentId && !live.iconImg) {
+  const img = logoOf(live);
+  if (img) return `<img src="${escapeAttr(img)}" class="live-icon-img" data-live-logo="${escapeAttr(img)}" style="width:auto;min-width:${size}px;max-width:${Math.round(size * 2.6)}px;height:${size}px;border-radius:5px;object-fit:cover;flex-shrink:0;margin-right:5px;vertical-align:middle;cursor:zoom-in;" onerror="this.remove()" />`;
+  if (live.parentId) {
     const parent = getLives().find(l => l.id === live.parentId);
-    if (parent?.iconImg) {
-      eff = { ...live, iconImg: parent.iconImg };
-    } else if (parent?.icon && !live.icon) {
-      eff = { ...live, icon: parent.icon, color: live.color || parent.color };
-    }
-  }
-  if (eff.iconImg) {
-    return `<img src="${eff.iconImg}" class="live-icon-img" data-live-logo="${eff.iconImg}" style="width:auto;min-width:${size}px;max-width:${Math.round(size * 2.6)}px;height:${size}px;border-radius:5px;object-fit:cover;flex-shrink:0;margin-right:5px;vertical-align:middle;cursor:zoom-in;" />`;
+    if (parent?.icon && !live.icon) eff = { ...live, icon: parent.icon, color: live.color || parent.color };
   }
   if (eff.icon) {
     return `<span style="width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:5px;color:${eff.color || 'currentColor'};">${liveIconSvg(eff.icon, size)}</span>`;
@@ -1055,7 +1050,7 @@ function logoPlaces(item, setIcon, clearIcon) {
     current: item?.id,
     places() {
       const p = parts();
-      return p ? { tour: { id: p.tour.id, name: p.tour.name, when: '', own: usable(p.tour.iconImg) }, venues: p.kids.map(k => ({ id: k.id, name: k.venue || k.name, when: day(k), own: own(k, p.tour) })) } : null;
+      return p ? { official: officialTourLogo(p.tour), tour: { id: p.tour.id, name: p.tour.name, when: '', own: usable(p.tour.iconImg) }, venues: p.kids.map(k => ({ id: k.id, name: k.venue || k.name, when: day(k), own: own(k, p.tour) })) } : null;
     },
     save(ids, src) {
       if (!item) { setIcon(src); return; }
