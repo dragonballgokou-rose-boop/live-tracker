@@ -1,5 +1,5 @@
 #!/bin/bash
-# Mac の launchd から5分おきに呼ぶ。頼みごとが無ければ数秒で終わる
+# Mac の launchd から5分おきに呼ぶ。中で1分おきに頼みごとを見て、次の回の前に終わる
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 cd "$(dirname "$0")/../.." || exit 1
 LOG="$HOME/Library/Logs/livetracker-lookup.log"

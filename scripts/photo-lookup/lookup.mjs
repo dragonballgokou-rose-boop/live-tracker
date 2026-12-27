@@ -2,7 +2,8 @@
 // ============================================
 // 「調べて」の頼みごとを1件ずつメルカリで調べる（Mac）
 // ============================================
-// launchd が5分おきに呼ぶ。頼みごとが無ければ、ブラウザを開かずに数秒で終わる。
+// launchd が5分おきに呼び、次に呼ばれるまでの間、昼間（7時〜翌1時）は1分おきに頼みごとを見る。無ければブラウザは開かない。
+//   - 夜中は5分に1回だけ見る。Supabase の返事が遅い時や失敗した時は、その回は終わる（重い時に呼び続けない）
 //   - サインインしない。見るだけ。CAPTCHA や制限の画面が出たら、その日はやめる（よけない）
 //   - 開くのは1件につき多くて2ページ（売り切れ1、無ければ出品中1）、1回に3件まで
 //   - 1日3回の取得と重ねない（動いている間と、始まる前の10分は何もしない）
@@ -91,18 +92,33 @@ export async function handle(reqs, { open, done, sleep, lib = LIB, config, membe
   return false;
 }
 
-async function main() {
+/** 1分おきに見る時間帯か */
+export const daytime = (d = new Date()) => d.getHours() >= 7 || d.getHours() < 1;
+const GAP = 60_000, EVERY = 300_000, SLOW = 5_000;
+
+/** launchd の次の回とぶつからないように、5分の区切りの手前で終わる。調べ物で区切りを越えたら、次の区切りまで続ける */
+export async function watch(check, { now = Date.now, wait = ms => new Promise(r => setTimeout(r, ms)), day = daytime, gap = GAP, every = EVERY } = {}) {
+  const start = now();
+  for (;;) {
+    if (await check() === false || !day()) return;
+    const next = (Math.floor((now() - start) / gap) + 1) * gap;
+    if (next % every === 0) return;
+    await wait(start + next - now());
+  }
+}
+
+/** 頼みごとを取りに行き、あれば調べる。続けない方がよい時は false */
+async function once(cfg) {
   if (nearRun() || busy()) return;
-  const cfg = JSON.parse(await readFile(CONFIG, 'utf8'));
-  const reqs = await rpc(cfg, 'lt_photo_ask_take', {});
-  if (!reqs?.length) return;
+  const at = Date.now(), reqs = await rpc(cfg, 'lt_photo_ask_take', {}), slow = Date.now() - at > SLOW;
+  if (!reqs?.length) return !slow;
   console.log(new Date().toISOString(), `${reqs.length}件を調べる`);
   const config = JSON.parse(await readFile(resolve(MERCARI, 'config.json'), 'utf8'));
   const { members } = JSON.parse(await readFile(resolve(HERE, '../../public/official-members.json'), 'utf8'));
   const { extractInPage } = await import('./page.mjs');
   // ブラウザは、レートの取得で入れた物を使う（新しく入れる物は無い）
   const { chromium } = createRequire(resolve(MERCARI, 'package.json'))('playwright');
-  setTimeout(() => process.exit(1), 5 * 60_000).unref();   // 固まっても5分で終わる
+  const stuck = setTimeout(() => process.exit(1), 5 * 60_000);   // 固まっても5分で終わる
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await (await browser.newContext({ locale: 'ja-JP', timezoneId: 'Asia/Tokyo', viewport: { width: 1280, height: 1800 } })).newPage();
@@ -120,7 +136,14 @@ async function main() {
       sleep: () => page.waitForTimeout(8000 + Math.random() * 7000),
       done: (id, state, result) => { console.log(' ', id, state, JSON.stringify(result)); return rpc(cfg, 'lt_photo_ask_done', { p_id: id, p_state: state, p_result: result }); },
     });
+    console.log(new Date().toISOString(), `終わり（取りに来てから${Math.round((Date.now() - at) / 1000)}秒）`);
     if (stopped) console.log('  断られたので、今日はもう調べない');
-  } finally { await browser.close(); }
+    return !stopped && !slow;
+  } finally { clearTimeout(stuck); await browser.close(); }
+}
+
+async function main() {
+  const cfg = JSON.parse(await readFile(CONFIG, 'utf8'));
+  await watch(() => once(cfg));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch(e => { console.error(new Date().toISOString(), e.message); process.exitCode = 1; });
