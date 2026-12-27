@@ -5231,8 +5231,10 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .mc-head { display: flex; align-items: center; gap: 10px; }
 .mc-head .glass-picks { flex: 1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); margin: 0; }
 .mc-face { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; }
-.mc-filter.history-filter { display: flex; margin: 6px 0 4px; padding-block: 6px; }
-.mc-chip { min-height: 40px; }
+/* 4つを、幅いっぱいの1行に並べる。数が2けたでも切れない。狭い画面では絵を外す */
+.mc-filter.history-filter { display: flex; gap: 3px; margin: 6px 0 4px; padding-block: 6px; overflow: visible; }
+.mc-chip.history-chip { flex: 1 1 auto; gap: 3px; min-width: 0; min-height: 40px; padding: 0 5px; }
+@media (max-width: 365px) { .mc-chip svg { display: none; } }
 .mc-chip:not(.history-chip-active) { opacity: 0.62; }
 .mc-card.card { padding: var(--space-md) 8px !important; }
 .mc-card .cal-nav { padding: 0 4px; }
@@ -5250,9 +5252,8 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .mc-faint .cal-band { background: color-mix(in srgb, var(--c) 14%, transparent); }
 .mc-faint .cal-band-name { opacity: 0.72; }
 .mc-faint.is-off .cal-slot { --t: var(--accent-amber); opacity: 0.9; }
-/* 選んだ人の出ない公演（「グループのライブも」の時だけ）。色も地も画像も付けず、灰色の字と「出ない」で分ける */
-.mc-scope.event-type-tabs { margin: 0 0 12px; }
-.mc-scope .event-type-tab { min-height: 36px; font-size: 13px; }
+/* 選んだ人の出ない公演（「出ない」を入れた時だけ）。色も地も画像も付けず、灰色の字と「出ない」で分ける */
+.mc-chip.is-out.history-chip-active svg { color: #a3a9c6; }
 .mc-out .cal-slot { --t: #9096b4; padding-block: 2px; background: none; box-shadow: none; }
 .mc-out .cal-slot b { font-weight: 600; }
 .mc-out .cal-slot small { color: #9096b4; }
