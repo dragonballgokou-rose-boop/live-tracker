@@ -5139,3 +5139,38 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .show-roster mark { background: none; color: #ffb3d6; font-weight: 700; }
 .show-roster mark .cal-oshi { margin-right: 2px; vertical-align: -1px; }
 .show-src { justify-self: start; font-size: 13px; color: var(--accent-cyan); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ライブごとの印（--m … ライブの色） */
+.live-mark { position: relative; display: inline-block; flex: none; width: 1.5em; height: 1.5em; line-height: 0; }
+.live-mark svg + svg { position: absolute; inset: 21%; width: 58%; height: 58%; color: #1b1238; }
+.live-mark svg { display: block; width: 100%; height: 100%; }
+.live-mark img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 30%; }
+.live-mark .m-base { fill: color-mix(in srgb, var(--m) 88%, #fff); }
+.live-mark .m-ring { fill: none; stroke: rgba(20, 14, 48, .22); stroke-width: 1; }
+.live-mark text { fill: #1b1238; font-weight: 800; letter-spacing: -.03em; }
+.cal-cap { position: relative; }
+.cal-cap:has(> .in-cap) { padding-left: 46px; }
+.cal-cap > .in-cap { position: absolute; left: 0; top: 2px; margin: 0; width: 34px; height: 34px; }
+
+/* 案1: 続く日を1本の帯でつなぐ。帯の頭に印とライブの名前 */
+.cal-day:has(.look-band) { overflow: visible; }
+.cal-day:has(.has-name) { position: relative; z-index: 1; }
+.look-band.cal-show { margin: 0 0 3px; }
+.cal-band { display: block; height: 19px; margin: 0 -2px 2px; position: relative; background: color-mix(in srgb, var(--c) 34%, transparent); }
+.cal-band.is-start { margin-left: 1px; border-radius: 10px 0 0 10px; }
+.cal-band.is-end { margin-right: 1px; border-radius: 0 10px 10px 0; }
+.cal-band.is-start.is-end { border-radius: 10px; }
+.cal-band-name { position: absolute; inset: 0 auto 0 3px; display: flex; align-items: center; gap: 4px; width: calc(100cqw * var(--n) - 6px); white-space: nowrap; color: #fff; font-size: 10px; font-size: clamp(8px, calc((100cqw * var(--n) - 28px) / var(--em)), 11.5px); }
+.cal-band.is-start.is-end .cal-band-name { inset: 0; width: auto; justify-content: center; }
+.cal-band-name b { font-weight: 700; }
+.cal-band-name .live-mark { width: 15px; height: 15px; }
+.look-band .cal-slot { margin: 0 1px; }
+.look-band .cal-slot .cal-oshi { top: -2px; }
+
+/* 案2: 日付の横に印 */
+.look-mark .on-day { position: absolute; top: 1px; right: 1px; width: min(21px, 42cqw); height: min(21px, 42cqw); }
+.cal-day:has(.look-mark) { position: relative; }
+.look-mark + .look-mark .on-day { position: static; display: block; margin: 5px auto 1px; }
+.look-mark.cal-show { margin-top: 4px; }
+.look-mark .cal-slot .cal-oshi { top: -3px; }
+.cal-event-past .live-mark, .cal-event-past .cal-band { opacity: .6; }
