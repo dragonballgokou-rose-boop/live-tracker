@@ -90,7 +90,9 @@ export function bindLogoPick(o: LogoPickOptions): { offer(src: string): void } {
     box.innerHTML = `<div class="logo-big"></div>${p ? '' : '<div class="logo-act"><button type="button" class="btn btn-primary" data-do="save">このライブに付ける</button><button type="button" class="btn btn-secondary" data-do="stop">やめる</button></div><p class="logo-how">付けた画像は、合言葉を知っている人にも見えます。</p>'}`;
     box.firstElementChild!.append(img);
     draw();
-    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // 貼った後のキーボードを閉じて、付ける先の一覧まで見える所へ動かす
+    input.blur();
+    (p ? list : box).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   document.getElementById('logo-pick')!.addEventListener('click', e => {

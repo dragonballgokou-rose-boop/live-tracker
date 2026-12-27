@@ -5169,6 +5169,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .cal-cap > .in-cap.is-wide img { object-fit: contain; border-radius: 6px; }
 
 /* ロゴの画像を付ける（js/logoPick.ts） */
+.logo-pick { margin-top: 24px; }
 .logo-link-row { position: relative; }
 .logo-link-row > svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: #aab2dc; pointer-events: none; }
 .logo-link-row .form-input { padding-left: 42px; font-size: 16px; }
