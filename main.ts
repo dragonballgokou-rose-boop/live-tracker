@@ -5,6 +5,7 @@ import './index.css';
 import { Router } from './js/router.js';
 import BottomTabBar from './js/components/BottomTabBar.js';
 import { initLiquidGlass } from './js/liquidGlass.js';
+import { initScreenBottom } from './js/screenBottom.js';
 import { initGlassControls } from './js/components/GlassControls.js';
 import { closeGlassMenu } from './js/components/GlassMenu.js';
 import { renderDashboard } from './js/views/dashboard.js';
@@ -280,6 +281,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Initialise physics-based liquid glass filters (Snell's Law refraction + specular)
     initLiquidGlass();
     initGlassControls();
+    initScreenBottom();
 
     // Show App Loader initially
     const appLoader = document.getElementById('app-loader');
