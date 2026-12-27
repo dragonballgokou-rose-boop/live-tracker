@@ -293,6 +293,14 @@ function mergePreservingLocalOnly<T extends { id: string }>(remoteArr: T[], loca
   return [...remoteArr, ...localOnly];
 }
 
+/** 公演ごとの参戦は、開いたままの端末が古い内容で上書きしていても、後から付けた方を残す */
+function keepNewerSlots(merged: Attendance[], localArr: Attendance[]): { rows: Attendance[]; changed: boolean } {
+  const mine = new Map(localArr.filter(a => String(a?.liveId).includes('#')).map(a => [a.id, a])), at = (a: Attendance) => Date.parse(a.updatedAt || '') || 0;
+  let changed = false;
+  const rows = merged.map(a => { const m = mine.get(a.id); if (!m || at(m) <= at(a)) return a; changed = true; return m; });
+  return { rows, changed };
+}
+
 export async function fetchFromSupabase(): Promise<boolean> {
   if (!supabase) return false;
   try {
@@ -329,7 +337,8 @@ export async function fetchFromSupabase(): Promise<boolean> {
 
       const mergedLives      = mergePreservingLocalOnly(remoteLives,      getAll<Live>(STORAGE_KEYS.LIVES));
       const mergedMembers    = mergePreservingLocalOnly(remoteMembers,    getAll<Member>(STORAGE_KEYS.MEMBERS));
-      const mergedAttendance = mergePreservingLocalOnly(remoteAttendance, getAll<Attendance>(STORAGE_KEYS.ATTENDANCE));
+      const localAttendance  = getAll<Attendance>(STORAGE_KEYS.ATTENDANCE);
+      const { rows: mergedAttendance, changed: newerHere } = keepNewerSlots(mergePreservingLocalOnly(remoteAttendance, localAttendance), localAttendance);
 
       localStorage.setItem(STORAGE_KEYS.LIVES,      JSON.stringify(mergedLives));
       localStorage.setItem(STORAGE_KEYS.MEMBERS,    JSON.stringify(mergedMembers));
@@ -340,7 +349,7 @@ export async function fetchFromSupabase(): Promise<boolean> {
         members:    new Set(remoteMembers.map(x => x.id)),
         attendance: new Set(remoteAttendance.map(x => x.id)),
       };
-      const hasLocalOnly =
+      const hasLocalOnly = newerHere ||
         mergedLives.some(x => !remoteIds.lives.has(x.id)) ||
         mergedMembers.some(x => !remoteIds.members.has(x.id)) ||
         mergedAttendance.some(x => !remoteIds.attendance.has(x.id));
@@ -630,7 +639,8 @@ function putAttendance(attendance: Attendance[], liveId: string, memberId: strin
     attendance[existing] = { ...prev, status, updatedAt: new Date().toISOString() };
   } else {
     attendance.push({
-      id: generateId(),
+      // 公演ごとの行は、どの端末で付けても同じ id にする（別々に付けても二重にならないように）
+      id: liveId.includes('#') ? `${liveId}|${memberId}` : generateId(),
       liveId,
       memberId,
       status,
