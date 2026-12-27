@@ -441,7 +441,9 @@ export function renderLives() {
     const sliceLastD = children.length > 0 ? effectiveEnd(children[children.length - 1]) : tourEffectiveEnd(tour);
     const isPast    = sliceLastD < now;
     const isExpanded = tourExpandState.get(tour.id) !== false;
-    const iconHtml  = getLiveIconHtml(tour, 18);
+    // この月の会場がどれも同じ画像なら、その画像を見出しにも出す（会場ごとに違う月は、ツアーの画像のまま）
+    const imgs = [...new Set(children.map(c => c.iconImg || tour.iconImg || ''))];
+    const iconHtml  = getLiveIconHtml(imgs.length === 1 && imgs[0] ? { ...tour, iconImg: imgs[0] } : tour, 18);
 
     // 日付範囲：各公演の日程を列挙（1公演1行）
     const fmtD = (d, showMonth = true) =>
