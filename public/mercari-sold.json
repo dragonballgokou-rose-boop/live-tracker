@@ -1,8 +1,296 @@
 {
-  "updatedAt": "2026-12-26T06:26:15.657Z",
+  "updatedAt": "2026-12-27T11:04:23.485Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m14547116613",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "鈴木 佑捺",
+      "price": 3333,
+      "title": "鈴木佑捺　乃木坂46　生写真　コンプ　ダリア　ビックリボン",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m17416415603",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "筒井 あやめ",
+      "price": 999,
+      "title": "筒井あやめ ビックリボン 生写真 3種コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m22618987748",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "長嶋 凛桜",
+      "price": 390,
+      "title": "長嶋凛桜 ビックリボン コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m26752221182",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "井上 和",
+      "price": 12999,
+      "title": "乃木坂46 生写真　大感謝祭　ダリア　井上和　コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m29597823623",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "瀬戸口 心月",
+      "price": 3888,
+      "title": "乃木坂46 生写真 大感謝祭 　ダリア　瀬戸口心月コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m32619109507",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "遠藤 さくら",
+      "price": 8177,
+      "title": "乃木坂46 遠藤さくら 生写真 大感謝祭 ダリア コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m38821957672",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "菅原 咲月",
+      "price": 4888,
+      "title": "乃木坂46 生写真 菅原咲月　ダリア　ビックリボン　6種コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m40593108691",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "柴田 柚菜",
+      "price": 444,
+      "title": "柴田柚菜 ビックリボン コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m41023491387",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "森平 麗心",
+      "price": 4444,
+      "title": "森平麗心 乃木坂46 大感謝祭 生写真 ダリア ビックリボン 6種コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m54235159365",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "森平 麗心",
+      "price": 1199,
+      "title": "乃木坂46 大感謝祭　生写真　ビックリボン　森平麗心　コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m58520893218",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "井上 和",
+      "price": 12499,
+      "title": "乃木坂46 井上和 生写真 3種コンプ ダリア December-Ⅲ レア",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m61907209275",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "岡本 姫奈",
+      "price": 999,
+      "title": "岡本姫奈 ビックリボン コンプ 生写真 乃木坂46",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m63702186772",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "田村 真佑",
+      "price": 666,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ビックリボン　田村真佑",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m65122936555",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "林 瑠奈",
+      "price": 3333,
+      "title": "乃木坂46 林瑠奈 ビックリボン ダリア コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m66544825319",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "矢田 萌華",
+      "price": 1200,
+      "title": "乃木坂46 矢田萌華 生写真 6期生全国ツアー ブレザー 私服 コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m68164023039",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "矢田 萌華",
+      "price": 2777,
+      "title": "乃木坂46 矢田萌華 ダリア ビックリボン コンプ 生写真",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m68607951209",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "鈴木 佑捺",
+      "price": 3844,
+      "title": "乃木坂46 鈴木佑捺 生写真 大感謝祭 ビックリボン ダリア 6種コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m70578365722",
+      "seriesId": "mercari-2026-6th-final-livet-comp",
+      "member": "大越 ひなの",
+      "price": 2444,
+      "title": "大越ひなの 6期生全国ツアー2026FINAL! Tシャツ 生写真 3種コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m72257250307",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "菅原 咲月",
+      "price": 1888,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ビックリボン　菅原咲月",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m73692342426",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "林 瑠奈",
+      "price": 900,
+      "title": "林瑠奈 ビックリボン コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m75238122660",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "筒井 あやめ",
+      "price": 1700,
+      "title": "ひ*ル様 乃木坂46 筒井あやめ ダリア ビックリボン 生写真 コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m76935165444",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "鈴木 佑捺",
+      "price": 1500,
+      "title": "乃木坂46 鈴木佑捺 ダリア 大感謝祭 生写真 3種コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m77855462212",
+      "seriesId": "mercari-2026-6th-special3-6set-comp",
+      "member": "海邉 朱莉",
+      "price": 3222,
+      "title": "乃木坂46 生写真 海邉朱莉 6期生Special3 6種コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m81246174484",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "岩本 蓮加",
+      "price": 700,
+      "title": "乃木坂46 岩本蓮加　生写真 ビッグリボン 大感謝祭 コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m83337413677",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "弓木 奈於",
+      "price": 333,
+      "title": "乃木坂46 生写真 ビックリボン弓木奈於コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m84823427569",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "奥田 いろは",
+      "price": 999,
+      "title": "乃木坂46 生写真　ダリア　ビックリボン　6種コンプ　奥田いろは",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m88940681466",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "林 瑠奈",
+      "price": 999,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ビックリボン　林瑠奈",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m91331074183",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "岡本 姫奈",
+      "price": 1666,
+      "title": "乃木坂46 岡本姫奈 ダリア、ビックリボン２種コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m91820017049",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "池田 瑛紗",
+      "price": 3999,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ビックリボン　池田瑛紗",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m93607066595",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "一ノ瀬 美空",
+      "price": 2111,
+      "title": "乃木坂46 一ノ瀬美空 2026.December-II ビックリボン3種コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m93666070745",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "矢田 萌華",
+      "price": 888,
+      "title": "乃木坂46生写真矢田萌華　6期生全国ツアー 2026ブレザーコンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m94023332545",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "賀喜 遥香",
+      "price": 12222,
+      "title": "乃木坂46 賀喜遥香　ダリア　コンプ　1",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m94804386275",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "金川 紗耶",
+      "price": 666,
+      "title": "金川紗耶 生写真 2026 December-Ⅲ ビックリボン コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m95413617102",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "岩本 蓮加",
+      "price": 2177,
+      "title": "乃木坂46 岩本蓮加 生写真 大感謝祭 ビックリボン ダリア 6種コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m96024909161",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "筒井 あやめ",
+      "price": 999,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ダリア　筒井あやめ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
+    {
+      "id": "m96283132431",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "井上 和",
+      "price": 18800,
+      "title": "乃木坂46 井上和 生写真 ダリア　ビックリボン　コンプ",
+      "firstSeenAt": "2026-12-27T11:04:23.485Z"
+    },
     {
       "id": "m10227401664",
       "seriesId": "mercari-2026-dahlia-comp",
