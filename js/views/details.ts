@@ -5,6 +5,7 @@ import { formatDateRange, extractPrefecture, getLiveIconHtml } from './lives.js'
 import { seatRowsHtml, bindSeatRows } from './seat.js';
 import { calendarShows, dayShowsHtml, showsHeadHtml } from '../calendarShows.js';
 import { ticketRowsHtml, bindTicketRows } from './ticket.js';
+import { setlistRowsHtml, bindSetlistRows } from './setlist.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
 
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
@@ -285,6 +286,7 @@ export function showLiveDetailsModal(liveId, day = undefined) {
 
             // 席（ツアーでは、その日の公演に付ける）
             html += seatRowsHtml({ liveId: childForDay?.id ?? liveId, date: dateStr });
+            html += setlistRowsHtml(childForDay?.id ?? liveId, dateStr);
 
             html += `</div>`;
         });
@@ -299,6 +301,7 @@ export function showLiveDetailsModal(liveId, day = undefined) {
     showModal(detailTitle, html);
     bindSeatRows(liveId);
     bindTicketRows(liveId);
+    bindSetlistRows(liveId);
 }
 
 // ============================================

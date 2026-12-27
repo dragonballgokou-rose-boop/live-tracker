@@ -1,0 +1,7315 @@
+@ 2022-12-19
+name: 乃木坂46 31stSGアンダーライブ
+venue: KT Zepp Yokohama
+src: https://mdpr.jp/music/detail/3514337
+full: yes
+note: the source numbers OVERTURE as line 18
+1 アンダー
+2 三角の空き地
+3 滑走路
+4 嫉妬の権利
+5 三番目の風
+6 4番目の光
+7 Under's Love
+8 路面電車の街
+9 満月が消えた
+10 行くあてのない僕たち
+11 コウモリよ
+12 明日がある理由
+13 いつかできるから今日できる
+14 Am I Loving?
+15 13日の金曜日
+16 初恋の人を今でも
+17 全部 夢のまま
+18 OVERTURE
+19 マシンガンレイン
+20 届かなくたって…
+21 錆びたコンパス
+22 日常
+23 悪い成分
+= ENCORE
+24 好きというのはロックだぜ!
+25 ごめんねFingers crossed
+26 おいでシャンプー
+27 乃木坂の詩
+
+@ 2022-12-12
+name: 乃木坂46 31stSGアンダーライブ
+venue: Zepp Fukuoka
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_31stSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page prints no separate list for this date; it says the list is the same as 2022-12-01
+0 OVERTURE
+1 アンダー
+2 三角の空き地
+3 滑走路
+4 嫉妬の権利
+5 三番目の風
+6 4番目の光
+7 Under's Love
+8 路面電車の街
+9 満月が消えた
+10 行くあてのない僕たち
+11 コウモリよ
+12 Am I loving?
+13 初恋の人を今でも（クリスマスver.）
+14 全部 夢のまま
+15 マシンガンレイン
+16 届かなくたって…
+17 錆びたコンパス
+18 日常
+19 明日がある理由
+20 いつかできるから今日できる
+21 悪い成分
+= ENCORE
+22 君に叱られた
+23 Route 246
+24 おいでシャンプー
+
+@ 2022-12-01
+name: 乃木坂46 31stSGアンダーライブ
+venue: KT Zepp Yokohama
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_31stSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 アンダー
+2 三角の空き地
+3 滑走路
+4 嫉妬の権利
+5 三番目の風
+6 4番目の光
+7 Under's Love
+8 路面電車の街
+9 満月が消えた
+10 行くあてのない僕たち
+11 コウモリよ
+12 Am I loving?
+13 初恋の人を今でも（クリスマスver.）
+14 全部 夢のまま
+15 マシンガンレイン
+16 届かなくたって…
+17 錆びたコンパス
+18 日常
+19 明日がある理由
+20 いつかできるから今日できる
+21 悪い成分
+= ENCORE
+22 君に叱られた
+23 Route 246
+24 おいでシャンプー
+
+@ 2022-10-31
+name: 乃木坂46 樋口日奈 卒業セレモニー
+venue: 東京国際フォーラム ホールA
+src: https://realsound.jp/2022/11/post-1171285_2.html
+src: https://mdpr.jp/music/detail/3431935
+full: yes
+0 Overture
+1 My rule
+2 左胸の勇気
+3 狼に口笛を
+4 やさしさとは
+5 気づいたら片想い
+6 あの日 僕は咄嗟に嘘をついた
+7 シークレットグラフィティー
+8 思い出ファースト
+9 インフルエンサー
+10 シンクロニシティ
+11 口ほどにもないKISS
+12 孤独兄弟
+13 きっかけ
+= ENCORE
+14 誰よりそばにいたい
+15 ロマンスのスタート
+16 乃木坂の詩
+
+@ 2022-10-05
+name: 乃木坂46 30thSGアンダーライブ
+venue: オリックス劇場
+src: https://www.billboard-japan.com/d_news/detail/117405/2
+src: https://mdpr.jp/music/detail/3390380
+src: https://lp.p.pia.jp/article/news/247986/index.html?detail=true
+full: yes
+note: 48pedia mentions a double encore (他人のそら似) that the three press lists do not print
+1 Under's Love
+2 不等号
+3 自由の彼方
+4 あの日 僕は咄嗟に嘘をついた
+5 ポピパッパパー
+6 Against
+7 ～Do my best～じゃ意味はない
+8 ワタボコリ
+9 音が出ないギター
+10 無表情（RAP Ver.）
+11 口約束
+12 低体温のキス
+13 欲望のリインカーネーション
+14 私のために 誰かのために
+15 生まれたままで
+16 口ほどにもないKISS
+17 錆びたコンパス
+18 Wilderness world
+19 ありがちな恋愛
+20 世界で一番 孤独なLover
+21 制服のマネキン
+22 日常
+23 Under's Love
+= ENCORE
+24 気づいたら片想い
+25 狼に口笛を
+26 左胸の勇気
+27 乃木坂の詩
+
+@ 2022-10-03
+name: 乃木坂46 30thSGアンダーライブ
+venue: オリックス劇場
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_30thSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 Under's Love
+2 不等号
+3 自由の彼方
+4 あの日僕は咄嗟に嘘をついた
+5 ポピパッパパー
+6 Against
+7 ～Do my best～じゃ意味はない
+8 ワタボコリ
+9 音が出ないギター
+10 無表情
+11 口約束
+12 誰かは味方
+13 ボーダー
+14 私のために誰かのために
+15 生まれたままで
+16 口ほどにもないKISS
+17 錆びたコンパス
+18 Wilderness world
+19 ありがちな恋愛
+20 世界で一番孤独なLover
+21 制服のマネキン
+22 Under's Love
+= ENCORE
+23 あらかじめ語られるロマンス
+24 狼に口笛を
+
+@ 2022-09-29
+name: 乃木坂46 30thSGアンダーライブ
+venue: TACHIKAWA STAGE GARDEN
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_30thSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: unknown
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page prints only M12, M13 and the encore for this date and refers to 2022-09-27 for the rest; this list puts those printed changes into that list, so check it before use
+0 OVERTURE
+1 Under's Love
+2 不等号
+3 自由の彼方
+4 あの日僕は咄嗟に嘘をついた
+5 ポピパッパパー
+6 Against
+7 ～Do my best～じゃ意味はない
+8 ワタボコリ
+9 音が出ないギター
+10 無表情
+11 口約束
+12 ハルジオンが咲く頃
+13 じゃあね。
+14 私のために誰かのために
+15 生まれたままで
+16 口ほどにもないKISS
+17 錆びたコンパス
+18 Wilderness world
+19 ありがちな恋愛
+20 世界で一番孤独なLover
+21 制服のマネキン
+22 Under's Love
+= ENCORE
+23 ダンケシェーン
+24 狼に口笛を
+
+@ 2022-09-28
+name: 乃木坂46 30thSGアンダーライブ
+venue: TACHIKAWA STAGE GARDEN
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_30thSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: unknown
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page prints only M12, M13 and the encore for this date and refers to 2022-09-27 for the rest; this list puts those printed changes into that list, so check it before use
+0 OVERTURE
+1 Under's Love
+2 不等号
+3 自由の彼方
+4 あの日僕は咄嗟に嘘をついた
+5 ポピパッパパー
+6 Against
+7 ～Do my best～じゃ意味はない
+8 ワタボコリ
+9 音が出ないギター
+10 無表情
+11 口約束
+12 自分のこと
+13 空気感
+14 私のために誰かのために
+15 生まれたままで
+16 口ほどにもないKISS
+17 錆びたコンパス
+18 Wilderness world
+19 ありがちな恋愛
+20 世界で一番孤独なLover
+21 制服のマネキン
+22 Under's Love
+= ENCORE
+23 転がった鐘を鳴らせ!
+24 狼に口笛を
+
+@ 2022-09-27
+name: 乃木坂46 30thSGアンダーライブ
+venue: TACHIKAWA STAGE GARDEN
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_30thSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 Under's Love
+2 不等号
+3 自由の彼方
+4 あの日僕は咄嗟に嘘をついた
+5 ポピパッパパー
+6 Against
+7 ～Do my best～じゃ意味はない
+8 ワタボコリ
+9 音が出ないギター
+10 無表情
+11 口約束
+12 最後のTight Hug
+13 急斜面
+14 私のために誰かのために
+15 生まれたままで
+16 口ほどにもないKISS
+17 錆びたコンパス
+18 Wilderness world
+19 ありがちな恋愛
+20 世界で一番孤独なLover
+21 制服のマネキン
+22 Under's Love
+= ENCORE
+23 他人のそら似
+24 狼に口笛を
+
+@ 2022-08-31
+name: 乃木坂46 真夏の全国ツアー2022
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/491868
+src: https://barks.jp/news/951526/
+full: yes
+note: song 20 differs between outlets: natalie, BARKS and pia print 孤独な青空; モデルプレス (mdpr.jp/music/detail/3329828) and 48pedia print 羽根の記憶
+1 好きというのはロックだぜ!
+2 夏のFree&Easy
+3 おいでシャンプー
+4 ガールズルール
+5 裸足でSummer
+6 絶望の一秒前
+7 バンドエイド剥がすような別れ方
+8 I see ...
+9 ジャンピングジョーカーフラッシュ
+10 思い出ファースト
+11 僕が手を叩く方へ
+12 海流の島よ
+13 会いたかったかもしれない
+14 ロマンスのスタート
+15 君の名は希望
+16 君が扇いでくれた
+17 太陽に口説かれて
+18 魚たちのLOVE SONG
+19 ごめんね、スムージー
+20 孤独な青空
+21 Sing Out!
+22 あの日 僕は咄嗟に嘘をついた
+23 Under's Love
+24 ごめんねFingers crossed
+25 Actually...
+26 深読み
+27 太陽ノック
+28 空扉
+29 ジコチューで行こう!
+30 君に叱られた
+= ENCORE
+31 好きになってみた
+32 ダンケシェーン
+33 乃木坂の詩
+
+@ 2022-08-30
+name: 乃木坂46 真夏の全国ツアー2022
+venue: 明治神宮野球場
+src: https://nogizaka46-3kisei.club/summer-national-tour2022-setlist-tokyo
+full: yes
+note: source is a fan site; the parts that 48pedia prints for this date agree with it
+0 OVERTURE
+1 好きというのはロックだぜ！
+2 夏のFree&Easy
+3 おいでシャンプー
+4 ガールズルール
+5 裸足でSummer
+6 絶望の一秒前
+7 バンドエイド剥がすような別れ方
+8 猫舌カモミールティー
+9 ジャンピングジョーカーフラッシュ
+10 僕の衝動
+11 僕が手を叩く方へ
+12 海流の島よ
+13 会いたかったかもしれない
+14 ロマンスのスタート
+15 君の名は希望
+16 涙がまだ悲しみだった頃
+17 設定温度
+18 13日の金曜日
+19 マシンガンレイン
+20 泣いたっていいじゃないか？（Acoustic Ver.）
+21 ひと夏の長さより・・・（Acoustic Ver.）
+22 自由の彼方
+23 Under's Love
+24 ごめんねFingers crossed
+25 Actually…
+26 深読み
+27 太陽ノック
+28 空扉
+29 ジコチューで行こう！
+30 君に叱られた
+= ENCORE
+31 好きになってみた
+32 自惚れビーチ
+33 乃木坂の詩
+
+@ 2022-08-29
+name: 乃木坂46 真夏の全国ツアー2022
+venue: 明治神宮野球場
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2022
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 好きというのはロックだぜ!
+2 夏のFree&Easy
+3 おいでシャンプー
+4 ガールズルール
+5 裸足でSummer
+6 絶望の一秒前
+7 バンドエイド剥がすような別れ方
+8 キスの手裏剣
+9 ジャンピングジョーカーフラッシュ
+10 三番目の風
+11 僕が手を叩く方へ
+12 海流の島よ
+13 会いたかったかもしれない
+14 ロマンスのスタート
+15 君の名は希望
+16 僕のこと、知ってる?
+17 スカイダイビング
+18 風船は生きている
+19 かき氷の片想い
+20 孤独な青空
+21 Sing Out!
+22 あの日 僕は咄嗟に嘘をついた
+23 Under's Love
+24 ごめんねFingers crossed
+25 Actually...
+26 深読み
+27 太陽ノック
+28 空扉
+29 ジコチューで行こう!
+30 君に叱られた
+= ENCORE
+31 好きというのはロックだぜ!
+32 好きになってみた
+33 ハウス!
+34 乃木坂の詩
+
+@ 2022-07-23
+name: 乃木坂46 真夏の全国ツアー2022
+venue: 広島グリーンアリーナ
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2022
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page prints no separate list for this date; it says the list is the same as 2022-07-19
+0 OVERTURE
+1 裸足でSummer
+2 おいでシャンプー
+3 夏のFree&Easy
+4 ガールズルール
+5 君の名は希望
+6 君が扇いでくれた
+7 僕のこと、知ってる?
+8 スカイダイビング
+9 魚たちのLOVE SONG
+10 風船は生きている
+11 ごめんねスムージー
+12 絶望の一秒前
+13 バンドエイド剥がすような別れ方
+14 泣いたっていいじゃないか?
+15 Sing Out!
+16 Actually...
+17 深読み
+18 あの日 僕は咄嗟に嘘をついた
+19 Under's Love
+20 好きというのはロックだぜ!
+21 太陽ノック
+22 ジコチューで行こう!
+23 君に叱られた
+= ENCORE
+24 好きになってみた
+25 ハウス!
+26 乃木坂の詩
+
+@ 2022-07-19
+name: 乃木坂46 真夏の全国ツアー2022
+venue: 大阪城ホール
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2022
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 裸足でSummer
+2 おいでシャンプー
+3 夏のFree&Easy
+4 ガールズルール
+5 君の名は希望
+6 君が扇いでくれた
+7 僕のこと、知ってる?
+8 スカイダイビング
+9 魚たちのLOVE SONG
+10 風船は生きている
+11 ごめんねスムージー
+12 絶望の一秒前
+13 バンドエイド剥がすような別れ方
+14 泣いたっていいじゃないか?
+15 Sing Out!
+16 Actually...
+17 深読み
+18 あの日 僕は咄嗟に嘘をついた
+19 Under's Love
+20 好きというのはロックだぜ!
+21 太陽ノック
+22 ジコチューで行こう!
+23 君に叱られた
+= ENCORE
+24 好きになってみた
+25 ハウス!
+26 乃木坂の詩
+
+@ 2022-05-15
+name: 乃木坂46 10th YEAR BIRTHDAY LIVE DAY2
+venue: 日産スタジアム
+src: https://www.oricon.co.jp/news/2234636/full/
+src: https://mdpr.jp/music/detail/3155110
+full: yes
+1 インフルエンサー
+2 逃げ水
+3 いつかできるから今日できる
+4 スカイダイビング
+5 三番目の風
+6 日常
+7 誰よりそばにいたい
+8 キャラバンは眠らない
+9 ジコチューで行こう！
+10 空扉
+11 帰り道は遠回りしたくなる
+12 ありがちな恋愛
+13 夜明けまで強がらなくてもいい
+14 Sing Out！
+15 4番目の光
+16 毎日がBrand new day
+17 I see...
+18 しあわせの保護色
+19 シンクロニシティ
+20 世界中の隣人よ
+21 Route 246
+22 僕は僕を好きになる
+23 ごめんねFingers crossed
+24 君に叱られた
+25 最後のTight Hug
+26 絶望の一秒前
+27 届かなくたって...
+28 Actually...
+29 制服のマネキン
+30 世界で一番 孤独なLover
+31 他人のそら似
+32 おいでシャンプー
+33 夏のFree＆Easy
+34 太陽ノック
+35 裸足でSummer
+36 きっかけ
+37 サヨナラの意味
+38 君の名は希望
+= ENCORE
+39 ガールズルール
+40 ロマンスのスタート
+41 乃木坂の詩
+
+@ 2022-05-14
+name: 乃木坂46 10th YEAR BIRTHDAY LIVE DAY1
+venue: 日産スタジアム
+src: https://www.oricon.co.jp/news/2234636/full/
+src: https://www.thefirsttimes.jp/news/0000120286/
+full: yes
+1 ぐるぐるカーテン
+2 おいでシャンプー
+3 走れ！Bicycle
+4 指望遠鏡
+5 せっかちなかたつむり
+6 狼に口笛を
+7 制服のマネキン
+8 でこぴん
+9 他の星から
+10 バレッタ
+11 君の名は希望
+12 ロマンティックいか焼き
+13 ガールズルール
+14 気づいたら片想い
+15 夏のFree&Easy
+16 何度目の青空か？
+17 ここにいる理由
+18 命は美しい
+19 僕がいる場所
+20 今、話したい誰かがいる
+21 太陽ノック
+22 悲しみの忘れ方
+23 ハルジオンが咲く頃
+24 サヨナラの意味
+25 裸足でSummer
+26 きっかけ
+27 絶望の一秒前
+28 ごめんねFingers crossed
+29 インフルエンサー
+30 他人のそら似
+31 I see...
+32 スカイダイビング
+33 君に叱られた
+34 ジコチューで行こう！
+35 夜明けまで強がらなくてもいい
+36 僕は僕を好きになる
+37 Sing Out!
+= ENCORE
+38 会いたかったかもしれない
+39 ハウス！
+40 乃木坂の詩
+
+@ 2022-03-27
+name: 乃木坂46 29thSGアンダーライブ
+venue: ぴあアリーナMM
+src: https://natalie.mu/music/news/471469
+full: yes
+1 狼に口笛を
+2 自惚れビーチ
+3 My rule
+4 13日の金曜日
+5 命は美しい
+6 マシンガンレイン
+7 Route 246
+8 その先の出口
+9 何もできずにそばにいる
+10 三角の空き地
+11 サヨナラの意味
+12 女は一人じゃ眠れない
+13 自由の彼方
+14 何度目の青空か?
+15 君の名は希望
+16 制服のマネキン
+17 世界で一番 孤独なLover
+18 ガールズルール
+19 Sing Out!
+20 帰り道は遠回りしたくなる
+21 行くあてのない僕たち
+22 Wilderness world
+23 届かなくたって…
+24 ここにいる理由
+25 嫉妬の権利
+26 あの日 僕は咄嗟に嘘をついた
+27 口ほどにもないKISS
+28 風船は生きている
+29 錆びたコンパス
+30 別れ際、もっと好きになる
+31 新しい世界
+= ENCORE
+32 人はなぜ走るのか?
+33 扇風機
+34 乃木坂の詩
+= W ENCORE
+35 ハウス!
+
+@ 2022-03-26
+name: 乃木坂46 29thSGアンダーライブ
+venue: ぴあアリーナMM
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_29thSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page says the main set is the same as 2022-03-25 and prints only the encore for this date
+note: 「13日の日曜日」 (song 4) and 「こにいる理由」 (song 24) are copied as the page returned them; they look like typing errors
+0 OVERTURE
+1 狼に口笛を
+2 自惚れビーチ
+3 My Rule
+4 13日の日曜日
+5 命は美しい
+6 マシンガンレイン
+7 Route 246
+8 その先の出口
+9 何もできずにそばにいる
+10 三角の空き地
+11 サヨナラの意味
+12 女は一人じゃ眠れない
+13 自由の彼方
+14 何度目の青空か?
+15 君の名は希望
+16 制服のマネキン
+17 世界で一番孤独なLover
+18 ガールズルール
+19 Sing Out!
+20 帰り道は遠回りしたくなる
+21 不眠症
+22 Against
+23 届かなくたって･･･
+24 こにいる理由
+25 嫉妬の権利
+26 あの日 僕は咄嗟に嘘をついた
+27 口ほどにもないKISS
+28 風船は生きている
+29 錆びたコンパス
+30 別れ際、もっと好きになる
+31 新しい世界
+= ENCORE
+32 人間という楽器
+33 涙がまだ悲しみだった頃
+
+@ 2022-03-25
+name: 乃木坂46 29thSGアンダーライブ
+venue: ぴあアリーナMM
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_29thSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: 「13日の日曜日」 (song 4) and 「こにいる理由」 (song 24) are copied as the page returned them; they look like typing errors
+0 OVERTURE
+1 狼に口笛を
+2 自惚れビーチ
+3 My Rule
+4 13日の日曜日
+5 命は美しい
+6 マシンガンレイン
+7 Route 246
+8 その先の出口
+9 何もできずにそばにいる
+10 三角の空き地
+11 サヨナラの意味
+12 女は一人じゃ眠れない
+13 自由の彼方
+14 何度目の青空か?
+15 君の名は希望
+16 制服のマネキン
+17 世界で一番孤独なLover
+18 ガールズルール
+19 Sing Out!
+20 帰り道は遠回りしたくなる
+21 不眠症
+22 Against
+23 届かなくたって･･･
+24 こにいる理由
+25 嫉妬の権利
+26 あの日 僕は咄嗟に嘘をついた
+27 口ほどにもないKISS
+28 風船は生きている
+29 錆びたコンパス
+30 別れ際、もっと好きになる
+31 新しい世界
+= ENCORE
+32 シークレット・グラフィティー
+33 春のメロディー
+
+@ 2022-03-24
+name: 乃木坂46 北野日奈子 卒業コンサート
+venue: ぴあアリーナMM
+src: https://mdpr.jp/music/detail/3072137
+full: yes
+note: pia (lp.p.pia.jp/article/news/224249) has the same songs and order but prints song 24 as 僕は君と会わない方がよかったのかな
+1 気づいたら片想い
+2 あの日 僕は咄嗟に嘘をついた
+3 ハウス！
+4 ロマンスのスタート
+5 ここにいる理由
+6 嫉妬の権利
+7 別れ際、もっと好きになる
+8 不等号
+9 風船は生きている
+10 ブランコ
+11 アンダー
+12 君に贈る花がない
+13 ゴルゴンゾーラ
+14 大人への近道
+15 隙間
+16 ゆっくりと咲く花
+17 バレッタ
+18 Route 246
+19 ガールズルール
+20 裸足でSummer
+21 僕だけの光
+22 日常
+= ENCORE
+23 忘れないといいな
+24 君は僕と会わない方がよかったのかな
+25 乃木坂の詩
+
+@ 2022-02-12
+name: 乃木坂46 星野みなみ 卒業セレモニー
+venue: 東京国際フォーラム ホールA
+src: https://natalie.mu/music/news/465484
+full: yes
+0 OVERTURE
+1 ぐるぐるカーテン
+2 指望遠鏡
+3 失いたくないから
+4 シャキイズム
+5 ロマンティックいか焼き
+6 Am I Loving?
+7 無口なライオン
+8 Threefold choice
+9 制服を脱いでサヨナラを…
+10 全部 夢のまま
+11 そんなバカな…
+12 おいでシャンプー
+= ENCORE
+13 初恋の人を今でも
+14 あらかじめ語られるロマンス
+
+@ 2022-02-10
+name: 乃木坂46 新内眞衣 卒業セレモニー
+venue: 東京国際フォーラム ホールA
+src: https://natalie.mu/music/news/465280
+full: yes
+1 生まれたままで
+2 トキトキメキメキ
+3 Out of the blue
+4 ハルジオンが咲く頃
+5 日常
+6 太陽ノック
+= ENCORE
+7 あなたからの卒業
+8 サヨナラの意味
+9 ゆっくりと咲く花
+
+@ 2021-12-15
+name: 乃木坂46 生田絵梨花 卒業コンサート DAY2
+venue: 横浜アリーナ
+src: https://natalie.mu/music/news/457802
+src: https://www.oricon.co.jp/news/2217770/full/
+src: https://mdpr.jp/news/detail/2910836
+full: yes
+1 あなたのために弾きたい
+2 何度目の青空か?
+3 制服のマネキン
+4 おいでシャンプー
+5 会いたかったかもしれない
+6 ぐるぐるカーテン
+7 I see…
+8 三番目の風
+9 アナスターシャ
+10 白い雲にのって
+11 あらかじめ語られるロマンス
+12 無表情
+13 偶然を言い訳にして
+14 あの日 僕は咄嗟に嘘をついた
+15 13日の金曜日
+16 ここじゃないどこか
+17 やさしさとは
+18 羽根の記憶
+19 命は美しい
+20 インフルエンサー
+21 シンクロニシティ
+22 Sing Out!
+23 裸足でSummer
+24 ガールズルール
+25 最後のTight Hug
+= ENCORE
+26 歳月の轍
+27 君の名は希望
+28 ダンケシェーン
+
+@ 2021-12-14
+name: 乃木坂46 生田絵梨花 卒業コンサート DAY1
+venue: 横浜アリーナ
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%94%9F%E7%94%B0%E7%B5%B5%E6%A2%A8%E8%8A%B1_%E5%8D%92%E6%A5%AD%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%88
+src: https://nogizaka46.pw/setlist/erika-ikuta/
+full: yes
+note: both sources are fan sites, no press list for DAY1 found
+note: 48pedia prints 乃木坂の詩 under a VTR mark in the encore; the second source lists it as an encore song
+0 OVERTURE
+1 最後のTight Hug
+2 僕がいる場所
+3 ダンケシェーン
+4 会いたかったかもしれない
+5 ぐるぐるカーテン
+6 I see...
+7 3番目の風
+8 アナスターシャ
+9 白い雲に乗って
+10 あらかじめ語られるロマンス
+11 私、起きる
+12 遥かなるブータン
+13 他の星から
+14 低体温のキス
+15 あの日 僕は咄嗟に嘘をついた
+16 13日の金曜日
+17 雲になればいい
+18 羽根の記憶
+19 君の名は希望
+20 命は美しい
+21 インフルエンサー
+22 シンクロニシティ
+23 Sing Out!
+24 ジコチューで行こう!
+25 ガールズルール
+26 何度目の青空か?
+27 最後のTight Hug（フルバージョン）
+= ENCORE
+28 歳月の轍
+29 指望遠鏡
+30 転がった鐘を鳴らせ!
+31 乃木坂の詩
+
+@ 2021-11-21
+name: 乃木坂46 真夏の全国ツアー2021 FINAL! DAY2
+venue: 東京ドーム
+src: https://realsound.jp/2021/11/post-908578_2.html
+src: https://www.oricon.co.jp/news/2214743/full/
+src: https://lp.p.pia.jp/article/news/208801/index.html
+full: yes
+0 OVERTURE
+1 ごめんねFingers crossed
+2 ジコチューで行こう！
+3 太陽ノック
+4 おいでシャンプー
+5 シンクロニシティ
+6 ファンタスティック3色パン
+7 せっかちなかたつむり
+8 錆びたコンパス
+9 ひと夏の長さより…
+10 ありがちな恋愛
+11 日常
+12 裸足でSummer
+13 全部 夢のまま
+14 I see...
+15 トキトキメキメキ
+16 アナスターシャ
+17 失いたくないから
+18 Route 246
+19 僕は僕を好きになる
+20 インフルエンサー
+21 きっかけ
+22 Sing Out!
+23 夏のFree & Easy
+24 ガールズルール
+25 君に叱られた
+26 他人のそら似
+= ENCORE
+27 私の色
+28 サヨナラの意味
+29 偶然を言い訳にして
+30 君の名は希望
+31 泣いたっていいじゃないか？
+
+@ 2021-11-20
+name: 乃木坂46 真夏の全国ツアー2021 FINAL! DAY1
+venue: 東京ドーム
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2021
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 ごめんねFingers crossed
+2 ジコチューで行こう!
+3 太陽ノック
+4 おいでシャンプー
+5 シンクロニシティ
+6 ファンタスティック3色パン
+7 ざぶんざざぶん
+8 自惚れビーチ
+9 ひと夏の長さより…
+10 何度目の青空か?
+11 日常
+12 裸足でSummer
+13 空扉
+14 ぐるぐるカーテン
+15 ゆっくりと咲く花
+16 毎日がBrand new day
+17 I see...
+18 Route 246
+19 僕は僕を好きになる
+20 インフルエンサー
+21 きっかけ
+22 Sing Out!
+23 夏のFree&Easy
+24 ガールズルール
+25 君に叱られた
+26 他人のそら似
+= ENCORE
+27 最後のTight Hug
+28 僕だけの光
+29 ダンケシェーン
+30 乃木坂の詩
+
+@ 2021-10-28
+name: 乃木坂46 28thSGアンダーライブ
+venue: TACHIKAWA STAGE GARDEN
+src: https://news.mynavi.jp/article/20211029-2172109/
+src: https://mdpr.jp/music/detail/2839869
+full: yes
+1 マシンガンレイン
+2 滑走路
+3 欲望のリインカーネーション
+4 ここにいる理由
+5 傾斜する
+6 口ほどにもないKISS
+7 13日の金曜日
+8 意外BREAK
+9 海流の島よ
+10 遠回りの愛情
+11 Another Ghost
+12 その女
+13 涙がまだ悲しみだった頃
+14 Rewindあの日
+15 のような存在
+16 不等号
+17 誰よりそばにいたい
+18 自由の彼方
+19 三角の空き地
+20 錆びたコンパス
+21 ブランコ
+22 別れ際、もっと好きになる
+23 嫉妬の権利
+24 あの日 僕は咄嗟に嘘をついた
+= ENCORE
+25 左胸の勇気
+26 気づいたら片想い
+27 何もできずにそばにいる
+28 心の薬
+29 ボーダー
+
+@ 2021-10-27
+name: 乃木坂46 28thSGアンダーライブ
+venue: TACHIKAWA STAGE GARDEN
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_28thSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page says the main set is the same as 2021-10-26 and prints only the encore for this date
+0 OVERTURE
+1 マシンガンレイン
+2 滑走路
+3 欲望のリインカーネーション
+4 ここにいる理由
+5 傾斜する
+6 口ほどにもないKISS
+7 13日の金曜日
+8 意外BREAK
+9 海流の島よ
+10 遠回りの愛情
+11 Another Ghost
+12 その女
+13 涙がまだ悲しみだった頃
+14 Rewindあの日
+15 のような存在
+16 不等号
+17 誰よりそばにいたい
+18 自由の彼方
+19 三角の空き地
+20 錆びたコンパス
+21 ブランコ
+22 別れ際、もっと好きになる
+23 嫉妬の権利
+24 あの日 僕は咄嗟に嘘をついた
+= ENCORE
+25 人はなぜ走るのか?
+26 ハウス!
+
+@ 2021-10-26
+name: 乃木坂46 28thSGアンダーライブ
+venue: TACHIKAWA STAGE GARDEN
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_28thSG_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 マシンガンレイン
+2 滑走路
+3 欲望のリインカーネーション
+4 ここにいる理由
+5 傾斜する
+6 口ほどにもないKISS
+7 13日の金曜日
+8 意外BREAK
+9 海流の島よ
+10 遠回りの愛情
+11 Another Ghost
+12 その女
+13 涙がまだ悲しみだった頃
+14 Rewindあの日
+15 のような存在
+16 不等号
+17 誰よりそばにいたい
+18 自由の彼方
+19 三角の空き地
+20 錆びたコンパス
+21 ブランコ
+22 別れ際、もっと好きになる
+23 嫉妬の権利
+24 あの日 僕は咄嗟に嘘をついた
+= ENCORE
+25 会いたかったかもしれない
+26 人間という楽器
+
+@ 2021-08-22
+name: 乃木坂46 真夏の全国ツアー2021
+venue: マリンメッセ福岡
+src: https://mdpr.jp/music/detail/2732216
+full: yes
+note: the page heads the list 福岡 2日目, without a date
+0 OVERTURE
+1 太陽ノック
+2 ロマンティックいか焼き
+3 あらかじめ語られるロマンス
+4 13日の金曜日
+5 裸足でSummer
+6 他人のそら似
+7 あの日 僕は咄嗟に嘘をついた
+8 ～Do my best～じゃ意味はない
+9 ファンタスティック3色パン
+10 制服を脱いでサヨナラを…
+11 空扉
+12 Against
+13 I See…
+14 アナスターシャ
+15 トキトキメキメキ
+16 ひと夏の長さより…
+17 他の星から
+18 友情ピアス
+19 生まれたままで
+20 My rule
+21 世界で一番 孤独なLover
+22 何度目の青空か？
+23 逃げ水
+24 ガールズルール
+25 ごめんねFingers crossed
+= ENCORE
+26 三番目の風
+27 思い出ファースト
+28 やさしさとは
+29 孤独な青空
+30 転がった鐘を鳴らせ
+31 乃木坂の詩
+= W ENCORE
+32 逃げ水
+
+@ 2021-08-21
+name: 乃木坂46 真夏の全国ツアー2021
+venue: マリンメッセ福岡
+src: https://mdpr.jp/music/detail/2730915
+full: yes
+note: the page heads the list 福岡 1日目; the article is dated 2021-08-21
+0 OVERTURE
+1 スカイダイビング
+2 ロマンスのスタート
+3 サヨナラStay with me
+4 自惚れビーチ
+5 Sing Out！
+6 ざぶんざざぶん
+7 Threefold choice
+8 日常
+9 滑走路
+10 ひと夏の長さより…
+11 アナスターシャ
+12 トキトキメキメキ
+13 Against
+14 I See…
+15 空扉
+16 言霊砲
+17 せっかちなかたつむり
+18 錆びたコンパス
+19 扇風機
+20 ありがちな恋愛
+21 全部 夢のまま
+22 サヨナラの意味
+23 ジコチューで行こう！
+24 ごめんねFingers crossed
+= ENCORE
+25 ぐるぐるカーテン
+26 君の名は希望
+27 インフルエンサー
+28 シンクロニシティ
+29 他人のそら似
+30 きっかけ
+
+@ 2021-08-15
+name: 乃木坂46 真夏の全国ツアー2021
+venue: 日本ガイシホール
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2021
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page prints no separate list for this date; it says the list is the same as 2021-07-15
+0 OVERTURE
+1 スカイダイビング
+2 ロマンスのスタート
+3 サヨナラStay with me
+4 自惚れビーチ
+5 Sing Out!
+6 ざぶんざざぶん
+7 Threefold choice
+8 日常
+9 滑走路
+10 扇風機
+11 ひと夏の長さより…
+12 アナスターシャ
+13 トキトキメキメキ
+14 Against
+15 I see…
+16 空扉
+17 言霊砲
+18 せっかちなかたつむり
+19 錆びたコンパス
+20 ありがちな恋愛
+21 全部 夢のまま
+22 サヨナラの意味
+23 ジコチューで行こう!
+24 ごめんねFingers crossed
+= ENCORE
+25 裸足でSummer
+26 ダンケシェーン
+27 Route246
+28 乃木坂の詩
+
+@ 2021-08-14
+name: 乃木坂46 真夏の全国ツアー2021
+venue: 日本ガイシホール
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2021
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page prints no separate list for this date; it says the list is the same as 2021-07-14
+0 OVERTURE
+1 太陽ノック
+2 ロマンティックいか焼き
+3 あらかじめ語られるロマンス
+4 13日の金曜日
+5 裸足でSummer
+6 あの日 僕は咄嗟に嘘をついた
+7 ～Do my best～じゃ意味はない
+8 ファンタスティック3色パン
+9 制服を脱いでサヨナラを
+10 空扉
+11 Against
+12 I see…
+13 アナスターシャ
+14 トキトキメキメキ
+15 ひと夏の長さより…
+16 他の星から
+17 友情ピアス
+18 生まれたままで
+19 My rule
+20 世界で一番 孤独なLover
+21 何度目の青空か?
+22 逃げ水
+23 ガールズルール
+24 ごめんねFingers crossed
+= ENCORE
+25 夏のFree&Easy
+26 僕だけの光
+27 僕は僕を好きになる
+28 乃木坂の詩
+
+@ 2021-07-18
+name: 乃木坂46 真夏の全国ツアー2021
+venue: セキスイハイムスーパーアリーナ
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2021
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page prints no separate list for this date; it says the list is the same as 2021-07-15
+0 OVERTURE
+1 スカイダイビング
+2 ロマンスのスタート
+3 サヨナラStay with me
+4 自惚れビーチ
+5 Sing Out!
+6 ざぶんざざぶん
+7 Threefold choice
+8 日常
+9 滑走路
+10 扇風機
+11 ひと夏の長さより…
+12 アナスターシャ
+13 トキトキメキメキ
+14 Against
+15 I see…
+16 空扉
+17 言霊砲
+18 せっかちなかたつむり
+19 錆びたコンパス
+20 ありがちな恋愛
+21 全部 夢のまま
+22 サヨナラの意味
+23 ジコチューで行こう!
+24 ごめんねFingers crossed
+= ENCORE
+25 裸足でSummer
+26 ダンケシェーン
+27 Route246
+28 乃木坂の詩
+
+@ 2021-07-17
+name: 乃木坂46 真夏の全国ツアー2021
+venue: セキスイハイムスーパーアリーナ
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2021
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page says the main set is the same as 2021-07-14 and prints only the encore for this date
+0 OVERTURE
+1 太陽ノック
+2 ロマンティックいか焼き
+3 あらかじめ語られるロマンス
+4 13日の金曜日
+5 裸足でSummer
+6 あの日 僕は咄嗟に嘘をついた
+7 ～Do my best～じゃ意味はない
+8 ファンタスティック3色パン
+9 制服を脱いでサヨナラを
+10 空扉
+11 Against
+12 I see…
+13 アナスターシャ
+14 トキトキメキメキ
+15 ひと夏の長さより…
+16 他の星から
+17 友情ピアス
+18 生まれたままで
+19 My rule
+20 世界で一番 孤独なLover
+21 何度目の青空か?
+22 逃げ水
+23 ガールズルール
+24 ごめんねFingers crossed
+= ENCORE
+25 夏のFree&Easy
+26 僕だけの光
+27 僕は僕を好きになる
+28 シンクロニシティ
+
+@ 2021-07-15
+name: 乃木坂46 真夏の全国ツアー2021
+venue: 大阪城ホール
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2021
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 スカイダイビング
+2 ロマンスのスタート
+3 サヨナラStay with me
+4 自惚れビーチ
+5 Sing Out!
+6 ざぶんざざぶん
+7 Threefold choice
+8 日常
+9 滑走路
+10 扇風機
+11 ひと夏の長さより…
+12 アナスターシャ
+13 トキトキメキメキ
+14 Against
+15 I see…
+16 空扉
+17 言霊砲
+18 せっかちなかたつむり
+19 錆びたコンパス
+20 ありがちな恋愛
+21 全部 夢のまま
+22 サヨナラの意味
+23 ジコチューで行こう!
+24 ごめんねFingers crossed
+= ENCORE
+25 裸足でSummer
+26 ダンケシェーン
+27 Route246
+28 乃木坂の詩
+
+@ 2021-07-14
+name: 乃木坂46 真夏の全国ツアー2021
+venue: 大阪城ホール
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2021
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 太陽ノック
+2 ロマンティックいか焼き
+3 あらかじめ語られるロマンス
+4 13日の金曜日
+5 裸足でSummer
+6 あの日 僕は咄嗟に嘘をついた
+7 ～Do my best～じゃ意味はない
+8 ファンタスティック3色パン
+9 制服を脱いでサヨナラを
+10 空扉
+11 Against
+12 I see…
+13 アナスターシャ
+14 トキトキメキメキ
+15 ひと夏の長さより…
+16 他の星から
+17 友情ピアス
+18 生まれたままで
+19 My rule
+20 世界で一番 孤独なLover
+21 何度目の青空か?
+22 逃げ水
+23 ガールズルール
+24 ごめんねFingers crossed
+= ENCORE
+25 夏のFree&Easy
+26 僕だけの光
+27 僕は僕を好きになる
+28 乃木坂の詩
+
+@ 2021-06-23
+name: さ〜ゆ〜Ready? 〜さゆりんご軍団ライブ／松村沙友理卒業コンサート〜
+venue: 横浜アリーナ
+src: https://natalie.mu/music/news/433879
+full: yes
+note: two parts, each numbered from 1 as printed
+= さゆりんご軍団ライブ
+0 Overture(鼻歌ver.)
+1 ぐんぐん軍団
+2 白米様
+3 さゆりんごが咲く頃
+4 何度目の軍団か?
+5 ライス!
+6 りんごのパクリから
+7 大嫌いなはずだった。
+8 働き方改革
+9 さゆりんご募集中
+= 松村沙友理 卒業ライブ 本編
+0 Overture
+1 さ~ゆ~Ready?
+2 ガールズルール
+3 夏のFree&Easy
+4 ロマンスのスタート
+5 ごめんねFingers crossed
+6 でこぴん
+7 今、話したい誰かがいる
+8 無表情
+9 1・2・3
+10 やさしさとは
+11 急斜面
+12 泣いたっていいじゃないか?
+13 ひと夏の長さより
+14 シンクロニシティ
+= ENCORE
+15 サヨナラの意味
+16 悲しみの忘れ方
+17 さ~ゆ~Ready?
+
+@ 2021-06-22
+name: さ〜ゆ〜Ready? 〜さゆりんご軍団ライブ／松村沙友理卒業コンサート〜
+venue: 横浜アリーナ
+src: https://nogizaka46.net/setlist/sayuringo-live.html
+full: yes
+note: source is a fan site, no press list for this day found
+note: two parts, each numbered from 1 as printed
+= さゆりんご軍団ライブ
+0 Overture
+1 ぐんぐん軍団
+2 白米様
+3 さゆりんごが咲く頃
+4 何度目の軍団か?
+5 ライス!
+6 りんごのパクリから
+7 大嫌いなはずだった。
+8 働き方改革
+9 さゆりんご募集中
+= 松村沙友理卒業コンサート
+0 Overture
+1 さ～ゆ～Ready?
+2 ガールズルール
+3 夏のFree&Easy
+4 ロマンスのスタート
+5 ごめんねFingers crossed
+6 でこぴん
+7 今、話したい誰かがいる
+8 無表情
+9 1・2・3
+10 急斜面
+11 キャラバンは眠らない
+12 泣いたっていいじゃないか?
+13 ひと夏の長さより…
+14 シンクロニシティ
+= ENCORE
+15 サヨナラ Stay with me
+16 おいでシャンプー
+17 乃木坂の詩
+
+@ 2021-05-26
+name: 乃木坂46 アンダーライブ 2021
+venue: 配信
+src: https://natalie.mu/music/news/429870
+full: yes
+1 錆びたコンパス
+2 風船は生きている
+3 My rule
+4 ここにいる理由
+5 Route246
+6 僕の衝動
+7 Out of the blue
+8 Wilderness world
+9 心のモノローグ
+10 自由の彼方
+11 まあいいか?
+12 13日の金曜日
+13 硬い殻のように抱きしめたい
+14 白米様
+15 ショパンの嘘つき
+16 嫉妬の権利
+17 滑走路
+18 日常
+19 自惚れビーチ
+20 口ほどにもないKISS
+21 誰よりそばにいたい
+= ENCORE
+22 三角の空き地
+23 君が扇いでくれた
+24 乃木坂の詩
+= アフター配信
+25 ひと夏の長さより…
+26 羽根の記憶
+
+@ 2021-05-09
+name: 乃木坂46 9th YEAR BIRTHDAY LIVE〜3期生ライブ〜
+venue: 配信
+src: https://natalie.mu/music/news/427529
+full: yes
+1 三番目の風
+2 未来の答え
+3 トキトキメキメキ
+4 自分じゃない感じ
+5 僕の衝動
+6 毎日がBrand new day
+7 帰り道は遠回りしたくなる
+8 命は美しい
+9 My rule
+10 三角の空き地
+11 逃げ水
+12 不眠症
+13 サヨナラの意味
+14 ハルジオンが咲く頃
+15 白い雲にのって
+16 ハウス!
+17 僕だけの光(Gt.ver)
+18 僕が行かなきゃ誰が行くんだ?
+19 言霊砲
+20 平行線
+21 ロマンスのスタート
+22 Out of the blue
+23 アナスターシャ
+24 Against
+25 インフルエンサー
+26 シンクロニシティ
+27 きっかけ
+28 思い出ファースト
+= ENCORE
+29 大人たちには指示されない
+30 空扉
+31 ガールズルール
+
+@ 2021-05-08
+name: 乃木坂46 9th YEAR BIRTHDAY LIVE〜4期生ライブ〜
+venue: 配信
+src: https://natalie.mu/music/news/427457
+full: yes
+1 夜明けまで強がらなくてもいい
+2 逃げ水
+3 バレッタ
+4 ぐるぐるカーテン
+5 水玉模様
+6 ガールズルール
+7 サイコキネシスの可能性
+8 世界で一番 孤独なLover
+9 走れ!Bicycle
+10 転がった鐘を鳴らせ!
+11 狼に口笛を
+12 ダンケシェーン
+13 2度目のキスから
+14 ごめんねスムージー
+15 流星ディスコティック
+16 偶然を言い訳にして
+17 雲になればいい
+18 悲しみの忘れ方
+19 日常
+20 今、話したい誰かがいる
+21 I see…
+22 キスの手裏剣
+23 図書室の君へ
+24 Out of the blue
+25 4番目の光
+= ENCORE
+26 猫舌カモミールティー
+27 おいでシャンプー
+
+@ 2021-03-29
+name: 乃木坂46 9th YEAR BIRTHDAY LIVE〜1期生ライブ〜
+venue: 配信
+src: https://natalie.mu/music/news/422351
+full: yes
+0 Overture
+1 制服のマネキン
+2 会いたかったかもしれない
+3 指望遠鏡
+4 君の名は希望
+5 13日の金曜日
+6 Out of the blue
+7 僕のこと、知ってる?
+8 命は美しい
+9 ロマンスのスタート
+10 欲望のリインカーネーション
+11 釣り堀
+12 ガールズルール
+13 でこぴん
+14 ここじゃないどこか
+15 インフルエンサー
+16 あの日 僕は咄嗟に嘘をついた
+17 Against
+18 裸足でSummer
+19 ごめんね、スムージー
+20 心の薬
+21 ぐるぐるカーテン
+= ENCORE
+22 思い出ファースト
+23 ボーダー
+24 I see...
+25 左胸の勇気
+
+@ 2021-03-28
+name: 乃木坂46 9th YEAR BIRTHDAY LIVE〜2期生ライブ〜
+venue: 配信
+src: https://mdpr.jp/music/detail/2505724
+full: yes
+note: oricon (www.oricon.co.jp/news/2188471/full/) agrees up to the encore but does not print the two after-stream songs
+0 Overture
+1 アナスターシャ
+2 ライブ神
+3 Am I Loving？
+4 走れ！Bicycle
+5 日常
+6 君の名は希望
+7 ゴルゴンゾーラ
+8 サヨナラの意味
+9 ここじゃないどこか
+10 太陽ノック
+11 ボーダー
+12 別れ際、もっと好きになる
+13 嫉妬の権利
+14 今、話したい誰かがいる
+15 君に贈る花がない
+16 世界で一番孤独なLover
+17 かき氷の片想い
+18 スカウトマン
+19 ハルジオンが咲く頃
+20 きっかけ
+21 ゆっくりと咲く花
+= ENCORE
+22 冷たい水の中
+23 バレッタ
+24 アナスターシャ
+= アフター配信
+25 せっかちなかたつむり
+26 サイコキネシスの可能性
+
+@ 2021-02-23
+name: 乃木坂46 9th YEAR BIRTHDAY LIVE
+venue: 配信
+src: https://natalie.mu/music/news/417483
+src: https://mdpr.jp/music/detail/2452885
+full: yes
+0 Overture
+1 ぐるぐるカーテン
+2 インフルエンサー
+3 シンクロニシティ
+4 何度目の青空か?
+5 帰り道は遠回りしたくなる
+6 君の名は希望
+7 夜明けまで強がらなくてもいい
+8 キスの手裏剣
+9 Out of the blue
+10 逃げ水
+11 トキトキメキメキ
+12 毎日がBrand new day
+13 バレッタ
+14 アナスターシャ
+15 ライブ神
+16 制服のマネキン
+17 サヨナラの意味
+18 狼に口笛を
+19 しあわせの保護色
+20 ゆっくりと咲く花
+21 世界中の隣人よ
+22 Route 246
+23 明日がある理由
+24 ファンタスティック3色パン
+25 I see…
+26 口ほどにもないKISS
+27 自惚れビーチ
+28 日常
+29 Wilderness world
+30 いつかできるから今日できる
+31 おいでシャンプー
+32 Sing Out!
+33 僕は僕を好きになる
+= ENCORE
+34 そんなバカな…
+35 ダンケシェーン
+36 乃木坂の詩
+
+@ 2021-02-22
+name: 乃木坂46 9th YEAR BIRTHDAY LIVE 〜前夜祭〜
+venue: 配信
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_9th_YEAR_BIRTHDAY_LIVE
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: talk programme with three songs
+1 きっかけ
+2 設定温度
+3 ぐるぐるカーテン
+
+@ 2020-12-20
+name: 乃木坂46 アンダーライブ 2020
+venue: 日本武道館
+src: https://sakamichi.zonosite.com/2020/12/18/post-7623/
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96_2020
+full: yes
+note: both sources are fan sites, no press list found; they agree on songs and order
+note: 「涙がまだ悲しかった頃」 is copied as printed; 48pedia prints 涙がまだ悲しみだった頃
+0 OVERTURE
+1 アンダー
+2 三角の空き地
+3 ここにいる理由
+4 滑走路
+5 自惚れビーチ
+6 生まれたままで
+7 別れ際、もっと好きになる
+8 嫉妬の権利
+9 初恋の人を今でも
+10 誰よりそばにいたい
+11 ～Do my best～じゃ意味はない
+12 ブランコ
+13 あの日 僕は咄嗟に嘘をついた
+14 自由の彼方
+15 涙がまだ悲しかった頃
+16 扇風機
+17 風船は生きている
+18 その女
+19 新しい世界
+20 君は僕と会わない方がよかったのかな
+21 君が扇いでくれた
+22 My rule
+23 日常
+24 不等号
+25 狼に口笛を
+26 左胸の勇気
+27 シークレットグラフィティ
+28 春のメロディー
+29 13日の金曜日
+30 口ほどにもないKISS
+= ENCORE
+31 裸足でSummer
+32 命は美しい
+33 乃木坂の詩
+= アフター配信
+34 そんなバカな…
+35 ハウス！
+
+@ 2020-12-19
+name: 乃木坂46 アンダーライブ 2020
+venue: 日本武道館
+src: https://sakamichi.zonosite.com/2020/12/18/post-7623/
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96_2020
+full: yes
+note: both sources are fan sites, no press list found; they agree on songs and order
+note: 「涙がまだ悲しかった頃」 is copied as printed; 48pedia prints 涙がまだ悲しみだった頃
+0 OVERTURE
+1 13日の金曜日
+2 春のメロディー
+3 滑走路
+4 シークレットグラフィティ
+5 あの日 僕は咄嗟に嘘をついた
+6 自由の彼方
+7 初恋の人を今でも
+8 涙がまだ悲しかった頃
+9 風船は生きている
+10 その女
+11 誰よりそばにいたい
+12 別れ際、もっと好きになる
+13 扇風機
+14 アンダー
+15 ここにいる理由
+16 嫉妬の権利
+17 自惚れビーチ
+18 生まれたままで
+19 君は僕と会わない方がよかったのかな
+20 ブランコ
+21 不等号
+22 日常
+23 口ほどにもないKISS
+= ENCORE
+24 ガールズルール
+25 制服のマネキン
+26 乃木坂の詩
+= アフター配信
+27 流星ディスコティック
+28 シャキイズム
+
+@ 2020-12-18
+name: 乃木坂46 アンダーライブ 2020
+venue: 日本武道館
+src: https://sakamichi.zonosite.com/2020/12/18/post-7623/
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%96_2020
+full: yes
+note: both sources are fan sites, no press list found; they agree on songs and order
+0 OVERTURE
+1 アンダー
+2 別れ際、もっと好きになる
+3 ここにいる理由
+4 自惚れビーチ
+5 生まれたままで
+6 誰よりそばにいたい
+7 あの日 僕は咄嗟に嘘をついた
+8 自由の彼方
+9 狼に口笛を
+10 ～Do my best～じゃ意味はない
+11 嫉妬の権利
+12 初恋の人を今でも
+13 君は僕と会わない方がよかったのかな
+14 新しい世界
+15 左胸の勇気
+16 扇風機
+17 君が扇いでくれた
+18 My rule
+19 日常
+20 三角の空き地
+21 滑走路
+22 13日の金曜日
+23 口ほどにもないKISS
+= ENCORE
+24 おいでシャンプー
+25 今、話したい誰かがいる
+26 乃木坂の詩
+= アフター配信
+27 指望遠鏡
+28 ロマンスのスタート
+
+@ 2020-12-06
+name: 乃木坂46 4期生ライブ 2020
+venue: 配信
+src: https://natalie.mu/music/news/407686
+full: yes
+1 君の名は希望
+2 命は美しい
+3 インフルエンサー
+4 走れ!Bicycle
+5 ガールズルール
+6 夜明けまで強がらなくてもいい
+7 ロマンティックいか焼き
+8 トキトキメキメキ
+9 僕の衝動
+10 ポピパッパパー
+11 ありがちな恋愛
+12 孤独兄弟
+13 渋谷ブルース
+14 白米様
+15 Threefold choice
+16 心のモノローグ
+17 自分のこと
+18 4番目の光
+19 図書室の君へ
+20 キスの手裏剣
+21 I see…
+= ENCORE
+22 Out of the blue
+23 乃木坂の詩
+= AFTER配信
+24 僕だけの光
+25 あらかじめ語られるロマンス
+
+@ 2020-10-28
+name: NOGIZAKA46 Mai Shiraishi Graduation Concert 〜Always beside you〜
+venue: 配信
+src: https://natalie.mu/music/news/402589
+full: yes
+0 Overture
+1 オフショアガール
+2 おいでシャンプー
+3 制服のマネキン
+4 世界で一番 孤独なLover
+5 ぐるぐるカーテン
+6 失いたくないから
+7 バレッタ
+8 逃げ水
+9 夜明けまで強がらなくてもいい
+10 立ち直り中
+11 偶然を言い訳にして
+12 でこぴん
+13 まあいいか?
+14 流星ディスコティック
+15 せっかちなかたつむり
+16 きっかけ(ピアノver.)
+17 渋谷ブルース
+18 シンクロニシティ
+19 インフルエンサー
+20 サヨナラの意味
+21 ガールズルール
+= ENCORE
+22 じゃあね。
+23 しあわせの保護色
+
+@ 2020-02-24
+name: 乃木坂46 8th YEAR BIRTHDAY LIVE DAY4
+venue: ナゴヤドーム
+src: https://www.nogizaka46.com/s/n46/news/detail/58829?ima=0811
+full: yes
+note: official setlist; the page marks no encore
+0 Overture
+1 シンクロニシティ
+2 ロマンスのスタート
+3 ロマンティックいか焼き
+4 白い雲にのって
+5 ライブ神
+6 三番目の風
+7 キスの手裏剣
+8 ないものねだり
+9 自分のこと
+10 もし君がいなければ
+11 強がる蕾
+12 ワタボコリ
+13 まあいいか？
+14 頬杖をついては眠れない
+15 地球が丸いなら
+16 欲望のリインカーネーション
+17 誰かは味方
+18 遥かなるブータン
+19 のような存在
+20 渋谷ブルース
+21 失恋したら、顔を洗え！
+22 滑走路
+23 君が扇いでくれた
+24 スカイダイビング
+25 吐息のメソッド
+26 僕がいる場所
+27 羽根の記憶
+28 いつかできるから今日できる
+29 革命の馬
+30 別れ際、もっと好きになる
+31 魚たちのLOVE SONG
+32 せっかちなかたつむり
+33 海流の島よ
+34 平行線
+35 未来の答え
+36 でこぴん
+37 あらかじめ語られるロマンス
+38 心のモノローグ
+39 制服のマネキン
+40 自由の彼方
+41 ここにいる理由
+42 扇風機
+43 ガールズルール
+44 空扉
+45 きっかけ
+46 Sing Out！
+47 孤独な青空
+48 僕だけの光
+49 乃木坂の詩
+50 しあわせの保護色
+
+@ 2020-02-23
+name: 乃木坂46 8th YEAR BIRTHDAY LIVE DAY3
+venue: ナゴヤドーム
+src: https://www.nogizaka46.com/s/n46/news/detail/58829?ima=0811
+full: yes
+note: official setlist; the page marks no encore
+0 Overture
+1 インフルエンサー
+2 走れ！Bicycle
+3 シャキイズム
+4 失いたくないから
+5 スカウトマン
+6 自分じゃない感じ
+7 図書室の君へ
+8 裸足でSummer
+9 大人への近道
+10 流星ディスコティック
+11 孤独兄弟
+12 その先の出口
+13 やさしさとは
+14 私、起きる。
+15 憂鬱と風船ガム
+16 白米様
+17 醜い私
+18 忘却と美学
+19 立ち直り中
+20 ごめんね ずっと・・・
+21 釣り堀
+22 光合成希望
+23 ひとりよがり
+24 つづく
+25 もう少しの夢
+26 ブランコ
+27 涙がまだ悲しみだった頃
+28 太陽に口説かれて
+29 あんなに好きだったのに・・・
+30 ひと夏の長さより・・・
+31 何もできずにそばにいる
+32 気づいたら片想い
+33 遠回りの愛情
+34 不等号
+35 あの教室
+36 偶然を言い訳にして
+37 無口なライオン
+38 君は僕と会わない方がよかったのかな
+39 君に贈る花がない
+40 意外BREAK
+41 ポピパッパパー
+42 世界で一番 孤独なLover
+43 誰よりそばにいたい
+44 日常
+45 春のメロディー
+46 女は一人じゃ眠れない
+47 音が出ないギター
+48 帰り道は遠回りしたくなる
+49 君の名は希望
+50 オフショアガール
+51 Threefold choice
+52 人間という楽器
+
+@ 2020-02-22
+name: 乃木坂46 8th YEAR BIRTHDAY LIVE DAY2
+venue: ナゴヤドーム
+src: https://www.nogizaka46.com/s/n46/news/detail/58829?ima=0811
+full: yes
+note: official setlist; the page marks no encore
+0 Overture
+1 ジコチューで行こう！
+2 そんなバカな・・・
+3 会いたかったかもしれない
+4 心の薬
+5 かき氷の片想い
+6 トキトキメキメキ
+7 4番目の光
+8 やさしさなら間に合ってる
+9 僕が行かなきゃ誰が行くんだ？
+10 環状六号線
+11 制服を脱いでサヨナラを・・・
+12 時々 思い出してください
+13 ゴルゴンゾーラ
+14 当たり障りのない話
+15 急斜面
+16 空気感
+17 口約束
+18 人生を考えたくなる
+19 もうすぐ～ザンビ伝説～
+20 その女
+21 狼に口笛を
+22 ありがちな恋愛
+23 サイコキネシスの可能性
+24 傾斜する
+25 泣いたっていいじゃないか？
+26 ハルジオンが咲く頃
+27 水玉模様
+28 My rule
+29 失恋お掃除人
+30 他の星から
+31 硬い殻のように抱きしめたい
+32 路面電車の街
+33 隙間
+34 さゆりんご募集中
+35 行くあてのない僕たち
+36 逃げ水
+37 命は美しい
+38 ～Do my best～じゃ意味はない
+39 嫉妬の権利
+40 シークレットグラフィティー
+41 太陽ノック
+42 指望遠鏡
+43 悲しみの忘れ方
+44 サヨナラの意味
+45 左胸の勇気
+46 ごめんね、スムージー
+47 キャラバンは眠らない
+
+@ 2020-02-21
+name: 乃木坂46 8th YEAR BIRTHDAY LIVE DAY1
+venue: ナゴヤドーム
+src: https://www.nogizaka46.com/s/n46/news/detail/58829?ima=0811
+full: yes
+note: official setlist; the page marks no encore
+0 Overture
+1 夜明けまで強がらなくてもいい
+2 夏のFree＆Easy
+3 ハウス！
+4 Against
+5 ボーダー
+6 思い出ファースト
+7 Tender days
+8 あなたのために弾きたい
+9 命の真実 ミュージカル「林檎売りとカメムシ」
+10 雲になればいい
+11 新しい花粉～ミュージカル「見知らぬ世界」より～
+12 ぼっち党
+13 ここじゃないどこか
+14 満月が消えた
+15 ショパンの嘘つき
+16 低体温のキス
+17 知りたいこと
+18 なぞの落書き
+19 Am I Loving？
+20 告白の順番
+21 Rewindあの日
+22 新しい世界
+23 風船は生きている
+24 月の大きさ
+25 ダンケシェーン
+26 僕の思い込み
+27 設定温度
+28 今、話したい誰かがいる
+29 曖昧
+30 三角の空き地
+31 言霊砲
+32 僕の衝動
+33 2度目のキスから
+34 無表情
+35 初恋の人を今でも
+36 私のために 誰かのために
+37 Another Ghost
+38 不眠症
+39 バレッタ
+40 アンダー
+41 あの日 僕は咄嗟に嘘をついた
+42 自惚れビーチ
+43 おいでシャンプー
+44 13日の金曜日
+45 転がった鐘を鳴らせ！
+46 僕のこと、知ってる？
+47 何度目の青空か？
+48 人はなぜ走るのか？
+49 生まれたままで
+50 コウモリよ
+51 ぐるぐるカーテン
+
+@ 2020-01-19
+name: NOGIZAKA46 Live in Taipei 2020
+venue: 台北アリーナ
+src: https://natalie.mu/music/news/363778
+full: yes
+1 夜明けまで強がらなくてもいい
+2 何度目の青空か?
+3 太陽ノック
+4 裸足でSummer
+5 僕の思い込み
+6 僕のこと、知ってる?
+7 シンクロニシティ
+8 無表情
+9 言霊砲
+10 せっかちなかたつむり
+11 Threefold choice
+12 ~Do my best~じゃ意味はない
+13 ここにいる理由
+14 バレッタ
+15 気づいたら片想い
+16 君の名は希望
+17 インフルエンサー
+18 命は美しい
+19 ありがちな恋愛
+20 制服のマネキン
+21 ガールズルール
+22 ジコチューで行こう!
+23 Sing Out!
+= ENCORE
+24 ロマンスのスタート
+25 ダンケシェーン
+26 乃木坂の詩
+
+@ 2019-11-27
+name: 乃木坂46 3・4期生ライブ
+venue: 国立代々木競技場 第一体育館
+src: https://natalie.mu/music/news/357252
+src: https://mdpr.jp/music/detail/1901835
+full: yes
+note: モデルプレス prints line 13 as 日常 only
+1 おいでシャンプー
+2 ガールズルール
+3 裸足でSummer
+4 トキトキメキメキ
+5 キスの手裏剣
+6 4番目の光
+7 会いたかったかもしれない
+8 ハウス!
+9 三番目の風
+10 自分じゃない感じ
+11 図書室の君へ
+12 羽根の記憶(ピアノver.)
+13 DANCE INST~日常
+14 自由の彼方
+15 思い出ファースト
+16 でこぴん
+17 あらかじめ語られるロマンス
+18 欲望のリインカーネーション
+19 私のために 誰かのために
+20 逃げ水
+21 夜明けまで強がらなくてもいい
+22 不眠症
+23 僕の衝動
+24 未来の答え
+25 空扉
+26 ぐるぐるカーテン
+= ENCORE
+27 ロマンスのスタート
+28 自惚れビーチ
+29 ダンケシェーン
+30 乃木坂の詩
+
+@ 2019-10-26
+name: NOGIZAKA46 Live in Shanghai 2019
+venue: 上海メルセデスベンツアリーナ
+src: https://natalie.mu/music/news/353075
+src: https://mdpr.jp/music/detail/1887945
+src: https://www.billboard-japan.com/d_news/detail/81509/2
+full: yes
+note: all three pages print one list under both dates (10/25 and 10/26)
+1 夜明けまで強がらなくてもいい
+2 何度目の青空か?
+3 太陽ノック
+4 裸足でSummer
+5 僕の思い込み
+6 シンクロニシティ
+7 無表情
+8 言霊砲
+9 せっかちなかたつむり
+10 Threefold choice
+11 ~Do my best~じゃ意味はない
+12 ここにいる理由
+13 バレッタ
+14 気づいたら片想い
+15 君の名は希望
+16 インフルエンサー
+17 命は美しい
+18 ありがちな恋愛
+19 制服のマネキン
+20 僕のこと、知ってる?
+21 ガールズルール
+22 ジコチューで行こう!
+23 Sing Out!
+= ENCORE
+24 ロマンスのスタート
+25 ダンケシェーン
+26 乃木坂の詩
+
+@ 2019-10-25
+name: NOGIZAKA46 Live in Shanghai 2019
+venue: 上海メルセデスベンツアリーナ
+src: https://natalie.mu/music/news/353075
+src: https://mdpr.jp/music/detail/1887945
+src: https://www.billboard-japan.com/d_news/detail/81509/2
+full: yes
+note: all three pages print one list under both dates (10/25 and 10/26)
+1 夜明けまで強がらなくてもいい
+2 何度目の青空か?
+3 太陽ノック
+4 裸足でSummer
+5 僕の思い込み
+6 シンクロニシティ
+7 無表情
+8 言霊砲
+9 せっかちなかたつむり
+10 Threefold choice
+11 ~Do my best~じゃ意味はない
+12 ここにいる理由
+13 バレッタ
+14 気づいたら片想い
+15 君の名は希望
+16 インフルエンサー
+17 命は美しい
+18 ありがちな恋愛
+19 制服のマネキン
+20 僕のこと、知ってる?
+21 ガールズルール
+22 ジコチューで行こう!
+23 Sing Out!
+= ENCORE
+24 ロマンスのスタート
+25 ダンケシェーン
+26 乃木坂の詩
+
+@ 2019-10-11
+name: 乃木坂46 アンダーライブ2019 at 幕張メッセ
+venue: 幕張メッセ 幕張イベントホール
+src: https://natalie.mu/music/news/351337
+src: https://mdpr.jp/music/detail/1881916
+full: yes
+note: モデルプレス numbers the songs of the two medleys one by one
+0 Overture
+1 狼に口笛を
+2 自惚れビーチ
+3 13日の金曜日
+4 滑走路
+5 シークレットグラフィティー
+6 嫉妬の権利
+7 三角の空き地
+8 あの日 僕は咄嗟に嘘をついた
+9 別れ際、もっと好きになる / 不等号 / その女
+10 自由の彼方
+11 My rule
+12 君が扇いでくれた
+13 ブランコ
+14 君は僕と会わない方がよかったのかな
+15 初恋の人を今でも
+16 誰よりそばにいたい
+17 新しい世界
+18 ここにいる理由
+19 風船は生きている
+20 アンダー
+21 日常
+22 ~Do my best~じゃ意味はない
+= ENCORE
+23 生まれたままで / 左胸の勇気 / 涙がまだ悲しみだった頃 / 春のメロディー / 扇風機
+24 乃木坂の詩
+
+@ 2019-10-10
+name: 乃木坂46 アンダーライブ2019 at 幕張メッセ
+venue: 幕張メッセ 幕張イベントホール
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%962019_at_%E5%B9%95%E5%BC%B5%E3%83%A1%E3%83%83%E3%82%BB
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the page prints one list and says it was the same on both days
+0 OVERTURE
+1 狼に口笛を
+2 自惚れビーチ
+3 13日の金曜日
+4 滑走路
+5 シークレットグラフィティー
+6 嫉妬の権利
+7 三角の空き地
+8 あの日 僕は咄嗟に嘘をついた
+9 別れ際、もっと好きになる
+10 不等号
+11 その女
+12 自由の彼方
+13 My rule
+14 君が扇いでくれた
+15 ブランコ
+16 君は僕と会わない方がよかったのかな
+17 初恋の人を今でも
+18 誰よりそばにいたい
+19 新しい世界
+20 ここにいる理由
+21 風船は生きている
+22 アンダー
+23 日常
+24 ～Do my best～じゃ意味はない
+= ENCORE
+25 生まれたままで
+26 左胸の勇気
+27 涙がまだ悲しみだった頃
+28 春のメロディー
+29 扇風機
+30 乃木坂の詩
+
+@ 2019-09-01
+name: 乃木坂46 真夏の全国ツアー2019
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/345873
+src: https://mdpr.jp/music/detail/1866461
+full: yes
+1 ガールズルール
+2 太陽ノック
+3 夏のFree&Easy
+4 裸足でSummer
+5 三番目の風
+6 4番目の光
+7 トキトキメキメキ
+8 キスの手裏剣
+9 自由の彼方
+10 他の星から
+11 白米様
+12 自分じゃない感じ
+13 インフルエンサー
+14 命は美しい
+15 何度目の青空か?
+16 シンクロニシティ
+17 滑走路
+18 日常
+19 あの日 僕は咄嗟に嘘をついた
+20 ここにいる理由
+21 不等号
+22 僕のこと、知ってる?
+23 そんなバカな…
+24 ハウス!
+25 世界で一番 孤独なLover
+26 スカイダイビング
+27 おいでシャンプー
+28 ジコチューで行こう!
+29 Sing Out!
+= ENCORE
+30 時々 思い出してください
+31 夜明けまで強がらなくてもいい
+32 ロマンティックいか焼き
+33 僕だけの光
+34 乃木坂の詩
+= W ENCORE
+35 会いたかったかもしれない
+
+@ 2019-08-31
+name: 乃木坂46 真夏の全国ツアー2019
+venue: 明治神宮野球場
+src: https://plaza.rakuten.co.jp/ruzerukabu/diary/201908310012/
+full: yes
+note: source is a fan blog; 48pedia agrees on the parts it prints except the second encore song, where it has オフショアガール instead of シャキイズム
+0 OVERTURE
+1 ガールズルール
+2 太陽ノック
+3 夏のFree&Easy
+4 裸足でSummer
+5 三番目の風
+6 4番目の光
+7 トキトキメキメキ
+8 キスの手裏剣
+9 失恋お掃除人
+10 魚たちのLOVE SONG / 隙間
+11 ブランコ
+12 自分じゃない感じ
+13 インフルエンサー
+14 命は美しい
+15 何度目の青空か？
+16 シンクロニシティ
+17 滑走路
+18 日常
+19 あの日 僕は咄嗟に嘘をついた
+20 ここにいる理由
+21 不等号
+22 僕のこと、知ってる？
+23 指望遠鏡
+24 ロマンスのスタート
+25 世界で一番孤独なlover
+26 スカイダイビング
+27 おいでシャンプー
+28 ジコチューで行こう！
+29 Sing Out!
+= ENCORE
+30 夜明けまで強がらなくていい
+31 シャキイズム
+32 ロマンティックいか焼き
+33 乃木坂の詩
+
+@ 2019-08-30
+name: 乃木坂46 真夏の全国ツアー2019
+venue: 明治神宮野球場
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2019
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 ガールズルール
+2 太陽ノック
+3 夏のFree&Easy
+4 裸足でSummer
+5 三番目の風
+6 4番目の光
+7 トキトキメキメキ
+8 キスの手裏剣
+9 憂鬱と風船ガム
+10 自惚れビーチ
+11 My Rule
+12 自分じゃない感じ
+13 インフルエンサー
+14 命は美しい
+15 何度目の青空か?
+16 シンクロニシティ
+17 滑走路
+18 日常
+19 あの日 僕は咄嗟に嘘をついた
+20 ここにいる理由
+21 不等号
+22 僕のこと、知ってる？
+23 サイコキネシスの可能性
+24 ダンケシェーン
+25 世界で一番孤独なLover
+26 スカイダイビング
+27 おいでシャンプー
+28 ジコチューで行こう!
+29 Sing Out!
+= ENCORE
+30 夜明けまで強がらなくてもいい
+31 オフショアガール
+32 ロマンティックいか焼き
+33 乃木坂の詩
+
+@ 2019-08-14
+name: 乃木坂46 真夏の全国ツアー2019
+venue: 京セラドーム大阪
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2019
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 インフルエンサー
+2 命は美しい
+3 何度目の青空か?
+4 太陽ノック
+5 ガールズルール
+6 夏のFree&Easy
+7 裸足でSummer
+8 三番目の風
+9 4番目の光
+10 トキトキメキメキ
+11 キスの手裏剣
+12 あの日 僕は咄嗟に嘘をついた
+13 ここにいる理由
+14 不等号
+15 僕のこと、知ってる？
+16 自分じゃない感じ
+17 魚たちのLOVE SONG
+18 My rule
+19 制服のマネキン
+20 シンクロニシティ
+21 滑走路
+22 日常
+23 世界で一番孤独なLover
+24 スカイダイビング
+25 おいでシャンプー
+26 ジコチューで行こう!
+27 Sing Out!
+= ENCORE
+28 夜明けまで強がらなくてもいい
+29 キャラバンは眠らない
+30 ロマンティックいか焼き
+31 乃木坂の詩
+
+@ 2019-07-20
+name: 乃木坂46 真夏の全国ツアー2019
+venue: 福岡ヤフオク！ドーム
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2019
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 インフルエンサー
+2 命は美しい
+3 何度目の青空か?
+4 太陽ノック
+5 ガールズルール
+6 夏のFree&Easy
+7 裸足でSummer
+8 三番目の風
+9 4番目の光
+10 トキトキメキメキ
+11 キスの手裏剣
+12 あの日 僕は咄嗟に嘘をついた
+13 ここにいる理由
+14 不等号
+15 僕のこと、知ってる?
+16 他の星から
+17 失恋お掃除人
+18 魚たちのLOVE SONG / 隙間
+19 制服のマネキン
+20 シンクロニシティ
+21 滑走路
+22 日常
+23 世界で一番孤独なLover
+24 スカイダイビング
+25 おいでシャンプー
+26 ジコチューで行こう!
+27 Sing Out!
+= ENCORE
+28 空扉
+29 ロマンティックいか焼き
+30 乃木坂の詩
+
+@ 2019-07-03
+name: 乃木坂46 真夏の全国ツアー2019
+venue: ナゴヤドーム
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2019
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 インフルエンサー
+2 命は美しい
+3 何度目の青空か?
+4 太陽ノック
+5 ガールズルール
+6 夏のFree&Easy
+7 裸足でSummer
+8 三番目の風
+9 4番目の光
+10 トキトキメキメキ
+11 キスの手裏剣
+12 あの日 僕は咄嗟に嘘をついた
+13 ここにいる理由
+14 不等号
+15 失恋お掃除人
+16 自由の彼方
+17 〜Dear White Rice〜 白米様
+18 僕のこと、知ってる?
+19 制服のマネキン
+20 シンクロニシティ
+21 滑走路
+22 日常
+23 世界で一番孤独なLover
+24 スカイダイビング
+25 おいでシャンプー
+26 ジコチューで行こう!
+27 Sing Out!
+= ENCORE
+28 ひと夏の長さより…
+29 ありがちな恋愛
+30 乃木坂の詩
+
+@ 2019-05-26
+name: 乃木坂46 23rdシングル「Sing Out！」発売記念ライブ
+venue: 横浜アリーナ
+src: https://natalie.mu/music/news/333002
+full: yes
+0 Overture
+1 Sing Out!
+2 何度目の青空か?
+3 インフルエンサー
+4 おいでシャンプー
+5 裸足でSummer
+6 ぼっち党
+7 ゴルゴンゾーラ
+8 頬杖をついては眠れない
+9 走れ!Bicycle
+10 夏のFree&Easy
+11 ガールズルール
+12 太陽ノック
+13 ジコチューで行こう!
+14 曖昧
+15 平行線
+16 のような存在
+17 Am I Loving?
+18 白米様
+19 さゆりんご募集中
+20 ありがちな恋愛
+21 命は美しい
+22 シンクロニシティ
+23 スカイダイビング
+24 ロマンスのスタート
+25 君の名は希望
+= ENCORE
+26 Sing Out!
+27 13日の金曜日
+28 ダンケシェーン
+29 乃木坂の詩
+= W ENCORE
+30 ハウス!
+
+@ 2019-05-25
+name: 乃木坂46 23rdシングル「Sing Out！」発売記念 〜4期生ライブ〜
+venue: 横浜アリーナ
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_23rd%E3%82%B7%E3%83%B3%E3%82%B0%E3%83%AB%E3%80%8CSing_Out!%E3%80%8D%E7%99%BA%E5%A3%B2%E8%A8%98%E5%BF%B5
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 4番目の光
+2 ロマンスのスタート
+3 ハウス!
+4 そんなバカな
+5 あの日 僕は咄嗟に嘘を付いた
+6 世界で一番孤独なLover
+7 ガールズルール
+8 裸足でSummer
+9 帰り道は遠回りしたくなる
+10 いつかできるから今日できる
+11 ハルジオンが咲く頃
+12 ジコチューで行こう!
+13 バレッタ
+14 命は美しい
+15 シンクロニシティ
+16 サヨナラの意味
+17 太陽ノック
+18 心の薬
+19 失いたくないから
+20 きっかけ
+21 あらかじめ語られるロマンス
+22 ロマンティックいか焼き
+23 トキトキメキメキ
+24 ダンケシェーン
+25 キスの手裏剣
+= ENCORE
+26 夏のFree&Easy
+27 おいでシャンプー
+28 乃木坂の詩
+
+@ 2019-05-24
+name: 乃木坂46 23rdシングル「Sing Out！」発売記念 〜アンダーライブ〜
+venue: 横浜アリーナ
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_23rd%E3%82%B7%E3%83%B3%E3%82%B0%E3%83%AB%E3%80%8CSing_Out!%E3%80%8D%E7%99%BA%E5%A3%B2%E8%A8%98%E5%BF%B5
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 滑走路
+2 その女
+3 ブランコ
+4 シークレットグラフィティ
+5 春のメロディー
+6 自惚れビーチ
+7 13日の金曜日
+8 Against
+9 釣り堀
+10 心のモノローグ
+11 2度目のキスから
+12 アンダー
+13 あの日 僕は咄嗟に嘘をついた
+14 ここにいる理由
+15 嫉妬の権利
+16 日常
+17 狼に口笛を
+18 転がった鐘を鳴らせ
+19 ハウス!
+20 扇風機
+21 ダンケシェーン
+22 涙がまだ悲しみだった頃
+23 誰よりそばにいたい
+= ENCORE
+24 生まれたままで
+25 ロマンスのスタート
+26 左胸の勇気
+27 泣いたっていいじゃないか
+28 乃木坂の詩
+= W ENCORE
+29 僕だけの光
+
+@ 2019-03-19
+name: 乃木坂46 衛藤美彩卒業ソロコンサート
+venue: 両国国技館
+src: https://natalie.mu/music/news/324535
+full: yes
+0 Overture
+1 狼に口笛を
+2 おいでシャンプー
+3 自惚れビーチ
+4 せっかちなかたつむり
+5 シークレットグラフィティー
+6 思い出ファースト
+7 無口なライオン
+8 立ち直り中
+9 意外BREAK
+10 女は一人じゃ眠れない
+11 欲望のリインカーネーション
+12 ひと夏の長さより…
+13 今、話したい誰かがいる
+14 シンクロニシティ
+15 サヨナラの意味
+16 アンダー
+17 私のために 誰かのために
+= ENCORE
+18 雲になればいい
+19 悲しみの忘れ方
+20 乃木坂の詩
+21 もし君がいなければ
+= W ENCORE
+22 ロマンスのスタート
+
+@ 2019-02-24
+name: 乃木坂46 7th YEAR BIRTHDAY LIVE DAY4 〜西野七瀬 卒業コンサート〜
+venue: 京セラドーム大阪
+src: https://natalie.mu/music/news/321324
+full: yes
+0 Overture
+1 気づいたら片想い
+2 今、話したい誰かがいる
+3 ロマンスのスタート
+4 夏のFree&Easy
+5 ごめんね、ずっと…
+6 自分じゃない感じ
+7 トキトキメキメキ
+8 春のメロディー
+9 Another Ghost
+10 魚たちのLOVE SONG
+11 失恋お掃除人
+12 君は僕と会わない方がよかったのかな
+13 命は美しい
+14 何もできずにそばにいる
+15 羽根の記憶
+16 設定温度
+17 傾斜する
+18 強がる蕾
+19 転がった鐘を鳴らせ!
+20 他の星から
+21 ショパンの嘘つき
+22 Rewindあの日
+23 生まれたままで
+24 吐息のメソッド
+25 僕がいる場所
+26 ひとりよがり
+27 隙間
+28 遠回りの愛情
+29 きっかけ
+30 心のモノローグ
+31 インフルエンサー
+32 別れ際、もっと好きになる
+33 嫉妬の権利
+34 かき氷の片想い
+35 無口なライオン
+36 やさしさなら間に合ってる
+37 やさしさとは
+38 My rule
+39 せっかちなかたつむり
+40 スカイダイビング
+41 会いたかったかもしれない
+42 いつかできるから今日できる
+= ENCORE
+43 つづく
+44 シンクロニシティー
+45 ダンケシェーン
+46 帰り道は遠回りしたくなる
+= W ENCORE
+47 光合成希望
+
+@ 2019-02-23
+name: 乃木坂46 7th YEAR BIRTHDAY LIVE DAY3
+venue: 京セラドーム大阪
+src: https://natalie.mu/music/news/321287
+full: yes
+1 三番目の風
+2 風船は生きている
+3 人生を考えたくなる
+4 当たり障りのない話
+5 意外BREAK
+6 ごめんね、スムージー
+7 君が扇いでくれた
+8 満月が消えた
+9 硬い殻のように抱きしめたい
+10 流星ディスコティック
+11 忘却と美学
+12 醜い私
+13 ワタボコリ
+14 思い出ファースト
+15 逃げ水
+16 女は一人じゃ眠れない
+17 泣いたっていいじゃないか?
+18 ひと夏の長さより・・・
+19 アンダー
+20 ライブ神
+21 未来の答え
+22 不眠症
+23 新しい花粉
+24 まあいいか?
+25 僕の衝動
+26 釣り堀
+27 自惚れビーチ
+28 その女
+29 誰よりそばにいたい
+30 自分のこと
+31 シンクロニシティ
+32 新しい世界
+33 言霊砲
+34 雲になればいい
+35 スカウトマン
+36 Against
+37 ジコチューで行こう!
+38 地球が丸いなら
+39 三角の空き地
+40 あんなに好きだったのに…
+41 空扉
+42 日常
+43 知りたいこと
+44 告白の順番
+45 キャラバンは眠らない
+= ENCORE
+46 制服のマネキン
+47 ガールズルール
+48 乃木坂の詩
+
+@ 2019-02-22
+name: 乃木坂46 7th YEAR BIRTHDAY LIVE DAY2
+venue: 京セラドーム大阪
+src: https://natalie.mu/music/news/321201
+full: yes
+1 何度目の青空か?
+2 私、起きる。
+3 Tender days
+4 あの日 僕は咄嗟に嘘をついた
+5 あなたのために弾きたい
+6 なぞの落書き
+7 革命の馬
+8 自由の彼方
+9 誰かは味方
+10 あらかじめ語られるロマンス
+11 立ち直り中
+12 ボーダー
+13 太陽ノック
+14 制服を脱いでサヨナラを…
+15 無表情
+16 悲しみの忘れ方
+17 ポピパッパパー
+18 大人への近道
+19 ハルジオンが咲く頃
+20 憂鬱と風船ガム
+21 急斜面
+22 遥かなるブータン
+23 不等号
+24 低体温のキス
+25 口約束
+26 環状六号線
+27 Threefold choice
+28 太陽に口説かれて
+29 欲望のリインカーネーション
+30 空気感
+31 失恋したら、顔を洗え!
+32 裸足でSummer
+33 僕だけの光
+34 シークレットグラフィティー
+35 命の真実 ミュージカル「林檎売りとカメムシ」
+36 白米様
+37 オフショアガール
+38 行くあてのない僕たち
+39 ないものねだり
+40 君に贈る花がない
+41 2度目のキスから
+42 あの教室
+43 ブランコ
+44 孤独な青空
+45 サヨナラの意味
+= ENCORE
+46 もう少しの夢
+47 インフルエンサー
+48 ジコチューで行こう!
+49 乃木坂の詩
+
+@ 2019-02-21
+name: 乃木坂46 7th YEAR BIRTHDAY LIVE DAY1
+venue: 京セラドーム大阪
+src: https://natalie.mu/music/news/321000
+full: yes
+1 ぐるぐるカーテン
+2 左胸の勇気
+3 白い雲にのって
+4 失いたくないから
+5 乃木坂の詩
+6 おいでシャンプー
+7 ハウス!
+8 心の薬
+9 水玉模様
+10 狼に口笛を
+11 偶然を言い訳にして
+12 走れ!Bicycle
+13 人はなぜ走るのか?
+14 音が出ないギター
+15 涙がまだ悲しみだった頃
+16 海流の島よ
+17 制服のマネキン
+18 指望遠鏡
+19 ここじゃないどこか
+20 渋谷ブルース
+21 光合成希望
+22 君の名は希望
+23 サイコキネシスの可能性
+24 ロマンティックいか焼き
+25 シャキイズム
+26 13日の金曜日
+27 でこぴん
+28 ガールズルール
+29 人間という楽器
+30 扇風機
+31 世界で一番 孤独なLover
+32 コウモリよ
+33 バレッタ
+34 月の大きさ
+35 初恋の人を今でも
+36 私のために 誰かのために
+37 そんなバカな・・・
+38 ダンケシェーン
+39 孤独兄弟
+40 僕が行かなきゃ誰が行くんだ?
+41 その先の出口
+42 ここにいる理由
+= ENCORE
+43 シンクロニシティ
+44 裸足でSummer
+45 乃木坂の詩
+
+@ 2019-01-27
+name: NOGIZAKA46 Live in Taipei 2019
+venue: 台北アリーナ
+src: https://natalie.mu/music/news/317834
+full: yes
+1 裸足でSummer
+2 おいでシャンプー
+3 走れ!Bicycle
+4 太陽ノック
+5 夏のFree&Easy
+6 ガールズルール
+7 バレッタ
+8 今、話したい誰かがいる
+9 ぐるぐるカーテン
+10 逃げ水
+11 何度目の青空か?
+12 君の名は希望
+13 きっかけ
+14 悲しみの忘れ方
+15 Threefold choice
+16 僕が行かなきゃ誰が行くんだ?
+17 せっかちなかたつむり
+18 言霊砲
+19 制服のマネキン
+20 世界で一番 孤独なLover
+21 僕だけの光
+22 命は美しい
+23 いつかできるから今日できる
+24 サヨナラの意味
+25 シンクロニシティ
+26 インフルエンサー
+27 ロマンスのスタート
+28 ハウス!
+29 ジコチューで行こう!
+= ENCORE
+30 転がった鐘を鳴らせ!
+31 ダンケシェーン
+32 乃木坂の詩
+
+@ 2018-12-20
+name: 乃木坂46 アンダーライブ全国ツアー2018 〜関東シリーズ〜
+venue: 武蔵野の森総合スポーツプラザ メインアリーナ
+src: https://natalie.mu/music/news/313126
+full: yes
+note: モデルプレス (mdpr.jp/music/detail/1811565) has the same songs and order but leaves out line 20 (北野日奈子ダンスインスト)
+0 Overture
+1 初恋の人を今でも
+2 あの日 僕は咄嗟に嘘をついた
+3 転がった鐘を鳴らせ!
+4 My rule
+5 ブランコ
+6 自由の彼方
+7 遠回りの愛情
+8 私のために 誰かのために
+9 傾斜する
+10 君は僕と会わない方がよかったのかな
+11 満月が消えた
+12 君に贈る花がない
+13 誰よりそばにいたい
+14 自惚れビーチ
+15 シークレットグラフィティー
+16 左胸の勇気
+17 13日の金曜日
+18 狼に口笛を
+19 アンダー
+20 北野日奈子ダンスインスト
+21 嫉妬の権利
+22 制服のマネキン
+23 インフルエンサー
+24 ここにいる理由
+25 日常
+= ENCORE
+26 帰り道は遠回りしたくなる
+27 孤独な青空
+28 サイコキネシスの可能性
+29 乃木坂の詩
+30 ハルジオンが咲く頃
+
+@ 2018-12-04
+name: 乃木坂46 若月佑美卒業セレモニー
+venue: 日本武道館
+src: https://natalie.mu/music/news/310807
+full: yes
+0 Overture
+1 狼に口笛を
+2 音が出ないギター
+3 まあいいか?
+4 告白の順番
+5 ボーダー
+6 失恋お掃除人
+7 低体温のキス
+8 Rewindあの日
+9 会いたかったかもしれない
+10 ガールズルール
+11 ロマンティックいか焼き
+12 制服のマネキン
+13 帰り道は遠回りしたくなる
+= ENCORE
+14 失いたくないから
+15 ダンケシェーン
+
+@ 2018-12-01
+name: NOGIZAKA46 Live in Shanghai 2018
+venue: 上海メルセデスベンツアリーナ
+src: https://natalie.mu/music/news/310470
+full: yes
+1 おいでシャンプー
+2 ガールズルール
+3 太陽ノック
+4 インフルエンサー
+5 夏のFree&Easy
+6 走れ!Bicycle
+7 バレッタ
+8 何度目の青空か?
+9 君の名は希望
+10 いつかできるから今日できる
+11 きっかけ
+12 今、話したい誰かがいる
+13 悲しみの忘れ方
+14 命は美しい
+15 あらかじめ語られるロマンス
+16 せっかちなかたつむり
+17 他の星から
+18 偶然を言い訳にして
+19 制服のマネキン
+20 世界で一番 孤独なLover
+21 僕だけの光
+22 逃げ水
+23 シンクロニシティ
+24 ロマンスのスタート
+25 ハウス!
+26 気づいたら片想い
+27 ジコチューで行こう!
+= ENCORE
+28 帰り道は遠回りしたくなる
+
+@ 2018-09-02
+name: 乃木坂46 真夏の全国ツアー2018
+venue: ひとめぼれスタジアム宮城
+src: https://natalie.mu/music/news/298055
+src: https://mdpr.jp/music/detail/1790286
+full: yes
+0 Overture
+1 裸足でSummer
+2 夏のFree & Easy
+3 命は美しい
+4 三番目の風
+5 トキトキメキメキ
+6 自惚れビーチ
+7 13日の金曜日
+8 風船は生きている
+9 シンクロニシティ
+10 孤独兄弟
+11 太陽に口説かれて
+12 月の大きさ
+13 水玉模様
+14 ライブ神
+15 涙がまだ悲しみだった頃
+16 扇風機
+17 僕の衝動
+18 未来の答え
+19 自分じゃない感じ
+20 逃げ水
+21 制服のマネキン
+22 インフルエンサー
+23 君の名は希望
+24 いつか出来るから今日できる
+25 心のモノローグ
+26 地球が丸いなら
+27 空扉
+28 三角の空き地
+29 アンダー
+30 ガールズルール
+31 ロマンスのスタート
+32 ハウス!
+33 ジコチューで行こう!
+= ENCORE
+34 ダンケシェーン
+35 そんなバカな…
+36 乃木坂の詩
+= W ENCORE
+37 裸足でSummer
+
+@ 2018-07-21
+name: 乃木坂46 真夏の全国ツアー2018
+venue: 福岡ヤフオク！ドーム
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2018
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 裸足でSummer
+2 夏のFree&Easy
+3 命は美しい
+4 三番目の風
+5 トキトキメキメキ
+6 自惚れビーチ
+7 13日の金曜日
+8 風船は生きている
+9 シンクロニシティ
+10 忘却と美学
+11 シークレットグラフィティー
+12 ごめんね、スムージー
+13 せっかちなかたつむり
+14 世界で一番 孤独なLover
+15 狼に口笛を
+16 僕の衝動
+17 未来の答え
+18 逃げ水
+19 制服のマネキン
+20 インフルエンサー
+21 君の名は希望
+22 いつかできるから今日できる
+23 三角の空き地
+24 アンダー
+25 ガールズルール
+26 ロマンスのスタート
+27 ハウス!
+28 ジコチューで行こう!
+= ENCORE
+29 ダンケシェーン
+30 そんなバカな・・・
+31 乃木坂の詩
+
+@ 2018-07-08 神宮
+name: 乃木坂46 真夏の全国ツアー2018 〜6th YEAR BIRTHDAY LIVE〜
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/290248
+src: https://mdpr.jp/music/detail/1778342
+full: yes
+note: held at 神宮球場 and 秩父宮ラグビー場 at the same time, each venue with its own order; one block per venue
+0 Overture
+1 自惚れビーチ
+2 13日の金曜日
+3 新しい世界
+4 風船は生きている
+5 アンダー
+6 走れ!Bicycle
+7 ダンケシェーン
+8 DANCEナンバー
+9 制服のマネキン
+10 命は美しい
+11 きっかけ
+12 ガールズルール
+13 あの教室
+14 僕が行かなきゃ誰が行くんだ?
+15 低体温のキス
+16 意外BREAK
+17 誰よりそばにいたい
+18 不等号
+19 シークレットグラフィティー
+20 僕の衝動
+21 トキトキメキメキ
+22 三番目の風
+23 インフルエンサー
+24 サヨナラの意味
+25 逃げ水
+26 シンクロニシティ
+27 太陽ノック
+28 夏のFree&Easy
+29 裸足でSummer
+30 君の名は希望
+= ENCORE
+31 ロマンスのスタート
+32 転がった鐘を鳴らせ!
+33 三角の空き地
+34 乃木坂の詩
+35 ジコチューで行こう!
+36 ハウス!
+37 おいでシャンプー
+= W ENCORE
+38 ガールズルール
+
+@ 2018-07-08 秩父宮
+name: 乃木坂46 真夏の全国ツアー2018 〜6th YEAR BIRTHDAY LIVE〜
+venue: 秩父宮ラグビー場
+src: https://natalie.mu/music/news/290248
+full: yes
+note: held at 神宮球場 and 秩父宮ラグビー場 at the same time, each venue with its own order; one block per venue
+note: song 7 differs: natalie prints ダンケシェーン, モデルプレス (mdpr.jp/music/detail/1778342) prints ハウス！
+0 Overture
+1 裸足でSummer
+2 夏のFree&Easy
+3 太陽ノック
+4 逃げ水
+5 サヨナラの意味
+6 走れ!Bicycle
+7 ダンケシェーン
+8 DANCEナンバー
+9 制服のマネキン
+10 命は美しい
+11 不等号
+12 シークレットグラフィティー
+13 誰よりそばにいたい
+14 僕の衝動
+15 トキトキメキメキ
+16 三番目の風
+17 インフルエンサー
+18 きっかけ
+19 ガールズルール
+20 あの教室
+21 僕が行かなきゃ誰が行くんだ?
+22 低体温のキス
+23 意外BREAK
+24 自惚れビーチ
+25 新しい世界
+26 シンクロニシティ
+27 13日の金曜日
+28 風船は生きている
+29 アンダー
+30 君の名は希望
+= ENCORE
+31 ロマンスのスタート
+32 転がった鐘を鳴らせ!
+33 ジコチューで行こう!
+34 乃木坂の詩
+35 三角の空き地
+36 ハウス!
+37 おいでシャンプー
+= W ENCORE
+38 ガールズルール
+
+@ 2018-07-07 神宮
+name: 乃木坂46 真夏の全国ツアー2018 〜6th YEAR BIRTHDAY LIVE〜
+venue: 明治神宮野球場
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_6th_YEAR_BIRTHDAY_LIVE
+full: unknown
+note: source is a fan wiki (48pedia), no press outlet found
+note: held at 神宮球場 and 秩父宮ラグビー場 at the same time, each venue with its own order; one block per venue
+note: the page prints one combined list with a mark per venue; this order was read out of it per venue, so check it before use
+0 OVERTURE
+1 裸足でSummer
+2 夏のFree＆Easy
+3 太陽ノック
+4 今、話したい誰かがいる
+5 気づいたら片想い
+6 走れ！Bicycle
+7 ハウス！
+8 制服のマネキン
+9 命は美しい
+10 誰よりそばにいたい
+11 ここにいる理由
+12 My rule
+13 思い出ファースト
+14 未来の答え
+15 三番目の風
+16 逃げ水
+17 バレッタ
+18 ガールズルール
+19 Rewindあの日
+20 あらかじめ語られるロマンス
+21 オフショアガール
+22 やさしさとは
+23 自惚れビーチ
+24 新しい世界
+25 シンクロニシティ
+26 13日の金曜日
+27 風船は生きている
+28 アンダー
+29 君の名は希望
+= ENCORE
+30 インフルエンサー
+31 ロマンスのスタート
+32 ロマンティックいか焼き
+33 乃木坂の詩
+
+@ 2018-07-07 秩父宮
+name: 乃木坂46 真夏の全国ツアー2018 〜6th YEAR BIRTHDAY LIVE〜
+venue: 秩父宮ラグビー場
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_6th_YEAR_BIRTHDAY_LIVE
+full: unknown
+note: source is a fan wiki (48pedia), no press outlet found
+note: held at 神宮球場 and 秩父宮ラグビー場 at the same time, each venue with its own order; one block per venue
+note: the page prints one combined list with a mark per venue; this order was read out of it per venue, so check it before use
+0 OVERTURE
+1 自惚れビーチ
+2 風船は生きている
+3 13日の金曜日
+4 新しい世界
+5 アンダー
+6 走れ！Bicycle
+7 ハウス！
+8 制服のマネキン
+9 命は美しい
+10 バレッタ
+11 ガールズルール
+12 Rewindあの日
+13 あらかじめ語られるロマンス
+14 オフショアガール
+15 やさしさとは
+16 ここにいる理由
+17 My rule
+18 誰よりそばにいたい
+19 思い出ファースト
+20 未来の答え
+21 三番目の風
+22 逃げ水
+23 気づいたら片想い
+24 今、話したい誰かがいる
+25 シンクロニシティ
+26 太陽ノック
+27 夏のFree＆Easy
+28 裸足でSummer
+29 君の名は希望
+= ENCORE
+30 インフルエンサー
+31 ロマンスのスタート
+32 ロマンティックいか焼き
+33 乃木坂の詩
+
+@ 2018-07-06 神宮
+name: 乃木坂46 真夏の全国ツアー2018 〜6th YEAR BIRTHDAY LIVE〜
+venue: 明治神宮野球場
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_6th_YEAR_BIRTHDAY_LIVE
+full: unknown
+note: source is a fan wiki (48pedia), no press outlet found
+note: held at 神宮球場 and 秩父宮ラグビー場 at the same time, each venue with its own order; one block per venue
+note: the page prints one combined list with a mark per venue; this order was read out of it per venue, so check it before use
+0 OVERTURE
+1 自惚れビーチ
+2 13日の金曜日
+3 新しい世界
+4 風船は生きている
+5 アンダー
+6 走れ！Bicycle
+7 ロマンスのスタート
+8 制服のマネキン
+9 命は美しい
+10 いつかできるから今日できる
+11 ガールズルール
+12 雲になればいい
+13 でこぴん
+14 釣り堀
+15 Threefold choice
+16 誰よりそばにいたい
+17 あの日 僕は咄嗟に嘘をついた
+18 シークレットグラフィティー
+19 僕の衝動
+20 トキトキメキメキ
+21 三番目の風
+22 逃げ水
+23 何度目の青空か？
+24 今、話したい誰かがいる
+25 シンクロニシティ
+26 太陽ノック
+27 夏のFree＆Easy
+28 裸足でSummer
+29 君の名は希望
+= ENCORE
+30 インフルエンサー
+31 ハウス！
+32 ダンケシェーン
+33 乃木坂の詩
+
+@ 2018-07-06 秩父宮
+name: 乃木坂46 真夏の全国ツアー2018 〜6th YEAR BIRTHDAY LIVE〜
+venue: 秩父宮ラグビー場
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_6th_YEAR_BIRTHDAY_LIVE
+full: unknown
+note: source is a fan wiki (48pedia), no press outlet found
+note: held at 神宮球場 and 秩父宮ラグビー場 at the same time, each venue with its own order; one block per venue
+note: the page prints one combined list with a mark per venue; this order was read out of it per venue, so check it before use
+0 OVERTURE
+1 裸足でSummer
+2 夏のFree＆Easy
+3 太陽ノック
+4 今、話したい誰かがいる
+5 何度目の青空か？
+6 走れ！Bicycle
+7 ロマンスのスタート
+8 制服のマネキン
+9 命は美しい
+10 あの日 僕は咄嗟に嘘をついた
+11 シークレットグラフィティー
+12 誰よりそばにいたい
+13 僕の衝動
+14 トキトキメキメキ
+15 三番目の風
+16 逃げ水
+17 いつかできるから今日できる
+18 ガールズルール
+19 雲になればいい
+20 でこぴん
+21 釣り堀
+22 Threefold choice
+23 自惚れビーチ
+24 新しい世界
+25 シンクロニシティ
+26 13日の金曜日
+27 風船は生きている
+28 アンダー
+29 君の名は希望
+= ENCORE
+30 インフルエンサー
+31 ハウス！
+32 ダンケシェーン
+33 乃木坂の詩
+
+@ 2018-04-22
+name: 乃木坂46 生駒里奈卒業コンサート
+venue: 日本武道館
+src: https://natalie.mu/music/news/279198
+full: yes
+1 乃木坂の詩
+2 おいでシャンプー
+3 太陽ノック
+4 水玉模様
+5 トキトキメキメキ
+6 スカウトマン
+7 Against
+8 シンクロニシティ
+9 初日
+10 てもでもの涙
+11 心のプラカード
+12 ここじゃないどこか
+13 満月が消えた
+14 あらかじめ語られるロマンス
+15 無口なライオン
+16 指望遠鏡
+17 月の大きさ
+18 ハウス!
+19 君の名は希望
+20 悲しみの忘れ方
+21 制服のマネキン
+= ENCORE
+22 走れ!Bicycle
+23 シャキイズム
+24 ぐるぐるカーテン
+= W ENCORE
+25 君の名は希望
+
+@ 2017-11-08
+name: 真夏の全国ツアー2017 FINAL!
+venue: 東京ドーム
+src: https://natalie.mu/music/news/255978
+src: https://mdpr.jp/music/detail/1726335
+full: yes
+1 制服のマネキン
+2 世界で一番 孤独なLover
+3 夏のFree&Easy
+4 裸足でSummer
+5 太陽ノック
+6 ぐるぐるカーテン
+7 バレッタ
+8 三番目の風
+9 思い出ファースト
+10 他の星から
+11 でこぴん
+12 あらかじめ語られるロマンス
+13 ダンケシェーン
+14 ハウス!
+15 ここにいる理由
+16 あの日 僕は咄嗟に嘘をついた
+17 君は僕と会わない方がよかったのかな
+18 生まれたままで
+19 アンダー
+20 My rule
+21 命は美しい
+22 逃げ水
+23 インフルエンサー
+24 君の名は希望
+25 何度目の青空か?
+26 いつかできるから今日できる
+= ENCORE
+27 おいでシャンプー
+28 ロマンスのスタート
+29 ガールズルール
+30 設定温度
+31 乃木坂の詩
+= W ENCORE
+32 きっかけ
+
+@ 2017-11-07
+name: 真夏の全国ツアー2017 FINAL!
+venue: 東京ドーム
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2017_Final_%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E5%85%AC%E6%BC%94
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 制服のマネキン
+2 世界で一番 孤独なLover
+3 夏のFree&Easy
+4 裸足でSummer
+5 太陽ノック
+6 ぐるぐるカーテン
+7 バレッタ
+8 三番目の風
+9 思い出ファースト
+10 他の星から
+11 でこぴん
+12 あらかじめ語られるロマンス
+13 ダンケシェーン
+14 ハウス!
+15 ここにいる理由
+16 あの日 僕は咄嗟に嘘をついた
+17 君は僕と会わない方がよかったのかな
+18 アンダー
+19 My rule
+20 命は美しい
+21 逃げ水
+22 インフルエンサー
+23 君の名は希望
+24 何度目の青空か?
+25 いつかできるから今日できる
+= ENCORE
+26 おいでシャンプー
+27 ロマンスのスタート
+28 ガールズルール
+29 設定温度
+30 乃木坂の詩
+
+@ 2017-08-11
+name: 乃木坂46 真夏の全国ツアー2017
+venue: ゼビオアリーナ仙台
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2017
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+0 OVERTURE
+1 逃げ水
+2 ガールズルール
+3 夏のFree&Easy
+4 太陽ノック
+5 泣いたっていいじゃないか?
+6 未来の答え
+7 ライブ神
+8 世界で一番 孤独なLover
+9 設定温度
+10 君の名は希望
+11 ぐるぐるカーテン
+12 命は美しい
+13 バレッタ
+14 おいでシャンプー
+15 いつかできるから今日できる
+16 満月が消えた
+17 Rewindあの日
+18 忘却と美学
+19 アンダー
+20 女は一人じゃ眠れない
+21 制服のマネキン
+22 インフルエンサー
+23 スカイダイビング
+24 裸足でSummer
+25 ひと夏の長さより…
+= ENCORE
+26 ロマンスのスタート / ハウス! / ロマンティックいか焼き / ダンケシェーン
+27 おいでシャンプー
+28 乃木坂の詩
+
+@ 2017-07-02
+name: 乃木坂46 真夏の全国ツアー2017
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/239165
+src: https://mdpr.jp/music/detail/1697826
+full: yes
+1 三番目の風
+2 ハウス!
+3 会いたかったかもしれない
+4 ロマンスのスタート
+5 ぐるぐるカーテン
+6 おいでシャンプー
+7 走れ!Bicycle
+8 思い出ファースト
+9 バレッタ
+10 気づいたら片想い
+11 嫉妬の権利
+12 そんなバカな・・・
+13 人はなぜ走るのか?
+14 別れ際、もっと好きになる
+15 ボーダー
+16 かき氷の片想い
+17 きっかけ
+18 制服のマネキン
+19 ダンケシェーン
+20 転がった鐘を鳴らせ!
+21 他の星から
+22 意外BREAK
+23 あらかじめ語られるロマンス
+24 欲望のリインカーネーション
+25 指望遠鏡
+26 ロマンティックいか焼き
+27 命は美しい
+28 何度目の青空か?
+29 設定温度
+30 君が扇いでくれた
+31 風船は生きている
+32 ガールズルール
+33 裸足でSummer
+34 夏のFree&Easy
+35 太陽ノック
+36 スカイダイビング
+= ENCORE
+37 インフルエンサー
+38 シャキイズム
+39 オフショアガール
+40 乃木坂の詩
+= W ENCORE
+41 ロマンスのスタート
+42 ハウス!
+
+@ 2017-07-01
+name: 乃木坂46 真夏の全国ツアー2017
+venue: 明治神宮野球場
+src: https://mdpr.jp/music/detail/1697826
+full: yes
+1 三番目の風
+2 ハウス！
+3 会いたかったかもしれない
+4 ロマンスのスタート
+5 ぐるぐるカーテン
+6 おいでシャンプー
+7 走れ！Bicycle
+8 思い出ファースト
+9 バレッタ
+10 気づいたら片想い
+11 嫉妬の権利
+12 そんなバカな…
+13 人はなぜ走るのか？
+14 別れ際、もっと好きになる
+15 ボーダー
+16 かき氷の片想い
+17 きっかけ
+18 制服のマネキン
+19 ダンケシェーン
+20 転がった鐘を鳴らせ！
+21 他の星から
+22 意外BREAK
+23 あらかじめ語られるロマンス
+24 欲望のリインカーネーション
+25 指望遠鏡
+26 ロマンティックいか焼き
+27 命は美しい
+28 君の名は希望
+29 設定温度
+30 君が扇いでくれた
+31 風船は生きている
+32 インフルエンサー
+33 ガールズルール
+34 裸足でSummer
+35 夏のFree＆Easy
+36 太陽ノック
+37 スカイダイビング
+= ENCORE
+38 裸足でSummer
+39 シャキイズム
+40 オフショアガール
+41 乃木坂の詩
+
+@ 2017-05-14 夜
+name: 乃木坂46 3期生単独ライブ
+venue: AiiA 2.5 Theatre Tokyo
+src: https://mdpr.jp/music/detail/1686723
+src: https://spice.eplus.jp/articles/123914
+full: yes
+1 三番目の風
+2 ガールズルール
+3 夏のFree＆Easy
+4 インフルエンサー
+5 ここにいる理由
+6 命は美しい
+7 制服のマネキン
+8 ダンケシェーン
+9 他の星から
+10 あらかじめ語られるロマンス
+11 せっかちなかたつむり
+12 偶然を言い訳にして
+13 悲しみの忘れ方
+14 何度目の青空か？
+15 きっかけ
+16 君の名は希望
+17 ぐるぐるカーテン
+18 裸足でSummer
+19 ロマンスのスタート
+20 おいでシャンプー
+21 思い出ファースト
+= ENCORE
+22 シャキイズム
+23 ハウス！
+24 乃木坂の詩
+= W ENCORE
+25 三番目の風
+
+@ 2017-04-22 昼
+name: 乃木坂46 アンダーライブ全国ツアー2017 〜関東シリーズ 東京公演〜
+venue: 東京体育館
+src: https://mdpr.jp/music/detail/1681039
+src: https://natalie.mu/music/news/229867
+full: yes
+1 風船は生きている
+2 シークレットグラフィティー
+3 春のメロディー
+4 13日の金曜日
+5 ブランコ
+6 狼に口笛を
+7 自由の彼方
+8 ここにいる理由
+9 生まれたままで
+10 左胸の勇気
+11 扇風機
+12 君は僕と会わない方がよかったのかな
+13 初恋の人を今でも
+14 涙がまだ悲しみだった頃
+15 気づいたら片想い
+16 何度目の青空か？
+17 おいでシャンプー
+18 夏のFree＆Easy
+19 別れ際、もっと好きになる
+20 嫉妬の権利
+21 不等号
+22 あの日 僕は咄嗟に嘘をついた
+23 インフルエンサー
+= ENCORE
+24 ロマンスのスタート
+25 ハウス！
+26 風船は生きている
+
+@ 2017-04-22 夜
+name: 乃木坂46 アンダーライブ全国ツアー2017 〜関東シリーズ 東京公演〜
+venue: 東京体育館
+src: https://mdpr.jp/music/detail/1681039
+src: https://www.oricon.co.jp/news/2089633/full/
+full: yes
+1 風船は生きている
+2 シークレットグラフィティー
+3 春のメロディー
+4 13日の金曜日
+5 ブランコ
+6 狼に口笛を
+7 自由の彼方
+8 ここにいる理由
+9 生まれたままで
+10 左胸の勇気
+11 扇風機
+12 君は僕と会わない方がよかったのかな
+13 初恋の人を今でも
+14 涙がまだ悲しみだった頃
+15 制服のマネキン
+16 今、話したい誰かがいる
+17 バレッタ
+18 ぐるぐるカーテン
+19 別れ際、もっと好きになる
+20 嫉妬の権利
+21 不等号
+22 あの日 僕は咄嗟に嘘をついた
+23 インフルエンサー
+= ENCORE
+24 ロマンスのスタート
+25 ハウス！
+26 風船は生きている
+= W ENCORE
+27 ダンケシェーン
+= TRIPLE ENCORE
+28 ガールズルール
+
+@ 2017-04-21
+name: 乃木坂46 アンダーライブ全国ツアー2017 〜関東シリーズ 東京公演〜
+venue: 東京体育館
+src: https://mdpr.jp/music/detail/1681039
+full: yes
+1 風船は生きている
+2 シークレットグラフィティー
+3 春のメロディー
+4 13日の金曜日
+5 ブランコ
+6 狼に口笛を
+7 自由の彼方
+8 ここにいる理由
+9 生まれたままで
+10 左胸の勇気
+11 扇風機
+12 君は僕と会わない方がよかったのかな
+13 初恋の人を今でも
+14 涙がまだ悲しみだった頃
+15 太陽ノック
+16 サヨナラの意味
+17 ハルジオンが咲く頃
+18 ガールズルール
+19 別れ際、もっと好きになる
+20 嫉妬の権利
+21 不等号
+22 あの日 僕は咄嗟に嘘をついた
+23 インフルエンサー
+= ENCORE
+24 ロマンスのスタート
+25 ハウス！
+26 風船は生きている
+
+@ 2017-04-20
+name: 乃木坂46 アンダーライブ全国ツアー2017 〜関東シリーズ 東京公演〜
+venue: 東京体育館
+src: https://mdpr.jp/music/detail/1681039
+full: yes
+1 風船は生きている
+2 シークレットグラフィティー
+3 春のメロディー
+4 13日の金曜日
+5 ブランコ
+6 狼に口笛を
+7 自由の彼方
+8 ここにいる理由
+9 生まれたままで
+10 左胸の勇気
+11 扇風機
+12 君は僕と会わない方がよかったのかな
+13 初恋の人を今でも
+14 涙がまだ悲しみだった頃
+15 命は美しい
+16 君の名は希望
+17 走れ！Bicycle
+18 裸足でSummer
+19 別れ際、もっと好きになる
+20 嫉妬の権利
+21 不等号
+22 あの日 僕は咄嗟に嘘をついた
+23 インフルエンサー
+= ENCORE
+24 ロマンスのスタート
+25 ハウス！
+26 風船は生きている
+
+@ 2017-02-22
+name: 乃木坂46 5th YEAR BIRTHDAY LIVE DAY3
+venue: さいたまスーパーアリーナ
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol69.html
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_5th_YEAR_BIRTHDAY_LIVE
+full: yes
+1 太陽ノック
+2 おいでシャンプー
+3 今、話したい誰かがいる
+4 春のメロディー
+5 扇風機
+6 ぐるぐるカーテン
+7 水玉模様
+8 涙がまだ悲しみだった頃
+9 音が出ないギター
+10 やさしさなら間に合ってる
+11 渋谷ブルース
+12 シャキイズム
+13 他の星から
+14 初恋の人を今でも
+15 気づいたら片想い
+16 何もできずにそばにいる
+17 その先の出口
+18 私、起きる。
+19 ハルジオンが咲く頃
+20 白い雲にのって
+21 ハウス!
+22 なぞの落書き
+23 傾斜する
+24 誰かは味方
+25 あらかじめ語られるロマンス
+26 立ち直り中
+27 もう少しの夢
+28 別れ際、もっと好きになる
+29 隙間
+30 大人への近道
+31 憂鬱と風船ガム
+32 釣り堀
+33 光合成希望
+34 空気感
+35 口約束
+36 かき氷の片想い
+37 低体温のキス
+38 命の真実 ミュージカル「林檎売りとカメムシ」
+39 僕だけの光
+40 2度目のキスから
+41 君に贈る花がない
+42 何度目の青空か?
+43 君の名は希望
+44 きっかけ
+= ENCORE
+45 ロマンスのスタート
+46 そんなバカな…
+47 乃木坂の詩
+= W ENCORE
+48 ガールズルール
+
+@ 2017-02-21
+name: 乃木坂46 5th YEAR BIRTHDAY LIVE DAY2
+venue: さいたまスーパーアリーナ
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol69.html
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_5th_YEAR_BIRTHDAY_LIVE
+full: yes
+1 あの日 僕は咄嗟に嘘をついた
+2 狼に口笛を
+3 左胸の勇気
+4 裸足でSummer
+5 走れ!Bicycle
+6 命は美しい
+7 失いたくないから
+8 心の薬
+9 海流の島よ
+10 制服のマネキン
+11 ここじゃないどこか
+12 サイコキネシスの可能性
+13 コウモリよ
+14 人間という楽器
+15 私のために 誰かのために
+16 吐息のメソッド
+17 無口なライオン
+18 遠回りの愛情
+19 転がった鐘を鳴らせ!
+20 人はなぜ走るのか?
+21 強がる蕾
+22 羽根の記憶
+23 混ざり合うもの
+24 失恋したら、顔を洗え!
+25 月の大きさ
+26 あなたのために弾きたい
+27 僕がいる場所
+28 ひとりよがり
+29 ごめんね ずっと…
+30 無表情
+31 嫉妬の権利
+32 不等号
+33 急斜面
+34 環状六号線
+35 欲望のリインカーネーション
+36 Threefold choice
+37 オフショアガール
+38 白米様
+39 行くあてのない僕たち
+40 ブランコ
+41 バレッタ
+42 ガールズルール
+43 夏のFree & Easy
+44 悲しみの忘れ方
+= ENCORE
+45 ロマンスのスタート
+46 そんなバカな…
+47 乃木坂の詩
+
+@ 2017-02-20
+name: 乃木坂46 5th YEAR BIRTHDAY LIVE DAY1 〜橋本奈々未 卒業コンサート〜
+venue: さいたまスーパーアリーナ
+src: https://natalie.mu/music/news/221529
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol69.html
+full: yes
+1 サヨナラの意味
+2 気づいたら片想い
+3 ガールズルール
+4 バレッタ
+5 制服のマネキン
+6 会いたかったかもしれない
+7 偶然を言い訳にして
+8 せっかちなかたつむり
+9 指望遠鏡
+10 13日の金曜日
+11 でこぴん
+12 世界で一番 孤独なLover
+13 やさしさとは
+14 ダンケシェーン
+15 僕が行かなきゃ誰が行くんだ?
+16 Tender days
+17 革命の馬
+18 ボーダー
+19 制服を脱いでサヨナラを…
+20 ポピパッパパー
+21 遥かなるブータン
+22 太陽に口説かれて
+23 シークレットグラフィティー
+24 あの教室
+25 ハウス!
+26 ロマンスのスタート
+27 転がった鐘を鳴らせ!
+28 ここにいる理由
+29 君は僕と会わない方がよかったのかな
+30 自由の彼方
+31 生まれたままで
+32 孤独兄弟
+33 魚たちのLOVE SONG
+34 Threefold choice
+35 ロマンティックいか焼き
+36 そんなバカな…
+37 孤独な青空
+= ENCORE
+38 ないものねだり
+39 サヨナラの意味
+
+@ 2016-12-09
+name: 乃木坂46 Merry Xmas Show 2016 〜アンダー単独公演〜
+venue: 日本武道館
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol65.html
+full: yes
+note: line 16 is printed as クリスマス Rock (with 乃木團) with these four songs
+1 ブランコ
+2 ここにいる理由
+3 不等号
+4 自由の彼方
+5 別れ際、もっと好きになる
+6 初恋の人を今でも
+7 夏のFree＆Easy
+8 命は美しい
+9 今、話したい誰かがいる
+10 バレッタ
+11 君の名は希望
+12 走れ！Bicycle
+13 太陽ノック
+14 おいでシャンプー
+15 左胸の勇気
+16 あの日 僕は咄嗟に嘘をついた / 生まれたままで / 狼に口笛を / 涙がまだ悲しみだった頃
+17 嫉妬の権利
+18 君は僕と会わない方がよかったのかな
+19 扇風機
+20 春のメロディー
+21 13日の金曜日
+22 シークレットグラフィティー
+= ENCORE
+23 ハウス！
+24 ロマンティックいか焼き
+25 乃木坂の詩
+= W ENCORE
+26 ロマンスのスタート
+
+@ 2016-12-08
+name: 乃木坂46 Merry Xmas Show 2016 〜選抜単独公演〜
+venue: 日本武道館
+src: https://nacci0810.hatenablog.com/entry/20161210/1481319726
+src: https://ameblo.jp/rasen19/entry-12227003162.html
+full: yes
+note: both sources are fan blogs, no press list found
+note: the second blog prints song 11 as 白米様(白麻衣様)
+1 今、話したい誰かがいる
+2 何度目の青空か？
+3 おいでシャンプー
+4 ガールズルール
+5 孤独な青空
+6 あらかじめ語られるロマンス
+7 海流の島よ
+8 行くあてのない僕たち
+9 欲望のリインカーネーション
+10 無口なライオン
+11 白麻衣様
+12 でこぴん
+13 ここにいる理由
+14 ごめんねずっと…
+15 人はなぜ走るのか？
+16 あの教室
+17 やさしさとは
+18 私のために 誰かのために
+19 シャキイズム
+20 太陽ノック
+21 ポピパッパパー
+22 裸足でSummer
+23 君の名は希望
+24 バレッタ
+25 命は美しい
+26 走れ！Bicycle
+27 サヨナラの意味
+= ENCORE
+28 ロマンスのスタート
+29 ハウス！
+30 乃木坂の詩
+
+@ 2016-12-06
+name: 乃木坂46 Merry Xmas Show 2016 〜選抜単独公演〜
+venue: 日本武道館
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol65.html
+full: yes
+note: line 18 is printed as クリスマスメドレー with these four songs
+1 今、話したい誰かがいる
+2 何度目の青空か？
+3 おいでシャンプー
+4 ガールズルール
+5 孤独な青空
+6 生まれたままで
+7 13日の金曜日
+8 偶然を言い訳にして
+9 Threefold choice
+10 僕が行かなきゃ誰が行くんだ？
+11 ボーダー
+12 他の星から
+13 オフショアガール
+14 不等号
+15 あの教室
+16 空気感
+17 環状六号線
+18 シャキイズム / 太陽ノック / ポピパッパパー / 裸足でSummer
+19 君の名は希望
+20 気づいたら片想い
+21 制服のマネキン
+22 夏のFree＆Easy
+= ENCORE
+23 ロマンスのスタート
+24 乃木坂の詩
+
+@ 2016-08-30
+name: 乃木坂46 真夏の全国ツアー2016 〜4th YEAR BIRTHDAY LIVE〜
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/200071
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol58.html
+full: yes
+1 何度目の青空か?
+2 転がった鐘を鳴らせ!
+3 遠回りの愛情
+4 私、起きる。
+5 Tender days
+6 あの日 僕は咄嗟に嘘をついた
+7 ごめんね ずっと・・・
+8 立ち直り中
+9 あらかじめ語られるロマンス
+10 ボーダー
+11 命は美しい
+12 君は僕と会わない方がよかったのかな
+13 200ギガあげちゃう
+14 制服を脱いでサヨナラを…
+15 無表情
+16 魚たちのLOVE SONG
+17 もう少しの夢
+18 太陽ノック
+19 羽根の記憶
+20 別れ際、もっと好きになる
+21 今、話したい誰かがいる
+22 悲しみの忘れ方
+23 隙間
+24 大人への近道
+25 ポピパッパパー
+26 嫉妬の権利
+27 ハルジオンが咲く頃
+28 憂鬱と風船ガム
+29 不等号
+30 遥かなるブータン
+31 急斜面
+32 釣り堀
+33 強がる蕾
+34 命の真実 ミュージカル「林檎売りとカメムシ」
+35 白米様
+36 オフショアガール
+37 行くあてのない僕たち
+38 僕だけの光
+39 シークレットグラフィティー
+40 裸足でSummer
+= ENCORE
+41 夏のFree&Easy
+42 ガールズルール
+43 乃木坂の詩
+= W ENCORE
+44 おいでシャンプー
+
+@ 2016-08-29
+name: 乃木坂46 真夏の全国ツアー2016 〜4th YEAR BIRTHDAY LIVE〜
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/200071
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol58.html
+full: yes
+1 ガールズルール
+2 人間という楽器
+3 扇風機
+4 他の星から
+5 コウモリよ
+6 世界で一番 孤独なLover
+7 やさしさとは
+8 私のために誰かのために
+9 初恋の人を今でも
+10 バレッタ
+11 月の大きさ
+12 そんなバカな・・・
+13 失恋したら、顔を洗え!
+14 低体温のキス
+15 環状六号線
+16 口約束
+17 Threefold choice
+18 空気感
+19 光合成希望
+20 かき氷の片想い
+21 欲望のリインカーネーション
+22 きっかけ
+23 太陽に口説かれて
+24 200ギガあげちゃう
+25 孤独兄弟
+26 ダンケシェーン
+27 生まれたままで
+28 気づいたら片想い
+29 ロマンスのスタート
+30 吐息のメソッド
+31 その先の出口
+32 僕が行かなきゃ誰が行くんだ
+33 無口なライオン
+34 何もできずにそばにいる
+35 ここにいる理由
+36 夏のFree&Easy
+= ENCORE
+37 おいでシャンプー
+38 太陽ノック
+39 裸足でSummer
+
+@ 2016-08-28
+name: 乃木坂46 真夏の全国ツアー2016 〜4th YEAR BIRTHDAY LIVE〜
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/200071
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol58.html
+full: yes
+1 ぐるぐるカーテン
+2 会いたかったかもしれない
+3 左胸の勇気
+4 失いたくないから
+5 乃木坂の詩
+6 白い雲にのって
+7 おいでシャンプー
+8 ハウス!
+9 心の薬
+10 偶然を言い訳にして
+11 狼に口笛を
+12 水玉模様
+13 走れ!Bicycle
+14 人はなぜ走るのか?
+15 涙がまだ悲しみだった頃
+16 音が出ないギター
+17 海流の島よ
+18 せっかちなかたつむり
+19 渋谷ブルース
+20 ここじゃないどこか
+21 やさしさなら間に合ってる
+22 制服のマネキン
+23 指望遠鏡
+24 春のメロディー
+25 200ギガあげちゃう
+26 なぞの落書き
+27 傾斜する
+28 誰かは味方
+29 僕がいる場所
+30 あなたのために弾きたい
+31 革命の馬
+32 ひとりよがり
+33 自由の彼方
+34 ロマンティックいか焼き
+35 シャキイズム
+36 サイコキネシスの可能性
+37 でこぴん
+38 13日の金曜日
+39 君の名は希望
+= ENCORE
+40 ガールズルール
+41 夏のFree&Easy
+42 太陽ノック
+43 裸足でSummer
+
+@ 2016-06-16
+name: 乃木坂46 真夏の全国ツアー2016 〜深川麻衣卒業コンサート〜
+venue: 静岡エコパアリーナ
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol54-sp.html
+full: yes
+0 OVERTURE
+1 ハルジオンが咲く頃
+2 太陽ノック
+3 夏のFree＆Easy
+4 ガールズルール
+5 何度目の青空か？
+6 狼に口笛を
+7 左胸の勇気
+8 不等号
+9 せっかちなかたつむり
+10 やさしさなら間に合ってる
+11 でこぴん
+12 指望遠鏡
+13 人はなぜ走るのか？
+14 200ギガあげちゃう
+15 僕がいる場所 / 革命の馬 / 何もできずにそばにいる / 吐息のメソッド / 心の薬 / 失いたくないから / Tender Days / 羽根の記憶 / 人間という楽器
+16 世界で一番 孤独なLover
+17 ポピパッパパー
+18 月の大きさ
+19 転がった鐘を鳴らせ！
+20 あの日 僕は咄嗟に嘘をついた
+21 扇風機
+22 命は美しい
+23 制服のマネキン
+24 バレッタ
+25 ダンケシェーン
+26 悲しみの忘れ方
+= ENCORE
+27 強がる蕾
+28 君の名は希望
+29 乃木坂の詩
+= W ENCORE
+30 ハルジオンが咲く頃
+
+@ 2016-06-15
+name: 乃木坂46 真夏の全国ツアー2016 〜深川麻衣卒業コンサート〜
+venue: 静岡エコパアリーナ
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol54-sp.html
+full: yes
+0 OVERTURE
+1 ハルジオンが咲く頃
+2 太陽ノック
+3 夏のFree＆Easy
+4 ガールズルール
+5 今、話したい誰かがいる
+6 狼に口笛を
+7 左胸の勇気
+8 不等号
+9 魚たちのLOVE SONG
+10 立ち直り中
+11 その先の出口
+12 ロマンスのスタート
+13 シャキイズム
+14 音が出ないギター
+15 渋谷ブルース
+16 ロマンティックいか焼き
+17 そんなバカな…
+18 200ギガあげちゃう
+19 あの日 僕は咄嗟に嘘をついた
+20 扇風機
+21 命は美しい
+22 制服のマネキン
+23 気づいたら片想い
+24 走れ！Bicycle
+25 悲しみの忘れ方
+= ENCORE
+26 強がる蕾
+27 ぐるぐるカーテン
+28 おいでシャンプー
+29 乃木坂の詩
+
+@ 2016-03-20 昼
+name: 乃木坂46 アンダーライブ全国ツアー2016 〜永島聖羅卒業コンサート〜
+venue: 名古屋国際会議場 センチュリーホール
+src: https://natalie.mu/music/news/180518
+full: yes
+1 君の名は希望
+2 命は美しい
+3 ここにいる理由
+4 ロマンスのスタート
+5 ハウス!
+6 嫉妬の権利
+7 気づいたら片想い
+8 人はなぜ走るのか?
+9 初恋の人を今でも
+10 会いたかったかもしれない
+11 自由の彼方
+12 ぐるぐるカーテン
+13 やさしさとは / でこぴん / 魚たちのLOVE SONG / 隙間 / 他の星から / あらかじめ語られるロマンス
+14 One Night Carnival / 狼に口笛を
+15 僕がいる場所
+16 生まれたままで
+17 涙がまだ悲しみだった頃
+18 遠回りの愛情
+19 ダンケシェーン
+20 走れ!Bicycle
+21 悲しみの忘れ方
+= ENCORE
+22 あの日 僕は咄嗟に嘘をついた
+23 転がった鐘を鳴らせ!
+24 シャキイズム
+25 何度目の青空か?
+
+@ 2016-03-20 夜
+name: 乃木坂46 アンダーライブ全国ツアー2016 〜永島聖羅卒業コンサート〜
+venue: 名古屋国際会議場 センチュリーホール
+src: https://natalie.mu/music/news/180518
+full: yes
+1 制服のマネキン
+2 命は美しい
+3 狼に口笛を
+4 ロマンスのスタート
+5 ダンケシェーン
+6 嫉妬の権利
+7 あの日 僕は咄嗟に嘘をついた
+8 傾斜する
+9 失いたくないから
+10 世界で一番 孤独なLover
+11 自由の彼方
+12 おいでシャンプー
+13 不等号
+14 やさしさとは / でこぴん / 魚たちのLOVE SONG / 隙間 / 他の星から / あらかじめ語られるロマンス
+15 左胸の勇気
+16 13日の金曜日
+17 僕がいる場所
+18 春のメロディー
+19 別れ際、もっと好きになる
+20 ひとりよがり
+21 ここにいる理由
+22 ハウス!
+23 走れ!Bicycle
+24 君の名は希望
+= ENCORE
+25 気づいたら片想い
+26 転がった鐘を鳴らせ!
+27 ロマンティックいか焼き
+28 乃木坂の詩
+= W ENCORE
+29 ダンケシェーン
+30 ハウス!
+
+@ 2016-03-19
+name: 乃木坂46 アンダーライブ全国ツアー2016 〜永島聖羅卒業コンサート〜
+venue: 名古屋国際会議場 センチュリーホール
+src: https://natalie.mu/music/news/180518
+full: yes
+1 君の名は希望
+2 制服のマネキン
+3 狼に口笛を
+4 ロマンスのスタート
+5 ダンケシェーン
+6 嫉妬の権利
+7 あの日 僕は咄嗟に嘘をついた
+8 サイコキネシスの可能性
+9 心の薬
+10 音が出ないギター
+11 自由の彼方
+12 ガールズルール
+13 やさしさとは / でこぴん / 魚たちのLOVE SONG / 隙間 / 他の星から / あらかじめ語られるロマンス
+14 左胸の勇気
+15 13日の金曜日
+16 僕がいる場所
+17 扇風機
+18 君は僕と会わない方がよかったのかな
+19 無表情
+20 ここにいる理由
+21 ハウス!
+22 走れ!Bicycle
+23 悲しみの忘れ方
+= ENCORE
+24 気づいたら片想い
+25 転がった鐘を鳴らせ!
+26 太陽ノック
+27 今、話したい誰かがいる
+
+@ 2015-12-21
+name: 乃木坂46 Merry Xmas Show 2015
+venue: 日本武道館
+src: https://natalie.mu/music/news/170139
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol42.html
+full: yes
+note: line 13 is printed as X'masメドレー with these songs
+1 命は美しい
+2 世界で一番 孤独なLover
+3 ポピパッパパー
+4 月の大きさ
+5 気づいたら片想い
+6 何もできずにそばにいる
+7 嫉妬の権利
+8 立ち直り中
+9 隙間
+10 せっかちなかたつむり
+11 あらかじめ語られるロマンス
+12 大人への近道
+13 もろびとこぞりて / 何度目の青空か? / 赤鼻のトナカイ / ガールズルール / サンタが街にやってくる / 命は美しい / We Wish You a Merry Christmas / 制服のマネキン / ジングルベル / おいでシャンプー
+14 転がった鐘を鳴らせ!
+15 やさしさとは
+16 私のために 誰かのために
+17 初恋の人を今でも
+18 君は僕と会わない方がよかったのかな
+19 今、話したい誰かがいる
+20 君の名は希望
+21 ガールズルール
+22 ロマンスのスタート
+23 ダンケシェーン
+24 失いたくないから
+= ENCORE
+25 ハウス!
+26 走れ!Bicycle
+27 悲しみの忘れ方
+= W ENCORE
+28 乃木坂の詩
+
+@ 2015-12-20
+name: 乃木坂46 Merry Xmas Show 2015
+venue: 日本武道館
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol42.html
+full: yes
+note: line 13 is printed as X'masメドレー with these songs
+note: the page prints one list for 12/20 and 12/21 and says the double encore (乃木坂の詩) was on 12/21 only
+1 命は美しい
+2 世界で一番 孤独なLover
+3 ポピパッパパー
+4 月の大きさ
+5 気づいたら片想い
+6 何もできずにそばにいる
+7 嫉妬の権利
+8 立ち直り中
+9 隙間
+10 せっかちなかたつむり
+11 あらかじめ語られるロマンス
+12 大人への近道
+13 もろびとこぞりて / 何度目の青空か？ / 赤鼻のトナカイ / ガールズルール / サンタが街にやってくる / 命は美しい / We Wish You a Merry X'mas / 制服のマネキン / ジングルベル / おいでシャンプー
+14 転がった鐘を鳴らせ！
+15 やさしさとは
+16 私のために 誰かのために
+17 初恋の人を今でも
+18 君は僕と会わない方がよかったのかな
+19 今、話したい誰かがいる
+20 君の名は希望
+21 ガールズルール
+22 ロマンスのスタート
+23 ダンケシェ～ン
+24 失いたくないから
+= ENCORE
+25 ハウス！
+26 走れ！Bicycle
+27 悲しみの忘れ方
+
+@ 2015-12-18
+name: 乃木坂46 アンダーライブ at 日本武道館
+venue: 日本武道館
+src: https://natalie.mu/music/news/169891
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol41.html
+full: yes
+note: 楽天ブックス prints songs 27-31 as one line, アンダーライブ歴史メドレー
+1 嫉妬の権利
+2 自由の彼方
+3 13日の金曜日
+4 ダンケシェーン
+5 狼に口笛を
+6 生まれたままで
+7 指望遠鏡
+8 でこぴん
+9 無表情
+10 サイコキネシスの可能性
+11 ハウス!
+12 命は美しい
+13 おいでシャンプー
+14 別れ際、もっと好きになる
+15 僕が行かなきゃ誰が行くんだ?
+16 ロマンスのスタート
+17 立ち直り中
+18 何もできずにそばにいる
+19 そんなバカな…
+20 世界で一番 孤独なLover
+21 春のメロディー
+22 何度目の青空か?
+23 ぐるぐるカーテン
+24 走れ!Bicycle
+25 バレッタ
+26 君の名は希望
+= ENCORE
+27 ここにいる理由
+28 あの日、僕は咄嗟に嘘をついた
+29 扇風機
+30 初恋の人を今でも
+31 ガールズルール
+32 左胸の勇気
+33 乃木坂の詩
+= W ENCORE
+34 ハウス!
+
+@ 2015-12-17
+name: 乃木坂46 アンダーライブ at 日本武道館
+venue: 日本武道館
+src: https://natalie.mu/music/news/169891
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol41.html
+full: yes
+1 嫉妬の権利
+2 自由の彼方
+3 13日の金曜日
+4 ダンケシェーン
+5 狼に口笛を
+6 生まれたままで
+7 指望遠鏡
+8 他の星から
+9 孤独兄弟
+10 サイコキネシスの可能性
+11 ハウス!
+12 命は美しい
+13 太陽ノック
+14 君は僕と会わない方がよかったのかな
+15 あの日 僕は咄嗟に嘘をついた
+16 会いたかったかもしれない
+17 私のために 誰かのために
+18 水玉模様
+19 ロマンティックいか焼き
+20 転がった鐘を鳴らせ!
+21 制服のマネキン
+22 僕がいる場所
+23 涙がまだ悲しみだった頃
+24 ぐるぐるカーテン
+25 走れ!Bicycle
+26 バレッタ
+27 左胸の勇気
+= ENCORE
+28 今、話したい誰かがいる
+29 シャキイズム
+30 月の大きさ
+31 君の名は希望
+32 悲しみの忘れ方
+
+@ 2015-10-25 昼
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 ロマンスのスタート
+7 私、起きる
+8 ボーダー
+9 制服を脱いでサヨナラを
+10 僕が行かなきゃ誰が行くんだ
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 傾斜する
+19 転がった鐘を鳴らせ！
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ハウス！
+23 ロマンティックいか焼き
+24 太陽ノック
+
+@ 2015-10-25 夜
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol38.html
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 転がった鐘を鳴らせ！
+7 なぞの落書き
+8 あらかじめ語られるロマンス
+9 魚たちのLOVE SONG
+10 遠回りの愛情
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 何もできずにそばにいる
+19 ロマンスのスタート
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ダンケシェーン
+23 シャキイズム
+24 太陽ノック
+= W ENCORE
+25 嫉妬の権利
+26 そんなバカな・・・
+
+@ 2015-10-24 昼
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+src: https://natalie.mu/music/news/164000
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+note: natalie heads the same list 10/24 2回目公演; the official report gives these songs for 24日昼
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 ロマンスのスタート
+7 なぞの落書き
+8 あらかじめ語られるロマンス
+9 魚たちのLOVE SONG
+10 遠回りの愛情
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 傾斜する
+19 転がった鐘を鳴らせ！
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ハウス！
+23 ロマンティックいか焼き
+24 太陽ノック
+
+@ 2015-10-24 夜
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 転がった鐘を鳴らせ！
+7 誰かは味方
+8 私のために 誰かのために
+9 無表情
+10 立ち直り中
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 何もできずにそばにいる
+19 ロマンスのスタート
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ダンケシェーン
+23 シャキイズム
+24 太陽ノック
+
+@ 2015-10-23
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 転がった鐘を鳴らせ！
+7 私、起きる
+8 ボーダー
+9 制服を脱いでサヨナラを
+10 僕が行かなきゃ誰が行くんだ
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 何もできずにそばにいる
+19 ロマンスのスタート
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ダンケシェーン
+23 シャキイズム
+24 太陽ノック
+
+@ 2015-10-22
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 ロマンスのスタート
+7 誰かは味方
+8 私のために 誰かのために
+9 無表情
+10 立ち直り中
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 傾斜する
+19 転がった鐘を鳴らせ！
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ハウス！
+23 ロマンティックいか焼き
+24 太陽ノック
+
+@ 2015-10-21
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 転がった鐘を鳴らせ！
+7 なぞの落書き
+8 あらかじめ語られるロマンス
+9 魚たちのLOVE SONG
+10 遠回りの愛情
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 何もできずにそばにいる
+19 ロマンスのスタート
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ダンケシェーン
+23 シャキイズム
+24 太陽ノック
+
+@ 2015-10-20
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 ロマンスのスタート
+7 私、起きる
+8 ボーダー
+9 制服を脱いでサヨナラを
+10 僕が行かなきゃ誰が行くんだ
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 傾斜する
+19 転がった鐘を鳴らせ！
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ハウス！
+23 ロマンティックいか焼き
+24 太陽ノック
+
+@ 2015-10-17 昼
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 ロマンスのスタート
+7 なぞの落書き
+8 あらかじめ語られるロマンス
+9 魚たちのLOVE SONG
+10 遠回りの愛情
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 傾斜する
+19 転がった鐘を鳴らせ！
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ハウス！
+23 ロマンティックいか焼き
+24 太陽ノック
+
+@ 2015-10-17 夜
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 転がった鐘を鳴らせ！
+7 誰かは味方
+8 私のために 誰かのために
+9 無表情
+10 立ち直り中
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 何もできずにそばにいる
+19 ロマンスのスタート
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ダンケシェーン
+23 シャキイズム
+24 太陽ノック
+
+@ 2015-10-16
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+full: yes
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+6 転がった鐘を鳴らせ！
+7 私、起きる
+8 ボーダー
+9 制服を脱いでサヨナラを
+10 僕が行かなきゃ誰が行くんだ
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 何もできずにそばにいる
+19 ロマンスのスタート
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ダンケシェーン
+23 シャキイズム
+24 太陽ノック
+
+@ 2015-10-15
+name: 乃木坂46 アンダーライブ4thシーズン
+venue: AiiA 2.5 Theater Tokyo
+src: https://www.nogizaka46.com/s/n46/diary/detail/25422?ima=4943&cd=MEMBER
+full: no
+note: official report: one list for all 12 shows, with the dates printed at each song that changed; this block takes the songs printed for this show
+note: song 6 is left out: the page as fetched names no version of it for this date
+0 Overture
+1 初恋の人を今でも
+2 君は僕と会わない方がよかったのかな
+3 別れ際、もっと好きになる
+4 自由の彼方
+5 狼に口笛を
+7 誰かは味方
+8 私のために 誰かのために
+9 無表情
+10 立ち直り中
+11 ここにいる理由
+12 あの日 僕は咄嗟に嘘をついた
+13 春のメロディー
+14 扇風機
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 僕がいる場所
+18 傾斜する
+19 転がった鐘を鳴らせ！
+20 13日の金曜日
+21 左胸の勇気
+= ENCORE
+22 ハウス！
+23 ロマンティックいか焼き
+24 太陽ノック
+
+@ 2015-08-31
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/158707
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol33.html
+full: yes
+0 OVERTURE
+1 太陽ノック
+2 走れ!Bicycle
+3 おいでシャンプー
+4 羽根の記憶
+5 魚たちのLOVE SONG
+6 無表情
+7 ハウス!
+8 ロマンティックいか焼き
+9 君は僕と会わない方がよかったのかな
+10 扇風機
+11 太陽ノック(ストンプVer.)
+12 月の大きさ
+13 指望遠鏡
+14 会いたかったかもしれない
+15 もう少しの夢
+16 別れ際、もっと好きになる
+17 命は美しい
+18 世界で一番 孤独なLover
+19 ここにいる理由
+20 ガールズルール
+21 夏のFree&Easy
+22 気づいたら片想い
+23 何度目の青空か?
+24 君の名は希望
+25 悲しみの忘れ方
+= ENCORE
+26 転がった鐘を鳴らせ!
+27 ダンケシェーン
+28 制服のマネキン
+29 今、話したい誰かがいる
+30 乃木坂の詩
+= W ENCORE
+31 ロマンスのスタート
+
+@ 2015-08-30
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 明治神宮野球場
+src: https://books.rakuten.co.jp/event/column/nogizaka46/vol33.html
+full: yes
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 羽根の記憶
+5 魚たちのLOVE SONG
+6 無表情
+7 ハウス！
+8 ロマンティックいか焼き
+9 君は僕と会わない方がよかったのかな
+10 扇風機
+11 狼に口笛を
+12 太陽ノック（ストンプVer.）
+13 月の大きさ
+14 指望遠鏡
+15 会いたかったかもしれない
+16 もう少しの夢
+17 別れ際、もっと好きになる
+18 命は美しい
+19 世界で一番 孤独なLover
+20 あの日 僕は咄嗟に嘘をついた
+21 ガールズルール
+22 夏のFree＆Easy
+23 バレッタ
+24 何度目の青空か？
+25 君の名は希望
+26 悲しみの忘れ方
+= ENCORE
+27 ロマンスのスタート
+28 そんなバカな…
+29 ダンケシェーン
+30 制服のマネキン
+31 乃木坂の詩
+
+@ 2015-08-26 昼
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 大阪城ホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 魚たちのLOVE SONG
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 狼に口笛を
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 あらかじめ語られるロマンス
+18 せっかちなかたつむり
+19 ここにいる理由
+20 ガールズルール
+21 夏のFree&Easy
+22 ぐるぐるカーテン
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 シャキイズム
+26 ロマンスのスタート
+27 乃木坂の詩
+
+@ 2015-08-26 夜
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 大阪城ホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 無表情
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 狼に口笛を
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 制服を脱いでサヨナラを...
+18 革命の馬
+19 あの日 僕は咄嗟に嘘をついた
+20 ガールズルール
+21 夏のFree&Easy
+22 気づいたら片想い
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 そんなバカな...
+26 ロマンティックいか焼き
+27 乃木坂の詩
+
+@ 2015-08-25
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 大阪城ホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 無表情
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 狼に口笛を
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 無口なライオン
+18 その先の出口
+19 生まれたままで
+20 ガールズルール
+21 夏のFree&Easy
+22 バレッタ
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 転がった鐘を鳴らせ！
+26 ダンケシェーン
+27 乃木坂の詩
+
+@ 2015-08-23 昼
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 福岡国際センター
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 無表情
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 狼に口笛を
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 あらかじめ語られるロマンス
+18 せっかちなかたつむり
+19 ここにいる理由
+20 ガールズルール
+21 夏のFree&Easy
+22 ぐるぐるカーテン
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 シャキイズム
+26 ロマンスのスタート
+27 乃木坂の詩
+
+@ 2015-08-23 夜
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 福岡国際センター
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 魚たちのLOVE SONG
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 狼に口笛を
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 制服を脱いでサヨナラを...
+18 革命の馬
+19 あの日 僕は咄嗟に嘘をついた
+20 ガールズルール
+21 夏のFree&Easy
+22 気づいたら片想い
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 そんなバカな...
+26 ロマンティックいか焼き
+27 乃木坂の詩
+
+@ 2015-08-22
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 福岡国際センター
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 魚たちのLOVE SONG
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 狼に口笛を
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 無口なライオン
+18 その先の出口
+19 生まれたままで
+20 ガールズルール
+21 夏のFree&Easy
+22 バレッタ
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 転がった鐘を鳴らせ！
+26 ダンケシェーン
+27 乃木坂の詩
+
+@ 2015-08-16 昼
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 広島サンプラザホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 魚たちのLOVE SONG
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 扇風機
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 無口なライオン
+18 その先の出口
+19 生まれたままで
+20 ガールズルール
+21 夏のFree&Easy
+22 ぐるぐるカーテン
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 シャキイズム
+26 ロマンスのスタート
+27 乃木坂の詩
+
+@ 2015-08-16 夜
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 広島サンプラザホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 無表情
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 扇風機
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 制服を脱いでサヨナラを...
+18 革命の馬
+19 あの日 僕は咄嗟に嘘をついた
+20 ガールズルール
+21 夏のFree&Easy
+22 気づいたら片想い
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 そんなバカな...
+26 ロマンティックいか焼き
+27 乃木坂の詩
+
+@ 2015-08-15
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 広島サンプラザホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 魚たちのLOVE SONG
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 扇風機
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 あらかじめ語られるロマンス
+18 せっかちなかたつむり
+19 ここにいる理由
+20 ガールズルール
+21 夏のFree&Easy
+22 バレッタ
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 転がった鐘を鳴らせ！
+26 ダンケシェーン
+27 乃木坂の詩
+
+@ 2015-08-09 昼
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 日本ガイシホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 無表情
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 扇風機
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 あらかじめ語られるロマンス
+18 せっかちなかたつむり
+19 ここにいる理由
+20 ガールズルール
+21 夏のFree&Easy
+22 ぐるぐるカーテン
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 転がった鐘を鳴らせ！
+26 ダンケシェーン
+27 乃木坂の詩
+
+@ 2015-08-09 夜
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 日本ガイシホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 魚たちのLOVE SONG
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 扇風機
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 制服を脱いでサヨナラを...
+18 革命の馬
+19 あの日 僕は咄嗟に嘘をついた
+20 ガールズルール
+21 夏のFree&Easy
+22 気づいたら片想い
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 そんなバカな...
+26 ロマンティックいか焼き
+27 乃木坂の詩
+
+@ 2015-08-08
+name: 乃木坂46 真夏の全国ツアー2015
+venue: 日本ガイシホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 魚たちのLOVE SONG
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 扇風機
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 無口なライオン
+18 その先の出口
+19 生まれたままで
+20 ガールズルール
+21 夏のFree&Easy
+22 バレッタ
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 転がった鐘を鳴らせ！
+26 ダンケシェーン
+27 乃木坂の詩
+
+@ 2015-08-06
+name: 乃木坂46 真夏の全国ツアー2015
+venue: ゼビオアリーナ仙台
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 無表情
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 扇風機
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 制服を脱いでサヨナラを...
+18 革命の馬
+19 あの日 僕は咄嗟に嘘をついた
+20 ガールズルール
+21 夏のFree&Easy
+22 気づいたら片想い
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 そんなバカな...
+26 ロマンティックいか焼き
+27 乃木坂の詩
+
+@ 2015-08-05
+name: 乃木坂46 真夏の全国ツアー2015
+venue: ゼビオアリーナ仙台
+src: https://www.nogizaka46.com/s/n46/diary/detail/24858?ima=0300&cd=MEMBER
+full: yes
+note: official setlist: one list per city, with the songs that changed printed in brackets with their date; this block takes the songs printed for this show
+0 Overture
+1 太陽ノック
+2 走れ！Bicycle
+3 おいでシャンプー
+4 制服のマネキン
+5 羽根の記憶
+6 魚たちのLOVE SONG
+7 別れ際、もっと好きになる
+8 命は美しい
+9 世界で一番 孤独なLover
+10 君は僕と会わない方がよかったのかな
+11 扇風機
+12 月の大きさ
+13 会いたかったかもしれない
+14 もう少しの夢
+15 何度目の青空か？
+16 君の名は希望
+17 あらかじめ語られるロマンス
+18 せっかちなかたつむり
+19 ここにいる理由
+20 ガールズルール
+21 夏のFree&Easy
+22 ぐるぐるカーテン
+23 悲しみの忘れ方
+= ENCORE
+24 ハウス！
+25 シャキイズム
+26 ロマンスのスタート
+27 乃木坂の詩
+
+@ 2015-04-19 昼
+name: 乃木坂46 アンダーライブ サード・シーズン
+venue: Zeppブルーシアター六本木
+src: https://natalie.mu/music/news/144687
+src: https://www.nogizaka46.com/s/n46/diary/detail/23641?ima=2252&cd=MEMBER
+src: https://www.billboard-japan.com/d_news/detail/27617/2
+full: yes
+note: natalie heads the list 1回目公演
+note: the official report prints songs 26-31 and 32-34 as two medleys
+0 Overture
+1 命は美しい
+2 自由の彼方
+3 世界で一番 孤独なLover
+4 夏のFree&Easy
+5 走れ!Bicycle
+6 会いたかったかもしれない
+7 孤独兄弟
+8 コウモリよ
+9 音が出ないギター
+10 月の大きさ
+11 転がった鐘を鳴らせ!
+12 指望遠鏡
+13 制服のマネキン
+14 ガールズルール
+15 シャキイズム
+16 革命の馬
+17 ダンケシェーン
+18 ロマンティックいか焼き
+19 ハウス!
+20 君の名は希望
+21 何度目の青空か?
+22 気づいたら片想い
+23 バレッタ
+24 ぐるぐるカーテン
+25 おいでシャンプー
+= ENCORE
+26 ここにいる理由
+27 狼に口笛を
+28 13日の金曜日
+29 初恋の人を今でも
+30 涙がまだ悲しみだった頃
+31 春のメロディー
+32 生まれたままで
+33 左胸の勇気
+34 扇風機
+35 あの日 僕は咄嗟に嘘をついた
+36 ボーダー
+37 君は僕と会わない方がよかったのかな
+38 乃木坂の詩
+
+@ 2015-04-19 夜
+name: 乃木坂46 アンダーライブ サード・シーズン
+venue: Zeppブルーシアター六本木
+src: https://www.nogizaka46.com/s/n46/diary/detail/23641?ima=2252&cd=MEMBER
+src: https://www.billboard-japan.com/d_news/detail/27617/2
+full: yes
+note: the official report and Billboard JAPAN each print one list for the whole run (8 shows, 4/14-4/19); the official report marks the double encore 4/19夜 only
+note: the official report prints songs 26-31 and 32-34 as two medleys
+0 Overture
+1 命は美しい
+2 自由の彼方
+3 世界で一番 孤独なLover
+4 夏のFree&Easy
+5 走れ!Bicycle
+6 会いたかったかもしれない
+7 孤独兄弟
+8 コウモリよ
+9 音が出ないギター
+10 月の大きさ
+11 転がった鐘を鳴らせ!
+12 指望遠鏡
+13 制服のマネキン
+14 ガールズルール
+15 シャキイズム
+16 革命の馬
+17 ダンケシェーン
+18 ロマンティックいか焼き
+19 ハウス!
+20 君の名は希望
+21 何度目の青空か?
+22 気づいたら片想い
+23 バレッタ
+24 ぐるぐるカーテン
+25 おいでシャンプー
+= ENCORE
+26 ここにいる理由
+27 狼に口笛を
+28 13日の金曜日
+29 初恋の人を今でも
+30 涙がまだ悲しみだった頃
+31 春のメロディー
+32 生まれたままで
+33 左胸の勇気
+34 扇風機
+35 あの日 僕は咄嗟に嘘をついた
+36 ボーダー
+37 君は僕と会わない方がよかったのかな
+38 乃木坂の詩
+= W ENCORE
+39 ロマンスのスタート
+
+@ 2015-04-18
+name: 乃木坂46 アンダーライブ サード・シーズン
+venue: Zeppブルーシアター六本木
+src: https://www.nogizaka46.com/s/n46/diary/detail/23641?ima=2252&cd=MEMBER
+src: https://www.billboard-japan.com/d_news/detail/27617/2
+full: yes
+note: the official report and Billboard JAPAN each print one list for the whole run (8 shows, 4/14-4/19); neither prints a list for this date alone
+note: the official report prints songs 26-31 and 32-34 as two medleys
+0 Overture
+1 命は美しい
+2 自由の彼方
+3 世界で一番 孤独なLover
+4 夏のFree&Easy
+5 走れ!Bicycle
+6 会いたかったかもしれない
+7 孤独兄弟
+8 コウモリよ
+9 音が出ないギター
+10 月の大きさ
+11 転がった鐘を鳴らせ!
+12 指望遠鏡
+13 制服のマネキン
+14 ガールズルール
+15 シャキイズム
+16 革命の馬
+17 ダンケシェーン
+18 ロマンティックいか焼き
+19 ハウス!
+20 君の名は希望
+21 何度目の青空か?
+22 気づいたら片想い
+23 バレッタ
+24 ぐるぐるカーテン
+25 おいでシャンプー
+= ENCORE
+26 ここにいる理由
+27 狼に口笛を
+28 13日の金曜日
+29 初恋の人を今でも
+30 涙がまだ悲しみだった頃
+31 春のメロディー
+32 生まれたままで
+33 左胸の勇気
+34 扇風機
+35 あの日 僕は咄嗟に嘘をついた
+36 ボーダー
+37 君は僕と会わない方がよかったのかな
+38 乃木坂の詩
+
+@ 2015-04-17
+name: 乃木坂46 アンダーライブ サード・シーズン
+venue: Zeppブルーシアター六本木
+src: https://www.nogizaka46.com/s/n46/diary/detail/23641?ima=2252&cd=MEMBER
+src: https://www.billboard-japan.com/d_news/detail/27617/2
+full: yes
+note: the official report and Billboard JAPAN each print one list for the whole run (8 shows, 4/14-4/19); neither prints a list for this date alone
+note: the official report prints songs 26-31 and 32-34 as two medleys
+0 Overture
+1 命は美しい
+2 自由の彼方
+3 世界で一番 孤独なLover
+4 夏のFree&Easy
+5 走れ!Bicycle
+6 会いたかったかもしれない
+7 孤独兄弟
+8 コウモリよ
+9 音が出ないギター
+10 月の大きさ
+11 転がった鐘を鳴らせ!
+12 指望遠鏡
+13 制服のマネキン
+14 ガールズルール
+15 シャキイズム
+16 革命の馬
+17 ダンケシェーン
+18 ロマンティックいか焼き
+19 ハウス!
+20 君の名は希望
+21 何度目の青空か?
+22 気づいたら片想い
+23 バレッタ
+24 ぐるぐるカーテン
+25 おいでシャンプー
+= ENCORE
+26 ここにいる理由
+27 狼に口笛を
+28 13日の金曜日
+29 初恋の人を今でも
+30 涙がまだ悲しみだった頃
+31 春のメロディー
+32 生まれたままで
+33 左胸の勇気
+34 扇風機
+35 あの日 僕は咄嗟に嘘をついた
+36 ボーダー
+37 君は僕と会わない方がよかったのかな
+38 乃木坂の詩
+
+@ 2015-04-16
+name: 乃木坂46 アンダーライブ サード・シーズン
+venue: Zeppブルーシアター六本木
+src: https://www.nogizaka46.com/s/n46/diary/detail/23641?ima=2252&cd=MEMBER
+src: https://www.billboard-japan.com/d_news/detail/27617/2
+full: yes
+note: the official report and Billboard JAPAN each print one list for the whole run (8 shows, 4/14-4/19); neither prints a list for this date alone
+note: the official report prints songs 26-31 and 32-34 as two medleys
+0 Overture
+1 命は美しい
+2 自由の彼方
+3 世界で一番 孤独なLover
+4 夏のFree&Easy
+5 走れ!Bicycle
+6 会いたかったかもしれない
+7 孤独兄弟
+8 コウモリよ
+9 音が出ないギター
+10 月の大きさ
+11 転がった鐘を鳴らせ!
+12 指望遠鏡
+13 制服のマネキン
+14 ガールズルール
+15 シャキイズム
+16 革命の馬
+17 ダンケシェーン
+18 ロマンティックいか焼き
+19 ハウス!
+20 君の名は希望
+21 何度目の青空か?
+22 気づいたら片想い
+23 バレッタ
+24 ぐるぐるカーテン
+25 おいでシャンプー
+= ENCORE
+26 ここにいる理由
+27 狼に口笛を
+28 13日の金曜日
+29 初恋の人を今でも
+30 涙がまだ悲しみだった頃
+31 春のメロディー
+32 生まれたままで
+33 左胸の勇気
+34 扇風機
+35 あの日 僕は咄嗟に嘘をついた
+36 ボーダー
+37 君は僕と会わない方がよかったのかな
+38 乃木坂の詩
+
+@ 2015-04-15
+name: 乃木坂46 アンダーライブ サード・シーズン
+venue: Zeppブルーシアター六本木
+src: https://www.nogizaka46.com/s/n46/diary/detail/23641?ima=2252&cd=MEMBER
+src: https://www.billboard-japan.com/d_news/detail/27617/2
+full: yes
+note: the official report and Billboard JAPAN each print one list for the whole run (8 shows, 4/14-4/19); neither prints a list for this date alone
+note: the official report prints songs 26-31 and 32-34 as two medleys
+0 Overture
+1 命は美しい
+2 自由の彼方
+3 世界で一番 孤独なLover
+4 夏のFree&Easy
+5 走れ!Bicycle
+6 会いたかったかもしれない
+7 孤独兄弟
+8 コウモリよ
+9 音が出ないギター
+10 月の大きさ
+11 転がった鐘を鳴らせ!
+12 指望遠鏡
+13 制服のマネキン
+14 ガールズルール
+15 シャキイズム
+16 革命の馬
+17 ダンケシェーン
+18 ロマンティックいか焼き
+19 ハウス!
+20 君の名は希望
+21 何度目の青空か?
+22 気づいたら片想い
+23 バレッタ
+24 ぐるぐるカーテン
+25 おいでシャンプー
+= ENCORE
+26 ここにいる理由
+27 狼に口笛を
+28 13日の金曜日
+29 初恋の人を今でも
+30 涙がまだ悲しみだった頃
+31 春のメロディー
+32 生まれたままで
+33 左胸の勇気
+34 扇風機
+35 あの日 僕は咄嗟に嘘をついた
+36 ボーダー
+37 君は僕と会わない方がよかったのかな
+38 乃木坂の詩
+
+@ 2015-04-14
+name: 乃木坂46 アンダーライブ サード・シーズン
+venue: Zeppブルーシアター六本木
+src: https://www.nogizaka46.com/s/n46/diary/detail/23641?ima=2252&cd=MEMBER
+src: https://www.billboard-japan.com/d_news/detail/27617/2
+full: yes
+note: the official report and Billboard JAPAN each print one list for the whole run (8 shows, 4/14-4/19); neither prints a list for this date alone
+note: the official report prints songs 26-31 and 32-34 as two medleys
+0 Overture
+1 命は美しい
+2 自由の彼方
+3 世界で一番 孤独なLover
+4 夏のFree&Easy
+5 走れ!Bicycle
+6 会いたかったかもしれない
+7 孤独兄弟
+8 コウモリよ
+9 音が出ないギター
+10 月の大きさ
+11 転がった鐘を鳴らせ!
+12 指望遠鏡
+13 制服のマネキン
+14 ガールズルール
+15 シャキイズム
+16 革命の馬
+17 ダンケシェーン
+18 ロマンティックいか焼き
+19 ハウス!
+20 君の名は希望
+21 何度目の青空か?
+22 気づいたら片想い
+23 バレッタ
+24 ぐるぐるカーテン
+25 おいでシャンプー
+= ENCORE
+26 ここにいる理由
+27 狼に口笛を
+28 13日の金曜日
+29 初恋の人を今でも
+30 涙がまだ悲しみだった頃
+31 春のメロディー
+32 生まれたままで
+33 左胸の勇気
+34 扇風機
+35 あの日 僕は咄嗟に嘘をついた
+36 ボーダー
+37 君は僕と会わない方がよかったのかな
+38 乃木坂の詩
+
+@ 2015-02-22
+name: 乃木坂46 3rd YEAR BIRTHDAY LIVE
+venue: 西武ドーム
+src: https://natalie.mu/music/news/139124
+full: yes
+note: in the interval after song 30 the page also lists, without numbers: 食物連鎖 (からあげ姉妹), ぐるぐるカーテン and One Night Carnival (乃木團)
+1 ぐるぐるカーテン
+2 会いたかったかもしれない
+3 左胸の勇気
+4 白い雲にのって
+5 乃木坂の詩
+6 失いたくないから
+7 おいでシャンプー
+8 ハウス!
+9 心の薬
+10 狼に口笛を
+11 水玉模様
+12 偶然を言い訳にして
+13 走れ!Bicycle
+14 人はなぜ走るのか?
+15 海流の島よ
+16 涙がまだ悲しみだった頃
+17 せっかちなかたつむり
+18 音が出ないギター
+19 制服のマネキン
+20 指望遠鏡
+21 やさしさなら間に合ってる
+22 ここじゃないどこか
+23 春のメロディー
+24 渋谷ブルース
+25 君の名は希望
+26 ロマンティックいか焼き
+27 シャキイズム
+28 サイコキネシスの可能性
+29 でこぴん
+30 13日の金曜日
+31 ガールズルール
+32 人間という楽器
+33 コウモリよ
+34 世界で一番 孤独なLover
+35 扇風機
+36 他の星から
+37 バレッタ
+38 私のために 誰かのために
+39 やさしさとは
+40 初恋の人を今でも
+41 月の大きさ
+42 そんなバカな…
+43 気づいたら片想い
+44 吐息のメソッド
+45 生まれたままで
+46 孤独兄弟
+47 ダンケシェーン
+48 ロマンスのスタート
+49 夏のFree&Easy
+50 何もできずにそばにいる
+51 ここにいる理由
+52 その先の出口
+53 無口なライオン
+54 僕が行かなきゃ誰が行くんだ?
+55 あなたのために弾きたい
+56 自由の彼方
+57 僕がいる場所
+58 なぞの落書き
+59 誰かは味方
+60 革命の馬
+61 傾斜する
+62 ひとりよがり
+63 転がった鐘を鳴らせ!
+64 Tender days
+65 遠回りの愛情
+66 私、起きる。
+67 あの日 僕は咄嗟に嘘をついた
+68 何度目の青空か?
+= ENCORE
+69 ハウス!
+70 会いたかったかもしれない
+71 13日の金曜日
+72 命は美しい
+73 乃木坂の詩
+
+@ 2014-12-30 昼
+name: 乃木坂46 大感謝祭2014
+venue: 東京国際フォーラム ホールA
+src: https://natalie.mu/music/news/135186
+full: yes
+note: the page numbers Overture as 01
+1 Overture
+2 おいでシャンプー
+3 走れ!Bicycle
+4 ガールズルール
+5 まりっか'17
+6 いたずらな片想い
+7 気づいたら片想い
+8 生まれたままで
+9 夏のFree&Easy
+10 ここにいる理由
+11 何度目の青空か?
+= ENCORE
+12 ぐるぐるカーテン
+13 乃木坂の詩
+
+@ 2014-12-30 夜
+name: 乃木坂46 大感謝祭2014
+venue: 東京国際フォーラム ホールA
+src: https://natalie.mu/music/news/135186
+full: yes
+note: the page numbers Overture as 01
+1 Overture
+2 制服のマネキン
+3 バレッタ
+4 ガールズルール
+5 何度目の青空か?
+6 あの日 僕は咄嗟に嘘をついた
+7 僕がいる場所
+8 ここにいる理由
+9 君の名は希望
+= ENCORE
+10 ぐるぐるカーテン
+11 乃木坂の詩
+
+@ 2014-12-14 昼
+name: 乃木坂46 Merry X'mas Show2014
+venue: 有明コロシアム
+src: https://www.nogizaka46.com/s/n46/diary/detail/22092?ima=3259&cd=MEMBER
+full: no
+note: songs 6-15 are missing: the official report prints only カップリング人気投票結果発表 20位～11位 there
+note: the report prints one list for 12/13 and 12/14, with the changed songs in brackets
+0 Overture～X'mas ver.～
+1 バレッタ～X'mas ver.～
+2 気づいたら片想い
+3 走れ！Bicycle
+4 ガールズルール
+5 君の名は希望
+16 X'mas Overture / 恋人たちのクリスマス / Last Christmas / ジングルベル / クリスマス・イヴ / White Love / 恋人がサンタクロース / Let It Go～ありのままで～
+17 おいでシャンプー
+18 夏のFree&Easy
+19 制服のマネキン
+20 何度目の青空か？
+= ENCORE
+21 僕がいる場所
+22 ロマンティックいか焼き
+23 ハウス！
+24 ぐるぐるカーテン
+
+@ 2014-12-14 夜
+name: 乃木坂46 Merry X'mas Show2014
+venue: 有明コロシアム
+src: https://natalie.mu/music/news/133822
+src: https://realsound.jp/2014/12/post-2013_4.html
+full: yes
+note: line 16 is printed as X'masメドレー with these songs (covers)
+1 制服のマネキン
+2 気づいたら片想い
+3 走れ!Bicycle
+4 ガールズルール
+5 君の名は希望
+6 ダンケシェーン
+7 失いたくないから
+8 13日の金曜日
+9 あの日 僕は咄嗟に嘘をついた
+10 世界で一番 孤独なLover
+11 無口なライオン
+12 涙がまだ悲しみだった頃
+13 せっかちなかたつむり
+14 私のために 誰かのために
+15 他の星から
+16 恋人たちのクリスマス / Last Christmas / ジングルベル / クリスマス・イヴ / White Love / 恋人がサンタクロース / Let It Go~ありのままで~
+17 ぐるぐるカーテン
+18 夏のFree&Easy
+19 バレッタ
+20 何度目の青空か?
+= ENCORE
+21 僕がいる場所
+22 シャキイズム
+23 ハウス!
+24 乃木坂の詩
+
+@ 2014-12-13
+name: 乃木坂46 Merry X'mas Show2014
+venue: 有明コロシアム
+src: https://www.nogizaka46.com/s/n46/diary/detail/22092?ima=3259&cd=MEMBER
+full: no
+note: songs 6-15 are missing: the official report prints only カップリング人気投票結果発表 30位～21位 there
+0 Overture～X'mas ver.～
+1 気づいたら片想い～X'mas ver.～
+2 バレッタ
+3 走れ！Bicycle
+4 ガールズルール
+5 君の名は希望
+16 X'mas Overture / 恋人たちのクリスマス / Last Christmas / ジングルベル / クリスマス・イヴ / White Love / 恋人がサンタクロース / Let It Go～ありのままで～
+17 ぐるぐるカーテン
+18 夏のFree&Easy
+19 制服のマネキン
+20 何度目の青空か？
+= ENCORE
+21 僕がいる場所
+22 そんなバカな...
+23 シャキイズム
+24 おいでシャンプー
+
+@ 2014-12-12
+name: 乃木坂46 アンダーライブ セカンド・シーズンFINAL! 〜Merry X'mas"イヴ"Show 2014〜
+venue: 有明コロシアム
+src: https://natalie.mu/music/news/133742
+full: yes
+note: line 14 is marked ミュージカル
+1 あの日 僕は咄嗟に嘘をついた
+2 ここにいる理由
+3 狼に口笛を
+4 制服のマネキン
+5 ぐるぐるカーテン
+6 春のメロディー
+7 夏のFree&Easy
+8 扇風機
+9 バレッタ
+10 音が出ないギター
+11 失いたくないから
+12 指望遠鏡
+13 左胸の勇気
+14 世界で一番 孤独なLover / 月の大きさ / 何もできずにそばにいる / 会いたかったかもしれない
+15 生まれたままで
+16 涙がまだ悲しみだった頃
+17 やさしさとは
+18 サイコキネシスの可能性
+19 ロマンスのスタート
+20 ハウス!
+21 君の名は希望
+22 気づいたら片想い
+23 シャキイズム
+24 ダンケシェーン
+25 ロマンティックいか焼き
+26 そんなバカな…
+27 ガールズルール
+28 初恋の人を今でも
+= ENCORE
+29 13日の金曜日
+30 乃木坂の詩
+
+@ 2014-10-19 千秋楽公演
+name: 乃木坂46 アンダーライブ セカンド・シーズン
+venue: 六本木ブルーシアター
+src: https://natalie.mu/music/news/129667
+full: yes
+note: lines 3 and 19 are dance parts, printed with a number but no song title
+note: a triple encore is printed as MC only
+note: the page gives two shows this day, 千秋楽公演 and スペシャル公演, not 昼/夜
+0 Overture
+1 あの日 僕は咄嗟に嘘をついた
+2 ここにいる理由
+3 ダンスパート(1)
+4 狼に口笛を
+5 制服のマネキン
+6 ハウス!
+7 ガールズルール
+8 会いたかったかもしれない
+9 ダンケシェーン
+10 涙がまだ悲しみだった頃
+11 失いたくないから
+12 左胸の勇気
+13 春のメロディー
+14 扇風機
+15 君の名は希望
+16 夏のFree&Easy
+17 そんなバカな…
+18 指望遠鏡
+19 ダンスパート(2)
+20 月の大きさ
+21 音が出ないギター
+22 生まれたままで
+23 おいでシャンプー
+24 初恋の人を今でも
+= ENCORE
+25 何度目の青空か?
+26 13日の金曜日
+27 乃木坂の詩
+= W ENCORE
+28 走れ!Bicycle
+
+@ 2014-10-19 スペシャル公演
+name: 乃木坂46 アンダーライブ セカンド・シーズン スペシャル公演
+venue: 六本木ブルーシアター
+src: https://natalie.mu/music/news/129667
+full: yes
+note: 伊藤寧々 send-off show
+0 Overture
+1 あの日 僕は咄嗟に嘘をついた
+2 13日の金曜日
+3 孤独兄弟
+4 涙がまだ悲しみだった頃
+5 乃木坂の詩
+= ENCORE
+6 君の名は希望
+
+@ 2014-08-30
+name: 乃木坂46 真夏の全国ツアー2014
+venue: 明治神宮野球場
+src: https://natalie.mu/music/news/124924
+full: yes
+note: the page also prints an unnumbered OVERTURE(オリジナルVer.) between songs 14 and 15
+0 OVERTURE(BOOM BOOM SATELLITES Ver.)
+1 夏のFree&Easy
+2 ロマンスのスタート
+3 会いたかったかもしれない
+4 ロマンティックいか焼き
+5 ガールズルール
+6 何もできずにそばにいる
+7 生まれたままで
+8 ここじゃないどこか
+9 指望遠鏡
+10 月の大きさ
+11 失いたくないから
+12 人はなぜ走るのか?
+13 せっかちなかたつむり
+14 左胸の勇気
+15 何度目の青空か?
+16 ダンケシェーン
+17 そんなバカな…
+18 心の薬
+19 13日の金曜日
+20 扇風機
+21 その先の出口
+22 無口なライオン
+23 僕が行かなきゃ誰が行くんだ?
+24 でこぴん
+25 吐息のメソッド
+26 世界で一番 孤独なLover
+27 制服のマネキン
+28 ここにいる理由
+29 バレッタ
+30 走れ!Bicycle
+31 おいでシャンプー
+32 君の名は希望
+= ENCORE
+33 気づいたら片想い
+34 ぐるぐるカーテン
+35 乃木坂の詩
+
+@ 2014-08-26 昼
+name: 乃木坂46 真夏の全国ツアー2014
+venue: 日本ガイシホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/20184?ima=5946&cd=MEMBER
+full: yes
+note: official report: one list headed 第1部（大阪・福岡・仙台・名古屋共通）, with the songs of 第2部 in brackets; here 昼 is 第1部 and 夜 is 第2部
+note: the page uses the number M21 twice (last song and first encore), so its encore numbers are one lower than here
+0 OVERTURE（BOOM BOOM SATELLITES ver.）
+1 夏のFree&Easy
+2 ロマンスのスタート
+3 会いたかったかもしれない
+4 ガールズルール
+5 何もできずにそばにいる
+6 ここにいる理由
+7 指望遠鏡
+8 ロマンティックいか焼き
+9 シャキイズム
+10 偶然を言い訳にして
+11 無口なライオン
+12 僕が行かなきゃ誰が行くんだ？
+13 その先の出口
+14 生まれたままで
+15 世界で一番 孤独なLover
+16 制服のマネキン
+17 13日の金曜日
+18 そんなバカな...
+19 君の名は希望
+20 バレッタ
+21 走れ！Bicycle
+= ENCORE
+22 ハウス！
+23 おいでシャンプー
+24 乃木坂の詩
+
+@ 2014-08-26 夜
+name: 乃木坂46 真夏の全国ツアー2014
+venue: 日本ガイシホール
+src: https://www.nogizaka46.com/s/n46/diary/detail/20184?ima=5946&cd=MEMBER
+full: yes
+note: official report: one list headed 第1部（大阪・福岡・仙台・名古屋共通）, with the songs of 第2部 in brackets; here 昼 is 第1部 and 夜 is 第2部
+note: the page uses the number M21 twice (last song and first encore), so its encore numbers are one lower than here
+0 OVERTURE（BOOM BOOM SATELLITES ver.）
+1 夏のFree&Easy
+2 ロマンスのスタート
+3 会いたかったかもしれない
+4 ガールズルール
+5 何もできずにそばにいる
+6 ここにいる理由
+7 指望遠鏡
+8 ロマンティックいか焼き
+9 サイコキネシスの可能性
+10 せっかちなかたつむり
+11 無口なライオン
+12 僕が行かなきゃ誰が行くんだ？
+13 その先の出口
+14 生まれたままで
+15 世界で一番 孤独なLover
+16 制服のマネキン
+17 人はなぜ走るのか？
+18 そんなバカな...
+19 君の名は希望
+20 気づいたら片想い
+21 ぐるぐるカーテン
+= ENCORE
+22 ハウス！
+23 おいでシャンプー
+24 乃木坂の詩
+
+@ 2014-08-24 昼
+name: 乃木坂46 真夏の全国ツアー2014
+venue: ゼビオアリーナ仙台
+src: https://www.nogizaka46.com/s/n46/diary/detail/20184?ima=5946&cd=MEMBER
+full: yes
+note: official report: one list headed 第1部（大阪・福岡・仙台・名古屋共通）, with the songs of 第2部 in brackets; here 昼 is 第1部 and 夜 is 第2部
+note: the page uses the number M21 twice (last song and first encore), so its encore numbers are one lower than here
+0 OVERTURE（BOOM BOOM SATELLITES ver.）
+1 夏のFree&Easy
+2 ロマンスのスタート
+3 会いたかったかもしれない
+4 ガールズルール
+5 何もできずにそばにいる
+6 ここにいる理由
+7 指望遠鏡
+8 ロマンティックいか焼き
+9 シャキイズム
+10 偶然を言い訳にして
+11 無口なライオン
+12 僕が行かなきゃ誰が行くんだ？
+13 その先の出口
+14 生まれたままで
+15 世界で一番 孤独なLover
+16 制服のマネキン
+17 13日の金曜日
+18 そんなバカな...
+19 君の名は希望
+20 バレッタ
+21 走れ！Bicycle
+= ENCORE
+22 ハウス！
+23 おいでシャンプー
+24 乃木坂の詩
+
+@ 2014-08-24 夜
+name: 乃木坂46 真夏の全国ツアー2014
+venue: ゼビオアリーナ仙台
+src: https://www.nogizaka46.com/s/n46/diary/detail/20184?ima=5946&cd=MEMBER
+full: yes
+note: official report: one list headed 第1部（大阪・福岡・仙台・名古屋共通）, with the songs of 第2部 in brackets; here 昼 is 第1部 and 夜 is 第2部
+note: the page uses the number M21 twice (last song and first encore), so its encore numbers are one lower than here
+0 OVERTURE（BOOM BOOM SATELLITES ver.）
+1 夏のFree&Easy
+2 ロマンスのスタート
+3 会いたかったかもしれない
+4 ガールズルール
+5 何もできずにそばにいる
+6 ここにいる理由
+7 指望遠鏡
+8 ロマンティックいか焼き
+9 サイコキネシスの可能性
+10 せっかちなかたつむり
+11 無口なライオン
+12 僕が行かなきゃ誰が行くんだ？
+13 その先の出口
+14 生まれたままで
+15 世界で一番 孤独なLover
+16 制服のマネキン
+17 人はなぜ走るのか？
+18 そんなバカな...
+19 君の名は希望
+20 気づいたら片想い
+21 ぐるぐるカーテン
+= ENCORE
+22 ハウス！
+23 おいでシャンプー
+24 乃木坂の詩
+
+@ 2014-08-21 昼
+name: 乃木坂46 真夏の全国ツアー2014
+venue: 福岡国際センター
+src: https://www.nogizaka46.com/s/n46/diary/detail/20184?ima=5946&cd=MEMBER
+full: yes
+note: official report: one list headed 第1部（大阪・福岡・仙台・名古屋共通）, with the songs of 第2部 in brackets; here 昼 is 第1部 and 夜 is 第2部
+note: the page uses the number M21 twice (last song and first encore), so its encore numbers are one lower than here
+0 OVERTURE（BOOM BOOM SATELLITES ver.）
+1 夏のFree&Easy
+2 ロマンスのスタート
+3 会いたかったかもしれない
+4 ガールズルール
+5 何もできずにそばにいる
+6 ここにいる理由
+7 指望遠鏡
+8 ロマンティックいか焼き
+9 シャキイズム
+10 偶然を言い訳にして
+11 無口なライオン
+12 僕が行かなきゃ誰が行くんだ？
+13 その先の出口
+14 生まれたままで
+15 世界で一番 孤独なLover
+16 制服のマネキン
+17 13日の金曜日
+18 そんなバカな...
+19 君の名は希望
+20 バレッタ
+21 走れ！Bicycle
+= ENCORE
+22 ハウス！
+23 おいでシャンプー
+24 乃木坂の詩
+
+@ 2014-08-21 夜
+name: 乃木坂46 真夏の全国ツアー2014
+venue: 福岡国際センター
+src: https://www.nogizaka46.com/s/n46/diary/detail/20184?ima=5946&cd=MEMBER
+full: yes
+note: official report: one list headed 第1部（大阪・福岡・仙台・名古屋共通）, with the songs of 第2部 in brackets; here 昼 is 第1部 and 夜 is 第2部
+note: the page uses the number M21 twice (last song and first encore), so its encore numbers are one lower than here
+0 OVERTURE（BOOM BOOM SATELLITES ver.）
+1 夏のFree&Easy
+2 ロマンスのスタート
+3 会いたかったかもしれない
+4 ガールズルール
+5 何もできずにそばにいる
+6 ここにいる理由
+7 指望遠鏡
+8 ロマンティックいか焼き
+9 サイコキネシスの可能性
+10 せっかちなかたつむり
+11 無口なライオン
+12 僕が行かなきゃ誰が行くんだ？
+13 その先の出口
+14 生まれたままで
+15 世界で一番 孤独なLover
+16 制服のマネキン
+17 人はなぜ走るのか？
+18 そんなバカな...
+19 君の名は希望
+20 気づいたら片想い
+21 ぐるぐるカーテン
+= ENCORE
+22 ハウス！
+23 おいでシャンプー
+24 乃木坂の詩
+
+@ 2014-08-16 昼
+name: 乃木坂46 真夏の全国ツアー2014
+venue: 大阪市中央体育館
+src: https://www.nogizaka46.com/s/n46/diary/detail/20184?ima=5946&cd=MEMBER
+full: yes
+note: official report: one list headed 第1部（大阪・福岡・仙台・名古屋共通）, with the songs of 第2部 in brackets; here 昼 is 第1部 and 夜 is 第2部
+note: the page uses the number M21 twice (last song and first encore), so its encore numbers are one lower than here
+0 OVERTURE（BOOM BOOM SATELLITES ver.）
+1 夏のFree&Easy
+2 ロマンスのスタート
+3 会いたかったかもしれない
+4 ガールズルール
+5 何もできずにそばにいる
+6 ここにいる理由
+7 指望遠鏡
+8 ロマンティックいか焼き
+9 シャキイズム
+10 偶然を言い訳にして
+11 無口なライオン
+12 僕が行かなきゃ誰が行くんだ？
+13 その先の出口
+14 生まれたままで
+15 世界で一番 孤独なLover
+16 制服のマネキン
+17 13日の金曜日
+18 そんなバカな...
+19 君の名は希望
+20 バレッタ
+21 走れ！Bicycle
+= ENCORE
+22 ハウス！
+23 おいでシャンプー
+24 乃木坂の詩
+
+@ 2014-08-16 夜
+name: 乃木坂46 真夏の全国ツアー2014
+venue: 大阪市中央体育館
+src: https://www.nogizaka46.com/s/n46/diary/detail/20184?ima=5946&cd=MEMBER
+full: yes
+note: official report: one list headed 第1部（大阪・福岡・仙台・名古屋共通）, with the songs of 第2部 in brackets; here 昼 is 第1部 and 夜 is 第2部
+note: the page uses the number M21 twice (last song and first encore), so its encore numbers are one lower than here
+0 OVERTURE（BOOM BOOM SATELLITES ver.）
+1 夏のFree&Easy
+2 ロマンスのスタート
+3 会いたかったかもしれない
+4 ガールズルール
+5 何もできずにそばにいる
+6 ここにいる理由
+7 指望遠鏡
+8 ロマンティックいか焼き
+9 サイコキネシスの可能性
+10 せっかちなかたつむり
+11 無口なライオン
+12 僕が行かなきゃ誰が行くんだ？
+13 その先の出口
+14 生まれたままで
+15 世界で一番 孤独なLover
+16 制服のマネキン
+17 人はなぜ走るのか？
+18 そんなバカな...
+19 君の名は希望
+20 気づいたら片想い
+21 ぐるぐるカーテン
+= ENCORE
+22 ハウス！
+23 おいでシャンプー
+24 乃木坂の詩
+
+@ 2014-07-26 昼
+name: 乃木坂46 アンダーライブ
+venue: AiiA Theater Tokyo
+src: https://natalie.mu/music/news/122299
+src: https://www.nogizaka46.com/s/n46/diary/detail/19616
+full: yes
+note: the page heads the two lines with several songs ユニットコーナー and シングルメドレー
+0 Overture
+1 狼に口笛を
+2 会いたかったかもしれない
+3 ハウス!
+4 ロマンティックいか焼き
+5 春のメロディー
+6 左胸の勇気
+7 孤独兄弟 / コウモリよ / やさしさとは / ここじゃないどこか
+8 指望遠鏡
+9 涙がまだ悲しみだった頃
+10 扇風機
+11 生まれたままで
+12 ここにいる理由
+13 制服のマネキン / 走れ!Bicycle / ぐるぐるカーテン / 君の名は希望 / バレッタ / 気づいたら片想い / おいでシャンプー / ガールズルール
+14 初恋の人を今でも
+= ENCORE
+15 夏のFree&Easy
+16 13日の金曜日
+17 乃木坂の詩
+
+@ 2014-07-26 夜
+name: 乃木坂46 アンダーライブ
+venue: AiiA Theater Tokyo
+src: https://natalie.mu/music/news/122299
+src: https://www.nogizaka46.com/s/n46/diary/detail/19616
+full: yes
+note: the page heads the two lines with several songs ユニットコーナー and シングルメドレー
+0 Overture
+1 狼に口笛を
+2 会いたかったかもしれない
+3 ハウス!
+4 指望遠鏡
+5 涙がまだ悲しみだった頃
+6 扇風機
+7 生まれたままで
+8 せっかちなかたつむり / 他の星から / でこぴん / やさしさとは / やさしさなら間に合ってる / 海流の島よ / 渋谷ブルース / ダンケシェーン
+9 ロマンティックいか焼き
+10 春のメロディー
+11 左胸の勇気
+12 ここにいる理由
+13 制服のマネキン / 走れ!Bicycle / ぐるぐるカーテン / 君の名は希望 / バレッタ / 気づいたら片想い / おいでシャンプー / ガールズルール
+14 初恋の人を今でも
+= ENCORE
+15 夏のFree&Easy
+16 13日の金曜日
+17 乃木坂の詩
+= W ENCORE
+18 ロマンスのスタート
+
+@ 2014-07-25
+name: 乃木坂46 アンダーライブ
+venue: AiiA Theater Tokyo
+src: https://natalie.mu/music/news/122299
+src: https://www.nogizaka46.com/s/n46/diary/detail/19616
+full: yes
+note: the page heads the two lines with several songs ユニットコーナー and シングルメドレー
+0 Overture
+1 狼に口笛を
+2 会いたかったかもしれない
+3 ハウス!
+4 ロマンティックいか焼き
+5 涙がまだ悲しみだった頃
+6 扇風機
+7 生まれたままで
+8 孤独兄弟 / せっかちなかたつむり / 私のために 誰かのために / 他の星から
+9 シャキイズム
+10 春のメロディー
+11 左胸の勇気
+12 ここにいる理由
+13 制服のマネキン / 走れ!Bicycle / ぐるぐるカーテン / 君の名は希望 / バレッタ / 気づいたら片想い / おいでシャンプー / ガールズルール
+14 初恋の人を今でも
+= ENCORE
+15 夏のFree&Easy
+16 13日の金曜日
+17 乃木坂の詩
+
+@ 2014-07-11
+name: 乃木坂46 アンダーライブ
+venue: 六本木ブルーシアター
+src: https://www.nogizaka46.com/s/n46/diary/detail/19616
+full: unknown
+note: official report; its list also carries the order of other shows in brackets, so the reading of this one is not certain
+note: the page heads the two lines with several songs ユニットコーナー and シングルメドレー
+0 OVERTURE
+1 初恋の人を今でも
+2 生まれたままで
+3 左胸の勇気
+4 ハウス
+5 ロマンティックいか焼き
+6 春のメロディー
+7 狼に口笛を
+8 せっかちなかたつむり / 渋谷ブルース / 孤独兄弟 / ダンケシェーン
+9 ここにいる理由
+10 シャキイズム
+11 涙がまだ悲しみだった頃
+12 扇風機
+13 会いたかったかもしれない
+14 制服のマネキン / 走れ！Bicycle / ぐるぐるカーテン / 君の名は希望 / バレッタ / 気づいたら片想い / おいでシャンプー / ガールズルール
+15 ロマンスのスタート
+= ENCORE
+16 夏のFree&Easy
+17 13日の金曜日
+18 乃木坂の詩
+
+@ 2014-06-28 昼
+name: 乃木坂46 アンダーライブ
+venue: 六本木ブルーシアター
+src: https://www.nogizaka46.com/s/n46/diary/detail/19616
+full: unknown
+note: official report; its list also carries the order of other shows in brackets, so the reading of this one is not certain
+note: the page heads the two lines with several songs ユニットコーナー and シングルメドレー
+0 OVERTURE
+1 狼に口笛を
+2 会いたかったかもしれない
+3 ハウス！
+4 指望遠鏡
+5 涙がまだ悲しみだった頃
+6 扇風機
+7 生まれたままで
+8 やさしさなら間に合ってる / コウモリよ / 私のために　誰かのために / やさしさとは
+9 ここにいる理由
+10 人はなぜ走るのか？
+11 春のメロディー
+12 左胸の勇気
+13 制服のマネキン / 走れ！Bicycle / ぐるぐるカーテン / 君の名は希望 / バレッタ / 気づいたら片想い / おいでシャンプー / ガールズルール
+14 初恋の人を今でも
+= ENCORE
+15 夏のFree&Easy
+16 13日の金曜日
+17 乃木坂の詩
+
+@ 2014-04-13
+name: 楽天カード×乃木坂46アンダーライブ
+venue: 幕張メッセ
+src: https://natalie.mu/music/news/114387
+full: yes
+note: this date is not in shows.tsv
+0 Overture
+1 狼に口笛を
+2 左胸の勇気
+3 ぐるぐるカーテン
+4 涙がまだ悲しみだった頃
+5 春のメロディー
+6 初恋の人を今でも
+7 13日の金曜日
+8 扇風機
+9 生まれたままで
+10 気づいたら片想い
+= ENCORE
+11 左胸の勇気
+12 ぐるぐるカーテン
+
+@ 2014-02-22
+name: 乃木坂46 2nd YEAR BIRTHDAY LIVE
+venue: 横浜アリーナ
+src: https://natalie.mu/music/news/110449
+full: yes
+note: the page also notes, without a number, まりっか'17 (伊藤万理華) in the interval after song 23
+0 Overture
+1 ぐるぐるカーテン
+2 会いたかったかもしれない
+3 白い雲にのって
+4 失いたくないから
+5 左胸の勇気
+6 おいでシャンプー
+7 心の薬
+8 偶然を言い訳にして
+9 水玉模様
+10 狼に口笛を
+11 ハウス!
+12 走れ!Bicycle
+13 人はなぜ走るのか
+14 せっかちなかたつむり
+15 海流の島よ
+16 涙がまだ悲しみだった頃
+17 音が出ないギター
+18 制服のマネキン
+19 春のメロディー
+20 やさしさなら間に合ってる
+21 渋谷ブルース
+22 ここじゃないどこか
+23 指望遠鏡
+24 君の名は希望
+25 ロマンティックいか焼き
+26 13日の金曜日
+27 でこぴん
+28 サイコキネシスの可能性
+29 シャキイズム
+30 ガールズルール
+31 他の星から
+32 扇風機
+33 コウモリよ
+34 世界で一番 孤独なLover
+35 バレッタ
+36 初恋の人を今でも
+37 やさしさとは
+38 私のために 誰かのために
+39 月の大きさ
+40 そんなバカな…
+= ENCORE
+41 人間という楽器
+42 乃木坂の詩
+
+@ 2013-12-20
+name: 乃木坂46 Merry X'mas Show2013
+venue: 日本武道館
+src: https://natalie.mu/music/news/106234
+full: yes
+note: line 12 is printed as X'mas スペシャルメドレー with these songs
+0 ゴスペル / Overture
+1 おいでシャンプー (X'mas Version)
+2 ガールズルール
+3 世界で一番 孤独なLover
+4 13日の金曜日
+5 バレッタ
+6 月の大きさ
+7 初恋の人を今でも
+8 失いたくないから
+9 やさしさとは
+10 私のために 誰かのために (X'mas Version)
+11 会いたかったかもしれない
+12 ゴスペル / もろびとこぞりて / 赤鼻のトナカイ / サンタが街にやってくる / きよしこの夜 / あわてんぼうのサンタクロース / We Wish You a Merry Christmas / ジングルベル
+13 バレッタ(X'mas Version)
+14 そんなバカな…
+15 ぐるぐるカーテン
+16 指望遠鏡
+17 他の星から
+18 でこぴん
+19 ハウス!
+20 制服のマネキン
+21 君の名は希望
+= ENCORE
+22 走れ!Bicycle
+23 乃木坂の詩
+24 バレッタ
+
+@ 2013-10-06 昼
+name: 乃木坂46 真夏の全国ツアー2013 FINAL！
+venue: 国立代々木競技場 第一体育館
+src: https://natalie.mu/music/news/100850
+full: yes
+0 OVERTURE
+1 ガールズルール
+2 会いたかったかもしれない
+3 おいでシャンプー
+4 制服のマネキン
+5 失いたくないから
+6 13日の金曜日
+7 でこぴん
+8 水玉模様
+9 白い雲にのって
+10 左胸の勇気
+11 世界で一番 孤独なLover
+12 狼に口笛を
+13 ロマンティックいか焼き
+14 ハウス!
+15 指望遠鏡
+16 シャキイズム
+17 君の名は希望
+18 せっかちなかたつむり
+19 海流の島よ
+20 他の星から
+21 偶然を言い訳にして
+22 サイコキネシスの可能性
+23 人はなぜ走るのか?
+24 涙がまだ悲しみだった頃
+25 走れ!Bicycle
+26 ぐるぐるカーテン
+= ENCORE
+27 人間という楽器
+28 乃木坂の詩
+
+@ 2013-10-06 夜
+name: 乃木坂46 真夏の全国ツアー2013 FINAL！
+venue: 国立代々木競技場 第一体育館
+src: https://natalie.mu/music/news/100850
+full: yes
+0 OVERTURE
+1 ガールズルール
+2 会いたかったかもしれない
+3 おいでシャンプー
+4 制服のマネキン
+5 失いたくないから
+6 13日の金曜日
+7 でこぴん
+8 水玉模様
+9 心の薬
+10 左胸の勇気
+11 世界で一番 孤独なLover
+12 狼に口笛を
+13 ロマンティックいか焼き
+14 ハウス!
+15 指望遠鏡
+16 シャキイズム
+17 君の名は希望
+18 せっかちなかたつむり
+19 春のメロディー
+20 他の星から
+21 偶然を言い訳にして
+22 人はなぜ走るのか?
+23 扇風機
+24 走れ!Bicycle
+25 ぐるぐるカーテン
+= ENCORE
+26 乃木坂の詩
+27 ガールズルール
+
+@ 2013-08-30 昼
+name: 乃木坂46 真夏の全国ツアー2013
+venue: Zepp Tokyo
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2013
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the lists are headed by city; the date comes from the schedule on the same page
+note: the second ガールズルール is the page's 下駄ップ (tap dance) segment
+0 OVERTURE
+1 制服のマネキン
+2 人はなぜ走るのか?
+3 世界で一番 孤独なLover
+4 狼に口笛を
+5 ガールズルール
+6 シャキイズム
+7 おいでシャンプー
+8 失いたくないから
+9 やさしさなら間に合ってる
+10 13日の金曜日
+11 偶然を言い訳にして
+12 サイコキネシスの可能性
+13 心の薬
+14 人間という楽器
+15 ガールズルール
+16 会いたかったかもしれない
+17 ハウス!
+18 せっかちなかたつむり
+19 指望遠鏡
+20 涙がまだ悲しみだった頃
+21 ぐるぐるカーテン
+= ENCORE
+22 君の名は希望
+23 走れ!Bicycle
+24 乃木坂の詩
+
+@ 2013-08-30 夜
+name: 乃木坂46 真夏の全国ツアー2013
+venue: Zepp Tokyo
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2013
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the lists are headed by city; the date comes from the schedule on the same page
+note: the second ガールズルール is the page's 下駄ップ (tap dance) segment
+0 OVERTURE
+1 制服のマネキン
+2 人はなぜ走るのか?
+3 世界で一番 孤独なLover
+4 狼に口笛を
+5 ガールズルール
+6 シャキイズム
+7 ぐるぐるカーテン
+8 失いたくないから
+9 左胸の勇気
+10 せっかちなかたつむり
+11 海流の島よ
+12 他の星から
+13 指望遠鏡
+14 人間という楽器
+15 ガールズルール
+16 会いたかったかもしれない
+17 ハウス!
+18 指望遠鏡
+19 ロマンティックいか焼き
+20 扇風機
+21 おいでシャンプー
+= ENCORE
+22 君の名は希望
+23 走れ!Bicycle
+24 乃木坂の詩
+25 ガールズルール
+
+@ 2013-08-28 昼
+name: 乃木坂46 真夏の全国ツアー2013
+venue: Zepp Nagoya
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2013
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the lists are headed by city; the date comes from the schedule on the same page
+note: the second ガールズルール is the page's 下駄ップ (tap dance) segment
+0 OVERTURE
+1 おいでシャンプー
+2 会いたかったかもしれない
+3 ロマンティックいか焼き
+4 扇風機
+5 ガールズルール
+6 失いたくないから
+7 春のメロディー
+8 でこぴん
+9 水玉模様
+10 白い雲にのって
+11 音が出ないギター
+12 人間という楽器
+13 ガールズルール
+14 走れ!Bicycle
+15 シャキイズム
+16 ハウス!
+17 涙がまだ悲しみだった頃
+18 ぐるぐるカーテン
+= ENCORE
+19 君の名は希望
+20 制服のマネキン
+21 乃木坂の詩
+
+@ 2013-08-28 夜
+name: 乃木坂46 真夏の全国ツアー2013
+venue: Zepp Nagoya
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2013
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the lists are headed by city; the date comes from the schedule on the same page
+note: the second ガールズルール is the page's 下駄ップ (tap dance) segment
+0 OVERTURE
+1 制服のマネキン
+2 人はなぜ走るのか?
+3 世界で一番 孤独なLover
+4 狼に口笛を
+5 ガールズルール
+6 シャキイズム
+7 ぐるぐるカーテン
+8 失いたくないから
+9 左胸の勇気
+10 せっかちなかたつむり
+11 海流の島よ
+12 他の星から
+13 指望遠鏡
+14 人間という楽器
+15 ガールズルール
+16 走れ!Bicycle
+17 会いたかったかもしれない
+18 ロマンティックいか焼き
+19 扇風機
+20 おいでシャンプー
+= ENCORE
+21 君の名は希望
+22 走れ!Bicycle
+23 乃木坂の詩
+
+@ 2013-08-27 昼
+name: 乃木坂46 真夏の全国ツアー2013
+venue: Zepp Namba
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2013
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the lists are headed by city; the date comes from the schedule on the same page
+note: the second ガールズルール is the page's 下駄ップ (tap dance) segment
+0 OVERTURE
+1 おいでシャンプー
+2 会いたかったかもしれない
+3 ロマンティックいか焼き
+4 扇風機
+5 ガールズルール
+6 失いたくないから
+7 左胸の勇気
+8 せっかちなかたつむり
+9 海流の島よ
+10 他の星から
+11 指望遠鏡
+12 人間という楽器
+13 ガールズルール
+14 走れ!Bicycle
+15 人はなぜ走るのか?
+16 世界で一番 孤独なLover
+17 狼に口笛を
+18 制服のマネキン
+= ENCORE
+19 君の名は希望
+20 ぐるぐるカーテン
+21 乃木坂の詩
+
+@ 2013-08-27 夜
+name: 乃木坂46 真夏の全国ツアー2013
+venue: Zepp Namba
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2013
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the lists are headed by city; the date comes from the schedule on the same page
+note: the second ガールズルール is the page's 下駄ップ (tap dance) segment
+0 OVERTURE
+1 ぐるぐるカーテン
+2 シャキイズム
+3 ハウス!
+4 涙がまだ悲しみだった頃
+5 ガールズルール
+6 失いたくないから
+7 やさしさなら間に合ってる
+8 13日の金曜日
+9 偶然を言い訳にして
+10 サイコキネシスの可能性
+11 心の薬
+12 人間という楽器
+13 ガールズルール
+14 走れ!Bicycle
+15 会いたかったかもしれない
+16 ロマンティックいか焼き
+17 扇風機
+18 おいでシャンプー
+= ENCORE
+19 君の名は希望
+20 制服のマネキン
+21 乃木坂の詩
+
+@ 2013-08-23 昼
+name: 乃木坂46 真夏の全国ツアー2013
+venue: Zepp Fukuoka
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2013
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the lists are headed by city; the date comes from the schedule on the same page
+note: the second ガールズルール is the page's 下駄ップ (tap dance) segment
+0 OVERTURE
+1 おいでシャンプー
+2 会いたかったかもしれない
+3 ロマンティックいか焼き
+4 扇風機
+5 ガールズルール
+6 失いたくないから
+7 やさしさなら間に合ってる
+8 13日の金曜日
+9 偶然を言い訳にして
+10 サイコキネシスの可能性
+11 心の薬
+12 人間という楽器
+13 ガールズルール
+14 走れ!Bicycle
+15 人はなぜ走るのか?
+16 世界で一番 孤独なLover
+17 狼に口笛を
+18 制服のマネキン
+= ENCORE
+19 君の名は希望
+20 ぐるぐるカーテン
+21 乃木坂の詩
+
+@ 2013-08-23 夜
+name: 乃木坂46 真夏の全国ツアー2013
+venue: Zepp Fukuoka
+src: https://48pedia.org/%E4%B9%83%E6%9C%A8%E5%9D%8246_%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC2013
+full: yes
+note: source is a fan wiki (48pedia), no press outlet found
+note: the lists are headed by city; the date comes from the schedule on the same page
+note: the second ガールズルール is the page's 下駄ップ (tap dance) segment
+0 OVERTURE
+1 制服のマネキン
+2 人はなぜ走るのか?
+3 世界で一番 孤独なLover
+4 狼に口笛を
+5 ガールズルール
+6 失いたくないから
+7 春のメロディー
+8 でこぴん
+9 水玉模様
+10 白い雲にのって
+11 音が出ないギター
+12 人間という楽器
+13 ガールズルール
+14 走れ!Bicycle
+15 シャキイズム
+16 ハウス!
+17 涙がまだ悲しみだった頃
+18 ぐるぐるカーテン
+= ENCORE
+19 君の名は希望
+20 おいでシャンプー
+21 乃木坂の詩
+
+@ 2013-08-19 昼
+name: 乃木坂46 真夏の全国ツアー2013
+venue: Zepp Sapporo
+src: https://natalie.mu/music/news/97564
+full: yes
+note: between songs 12 and 13 the page lists a 企画 part (寸劇, 下駄ップ(ガールズルール), クイズ) without numbers
+0 OVERTURE
+1 ぐるぐるカーテン
+2 シャキイズム
+3 ハウス!
+4 涙がまだ悲しみだった頃
+5 ガールズルール
+6 失いたくないから
+7 春のメロディー
+8 でこぴん
+9 水玉模様
+10 白い雲にのって
+11 音が出ないギター
+12 君の名は希望
+13 走れ!Bicycle
+14 会いたかったかもしれない
+15 ロマンティックいか焼き
+16 扇風機
+17 おいでシャンプー
+= ENCORE
+18 人間という楽器
+19 制服のマネキン
+20 乃木坂の詩
+
+@ 2013-08-19 夜
+name: 乃木坂46 真夏の全国ツアー2013
+venue: Zepp Sapporo
+src: https://natalie.mu/music/news/97564
+full: yes
+note: between songs 12 and 13 the page lists a 企画 part (寸劇, 下駄ップ(ガールズルール), クイズ) without numbers
+0 OVERTURE
+1 制服のマネキン
+2 人はなぜ走るのか?
+3 世界で一番 孤独なLover
+4 狼に口笛を
+5 ガールズルール
+6 左胸の勇気
+7 失いたくないから
+8 せっかちなかたつむり
+9 海流の島よ
+10 他の星から
+11 指望遠鏡
+12 君の名は希望
+13 走れ!Bicycle
+14 シャキイズム
+15 ハウス!
+16 涙がまだ悲しみだった頃
+17 ぐるぐるカーテン
+= ENCORE
+18 人間という楽器
+19 おいでシャンプー
+20 乃木坂の詩
+
+@ 2013-02-22
+name: 乃木坂46 1st YEAR BIRTHDAY LIVE
+venue: 幕張メッセ 幕張イベントホール
+src: https://natalie.mu/music/news/85424
+full: yes
+0 Overture
+1 ぐるぐるカーテン
+2 会いたかったかもしれない
+3 左胸の勇気
+4 白い雲にのって
+5 失いたくないから
+6 おいでシャンプー
+7 ハウス!
+8 狼に口笛を
+9 水玉模様
+10 偶然を言い訳にして
+11 心の薬
+12 走れ!Bicycle
+13 せっかちなかたつむり
+14 人はなぜ走るのか?
+15 涙がまだ悲しみだった頃
+16 海流の島よ
+17 音が出ないギター
+18 制服のマネキン
+19 やさしさなら間に合ってる
+20 渋谷ブルース
+21 ここじゃないどこか
+22 春のメロディー
+23 指望遠鏡
+= ENCORE
+24 君の名は希望
+25 13日の金曜日
+26 シャキイズム
+27 乃木坂の詩
+
+@ 2012-12-27 昼
+name: 乃木坂46 Zepp Live in Tokyo
+venue: Zepp Tokyo
+src: https://natalie.mu/music/news/82355
+full: yes
+0 Overture
+1 制服のマネキン
+2 音が出ないギター
+3 狼に口笛を
+4 指望遠鏡
+5 ハウス!
+6 やさしさなら間に合ってる
+7 せっかちなかたつむり
+8 偶然を言い訳にして
+9 春のメロディー
+10 涙がまだ悲しみだった頃
+11 失いたくないから
+12 心の薬
+13 ぐるぐるカーテン
+14 おいでシャンプー
+15 走れ!Bicycle
+= ENCORE
+16 渋谷ブルース
+17 会いたかったかもしれない
+18 制服のマネキン
+19 乃木坂の詩
+
+@ 2012-12-27 夜
+name: 乃木坂46 Zepp Live in Tokyo
+venue: Zepp Tokyo
+src: https://natalie.mu/music/news/82355
+full: yes
+0 Overture
+1 制服のマネキン
+2 人はなぜ走るのか
+3 狼に口笛を
+4 指望遠鏡
+5 ハウス!
+6 やさしさなら間に合ってる
+7 せっかちなかたつむり
+8 偶然を言い訳にして
+9 春のメロディー
+10 左胸の勇気
+11 白い雲にのって
+12 心の薬
+13 ぐるぐるカーテン
+14 おいでシャンプー
+15 走れ!Bicycle
+= ENCORE
+16 渋谷ブルース
+17 会いたかったかもしれない
+18 制服のマネキン
+19 乃木坂の詩
+
+@ 2012-08-14
+name: 乃木坂46 Zepp Live in Osaka/Nagoya 〜がんばれ！今野〜
+venue: Zepp Nagoya
+src: https://natalie.mu/music/news/74705
+full: yes
+1 走れ!Bicycle
+2 ハウス!
+3 涙がまだ悲しみだった頃
+4 狼に口笛を
+5 左胸の勇気
+6 せっかちなかたつむり
+7 人はなぜ走るのか?
+8 音が出ないギター
+9 パレオはエメラルド
+10 会いたかった
+11 Beginner
+12 ぐるぐるカーテン
+13 おいでシャンプー
+14 失いたくないから
+= ENCORE
+15 会いたかったかもしれない
+16 走れ!Bicycle
+17 乃木坂の詩
+
+@ 2012-08-13
+name: 乃木坂46 Zepp Live in Osaka/Nagoya 〜がんばれ！今野〜
+venue: Zepp Namba
+src: https://natalie.mu/music/news/74705
+src: https://www.nogizaka46.com/s/n46/diary/detail/6558?ima=1640&cd=MEMBER
+full: yes
+1 走れ!Bicycle
+2 ハウス!
+3 涙がまだ悲しみだった頃
+4 狼に口笛を
+5 左胸の勇気
+6 せっかちなかたつむり
+7 人はなぜ走るのか?
+8 音が出ないギター
+9 オーマイガー!
+10 会いたかった
+11 Beginner
+12 ぐるぐるカーテン
+13 おいでシャンプー
+14 失いたくないから
+= ENCORE
+15 会いたかったかもしれない
+16 走れ!Bicycle
+17 乃木坂の詩

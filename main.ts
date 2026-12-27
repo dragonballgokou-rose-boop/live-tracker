@@ -21,6 +21,7 @@ import { supabase } from './js/supabase.js';
 import { syncSeats } from './js/seats.js';
 import { syncTickets } from './js/tickets.js';
 import { openTicketFromHash, refreshOfficialTickets } from './js/views/ticket.js';
+import { loadSetlists } from './js/setlists.js';
 import { setPassphrase, isInvalidPassphraseError, PASSPHRASE_REQUIRED_EVENT } from './js/passphrase.js';
 import { loadShows, SHOWS_CHANGED } from './js/calendarShows.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './js/views/details.js';
@@ -320,6 +321,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 空いている会場や時刻を公式データで埋めてから、確認が要る件数をバッジに出す（失敗しても無視）
     // クラウドを読めなかった時は書かない（古い内容で上書きしないように）
     (cloudLoaded ? autoFillFromOfficial() : Promise.resolve()).then(refreshOfficialSyncBadge);
+    // 公演の詳細を開く前に、セトリを読んでおく
+    void loadSetlists();
 
     // Sidebar toggle
     document.getElementById('menu-toggle')?.addEventListener('click', openSidebar);
