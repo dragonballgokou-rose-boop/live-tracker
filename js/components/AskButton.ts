@@ -21,7 +21,8 @@ export function mountAskButton(onPress: () => void): HTMLButtonElement {
   b.setAttribute('aria-label', 'アプリに聞く');
   b.setAttribute('aria-haspopup', 'dialog');
   b.innerHTML = ICON;
-  b.addEventListener('click', onPress);
+  // 指で押した時は、シートを閉じた後にボタンへ選択の輪を残さない（キーボードの操作では残す）
+  b.addEventListener('click', e => { if (e.detail > 0) b.blur(); onPress(); });
   document.body.appendChild(b);
   document.body.classList.add('has-ask-button');
 
