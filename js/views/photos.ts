@@ -15,6 +15,7 @@ import {
   upsertRate, createSeries,
 } from '../photoRatesUser.js';
 import { fetchOfficialMembers } from '../officialMembers.js';
+import { mountPhotoAsk } from './photoAsk.js';
 import type { OfficialMember } from '../types.js';
 
 // ── 型（ローカル参照用） ─────────────────────────────────────
@@ -143,6 +144,7 @@ export async function renderPhotos(): Promise<void> {
           公式ウェブショップで確認した生写真と、メルカリで実際に売れた値段（直近30日の中央値）。値段の行をタップすると根拠の商品が見られます。編集モードでご自身の情報も入力できます（端末内に保存）。
         </p>
       </div>
+      <div id="photo-ask-box" class="photo-ask"></div>
       <div id="photos-body">
         <div style="text-align:center;padding:40px 0;color:var(--text-tertiary);font-size:13px;">読み込み中...</div>
       </div>
@@ -185,6 +187,10 @@ export async function renderPhotos(): Promise<void> {
   }
 
   renderBody(data, body);
+
+  // 値段を聞く欄（js/views/photoAsk.ts）。コーデを言わない質問には、今開いている枠で答える
+  const askBox = document.getElementById('photo-ask-box');
+  if (askBox) mountPhotoAsk(askBox, { data, sold: soldItemsCache ?? [], open: () => activeSeriesFilter });
 }
 
 // ユーザ編集後に再レンダ（merge 結果を反映）
