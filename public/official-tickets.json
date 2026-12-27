@@ -107,32 +107,6 @@
    "day": "2026-12-11"
   },
   {
-   "id": "ofn102431-1oe41ou",
-   "kind": "lottery",
-   "name": "モバイル会員・先行",
-   "dates": {
-    "close": {
-     "d": "2026-11-25",
-     "t": "23:59"
-    }
-   },
-   "from": {
-    "d": "2026-11-20",
-    "t": "18:00"
-   },
-   "quote": "受付期間 2026年11月20日(金)18:00〜2026年11月25日(水)23:59",
-   "live": {
-    "officialId": null,
-    "artist": "乃木坂46",
-    "name": "地雷グリコ",
-    "dateStart": "2027-01-22",
-    "dateEnd": "2027-01-24"
-   },
-   "url": "https://www.nogizaka46.com/s/n46/news/detail/102431",
-   "at": "2026-12-27T11:18:12.440Z",
-   "day": "2026-11-20"
-  },
-  {
    "id": "ofsht-graduation-concert-1e4qtia",
    "kind": "lottery",
    "name": "Lemino櫻坂46パック先行",

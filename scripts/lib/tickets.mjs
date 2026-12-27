@@ -15,7 +15,7 @@ const MARK = '●';
 /** 丸数字は NFKC で「1」になり、日付の頭にくっつくので、先に印へ変える */
 export const ticketText = html => htmlToText(String(html || '').replace(/[\u2460-\u2473]|&#(?:93[1-9]\d|94[0-4]\d);/g, MARK)).replace(/[〜～∼]/g, '~');
 
-const DATE = String.raw`(?:(\d{4})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*(?:\(\s*([日月火水木金土])[^)]{0,4}\))?`;
+const DATE = String.raw`(?:(\d{4})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*(?:日|(?=\([日月火水木金土]))\s*(?:\(\s*([日月火水木金土])[^)]{0,4}\))?`;
 const TIME = String.raw`\s*(\d{1,2})\s*[:時]\s*(\d{2})?`;
 const one = s => new RegExp(s);
 const WEEK = '日月火水木金土';
@@ -60,7 +60,7 @@ const readFrom = (line, published) => { const m = FROM.exec(line); return m ? re
 const ARTIST = /^(?:乃木坂46|櫻坂46)\s*/;
 /** 画面に出す受付の名前 */
 export const roundName = s => s.replace(/^[\s●・■◆▼―ー\-]+/, '').replace(/[「」『』<>【】]/g, '').replace(ARTIST, '').replace(/\s*※.*$/, '')
-  .replace(/(先行)(?:受付|販売|抽選販売|申込受付)+$/, '$1').replace(/会員限定\s*/, '会員').replace(/\(ローソン\)/, '').trim();
+  .replace(/(先行)(?:受付|販売|抽選販売|申込受付)+$/, '$1').replace(/会員限定[・\s]*/, '会員').replace(/\(ローソン\)/, '').trim();
 /** 同じ受付かを見分ける名前（書き方の違いを消す） */
 export const roundKey = s => roundName(s).replace(/\((?:ローソン|楽天[^)]*|[^)]*公演)\)/g, '').replace(/チケット|抽選|受付|会員|先行|\s/g, '')
   .replace(/^ファンクラブ|^FC/, 'FC').toLowerCase();
