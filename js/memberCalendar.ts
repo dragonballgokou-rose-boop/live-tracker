@@ -6,7 +6,7 @@
 //
 //   公演に「出る」とするのは、公式にその人の名前がある時（チーム分けか、予定の一覧の出演メンバー）と、
 //   liveCasts.ts に確かめた顔ぶれがある時（アンダーライブ、期別、グループ全員の公演など）。
-//   出ない公演は出さない。どちらとも確かめられない公演は group として薄く残す。
+//   出ない公演は、画面の切り替えで「グループのライブも」を選んだ時だけ出す（outs と outPlans）。どちらとも確かめられない公演は group として薄く残す。
 //   こちらの参戦（行く・行かない）は別の話なので、ここでは混ぜない。
 // ============================================
 import { entryOf, showsOn, type Show } from './calendarShows.js';
@@ -90,6 +90,9 @@ export function castOf(p: CalendarPerson, live: Live, ds: string, lives: Plan[],
   return known.state === 'group' && rows.length ? castByTitle(p, rows[0]!.t, ds, news, listed.length > 0) : known;
 }
 
+/** この人の出ない公演のうち、カレンダーに出してよい物。長い期間で登録したツアーの、公演のあるかわからない日は出さない */
+export const isOut = (live: Live, ds: string, lives: Plan[]) => !!live.parentId || !!entryOf(live)?.days[ds] || Date.parse(live.dateEnd || '') - Date.parse(live.dateStart || '') <= 7 * 864e5 || !live.dateEnd || lives.some(x => x.d === ds && sameShow(live, x));
+
 /** 名前の書かれていない公演。whole … 公式に「グループ全体」と書いてある */
 function castByTitle(p: CalendarPerson, title: string, ds: string, news?: string, whole = false): Cast {
   if (p.group === 'nogi') {
@@ -105,8 +108,13 @@ export function judged(p: CalendarPerson, x: Plan, off: PersonCalendar['off'] = 
   const c = castByTitle(p, x.t, x.d, off.find(o => o[0] === x.d)?.[1], !!x.all);
   return c.state === 'no' ? null : { ...x, all: 1, ...(c.state === 'off' ? { news: c.news } : c.state === 'yes' ? { sure: 1 as const, why: c.why } : { why: c.why }) };
 }
+const REPEAT = /リピート配信|見逃し|^のぎ動画/;
 /** 登録していない公演を、公式の予定から出す時の行。再配信と、出ない公演は出さない */
-export const unlisted = (p: CalendarPerson, lives: Plan[], off?: PersonCalendar['off']) => lives.filter(x => (!x.m?.length) && !/リピート配信|見逃し|^のぎ動画/.test(x.t) && !othersTour(p, x.t, lives)).flatMap(x => judged(p, x, off) ?? []);
+export const unlisted = (p: CalendarPerson, lives: Plan[], off?: PersonCalendar['off']) => lives.filter(x => (!x.m?.length) && !REPEAT.test(x.t) && !othersTour(p, x.t, lives)).flatMap(x => judged(p, x, off) ?? []);
+/** そのうち、この人の出ないグループの公演。名前のある行は、期やユニットの公演だけ（ほかの人が1人で出るイベントは入れない） */
+export const outPlans = (p: CalendarPerson, lives: Plan[], off?: PersonCalendar['off']) => lives.filter(x => !REPEAT.test(x.t) && (x.m?.length
+  ? !x.m.includes(p.code) && !x.m.includes('group') && /[\d一二三四五六]期生|アンダーライブ|スター誕生|BACKS LIVE|卒業(?:コンサート|セレモニー)|ツアー|TOUR/i.test(x.t.normalize('NFKC'))
+  : othersTour(p, x.t, lives) || !judged(p, x, off)));
 
 export const KINDS: Record<string, string> = { live: 'ライブ', tv: 'テレビ', radio: 'ラジオ', web: '配信', book: '雑誌・本', stage: '舞台', event: 'イベント', movie: '映画', other: 'そのほか' };
 export const timeOf = (p: Plan) => (p.s ? `${p.s}${p.e ? `〜${p.e}` : ''}` : '');
