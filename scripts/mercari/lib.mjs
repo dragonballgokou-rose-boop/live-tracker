@@ -47,6 +47,10 @@ export function titleFitsSeries(title, series, globalExclude = []) {
   // requireEach: 語のグループごとに、どれか 1 つは入っていること（requireAny を複数並べる形）
   if ((series.requireEach || []).some(group => !(group || []).some(has))) return false;
   if ([...(series.excludeAny || []), ...globalExclude].some(has)) return false;
+  // requireIf: { 語: [どれか必要な語] }。例: 「個別」とある出品は 3種・3枚と書いてある時だけ入れる
+  for (const [w, need] of Object.entries(series.requireIf || {})) {
+    if (has(w) && !(need || []).some(has)) return false;
+  }
   // ばら売りらしい語（ヨリ・チュウ・ヒキ等）は、コンプ・6種のような「全部そろい」の語が無い時だけ除外する。
   // 「ダリア ビックリボン ヨリ チュウ ヒキ 6種コンプ」のように全カットを列挙した出品を落とさないため。
   if ((series.partialAny || []).some(has) && !(series.fullSetAny || []).some(has)) return false;

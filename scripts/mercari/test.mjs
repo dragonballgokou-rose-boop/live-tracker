@@ -268,3 +268,15 @@ console.log('mercari lib: all tests passed');
   for (const t of ng) if (titleFitsSeries(t, z, cfg.globalExclude || [])) throw new Error('入らないはず: ' + t);
   console.log('zehini 3comp: ok');
 }
+
+// 個別: 3種・3枚と書いてあれば入れる。5種・MV・枚数の無い個別は入れない
+{
+  const { titleFitsSeries } = await import('./lib.mjs');
+  const cfg = JSON.parse((await import('node:fs')).readFileSync(new URL('./config.json', import.meta.url), 'utf8'));
+  const d = cfg.series.find(s => s.id === 'mercari-2026-11-denim-setup-comp');
+  const ok = ['乃木坂46 個別 デニムセットアップ 3種コンプ 賀喜遥香', 'デニムセットアップ 生写真 コンプ 井上和'];
+  const ng = ['乃木坂46 個別 デニムセットアップ コンプ 賀喜遥香', 'デニムセットアップ 個別 5種コンプ 井上和', 'デニムセットアップ MV 3種コンプ'];
+  for (const t of ok) if (!titleFitsSeries(t, d, cfg.globalExclude || [])) throw new Error('入るはず: ' + t);
+  for (const t of ng) if (titleFitsSeries(t, d, cfg.globalExclude || [])) throw new Error('入らないはず: ' + t);
+  console.log('kobetsu 3comp: ok');
+}
