@@ -21,6 +21,7 @@ import { syncSeats } from './js/seats.js';
 import { syncTickets } from './js/tickets.js';
 import { openTicketFromHash, refreshOfficialTickets } from './js/views/ticket.js';
 import { setPassphrase, isInvalidPassphraseError, PASSPHRASE_REQUIRED_EVENT } from './js/passphrase.js';
+import { loadShows, SHOWS_CHANGED } from './js/calendarShows.js';
 import { showLiveDetailsModal, showMemberDetailsModal } from './js/views/details.js';
 import { askSeatBackup } from './js/views/seatBackup.js';
 import { showOfficialSyncModal, refreshOfficialSyncBadge, autoFillFromOfficial } from './js/views/officialSync.js';
@@ -304,9 +305,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     openTicketFromHash();
+    // カレンダーに、日ごとのチームと昼夜を重ねる。中身が変わった時だけ、開いているカレンダーを描き直す
+    window.addEventListener(SHOWS_CHANGED, () => {
+        if (document.querySelector('.cal-grid') && document.getElementById('modal-container')?.classList.contains('hidden') !== false) { router.currentRoute = null; router.resolve(); }
+    });
+    void loadShows();
     // 公式の案内にある受付の日時を入れる。開いたままのアプリでは、前に出てきた時に読み直す
     void refreshOfficialTickets();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) void refreshOfficialTickets(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { void refreshOfficialTickets(); void loadShows(); } });
     window.addEventListener('hashchange', openTicketFromHash);
 
     // 空いている会場や時刻を公式データで埋めてから、確認が要る件数をバッジに出す（失敗しても無視）

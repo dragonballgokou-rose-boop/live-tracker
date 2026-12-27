@@ -7,6 +7,7 @@ import { formatDateRange, getLiveIconHtml, getEventTypeBadgeExport } from './liv
 import { showLiveDetailsModal, showMemberDetailsModal } from './details.js';
 import { glassPickHtml, bindGlassPick, type Pick } from '../components/GlassMenu.js';
 import { isJapaneseHoliday, memberAvatarHtml, resolveDefaultArtistFilter, shortLiveName } from '../utils.js';
+import { calendarShows } from '../calendarShows.js';
 import { ticketSectionHtml, bindTicketSection } from './ticket.js';
 import { fetchPhotoRates, getMemberRateHistory, rankClass as photoRankClass } from '../photoRates.js';
 
@@ -340,6 +341,7 @@ function renderDashboardCalendar(month, lives, members, now, attMap) {
     return `<div class="cal-wd${cls}">${w}</div>`;
   }).join('');
 
+  const cal = calendarShows(lives, year, mon);
   let cells = '';
   for (let i = 0; i < firstDow; i++) cells += '<div class="cal-day cal-day-empty"></div>';
 
@@ -349,7 +351,7 @@ function renderDashboardCalendar(month, lives, members, now, attMap) {
     const isToday = ds === nowStr;
     const numCls = dayClass(dow, ds);
 
-    const dayLives = dayMap[ds] || [];
+    const dayLives = cal.on(ds, dayMap[ds] || []);
     const events = dayLives.map(live => {
       const lastD = new Date(live.dateEnd || live.dateStart || live.date);
       lastD.setHours(0, 0, 0, 0);
@@ -361,11 +363,7 @@ function renderDashboardCalendar(month, lives, members, now, attMap) {
           ? `<img src="${m.avatar}" style="width:6px;height:6px;border-radius:50%;object-fit:cover;" />`
           : `<span style="width:5px;height:5px;border-radius:50%;background:${m.color};display:inline-block;flex-shrink:0;"></span>`)
         .join('');
-      const evBg = live.color ? `background:${live.color}28;--tint:${live.color};` : '';
-      return `<div class="cal-event${isPast ? ' cal-event-past' : ''}" onclick="window.showLiveDetailsModal('${live.id}')" title="${escapeAttr(live.name)}" style="${evBg}">
-        <span class="cal-event-name" style="display:flex;align-items:center;gap:2px;">${liveIconHtml(live, 10)}${escapeHtml(live.name)}</span>
-        ${goingDots ? `<div class="cal-member-dots">${goingDots}</div>` : ''}
-      </div>`;
+      return cal.event(live, ds, { past: isPast, dots: goingDots });
     }).join('');
 
     cells += `<div class="cal-day${isToday ? ' cal-day-today' : ''}${dayLives.length ? ' cal-day-has-event' : ''}">
@@ -374,9 +372,10 @@ function renderDashboardCalendar(month, lives, members, now, attMap) {
     </div>`;
   }
 
-  container.innerHTML = `<div style="padding:12px;">
+  container.innerHTML = `<div style="padding:12px 8px;">
     <div class="cal-weekdays">${wdHeaders}</div>
     <div class="cal-grid">${cells}</div>
+    ${cal.caption()}
   </div>`;
 }
 
