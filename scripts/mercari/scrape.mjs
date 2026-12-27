@@ -77,6 +77,9 @@ function extractInPage() {
   });
 }
 
+// 1ページの読み込みが何回続けて失敗したら、その回を打ち切るか
+const MAX_CONSECUTIVE_PAGE_ERRORS = 3;
+
 // 診断用: MERCARI_DEBUG_DIR を指定すると、最初のページの HTML と見えている文字を保存する
 const DEBUG_DIR = process.env.MERCARI_DEBUG_DIR || '';
 
@@ -86,7 +89,8 @@ async function main() {
   if (!config) throw new Error('config.json を読めませんでした');
   const membersFile = await readJson(P.members, { members: [] });
   const matchers = buildMemberMatchers(membersFile.members);
-  const diag = { startedAt, dryRun: DRY, pages: [], blocked: false, error: null };
+  const diag = { startedAt, dryRun: DRY, pages: [], pageErrors: [], blocked: false, error: null };
+  let consecutiveErrors = 0;
 
   const { chromium } = await import('playwright');
   const browser = await chromium.launch({ headless: true });
@@ -104,7 +108,24 @@ async function main() {
       for (const q of series.queries) {
         for (let p = 0; p < (config.maxPagesPerQuery || 1); p++) {
           const url = searchUrl(q, p);
-          const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+          let res;
+          try {
+            res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+          } catch (e) {
+            // 1ページの読み込みが時間切れでも、それまでに取れた分は捨てない。
+            // この検索語の残りのページは飛ばして次へ。続けて失敗する時だけ打ち切る。
+            const msg = String(e && e.message || e).split('\n')[0];
+            diag.pageErrors.push({ q, page: p, error: msg });
+            diag.pages.push({ q, page: p, error: msg });
+            consecutiveErrors++;
+            if (consecutiveErrors >= MAX_CONSECUTIVE_PAGE_ERRORS) {
+              diag.error = `ページの読み込みが${consecutiveErrors}回続けて失敗したので打ち切り: ${msg}`;
+              break outer;
+            }
+            await sleep(jitter(config.delaySecondsMin ?? 8, config.delaySecondsMax ?? 15));
+            break; // 次の検索語へ
+          }
+          consecutiveErrors = 0;
           const status = res ? res.status() : 0;
           await page.waitForSelector('li[data-testid="item-cell"]', { timeout: 20000 }).catch(() => {});
           // 遅延読み込み分を出すために少しずつスクロール
@@ -180,8 +201,10 @@ async function main() {
     }
     return;
   }
-  // 取れなかった回（ブロック・エラー・0件）は根拠もレートも書き換えない
-  if (diag.blocked || diag.error || fresh.length === 0) {
+  // アクセス制限の画面が出た回と、1件も取れなかった回は、根拠もレートも書き換えない。
+  // 途中でページの読み込みが失敗・打ち切りになった回でも、取れた分（fresh）は残す。
+  // 取れなかった検索語の古い観測は mergeObservations でそのまま残る。
+  if (diag.blocked || fresh.length === 0) {
     await writeFile(P.diag, JSON.stringify(diag, null, 2) + '\n');
     process.exitCode = diag.blocked ? 3 : 0;
     return;

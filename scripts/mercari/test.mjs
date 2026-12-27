@@ -194,4 +194,30 @@ assert.equal(looksBlocked({ status: 429, visibleText: '', cellCount: 30 }), true
   assert.equal(m.n, 3); assert.equal(m.high, 5400); assert.equal(m.excluded, 1); assert.equal(m.median, 5200);
 }
 
+// --- アウター×スカート（2026.December-IV）---
+{
+  const os = config.series.find(s => s.id === 'mercari-2026-december4-outer-skirt-comp');
+  const ok = t => titleFitsSeries(t, os, config.globalExclude);
+  // 表記ゆれ
+  assert.ok(ok('乃木坂46 生写真 賀喜遥香 アウター×スカート 3種コンプ'));
+  assert.ok(ok('乃木坂46 筒井あやめ アウタースカート 生写真 コンプ'));
+  assert.ok(ok('乃木坂46 林瑠奈 生写真 アウター スカート コンプ'));
+  assert.ok(ok('乃木坂46 金川紗耶 生写真 アウターxスカート コンプ 京都リアルミーグリ'));
+  assert.ok(ok('乃木坂46 岩本蓮加 アウター×スカート生写真コンプ'));
+  // 衣装名なしで帯の文字だけ
+  assert.ok(ok('乃木坂46 金川紗耶 2026.December-IV 生写真 3種コンプ'));
+  assert.ok(ok('乃木坂46 瀬戸口心月 生写真 2026.December-Ⅳ 3種'));
+  // ばら・別の年・ほかの服は入れない
+  assert.ok(!ok('乃木坂46 矢田萌華 アウタースカート 生写真 チュウ'));
+  assert.ok(!ok('乃木坂46 菅原咲月 生写真 2026.December-IV アウタースカート'));
+  assert.ok(!ok('乃木坂46 遠藤さくら 2020.December-IV 生写真 3種コンプ'));
+  assert.ok(!ok('乃木坂46 冨里奈央 生写真 ジャガード 2022.December-Ⅳ コンプ'));
+  assert.ok(!ok('乃木坂46 生写真 まとめ売り アウター×スカート'));
+  assert.ok(!ok('乃木坂46 井上和 ダリア 3種コンプ 生写真'));
+  // ほかの枠にもまぎれ込まない
+  for (const other of config.series.filter(s => s.id !== os.id)) {
+    assert.ok(!titleFitsSeries('乃木坂46 生写真 賀喜遥香 アウター×スカート 3種コンプ', other, config.globalExclude), other.id);
+  }
+}
+
 console.log('mercari lib: all tests passed');
