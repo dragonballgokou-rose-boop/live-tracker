@@ -5103,10 +5103,12 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .card:has(> #cal-container) { padding: var(--space-md) 8px !important; }
 .cal-day { container-type: inline-size; padding: 4px 0; border-radius: 10px; }
 .cal-day-num { padding-left: 5px; font-size: 12px; }
-.cal-event.cal-show { display: grid; gap: 2px; margin: 0 1px 2px; padding: 0; border-radius: 8px; background: none; overflow: visible; }
-.cal-slot { --t: color-mix(in srgb, var(--c) 42%, #fff); position: relative; display: grid; justify-items: center; gap: 1px; padding: 4px 1px 4px; border-radius: 8px; text-align: center; color: var(--t); background: color-mix(in srgb, var(--c) 30%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
-.cal-slot b { font-size: 10px; font-size: clamp(8px, calc((100cqw - 6px) / var(--em)), 12.5px); font-weight: 800; line-height: 1.12; letter-spacing: -.01em; white-space: nowrap; }
-.cal-slot small { font-size: 9.5px; font-size: clamp(8.5px, calc((100cqw - 4px) / 4.5), 10.5px); font-weight: 600; line-height: 1.15; white-space: nowrap; color: #e7eaff; font-variant-numeric: tabular-nums; }
+.cal-event.cal-show { display: block; margin: 0 1px 2px; padding: 0; border-radius: 8px; background: none; overflow: visible; }
+.cal-slot { --t: color-mix(in srgb, var(--c) 42%, #fff); position: relative; display: block; padding: 4px 1px; border-radius: 8px; text-align: center; color: var(--t); background: color-mix(in srgb, var(--c) 30%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+.cal-slot + .cal-slot { margin-top: 2px; }
+.cal-slot :is(b, small, i) { display: block; }
+.cal-slot b { font-size: 10px; font-size: clamp(8px, calc((100cqw - 6px) / var(--em)), 12.5px); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap; }
+.cal-slot small { font-size: 9.5px; font-size: clamp(8.5px, calc((100cqw - 4px) / 4.5), 10.5px); font-weight: 600; line-height: 1.25; white-space: nowrap; color: #e7eaff; font-variant-numeric: tabular-nums; }
 .cal-slot i { font-style: normal; font-size: 9.5px; font-weight: 600; line-height: 1.1; color: #cdd3f5; }
 .cal-oshi { width: 10px; height: 10px; color: #ff8fc4; }
 .cal-slot .cal-oshi { position: absolute; top: -4px; right: -1px; width: 12px; height: 12px; filter: drop-shadow(0 0 1.5px #14122c) drop-shadow(0 0 1.5px #14122c); }
@@ -5114,15 +5116,17 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .cal-event-past .cal-slot small, .cal-event-past .cal-slot i { color: #9aa2c8; }
 .cal-show[data-ring] .cal-slot { box-shadow: inset 0 0 0 1.5px var(--ring); }
 .cal-show .cal-member-dots { justify-content: center; gap: 2px; margin: 1px 0 2px; }
-.cal-caps { display: grid; gap: 14px; margin: 16px 6px 4px; }
-.cal-cap { display: grid; gap: 5px; width: 100%; min-height: 44px; text-align: left; color: var(--text-primary); }
+.cal-caps { display: flex; flex-direction: column; gap: 14px; margin: 16px 6px 4px; }
+.cal-cap { display: block; width: 100%; min-height: 44px; text-align: left; color: var(--text-primary); }
+.cal-cap > * { display: block; margin-top: 3px; }
 .cal-cap strong { font-size: 14px; font-weight: 700; line-height: 1.4; }
-.cal-cap small { font-size: 12px; font-weight: 600; color: #aab2dc; margin-bottom: -4px; }
-.cal-cap-venue { font-size: 13px; color: var(--text-secondary); margin-top: -3px; }
-.cal-cap-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 13px; line-height: 1.5; color: #d5daf7; }
-.cal-cap-row > b { font-weight: 700; color: color-mix(in srgb, var(--c, #a78bfa) 55%, #fff); }
+.cal-cap small { font-size: 12px; font-weight: 600; color: #aab2dc; }
+.cal-cap-venue { font-size: 13px; color: var(--text-secondary); }
+.cal-cap-row { display: block; font-size: 13px; line-height: 1.6; color: #d5daf7; }
+.cal-cap-row > b { margin-right: 10px; font-weight: 700; color: color-mix(in srgb, var(--c, #a78bfa) 55%, #fff); }
 .cal-cap-row > span > span { white-space: nowrap; }
-.cal-cap-row em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-size: 12px; color: #ffc2de; }
+.cal-cap-row em { display: inline-block; margin-left: 10px; font-style: normal; font-size: 12px; color: #ffc2de; }
+.cal-cap-row em .cal-oshi { margin-right: 4px; vertical-align: -1px; }
 .show-head { display: grid; gap: 14px; margin-bottom: 20px; }
 .show-day { display: grid; gap: 6px; }
 .show-day strong { font-size: 20px; font-weight: 800; }
