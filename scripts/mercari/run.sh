@@ -8,7 +8,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 git pull --rebase --autostash -q origin main
 node scripts/mercari/scrape.mjs || { echo "scrape failed (exit $?)"; exit 0; }
 
-FILES="public/photo-rates.json mobile/src/data/photo-rates.json public/mercari-sold.json public/mercari-diag.json"
+FILES="public/photo-rates.json mobile/src/data/photo-rates.json public/mercari-sold.json public/mercari-diag.json public/mercari-candidates.json"
 git add $FILES 2>/dev/null || true
 if git diff --cached --quiet; then
   echo "no changes"
