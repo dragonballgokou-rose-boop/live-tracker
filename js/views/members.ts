@@ -369,14 +369,16 @@ async function wireUpPushSection(): Promise<void> {
   }
 
   render(`<p style="color:var(--text-tertiary);font-size:11px;">購読状態を確認中…</p>`);
-  // getCurrentStatus が 5 秒以内に返らなければ「未購読」として扱い UI を進める
-  const timeout = new Promise<any>(resolve => setTimeout(() => resolve({
-    supported: true, permission: 'default' as NotificationPermission, subscribed: false, prefs: null,
-    _timedOut: true,
-  }), 5000));
-  const status = await Promise.race([getCurrentStatus(), timeout]);
-  if ((status as any)._timedOut) {
-    console.warn('[push] getCurrentStatus timed out; falling back to unsubscribed state');
+  // 待つ長さは push.ts が決める（クラウドが応答しなければ理由が返る）。ここでは止まらない
+  const status = await getCurrentStatus();
+
+  if (status.trouble) {
+    render(`
+      <p class="push-trouble" role="alert">${escapeHtml(status.trouble)}</p>
+      <button type="button" id="oshi-push-again" class="btn btn-secondary btn-sm">もう一度確かめる</button>
+    `);
+    document.getElementById('oshi-push-again')?.addEventListener('click', () => { void wireUpPushSection(); });
+    return;
   }
 
   if (!status.subscribed) {
@@ -385,27 +387,26 @@ async function wireUpPushSection(): Promise<void> {
         推しメンの新しいブログや、参戦予定ライブの前日・当日リマインドを通知します。
       </p>
       <button id="oshi-push-enable" class="btn btn-primary btn-sm">通知をオンにする</button>
+      <p class="push-trouble" id="oshi-push-why" role="alert" hidden></p>
       ${status.permission === 'denied' ? `<p style="color:var(--accent-red);font-size:11px;margin-top:6px;">ブラウザの通知権限がブロックされています。サイト設定から許可してください。</p>` : ''}
     `);
     const btn = document.getElementById('oshi-push-enable') as HTMLButtonElement | null;
+    const why = document.getElementById('oshi-push-why');
     if (btn) {
       btn.addEventListener('click', async () => {
         btn.disabled = true;
         btn.textContent = '登録中…';
+        if (why) why.hidden = true;
         const res = await enablePush({ memberId, oshiCode: oshiCode || null, oshiGroup: oshiGroup || null });
         if (res.ok) {
           showToast('通知をオンにしました', 'success');
-          wireUpPushSection();
-        } else {
-          btn.disabled = false;
-          btn.textContent = '通知をオンにする';
-          const msg =
-            res.reason === 'permission-denied' ? '通知が許可されませんでした' :
-            res.reason === 'no-vapid-key'      ? 'VAPID 鍵が未設定です' :
-            res.reason === 'supabase-not-configured' ? 'Supabase 未設定です' :
-            `通知の登録に失敗: ${res.reason}`;
-          showToast(msg, 'error');
+          void wireUpPushSection();
+          return;
         }
+        btn.disabled = false;
+        btn.textContent = 'もう一度試す';
+        // トーストはすぐ消えて「もう一度試す」も隠すので、理由は画面に残す
+        if (why) { why.textContent = res.text; why.hidden = false; }
       });
     }
     return;

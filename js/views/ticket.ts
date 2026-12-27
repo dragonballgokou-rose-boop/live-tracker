@@ -14,7 +14,7 @@ import {
   type DateKey, type Group, type Mark, type Ticket, type TicketKind, type When,
 } from '../ticketTimes.js';
 import { ROUND_KINDS, applyKinds, decide, importOfficialTickets, isAuto, officialDiff, officialOf, toCheck } from '../officialTickets.js';
-import { currentEndpoint, enablePush, sendTestPush } from '../push.js';
+import { currentEndpoint, ensurePush, sendTestPush } from '../push.js';
 import type { Live } from '../types.js';
 
 const esc = (s?: string | null) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -139,7 +139,7 @@ function drawTop(): void {
   if (!box) return;
   const list = sorted(getTickets().filter(waiting));
   const checks = checkRowsHtml();
-  if (!list.length && !checks) { box.innerHTML = ''; return; }
+  if (!list.length && !checks) { drawEmptyTop(box); return; }
   box.innerHTML = `<div class="upcoming-section">
     <div class="section-header">
       <h2 class="section-title ticket-title">${svg(TICKET)}チケットの締切</h2>
@@ -156,6 +156,35 @@ function drawTop(): void {
   box.querySelector('#ticket-off')?.addEventListener('click', () => openTicketSettings());
   box.querySelector('#ticket-all')?.addEventListener('click', () => openAllTickets());
 }
+/** 締切が1つも無い時も、入れる所と知らせ方へ行けるようにする */
+function drawEmptyTop(box: HTMLElement): void {
+  box.innerHTML = `<div class="upcoming-section">
+    <div class="section-header">
+      <h2 class="section-title ticket-title">${svg(TICKET)}チケットの締切</h2>
+      <button type="button" class="btn btn-secondary btn-sm" id="ticket-bell">${svg(BELL, 15)}知らせ方</button>
+    </div>
+    <div class="card ticket-card">
+      <button type="button" class="seat-row" id="ticket-first"><span class="seat-row-icon">${svg(TICKET)}</span><span><b>申込や発売の日時を入れる</b><small>締切の前に、この端末へ知らせます</small></span>${CHEVRON}</button>
+      ${getTickets().length ? '<button type="button" class="seat-row is-add" id="ticket-all"><span class="seat-row-icon"></span><span>済んだものを見る</span></button>' : ''}
+    </div></div>`;
+  box.querySelector('#ticket-bell')!.addEventListener('click', () => openTicketSettings());
+  box.querySelector('#ticket-first')!.addEventListener('click', openTicketLives);
+  box.querySelector('#ticket-all')?.addEventListener('click', () => openAllTickets());
+}
+
+/** どの公演の日時を入れるかを選ぶ。これからの公演を日付の近い順に出す */
+function openTicketLives(): void {
+  const day = (l: Live) => (l.dateStart || l.date || '').slice(0, 10);
+  const list = getLives().filter(l => day(l) && !over(l)).sort((a, b) => day(a).localeCompare(day(b)) || Number(isTour(b)) - Number(isTour(a)));
+  const when = (l: Live) => { const a = day(l), z = (l.dateEnd || '').slice(0, 10); return z && z !== a ? `${dayText(a)}から${dayText(z)}` : dayText(a); };
+  showModal('どの公演のチケットですか？', `<div class="ticket-view">
+    ${list.length ? `<div class="seat-list">${list.map(l => `<button type="button" class="seat-row" data-live="${esc(l.id)}">
+      <span class="seat-row-icon">${svg(TICKET)}</span><span><b>${esc(liveName(l))}</b><small>${esc([when(l), isTour(l) ? 'ツアー全体' : l.venue].filter(Boolean).join('　'))}</small></span>${CHEVRON}</button>`).join('')}</div>`
+    : '<p class="seat-note">これからの公演がありません。ライブの画面で公演を足すと、日時を入れられます。</p>'}
+  </div>`, { detent: 'large' });
+  document.querySelectorAll<HTMLElement>('.ticket-view [data-live]').forEach(b => b.addEventListener('click', () => editTicket(null, b.dataset.live!)));
+}
+
 export function bindTicketSection(): void {
   drawTop();
   void checkPush();
@@ -366,6 +395,7 @@ export function openTicketSettings(done?: () => void, lead = ''): void {
     <div id="ticket-why" aria-live="polite"></div>
     <div class="push-pref-list"><label class="push-pref-row"><span class="push-pref-label"><span class="push-pref-title">チケットの通知</span><span class="push-pref-desc">この端末に知らせます</span></span>
       <span class="glass-switch"><input type="checkbox" id="ticket-push" /><i></i></span></label></div>
+    <p class="ticket-warn" id="ticket-trouble" role="alert" hidden></p>
     <div id="ticket-timing"></div>
     <h4 class="seat-head">公式の案内から入れる</h4>
     <div class="push-pref-list"><label class="push-pref-row"><span class="push-pref-label"><span class="push-pref-title">日時を自動で入れる</span><span class="push-pref-desc">乃木坂46と櫻坂46の公式サイトから</span></span>
@@ -373,7 +403,7 @@ export function openTicketSettings(done?: () => void, lead = ''): void {
     <div id="ticket-kinds"></div>
     <p class="seat-note">入金の締切は公式サイトに出ないので、当選した時に入れてください。</p>
     <p class="seat-note">申し込んだ後の締切や、落選した後の入金のように、済んだことは知らせません。</p>
-    <p class="seat-note">設定した時刻から1分ほどで届く見込みです。電源が切れている時や圏外では、つながってから届きます。集中モードでは表示されないことがあります。</p>
+    <p class="seat-note">設定した時刻から5分ほどで届く見込みです。電源が切れている時や圏外では、つながってから届きます。集中モードでは表示されないことがあります。</p>
     <div class="seat-acts"><button type="button" class="btn btn-secondary" id="ticket-test">ためしに1通送る</button>${done ? '<button type="button" class="btn btn-secondary" id="ticket-done">戻る</button>' : ''}</div>
   </div>`, { detent: 'large' });
   const root = document.querySelector<HTMLElement>('.ticket-settings')!, sw = root.querySelector<HTMLInputElement>('#ticket-push')!;
@@ -421,22 +451,20 @@ export function openTicketSettings(done?: () => void, lead = ''): void {
     if (auto.checked) void refreshOfficialTickets(true);
     else showToast('これからは自動で入れません。入っている日時は残ります', 'info');
   });
-  // 許可の問いは、押した直後でないと出せない（iPhone）。先に調べておいた状態で決める
-  let endpoint: string | null = null;
-  void currentEndpoint().then(e => { endpoint = e; pushOn = sw.checked = !!e && getTicketPrefs().on; why(); });
+  void currentEndpoint().then(e => { pushOn = sw.checked = !!e && getTicketPrefs().on; why(); });
+  const say = (text: string) => { const box = root.querySelector<HTMLElement>('#ticket-trouble')!; box.textContent = text; box.hidden = !text; };
 
   sw.addEventListener('change', async () => {
     const want = sw.checked, member = me();
     if (want && !member) { sw.checked = false; showToast('先に、この端末を使う人を選んでください', 'error'); return; }
-    if (want && !endpoint) {
+    if (want) {
       const o = getOfficialLink(member);
-      const r = await enablePush({ memberId: member, oshiCode: o?.officialCode ?? null, oshiGroup: o?.officialGroup ?? null });
-      if (!r.ok) {
-        sw.checked = false;
-        showToast(r.reason === 'permission-denied' ? '通知が許可されませんでした' : r.reason === 'unsupported' ? 'ホーム画面に追加したアプリから開いてください' : '通知をオンにできませんでした', 'error');
-        return;
-      }
-      endpoint = await currentEndpoint();
+      sw.disabled = true;
+      say('登録しています…');
+      const r = await ensurePush({ memberId: member, oshiCode: o?.officialCode ?? null, oshiGroup: o?.officialGroup ?? null });
+      sw.disabled = false;
+      say(r.ok ? '' : r.text);
+      if (!r.ok) { sw.checked = false; showToast('通知をオンにできませんでした', 'error'); return; }
     }
     pushOn = want;
     saveTicketPrefs({ on: want });
@@ -449,7 +477,9 @@ export function openTicketSettings(done?: () => void, lead = ''): void {
     await syncTickets();
     why();
     if (ticketCloud() !== 'ok') { showToast('通知を送る仕組みがまだ動いていません', 'error'); return; }
-    showToast(await sendTestPush() ? '1分ほどで届きます' : '送れませんでした', 'info');
+    const bad = await sendTestPush();
+    say(bad);
+    showToast(bad ? '送れませんでした' : '1分ほどで届きます', bad ? 'error' : 'info');
   });
   root.querySelector('#ticket-done')?.addEventListener('click', () => done!());
 }

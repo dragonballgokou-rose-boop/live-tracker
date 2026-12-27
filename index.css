@@ -5083,6 +5083,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .ticket-coming svg { flex: none; color: var(--tabbar-accent); }
 .ticket-coming b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .ticket-coming span { font-size: 13px; }
+.push-trouble { margin: 8px 0; line-height: 1.6; font-size: 13px; font-weight: 600; color: var(--accent-amber); overflow-wrap: anywhere; }
 .ticket-warn { margin: 8px 0; line-height: 1.6; font-size: 13px; font-weight: 600; color: var(--accent-amber); }
 
 #ticket-kind { margin-bottom: 14px; }
