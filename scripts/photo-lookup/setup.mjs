@@ -4,7 +4,7 @@ import { mkdir, writeFile, chmod } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { rpc } from './lookup.mjs';
 
-const APP = 'https://dragonballgokou-rose-boop.github.io/live-tracker/';
+const APP = process.env.LT_APP_URL || 'https://dragonballgokou-rose-boop.github.io/live-tracker/';
 const stop = m => { console.error(m); process.exit(1); };
 const text = async u => { const r = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(`${r.status} ${u}`); return r.text(); };
 
@@ -20,9 +20,16 @@ async function main() {
   let pass = '';
   for await (const c of process.stdin) pass += c;
   if (!pass) stop('合言葉が空です。もう一度やり直してください。');
-  const html = await text(APP);
-  let found = null;
-  for (const [, src] of html.matchAll(/(?:src|href)="([^"]+\.js)"/g)) if ((found = findKeys(await text(new URL(src, APP))))) break;
+  // 入口のページから、読み込まれるファイルを順にたどる
+  const queue = [APP], seen = new Set(queue); let found = null;
+  while (queue.length && !found && seen.size < 60) {
+    const at = queue.shift(), body = await text(at).catch(() => '');
+    found = at === APP ? null : findKeys(body);
+    for (const m of body.matchAll(/assets\/([\w.-]+\.js)|"\.\/([\w.-]+\.js)"/g)) {
+      const u = new URL(`assets/${m[1] || m[2]}`, APP).href;
+      if (!seen.has(u)) { seen.add(u); queue.push(u); }
+    }
+  }
   if (!found) stop('アプリから接続先を読めませんでした。Claude に知らせてください。');
   const cfg = { ...found, pass };
   try { await rpc(cfg, 'lt_photo_ask_ping', {}); } catch (e) {
