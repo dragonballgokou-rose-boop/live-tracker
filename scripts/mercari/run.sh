@@ -8,7 +8,11 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 git pull --rebase --autostash -q origin main
 # 固まった回が後の回を止め続けないよう、取得は60分で強制的に終わらせる。
 # （launchd は前の回が動いている間は次の回を始めない。macOS には timeout が無いので perl の alarm を使う）
-perl -e 'alarm shift; exec @ARGV' 3600 node scripts/mercari/scrape.mjs || { echo "scrape failed or timed out (exit $?)"; exit 0; }
+if command -v perl >/dev/null 2>&1; then
+  perl -e 'alarm shift; exec @ARGV' 3600 node scripts/mercari/scrape.mjs || { echo "scrape failed or timed out (exit $?)"; exit 0; }
+else
+  node scripts/mercari/scrape.mjs || { echo "scrape failed (exit $?)"; exit 0; }
+fi
 
 FILES="public/photo-rates.json mobile/src/data/photo-rates.json public/mercari-sold.json public/mercari-diag.json public/mercari-candidates.json"
 git add $FILES 2>/dev/null || true
