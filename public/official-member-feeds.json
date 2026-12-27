@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "updatedAt": "2026-12-27T12:51:52.002Z",
+  "updatedAt": "2026-12-27T15:59:13.963Z",
   "feeds": {
     "nogi:36749": {
       "blog": [
@@ -5441,7 +5441,7 @@
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/46: 0 items (sched-html, 39196b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/46: 0 items (sched-html, 38094b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "1998-10-21",
@@ -5541,6 +5541,12 @@
     "saku:48": {
       "blog": [
         {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72331?ima=0000&cd=blog",
+          "title": "#449 今まで会いに来てくれてありがとう！！",
+          "date": "2026-12-27",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobnck48r33dhmd5WzUfo4.jpg"
+        },
+        {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72293?ima=0000&cd=blog",
           "title": "#448 アニラオフショット📸",
           "date": "2026-12-24",
@@ -5605,17 +5611,11 @@
           "title": "#438 Mステ🎵❤️",
           "date": "2026-10-17",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202610/mob8chpk4.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/71413?ima=0000&cd=blog",
-          "title": "#437 STAR⭐️❤️",
-          "date": "2026-10-16",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202610/mobAB1QEk.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/48: 0 items (sched-html, 38542b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/48: 0 items (sched-html, 39288b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "1999-10-13",
@@ -6572,7 +6572,7 @@
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/62: 0 items (sched-html, 39290b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/62: 0 items (sched-html, 39604b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2005-07-07",
