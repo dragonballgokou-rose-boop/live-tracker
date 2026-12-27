@@ -49,7 +49,7 @@ function defaultWho(members: Member[], near?: Place): string {
   const going = near ? members.filter(m => getDayAttendanceStatus(near.liveId, near.date, m.id) === 'going') : [];
   if (going.length === 1) return going[0]!.id;
   const n = new Map<string, number>();
-  for (const [k, v] of buildAttendanceLookup()) if (v === 'going') { const id = k.slice(k.lastIndexOf('|') + 1); n.set(id, (n.get(id) ?? 0) + 1); }
+  for (const [k, v] of buildAttendanceLookup()) if (v === 'going' && !k.includes('#')) { const id = k.slice(k.lastIndexOf('|') + 1); n.set(id, (n.get(id) ?? 0) + 1); }
   return [...members].sort((a, b) => (n.get(b.id) ?? 0) - (n.get(a.id) ?? 0))[0]?.id ?? '';
 }
 
@@ -86,8 +86,8 @@ function rowHtml(live: Live, date: string): string {
     esc(found.length > 1 ? found.map(s => `${s.slot ?? ''}${songsOf(s).length}曲`).join('、') : counts(found[0]!))}</small></span>${CHEVRON}</button>`;
 }
 
-export function bindSetlistRows(back: string, root: ParentNode | null = document.querySelector('.modal-body')): void {
-  const boxes = [...(root?.querySelectorAll<HTMLElement>('[data-set-live]') ?? [])];
+export function bindSetlistRows(back: string, root?: ParentNode): void {
+  const boxes = [...(root ?? document).querySelectorAll<HTMLElement>(root ? '[data-set-live]' : '.modal-body [data-set-live]')];
   const bind = (b: HTMLElement) => b.querySelector('button')?.addEventListener('click', () => openSetlist({ liveId: b.dataset.setLive!, date: b.dataset.setDate!, back }));
   if (setlistsReady()) { boxes.forEach(bind); return; }
   void loadSetlists().then(ok => boxes.forEach(b => {

@@ -515,8 +515,8 @@ export function unsortedSeatsHtml(place: SeatPlace): string {
       <span class="seat-row-icon">${SEAT_ICON}</span><span><b>${esc(seatText(s.seat!))}</b><small>${esc(nick(m))}　押して昼か夜を選ぶ</small></span>${CHEVRON}</button>`).join('')}</div></div>`;
 }
 
-export function bindSeatRows(back: string, root: ParentNode | null = document.querySelector('.modal-body')): void {
-  root?.querySelectorAll<HTMLElement>('[data-seat-live]').forEach(b => b.addEventListener('click', () => {
+export function bindSeatRows(back: string, root?: ParentNode): void {
+  (root ?? document).querySelectorAll<HTMLElement>(root ? '[data-seat-live]' : '.modal-body [data-seat-live]').forEach(b => b.addEventListener('click', () => {
     const place = { liveId: b.dataset.seatLive!, date: b.dataset.seatDate!, back, ...(b.dataset.seatSlot ? { slot: b.dataset.seatSlot as SlotKey } : {}) };
     if (b.dataset.seatMember) openSeat(place, b.dataset.seatMember); else editSeat(place);
   }));
