@@ -1,0 +1,25 @@
+name: Probe official html (temporary)
+on:
+  push:
+    branches: ['claude/member-fix']
+    paths: ['.github/workflows/zz-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'
+          curl -sL -m 40 -A "$UA" 'https://sakurazaka46.com/s/s46/search/artist?ima=0000' > a.html
+          echo "=== artist"; grep -n 'data-member' a.html | wc -l; awk '/data-member/{c++} c>=1&&c<=3' a.html | head -60 | cut -c1-400
+          sleep 2
+          curl -sL -m 40 -A "$UA" 'https://sakurazaka46.com/s/s46/diary/blog/list?ima=0000&ct=47' > b.html
+          echo "=== sakublog"; awk '/com-blog-part/{f=1} f' b.html | head -70 | cut -c1-500
+          sleep 2
+          curl -sL -m 40 -A "$UA" 'https://www.nogizaka46.com/s/n46/api/list/blog?rw=2&st=0&ct=48008' | cut -c1-200
+          curl -sL -m 40 -A "$UA" 'https://www.nogizaka46.com/s/n46/api/list/blog?rw=2&st=0&ct=48008' | sed 's/^[a-zA-Z_]*(//;s/);*$//' | jq '.data[] | .text=(.text|.[0:80])'
+          sleep 2
+          curl -sL -m 40 -A "$UA" 'https://sakurazaka46.com/s/s46/artist/47?ima=0000' > p.html
+          echo "=== profile"; grep -n -A3 -i '<dt\|誕生\|身長\|class="name\|class="kana' p.html | head -60 | cut -c1-300
