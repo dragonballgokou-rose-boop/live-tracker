@@ -293,9 +293,9 @@ console.log('mercari lib: all tests passed');
     ...mk('乃木坂46 M 6期生Special 3種コンプ'),
     ...mk('乃木坂46 M 2026.December-III ダリア 3種コンプ'),
     ...mk('乃木坂46 M 6期生スペシャル2 ヨリ2種'),
-    ...mk('乃木坂46 生写真 M デニムセットアップ 3種コンプ'),
+    ...mk('乃木坂46 生写真 M ふわもこニット 3種コンプ'),
   ];
   const got = findSeriesCandidates(unmatched, cfg.series, cfg.discovery).map(c => c.label);
-  if (got.length !== 1 || got[0] !== 'デニムセットアップ') throw new Error('候補が想定と違う: ' + got.join(','));
+  if (got.length !== 1 || got[0] !== 'ふわもこニット') throw new Error('候補が想定と違う: ' + got.join(','));
   console.log('mercari candidates filter: ok');
 }
