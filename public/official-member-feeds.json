@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "updatedAt": "2026-12-28T00:46:00.019Z",
+  "updatedAt": "2026-12-28T07:52:19.667Z",
   "feeds": {
     "nogi:36749": {
       "blog": [
@@ -2202,6 +2202,11 @@
           "cate": "radio",
           "title": "FM FUJI「沈黙の金曜日」弓木奈於、菅原咲月",
           "dayOfMonth": 25
+        },
+        {
+          "cate": "web",
+          "title": "YouTube「週刊乃木坂ニュース」菅原咲月",
+          "dayOfMonth": 28
         }
       ],
       "errors": [],
@@ -3676,7 +3681,7 @@
         },
         {
           "cate": "radio",
-          "title": "FM FUJI「フニャフニャ伝説」愛宕心響",
+          "title": "FM FUJI「フニャフニャ伝説」愛宕心響、鈴木佑捺",
           "dayOfMonth": 29
         },
         {
@@ -4508,6 +4513,11 @@
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 28
+        },
+        {
+          "cate": "radio",
+          "title": "FM FUJI「フニャフニャ伝説」愛宕心響、鈴木佑捺",
+          "dayOfMonth": 29
         },
         {
           "cate": "tv",
@@ -7890,6 +7900,12 @@
     "saku:78": {
       "blog": [
         {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72333?ima=0000&cd=blog",
+          "title": "🐰🌎",
+          "date": "2026-12-28",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobmrefp05refnv3BoQNt6.jpg"
+        },
+        {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72302?ima=0000&cd=blog",
           "title": "来年は",
           "date": "2026-12-25",
@@ -7954,17 +7970,11 @@
           "title": "6th",
           "date": "2026-11-16",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202611/mobPDD8TS.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/71722?ima=0000&cd=blog",
-          "title": "⚽️📣",
-          "date": "2026-11-06",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202611/mobHFs8jb.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/78: 0 items (sched-html, 35677b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/78: 0 items (sched-html, 35439b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2008-07-20",
