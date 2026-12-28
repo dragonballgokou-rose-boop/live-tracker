@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-28T05:34:54.884Z",
+  "startedAt": "2026-12-28T12:42:34.317Z",
   "dryRun": false,
   "pages": [
     {
@@ -20,15 +20,15 @@
       "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
       "page": 2,
       "status": 200,
-      "items": 117,
-      "sold": 117
+      "items": 118,
+      "sold": 118
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
       "page": 0,
       "status": 200,
       "items": 95,
-      "sold": 95
+      "sold": 80
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
@@ -42,9 +42,9 @@
   "blocked": false,
   "error": "時間の上限（40分）を超えたので、取れた分で打ち切り",
   "timedOut": true,
-  "rawItems": 440,
-  "matched": 291,
-  "unmatchedFresh": 39,
+  "rawItems": 441,
+  "matched": 287,
+  "unmatchedFresh": 40,
   "candidates": [
     {
       "label": "期生全国ツアー",
@@ -69,7 +69,7 @@
     {
       "label": "大感謝祭",
       "members": 6,
-      "items": 9
+      "items": 10
     },
     {
       "label": ".February",
@@ -91,7 +91,7 @@
   "cutsFresh": 0,
   "cutsKept": 0,
   "listingsKept": 404,
-  "finishedAt": "2026-12-28T06:20:14.203Z",
+  "finishedAt": "2026-12-28T13:27:13.697Z",
   "observationsInWindow": 1784,
   "series": [
     {
