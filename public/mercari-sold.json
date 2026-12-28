@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-28T00:14:11.171Z",
+  "updatedAt": "2026-12-28T06:20:14.203Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m85624980325",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "一ノ瀬 美空",
+      "price": 6333,
+      "title": "乃木坂46 一ノ瀬美空 生写真 ダリア ビックリボン 大感謝祭 6種コンプ",
+      "firstSeenAt": "2026-12-28T06:20:14.203Z"
+    },
     {
       "id": "m10091855972",
       "seriesId": "mercari-2026-10-babushka-comp",
