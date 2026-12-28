@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "updatedAt": "2026-12-28T07:52:19.667Z",
+  "updatedAt": "2026-12-28T18:46:14.805Z",
   "feeds": {
     "nogi:36749": {
       "blog": [
@@ -1280,6 +1280,11 @@
         },
         {
           "cate": "tv",
+          "title": "NHK総合・NHK ONE「弾丸旅行でＳＨＯＷＴＩＭＥ！大リーグ超満喫」黒見明香",
+          "dayOfMonth": 30
+        },
+        {
+          "cate": "tv",
           "title": "TBSチャンネル1「乃木坂46アンダードキュメンタリー〜43rdSGアンダーライブ舞台裏〜」",
           "dayOfMonth": 30
         }
@@ -2008,6 +2013,11 @@
           "cate": "radio",
           "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
           "dayOfMonth": 11
+        },
+        {
+          "cate": "book",
+          "title": "「週刊ヤングマガジン」五百城茉央、一ノ瀬美空、鈴木佑捺",
+          "dayOfMonth": 12
         },
         {
           "cate": "book",
@@ -2865,6 +2875,11 @@
         },
         {
           "cate": "book",
+          "title": "「週刊ヤングマガジン」五百城茉央、一ノ瀬美空、鈴木佑捺",
+          "dayOfMonth": 12
+        },
+        {
+          "cate": "book",
           "title": "「TV LIFE」五百城茉央、金川紗耶、川﨑桜",
           "dayOfMonth": 14
         },
@@ -3675,11 +3690,6 @@
           "dayOfMonth": 22
         },
         {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
-        },
-        {
           "cate": "radio",
           "title": "FM FUJI「フニャフニャ伝説」愛宕心響、鈴木佑捺",
           "dayOfMonth": 29
@@ -3882,11 +3892,6 @@
           "cate": "radio",
           "title": "文化放送「乃木坂46の「の」」大越ひなの、一ノ瀬美空",
           "dayOfMonth": 27
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
         }
       ],
       "errors": [],
@@ -4024,11 +4029,6 @@
         },
         {
           "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
-        },
-        {
-          "cate": "tv",
           "title": "TBSチャンネル1「乃木坂46アンダードキュメンタリー〜43rdSGアンダーライブ舞台裏〜」",
           "dayOfMonth": 30
         }
@@ -4044,6 +4044,12 @@
     },
     "nogi:63104": {
       "blog": [
+        {
+          "url": "https://www.nogizaka46.com/s/n46/diary/detail/105121?ima=0000&cd=MEMBER",
+          "title": "お鍋のにおい、鳴るおなか",
+          "date": "2026-12-28T19:45:00",
+          "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202612/mob2fq9b1k6hkfh15N34VK.jpg"
+        },
         {
           "url": "https://www.nogizaka46.com/s/n46/diary/detail/105111?ima=0000&cd=MEMBER",
           "title": "ねがいごと",
@@ -4127,12 +4133,6 @@
           "title": "今あるものの尊さ",
           "date": "2026-05-13T16:03:00",
           "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202605/mobQY6ct0.jpg"
-        },
-        {
-          "url": "https://www.nogizaka46.com/s/n46/diary/detail/104556?ima=0000&cd=MEMBER",
-          "title": "なんとなく鮮やかを纏いたい",
-          "date": "2026-05-01T16:25:00",
-          "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202605/mobx2uwjS.jpg"
         }
       ],
       "schedule": [
@@ -4165,11 +4165,6 @@
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 21
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
         },
         {
           "cate": "tv",
@@ -4309,11 +4304,6 @@
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 21
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
         },
         {
           "cate": "tv",
@@ -4475,6 +4465,11 @@
           "dayOfMonth": 11
         },
         {
+          "cate": "book",
+          "title": "「週刊ヤングマガジン」五百城茉央、一ノ瀬美空、鈴木佑捺",
+          "dayOfMonth": 12
+        },
+        {
           "cate": "web",
           "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
           "dayOfMonth": 14
@@ -4508,11 +4503,6 @@
           "cate": "radio",
           "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
           "dayOfMonth": 25
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
         },
         {
           "cate": "radio",
@@ -4697,11 +4687,6 @@
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 21
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
         }
       ],
       "errors": [],
@@ -4864,11 +4849,6 @@
         },
         {
           "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
-        },
-        {
-          "cate": "tv",
           "title": "TBSチャンネル1「乃木坂46アンダードキュメンタリー〜43rdSGアンダーライブ舞台裏〜」",
           "dayOfMonth": 30
         }
@@ -5025,11 +5005,6 @@
           "cate": "mobile",
           "title": "のぎ動画「ひとりでできるもん セカンド #9」増田三莉音",
           "dayOfMonth": 25
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
         },
         {
           "cate": "tv",
@@ -5197,11 +5172,6 @@
         },
         {
           "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
-        },
-        {
-          "cate": "tv",
           "title": "TBSチャンネル1「乃木坂46アンダードキュメンタリー〜43rdSGアンダーライブ舞台裏〜」",
           "dayOfMonth": 30
         }
@@ -5358,11 +5328,6 @@
           "cate": "radio",
           "title": "文化放送「レコメン！」矢田萌華",
           "dayOfMonth": 28
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 28
         }
       ],
       "errors": [],
@@ -5451,7 +5416,7 @@
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/46: 0 items (sched-html, 38094b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/46: 0 items (sched-html, 38090b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "1998-10-21",
@@ -5538,7 +5503,7 @@
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/47: 0 items (sched-html, 33714b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/47: 0 items (sched-html, 33734b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2001-08-29",
@@ -5550,6 +5515,24 @@
     },
     "saku:48": {
       "blog": [
+        {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72345?ima=0000&cd=blog",
+          "title": "#452 冬の大運動会⛄️",
+          "date": "2026-12-28",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobvobedjttpc8v5yrsAPu.jpg"
+        },
+        {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72344?ima=0000&cd=blog",
+          "title": "#451 音楽番組🌸✨",
+          "date": "2026-12-28",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobc5835k3top5p4T79KAP.jpg"
+        },
+        {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72337?ima=0000&cd=blog",
+          "title": "#450 そこさく大感謝🌸",
+          "date": "2026-12-28",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobrovbq8jlu7a94QZCM7w.jpg"
+        },
         {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72331?ima=0000&cd=blog",
           "title": "#449 今まで会いに来てくれてありがとう！！",
@@ -5603,29 +5586,11 @@
           "title": "#441 ←カラオケの十八番",
           "date": "2026-11-10",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202611/mobgpqYeh.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/71724?ima=0000&cd=blog",
-          "title": "#440 B.L.T. 12月号🎉",
-          "date": "2026-11-07",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202611/mobKOXduS.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/71480?ima=0000&cd=blog",
-          "title": "#439 まつり考案グッズ💚💛",
-          "date": "2026-10-23",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202610/mobqx0MLM.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/71425?ima=0000&cd=blog",
-          "title": "#438 Mステ🎵❤️",
-          "date": "2026-10-17",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202610/mob8chpk4.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/48: 0 items (sched-html, 39288b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/48: 0 items (sched-html, 39973b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "1999-10-13",
@@ -5712,7 +5677,7 @@
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/50: 0 items (sched-html, 36903b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/50: 0 items (sched-html, 36916b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2001-07-10",
@@ -5724,6 +5689,12 @@
     },
     "saku:51": {
       "blog": [
+        {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72341?ima=0000&cd=blog",
+          "title": "おいしいもの",
+          "date": "2026-12-28",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mob3neibe6oshs99isXSe3.jpg"
+        },
         {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72328?ima=0000&cd=blog",
           "title": "冬なのに夏",
@@ -5789,17 +5760,11 @@
           "title": "麦茶始めました。",
           "date": "2026-05-11",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202605/mobhymwBB.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/68914?ima=0000&cd=blog",
-          "title": "副キャプテン",
-          "date": "2026-04-11",
-          "thumbnail": "https://sakurazaka46.com/files/14/s46/img/blog-thumb-empty.png"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/51: 0 items (sched-html, 35280b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/51: 0 items (sched-html, 35519b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2005-09-28",
@@ -6147,7 +6112,7 @@
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/56: 0 items (sched-html, 35110b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/56: 0 items (sched-html, 34261b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2002-12-19",
@@ -6495,7 +6460,7 @@
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/61: 0 items (sched-html, 37708b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/61: 0 items (sched-html, 36859b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2004-07-25",
@@ -6582,7 +6547,7 @@
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/62: 0 items (sched-html, 39604b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/62: 0 items (sched-html, 39589b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2005-07-07",
@@ -6594,6 +6559,12 @@
     },
     "saku:63": {
       "blog": [
+        {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72342?ima=0000&cd=blog",
+          "title": "愛！！！",
+          "date": "2026-12-28",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobn8qrc0grdkis3nZuTlf.jpg"
+        },
         {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72314?ima=0000&cd=blog",
           "title": "あいりサンタからのプレゼント",
@@ -6659,17 +6630,11 @@
           "title": "お気に入りのカメラ",
           "date": "2026-06-22",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202606/mob0Fwktn.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/69301?ima=0000&cd=blog",
-          "title": "5歳と21歳",
-          "date": "2026-05-13",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202605/mobWZ1qlq.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/63: 0 items (sched-html, 42551b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/63: 0 items (sched-html, 42732b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2005-04-12",
@@ -7365,7 +7330,7 @@
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/71: 0 items (sched-html, 36014b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/71: 0 items (sched-html, 34877b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2006-03-09",
@@ -7552,6 +7517,12 @@
     "saku:74": {
       "blog": [
         {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72338?ima=0000&cd=blog",
+          "title": "🐱🐱🐱",
+          "date": "2026-12-28",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobmanq70dp60j87NiCOGL.jpg"
+        },
+        {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72313?ima=0000&cd=blog",
           "title": "プレゼントは、",
           "date": "2026-12-25",
@@ -7616,17 +7587,11 @@
           "title": "🎂",
           "date": "2026-11-19",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202611/mob8wISfa.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/71777?ima=0000&cd=blog",
-          "title": "💌",
-          "date": "2026-11-10",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202611/mobjfuASZ.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/74: 0 items (sched-html, 33671b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/74: 0 items (sched-html, 33512b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2007-09-16",
@@ -7900,6 +7865,12 @@
     "saku:78": {
       "blog": [
         {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72340?ima=0000&cd=blog",
+          "title": "半袖半ズボン",
+          "date": "2026-12-28",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobld7abkvbbfjfdxOqclB.jpg"
+        },
+        {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72333?ima=0000&cd=blog",
           "title": "🐰🌎",
           "date": "2026-12-28",
@@ -7964,17 +7935,11 @@
           "title": "青い日々",
           "date": "2026-11-20",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202611/mobaR0WrV.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/71872?ima=0000&cd=blog",
-          "title": "6th",
-          "date": "2026-11-16",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202611/mobPDD8TS.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/78: 0 items (sched-html, 35439b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/78: 0 items (sched-html, 34764b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2008-07-20",
