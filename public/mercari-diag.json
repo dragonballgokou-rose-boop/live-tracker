@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-28T23:37:37.811Z",
+  "startedAt": "2026-12-29T05:37:50.777Z",
   "dryRun": false,
   "pages": [
     {
@@ -14,7 +14,7 @@
       "page": 1,
       "status": 200,
       "items": 113,
-      "sold": 103
+      "sold": 113
     },
     {
       "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
@@ -29,6 +29,13 @@
       "status": 200,
       "items": 97,
       "sold": 97
+    },
+    {
+      "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
+      "page": 1,
+      "status": 200,
+      "items": 0,
+      "sold": 0
     }
   ],
   "pageErrors": [],
@@ -36,7 +43,7 @@
   "error": "時間の上限（40分）を超えたので、取れた分で打ち切り",
   "timedOut": true,
   "rawItems": 443,
-  "matched": 283,
+  "matched": 291,
   "unmatchedFresh": 39,
   "candidates": [
     {
@@ -84,8 +91,8 @@
   "cutsFresh": 0,
   "cutsKept": 0,
   "listingsKept": 404,
-  "finishedAt": "2026-12-29T00:26:34.794Z",
-  "observationsInWindow": 1786,
+  "finishedAt": "2026-12-29T06:26:48.744Z",
+  "observationsInWindow": 1788,
   "series": [
     {
       "id": "mercari-2026-dahlia-bigribbon-comp",

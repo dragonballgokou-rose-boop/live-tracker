@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-29T00:26:34.794Z",
+  "updatedAt": "2026-12-29T06:26:48.744Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m62070792027",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "柴田 柚菜",
+      "price": 1555,
+      "title": "乃木坂46 柴田柚菜 生写真 ダリア ビックリボン 大感謝祭 6種コンプ",
+      "firstSeenAt": "2026-12-29T06:26:48.744Z"
+    },
+    {
+      "id": "m85999565903",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "池田 瑛紗",
+      "price": 13333,
+      "title": "乃木坂46 池田瑛紗 ダリア ビックリボン コンプ",
+      "firstSeenAt": "2026-12-29T06:26:48.744Z"
+    },
     {
       "id": "m16190407127",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
