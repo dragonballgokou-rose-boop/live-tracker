@@ -1,8 +1,176 @@
 {
-  "updatedAt": "2026-12-29T12:57:10.393Z",
+  "updatedAt": "2026-12-29T23:56:26.799Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m11242931764",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "金川 紗耶",
+      "price": 499,
+      "title": "乃木坂46 金川紗耶　アウター×スカート　コンプ　1",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m11557710144",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "金川 紗耶",
+      "price": 555,
+      "title": "乃木坂46 金川紗耶 アウター×スカート コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m14150053927",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "小津 玲奈",
+      "price": 555,
+      "title": "乃木坂46　小津玲奈　生写真　ブレザー　コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m15178052189",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "柴田 柚菜",
+      "price": 555,
+      "title": "柴田柚菜 乃木坂46 生写真 デニムセットアップ コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m19078613737",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "柴田 柚菜",
+      "price": 666,
+      "title": "乃木坂46 柴田柚菜　アウター×スカート 生写真コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m28150246501",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "井上 和",
+      "price": 2500,
+      "title": "井*）様 乃木坂46 井上和 生写真 アウタースカート コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m30044982183",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "筒井 あやめ",
+      "price": 999,
+      "title": "乃木坂46 筒井あやめ バブーシュカ生写真コンプ&缶バッチセット",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m32344348104",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "林 瑠奈",
+      "price": 999,
+      "title": "乃木坂46 生写真 アウター×スカート　林瑠奈　コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m47884181236",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "大越 ひなの",
+      "price": 1555,
+      "title": "大越ひなの アウター×スカート コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m53719449471",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "一ノ瀬 美空",
+      "price": 1888,
+      "title": "乃木坂46 生写真 一ノ瀬美空 デニムセットアップ コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m65782099788",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "冨里 奈央",
+      "price": 999,
+      "title": "冨里奈央 アウター×スカート コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m66107620476",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "瀬戸口 心月",
+      "price": 1999,
+      "title": "乃木坂46 瀬戸口心月 生写真 アウター×スカート コンプ　京都",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m68522516518",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "愛宕 心響",
+      "price": 600,
+      "title": "愛宕心響 ビックリボン コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m71452030907",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "増田 三莉音",
+      "price": 1300,
+      "title": "増田三莉音 アウター×スカート コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m73238019755",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "一ノ瀬 美空",
+      "price": 2888,
+      "title": "乃木坂46 大感謝祭2026　生写真　ダリア　一ノ瀬美空　コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m77305068679",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "小川 彩",
+      "price": 2511,
+      "title": "乃木坂46 小川彩 生写真 大感謝祭 ダリア コンプ ①",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m83478532996",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "増田 三莉音",
+      "price": 1444,
+      "title": "乃木坂46 生写真 増田三莉音 6期生スペシャル3 コンプ 3枚",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m85032969165",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "金川 紗耶",
+      "price": 1200,
+      "title": "乃木坂46 金川紗耶 生写真 ダリア ビックリボン 大感謝祭 コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m89813997311",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "金川 紗耶",
+      "price": 555,
+      "title": "乃木坂　生写真　アウター×スカート 3種コンプ　金川紗耶",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m90946555825",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "一ノ瀬 美空",
+      "price": 1999,
+      "title": "乃木坂46 生写真　12/19会場限定　3種コンプ 　ビックリボン　一ノ瀬美空",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
+    {
+      "id": "m92002147128",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "大越 ひなの",
+      "price": 1555,
+      "title": "乃木坂46 大越ひなの 生写真 アウター×スカート3種コンプ",
+      "firstSeenAt": "2026-12-29T23:56:26.799Z"
+    },
     {
       "id": "m10018793760",
       "seriesId": "mercari-2026-december4-outer-skirt-comp",
