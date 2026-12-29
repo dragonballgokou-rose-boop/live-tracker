@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-28T13:27:13.697Z",
+  "updatedAt": "2026-12-29T00:26:34.794Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m16190407127",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "矢田 萌華",
+      "price": 2222,
+      "title": "乃木坂46 生写真 ダリア ビッグリボン 2種コンプ 大感謝祭 矢田萌華",
+      "firstSeenAt": "2026-12-29T00:26:34.794Z"
+    },
+    {
+      "id": "m71093589391",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "一ノ瀬 美空",
+      "price": 2666,
+      "title": "乃木坂46 生写真 大感謝祭 ダリア コンプ 一ノ瀬美空",
+      "firstSeenAt": "2026-12-29T00:26:34.794Z"
+    },
     {
       "id": "m85624980325",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
