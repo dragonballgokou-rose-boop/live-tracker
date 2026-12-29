@@ -1,8 +1,2796 @@
 {
-  "updatedAt": "2026-12-29T06:26:48.744Z",
+  "updatedAt": "2026-12-29T12:57:10.393Z",
   "windowDays": 30,
   "note": "ヨリ・チュウ・ヒキのばら売り。kind は single（1枚）か pair（2枚組）。stats は売れた物、listingStats は出品中。件数が3件より少ない物は few。2枚組は1枚の値段に混ぜない。",
-  "items": [],
-  "stats": [],
-  "listingStats": []
+  "items": [
+    {
+      "id": "m33954872751",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "中西 アルノ",
+      "price": 1555,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ダリア 中西アルノ ヨリ ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m89265921598",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "五百城 茉央",
+      "price": 999,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ビックリボン 五百城茉央 チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m15010323911",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "遠藤 さくら",
+      "price": 1999,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ビックリボン 遠藤さくら ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m25056551361",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "海邉 朱莉",
+      "price": 1222,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ダリア 海邉朱莉 ヨリ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m51776335153",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "井上 和",
+      "price": 3999,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ビックリボン 井上和 ヨリ チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m29793149534",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "冨里 奈央",
+      "price": 444,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ダリア 冨里奈央 チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m66929918637",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "岡本 姫奈",
+      "price": 444,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ダリア 岡本姫奈 ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m43793627725",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "筒井 あやめ",
+      "price": 777,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ダリア 筒井あやめ ヨリ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m24370784206",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "金川 紗耶",
+      "price": 666,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ダリア 金川紗耶 ヨリ ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m84884366022",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "海邉 朱莉",
+      "price": 1222,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ダリア 海邉朱莉 ヨリ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m93359325772",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "井上 和",
+      "price": 3999,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ダリア 井上和 チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m45080205563",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "小川 彩",
+      "price": 1555,
+      "title": "乃木坂46 感謝祭 会場限定 生写真 ダリア 小川彩 ヨリ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m51313326000",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "海邉 朱莉",
+      "price": 1888,
+      "title": "乃木坂46 海邉朱莉 生写真 ダリア ヨリチュウ ビッグリボン チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m34994911099",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "増田 三莉音",
+      "price": 1888,
+      "title": "乃木坂46 増田三莉音 生写真 ダリア ヨリ ヒキ ビッグリボン ヨリ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m62475619446",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "矢田 萌華",
+      "price": 999,
+      "title": "乃木坂46 矢田萌華 生写真 ダリア チュウ ヒキ ビッグリボン チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m95187434332",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "森平 麗心",
+      "price": 1222,
+      "title": "乃木坂46 森平麗心 生写真 ビッグリボン ヨリ ダリア ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m76216058652",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "小川 彩",
+      "price": 1666,
+      "title": "乃木坂46 小川彩 ビッグリボン ヨリ ダリア ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m92779759479",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "小津 玲奈",
+      "price": 500,
+      "title": "乃木坂46 小津玲奈 生写真 ダリア ヨリチュウ ビッグリボン チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m88081064486",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "井上 和",
+      "price": 9483,
+      "title": "乃木坂46 井上和 生写真 ダリア 2種チュウ、ヨリ　セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m67239589413",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "筒井 あやめ",
+      "price": 555,
+      "title": "乃木坂46 生写真 筒井あやめ ダリア チュウ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m93279449032",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "矢田 萌華",
+      "price": 777,
+      "title": "矢田萌華 乃木坂46 ダリア 大感謝祭2026 生写真 ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m34383652332",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "森平 麗心",
+      "price": 2222,
+      "title": "森平麗心 乃木坂46 ダリア 大感謝祭2026 生写真 チュウ ヒキ セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m22490046925",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "増田 三莉音",
+      "price": 666,
+      "title": "乃木坂46 生写真 増田三莉音 ビックリボン ヒキ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m15374592246",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "五百城 茉央",
+      "price": 1111,
+      "title": "乃木坂46 生写真 五百城茉央 ビックリボン チュウ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m51380038665",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "遠藤 さくら",
+      "price": 1666,
+      "title": "乃木坂46 生写真 遠藤さくら ビックリボン ヒキ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m39470850234",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "中西 アルノ",
+      "price": 1777,
+      "title": "乃木坂46 中西アルノ 生写真 ビッグリボン ヨリ チュウ セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m69182613934",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "瀬戸口 心月",
+      "price": 1999,
+      "title": "瀬戸口心月　ブレザー　セミコンプ　ヨリ　チュウ　6期生全国ツアー2026",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m83921850299",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "川端 晃菜",
+      "price": 300,
+      "title": "川端晃菜　ブレザー　セミコンプ　ヨリ　チュウ　生写真　6期生全国ツアー2026",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m92434688802",
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "大越 ひなの",
+      "price": 1799,
+      "title": "大越ひなの　ブレザー　セミコンプ　チュウ　ヒキ　生写真　6期生全国ツアー2026",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m75212596487",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "大越 ひなの",
+      "price": 1666,
+      "title": "乃木坂46 生写真 大越ひなの 6期生スペシャル3 市営ダンスホール チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m36475948148",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "price": 1444,
+      "title": "乃木坂46 生写真 瀬戸口心月 6期生スペシャル3 市営ダンスホール ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m77035024046",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "海邉 朱莉",
+      "price": 1700,
+      "title": "海邉朱莉　セミコンプ　ヨリ　チュウ　6期生スペシャル3 市営ダンスホール　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m51270360218",
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "筒井 あやめ",
+      "price": 699,
+      "title": "筒井あやめ　生写真　スペシャル衣装48 ヨリヒキ　セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m56671405539",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "井上 和",
+      "price": 1777,
+      "title": "乃木坂46 井上和 生写真 アウター×スカート チュウ・ヨリ　セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m12037793147",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "林 瑠奈",
+      "price": 666,
+      "title": "乃木坂46 林瑠奈 生写真 アウター×スカート ヨリチュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m54668840714",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "一ノ瀬 美空",
+      "price": 666,
+      "title": "乃木坂46 一ノ瀬美空 生写真 アウター×スカート　チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m80840346596",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "小川 彩",
+      "price": 555,
+      "title": "乃木坂46 生写真 小川彩 アウター×スカート チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m70200091123",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "中西 アルノ",
+      "price": 500,
+      "title": "乃木坂46 中西アルノ アウター×スカート 生写真　ヨリ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m98473636058",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "瀬戸口 心月",
+      "price": 980,
+      "title": "乃木坂46 瀬戸口心月 生写真 アウター×スカート ヨリ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m26452336093",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "金川 紗耶",
+      "price": 300,
+      "title": "乃木坂46 金川紗耶 2026.December-IV アウター×スカート ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m20779331567",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "井上 和",
+      "price": 2100,
+      "title": "井上和　セミコンプ　ヨリ　チュウ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m87005357111",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "五百城 茉央",
+      "price": 1500,
+      "title": "五百城茉央　セミコンプ　チュウ　ヒキ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m14698801291",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "小川 彩",
+      "price": 1100,
+      "title": "小川彩　セミコンプ　チュウ　ヒキ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m42643001916",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "海邉 朱莉",
+      "price": 900,
+      "title": "海邉朱莉　セミコンプ　ヨリ　チュウ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m68103880087",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "遠藤 さくら",
+      "price": 3200,
+      "title": "遠藤さくら　セミコンプ　ヨリ　チュウ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m21763801140",
+      "seriesId": "mercari-2026-10-detective-comp",
+      "member": "小川 彩",
+      "price": 2099,
+      "title": "あ*様 乃木坂　生写真　小川彩　探偵　セミコンプ　ヨリチュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m13913530873",
+      "seriesId": "mercari-2026-10-detective-comp",
+      "member": "中西 アルノ",
+      "price": 999,
+      "title": "乃木坂46 中西アルノ 生写真 探偵 ヨリヒキヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m20266608291",
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "森平 麗心",
+      "price": 300,
+      "title": "【新品】乃木坂46 森平麗心 スペシャル衣装48生写真 チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m71015550997",
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "海邉 朱莉",
+      "price": 500,
+      "title": "乃木坂46 海邉朱莉 生写真 スペシャル衣装48 ヨリ ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m28398147300",
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "五百城 茉央",
+      "price": 888,
+      "title": "乃木坂46 生写真 スペシャル衣装48 五百城茉央 セミコンプ(ヨリ・ヒキ)",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m55173544634",
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "小川 彩",
+      "price": 1222,
+      "title": "乃木坂46 生写真 スペシャル衣装48 小川彩 セミコンプ(ヨリ・ヒキ)",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m67287969359",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "井上 和",
+      "price": 1777,
+      "title": "乃木坂46 井上和 生写真 バブーシュカ ヨリ ヒキ セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m60949602849",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "賀喜 遥香",
+      "price": 1777,
+      "title": "乃木坂46 賀喜遥香　バブーシュカ 生写真 ヨリ チュウ セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m29767074709",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "菅原 咲月",
+      "price": 1444,
+      "title": "乃木坂46 生写真 バブーシュカ 菅原咲月 ヨリ　チュウ セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m53256765306",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "増田 三莉音",
+      "price": 888,
+      "title": "乃木坂46 生写真 増田三莉音 ダリア ヨリ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m46471096585",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "池田 瑛紗",
+      "price": 1222,
+      "title": "乃木坂46 生写真 池田瑛紗 ビックリボン チュウ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m88325418134",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 1666,
+      "title": "乃木坂46 生写真 愛宕心響 6期生スペシャル3 桜橋を教えてくれた チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m62962489641",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "price": 1222,
+      "title": "乃木坂46 生写真 愛宕心響 6期生スペシャル3 市営ダンスホール ヨリ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m79596245924",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "大越 ひなの",
+      "price": 1555,
+      "title": "乃木坂46 生写真 大越ひなの 6期生スペシャル3 桜橋を教えてくれた ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m68550033911",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "price": 1444,
+      "title": "乃木坂46 生写真 瀬戸口心月 6期生スペシャル3 桜橋を教えてくれた ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m81109258933",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "瀬戸口 心月",
+      "price": 1222,
+      "title": "乃木坂46 生写真 瀬戸口心月 ビックリボン チュウ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m64172592387",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "中西 アルノ",
+      "price": 1333,
+      "title": "乃木坂46 生写真 中西アルノ ビックリボン ヨリ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m98178599550",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "一ノ瀬 美空",
+      "price": 1111,
+      "title": "乃木坂46 生写真 一ノ瀬美空 ビックリボン ヒキ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m46652368710",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "筒井 あやめ",
+      "price": 777,
+      "title": "乃木坂46 生写真 筒井あやめ ビックリボン チュウ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m92777754324",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "菅原 咲月",
+      "price": 1111,
+      "title": "乃木坂46 生写真 菅原咲月 ダリア チュウ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m89305000914",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "菅原 咲月",
+      "price": 1333,
+      "title": "乃木坂46 生写真 菅原咲月 ダリア ヨリ 1枚",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m87565782712",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "賀喜 遥香",
+      "price": 2800,
+      "title": "賀喜遥香　セミコンプ　ヨリ　チュウ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m15636582203",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "伊藤 理々杏",
+      "price": 400,
+      "title": "伊藤理々杏　セミコンプ　ヨリ　チュウ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m49291398539",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "黒見 明香",
+      "price": 333,
+      "title": "乃木坂46 黒見明香 バブーシュカ 生写真 ヨリ ヒキ セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m55070608801",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "黒見 明香",
+      "price": 500,
+      "title": "黒見明香　ヨリ　ヒキ　セミコンプ　② デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m13677817188",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "黒見 明香",
+      "price": 500,
+      "title": "黒見明香　セミコンプ　ヨリ　ヒキ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m24461877822",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "菅原 咲月",
+      "price": 1500,
+      "title": "乃木坂46 生写真 バブーシュカ 菅原咲月 ヨリ　チュウ セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m70478253649",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "菅原 咲月",
+      "price": 1650,
+      "title": "菅原咲月　チュウ、ヒキ　セミコンプ　ダリア　乃木坂46 生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m41128285550",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "川﨑 桜",
+      "price": 1600,
+      "title": "川﨑桜　セミコンプ　チュウ　ヒキ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m37407821645",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "川﨑 桜",
+      "price": 2222,
+      "title": "乃木坂46 生写真 ダリア 川﨑桜 セミコンプ ヨリチュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m87436214165",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "池田 瑛紗",
+      "price": 3555,
+      "title": "乃木坂46 池田瑛紗 生写真 ビックリボン チュウ ヒキ セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m89275925363",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "長嶋 凛桜",
+      "price": 400,
+      "title": "長嶋凛桜　セミコンプ　ヨリ　ヒキ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m35807630012",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "田村 真佑",
+      "price": 777,
+      "title": "乃木坂46 田村真佑 生写真 大感謝祭　ビックリボンセミコンプ　ヨリ　ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m55275828413",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "田村 真佑",
+      "price": 500,
+      "title": "乃木坂46 田村真佑 生写真 バブーシュカ セミコンプ　ヨリチュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m53469076382",
+      "seriesId": "mercari-2026-10-detective-comp",
+      "member": "田村 真佑",
+      "price": 333,
+      "title": "乃木坂46 生写真 探偵　田村真佑 チュウ ヒキ セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m84397039295",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "田村 真佑",
+      "price": 600,
+      "title": "田村真佑　セミコンプ　チュウ　ヒキ　② デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m54738399421",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "田村 真佑",
+      "price": 600,
+      "title": "田村真佑　セミコンプ　チュウ　ヒキ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m53248535817",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "筒井 あやめ",
+      "price": 600,
+      "title": "乃木坂46 筒井あやめ 生写真 バブーシュカ セミコンプ　チュウヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m48223635437",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "筒井 あやめ",
+      "price": 698,
+      "title": "乃木坂46 筒井あやめ 生写真 バブーシュカ チュウヒキ セミコンプ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "hiki"
+      ],
+      "status": "on_sale",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m36871237876",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "賀喜 遥香",
+      "price": 1350,
+      "title": "乃木坂46 生写真 アウター×スカート 賀喜遥香 ヨリ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m60294927411",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "賀喜 遥香",
+      "price": 999,
+      "title": "乃木坂46 賀喜遥香 生写真 アウター×スカート ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m70943847845",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "賀喜 遥香",
+      "price": 2500,
+      "title": "乃木坂46 賀喜遥香 生写真 デニムセットアップ ヨリ ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "hiki",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m23182416629",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "賀喜 遥香",
+      "price": 999,
+      "title": "乃木坂46 賀喜遥香 生写真 アウター×スカート ヒキ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "hiki"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m97643607754",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "賀喜 遥香",
+      "price": 1400,
+      "title": "乃木坂46 生写真 バブーシュカ 賀喜遥香　ヨリチュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m35287692386",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "賀喜 遥香",
+      "price": 1200,
+      "title": "賀喜遥香　チュウ　デニムセットアップ　生写真",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "chu"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m11797165328",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "賀喜 遥香",
+      "price": 1100,
+      "title": "ち*迎様 乃木坂46　賀喜遥香 『デニムセットアップ』 生写真 １枚 (ヨリ)",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "single",
+      "cuts": [
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    },
+    {
+      "id": "m81618284371",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "賀喜 遥香",
+      "price": 3333,
+      "title": "【匿名配送】　賀喜遥香 乃木坂46 生写真 デニムセットアップ ヨリ　チュウ",
+      "firstSeenAt": "2026-12-29T12:57:10.393Z",
+      "kind": "pair",
+      "cuts": [
+        "chu",
+        "yori"
+      ],
+      "status": "sold",
+      "lastSeenAt": "2026-12-29T12:57:10.393Z"
+    }
+  ],
+  "stats": [
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "中西 アルノ",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 1555,
+          "n": 1,
+          "low": 1555,
+          "high": 1555,
+          "few": true,
+          "ids": [
+            "m33954872751"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "五百城 茉央",
+      "single": {
+        "chu": {
+          "median": 1055,
+          "n": 2,
+          "low": 999,
+          "high": 1111,
+          "few": true,
+          "ids": [
+            "m89265921598",
+            "m15374592246"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "遠藤 さくら",
+      "single": {
+        "hiki": {
+          "median": 1833,
+          "n": 2,
+          "low": 1666,
+          "high": 1999,
+          "few": true,
+          "ids": [
+            "m15010323911",
+            "m51380038665"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "hiki"
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "海邉 朱莉",
+      "single": {
+        "yori": {
+          "median": 1222,
+          "n": 2,
+          "low": 1222,
+          "high": 1222,
+          "few": true,
+          "ids": [
+            "m25056551361",
+            "m84884366022"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "yori"
+    },
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "井上 和",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 3999,
+          "n": 1,
+          "low": 3999,
+          "high": 3999,
+          "few": true,
+          "ids": [
+            "m51776335153"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "冨里 奈央",
+      "single": {
+        "chu": {
+          "median": 444,
+          "n": 1,
+          "low": 444,
+          "high": 444,
+          "few": true,
+          "ids": [
+            "m29793149534"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "岡本 姫奈",
+      "single": {
+        "hiki": {
+          "median": 444,
+          "n": 1,
+          "low": 444,
+          "high": 444,
+          "few": true,
+          "ids": [
+            "m66929918637"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "hiki"
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "筒井 あやめ",
+      "single": {
+        "yori": {
+          "median": 777,
+          "n": 1,
+          "low": 777,
+          "high": 777,
+          "few": true,
+          "ids": [
+            "m43793627725"
+          ]
+        },
+        "chu": {
+          "median": 555,
+          "n": 1,
+          "low": 555,
+          "high": 555,
+          "few": true,
+          "ids": [
+            "m67239589413"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "yori"
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "金川 紗耶",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 666,
+          "n": 1,
+          "low": 666,
+          "high": 666,
+          "few": true,
+          "ids": [
+            "m24370784206"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "井上 和",
+      "single": {
+        "chu": {
+          "median": 3999,
+          "n": 1,
+          "low": 3999,
+          "high": 3999,
+          "few": true,
+          "ids": [
+            "m93359325772"
+          ]
+        }
+      },
+      "pair": {
+        "chu+yori": {
+          "median": 9483,
+          "n": 1,
+          "low": 9483,
+          "high": 9483,
+          "few": true,
+          "ids": [
+            "m88081064486"
+          ]
+        }
+      },
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "小川 彩",
+      "single": {
+        "yori": {
+          "median": 1555,
+          "n": 1,
+          "low": 1555,
+          "high": 1555,
+          "few": true,
+          "ids": [
+            "m45080205563"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "yori"
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "海邉 朱莉",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 1888,
+          "n": 1,
+          "low": 1888,
+          "high": 1888,
+          "few": true,
+          "ids": [
+            "m51313326000"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "増田 三莉音",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 1888,
+          "n": 1,
+          "low": 1888,
+          "high": 1888,
+          "few": true,
+          "ids": [
+            "m34994911099"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "矢田 萌華",
+      "single": {},
+      "pair": {
+        "chu+hiki": {
+          "median": 999,
+          "n": 1,
+          "low": 999,
+          "high": 999,
+          "few": true,
+          "ids": [
+            "m62475619446"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "森平 麗心",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 1222,
+          "n": 1,
+          "low": 1222,
+          "high": 1222,
+          "few": true,
+          "ids": [
+            "m95187434332"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "小川 彩",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 1666,
+          "n": 1,
+          "low": 1666,
+          "high": 1666,
+          "few": true,
+          "ids": [
+            "m76216058652"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "小津 玲奈",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 500,
+          "n": 1,
+          "low": 500,
+          "high": 500,
+          "few": true,
+          "ids": [
+            "m92779759479"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "矢田 萌華",
+      "single": {
+        "hiki": {
+          "median": 777,
+          "n": 1,
+          "low": 777,
+          "high": 777,
+          "few": true,
+          "ids": [
+            "m93279449032"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "hiki"
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "森平 麗心",
+      "single": {},
+      "pair": {
+        "chu+hiki": {
+          "median": 2222,
+          "n": 1,
+          "low": 2222,
+          "high": 2222,
+          "few": true,
+          "ids": [
+            "m34383652332"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "増田 三莉音",
+      "single": {
+        "hiki": {
+          "median": 666,
+          "n": 1,
+          "low": 666,
+          "high": 666,
+          "few": true,
+          "ids": [
+            "m22490046925"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "hiki"
+    },
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "中西 アルノ",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 1777,
+          "n": 1,
+          "low": 1777,
+          "high": 1777,
+          "few": true,
+          "ids": [
+            "m39470850234"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "瀬戸口 心月",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 1999,
+          "n": 1,
+          "low": 1999,
+          "high": 1999,
+          "few": true,
+          "ids": [
+            "m69182613934"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "川端 晃菜",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 300,
+          "n": 1,
+          "low": 300,
+          "high": 300,
+          "few": true,
+          "ids": [
+            "m83921850299"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-6th-blazer-comp",
+      "member": "大越 ひなの",
+      "single": {},
+      "pair": {
+        "chu+hiki": {
+          "median": 1799,
+          "n": 1,
+          "low": 1799,
+          "high": 1799,
+          "few": true,
+          "ids": [
+            "m92434688802"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "大越 ひなの",
+      "single": {
+        "chu": {
+          "median": 1666,
+          "n": 1,
+          "low": 1666,
+          "high": 1666,
+          "few": true,
+          "ids": [
+            "m75212596487"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "single": {
+        "hiki": {
+          "median": 1444,
+          "n": 1,
+          "low": 1444,
+          "high": 1444,
+          "few": true,
+          "ids": [
+            "m36475948148"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "hiki"
+    },
+    {
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "海邉 朱莉",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 1700,
+          "n": 1,
+          "low": 1700,
+          "high": 1700,
+          "few": true,
+          "ids": [
+            "m77035024046"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "筒井 あやめ",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 699,
+          "n": 1,
+          "low": 699,
+          "high": 699,
+          "few": true,
+          "ids": [
+            "m51270360218"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "井上 和",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 1777,
+          "n": 1,
+          "low": 1777,
+          "high": 1777,
+          "few": true,
+          "ids": [
+            "m56671405539"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "林 瑠奈",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 666,
+          "n": 1,
+          "low": 666,
+          "high": 666,
+          "few": true,
+          "ids": [
+            "m12037793147"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "一ノ瀬 美空",
+      "single": {
+        "chu": {
+          "median": 666,
+          "n": 1,
+          "low": 666,
+          "high": 666,
+          "few": true,
+          "ids": [
+            "m54668840714"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "小川 彩",
+      "single": {
+        "chu": {
+          "median": 555,
+          "n": 1,
+          "low": 555,
+          "high": 555,
+          "few": true,
+          "ids": [
+            "m80840346596"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "中西 アルノ",
+      "single": {
+        "yori": {
+          "median": 500,
+          "n": 1,
+          "low": 500,
+          "high": 500,
+          "few": true,
+          "ids": [
+            "m70200091123"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "yori"
+    },
+    {
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "瀬戸口 心月",
+      "single": {
+        "yori": {
+          "median": 980,
+          "n": 1,
+          "low": 980,
+          "high": 980,
+          "few": true,
+          "ids": [
+            "m98473636058"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "yori"
+    },
+    {
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "金川 紗耶",
+      "single": {
+        "hiki": {
+          "median": 300,
+          "n": 1,
+          "low": 300,
+          "high": 300,
+          "few": true,
+          "ids": [
+            "m26452336093"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "hiki"
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "井上 和",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 2100,
+          "n": 1,
+          "low": 2100,
+          "high": 2100,
+          "few": true,
+          "ids": [
+            "m20779331567"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "五百城 茉央",
+      "single": {},
+      "pair": {
+        "chu+hiki": {
+          "median": 1500,
+          "n": 1,
+          "low": 1500,
+          "high": 1500,
+          "few": true,
+          "ids": [
+            "m87005357111"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "小川 彩",
+      "single": {},
+      "pair": {
+        "chu+hiki": {
+          "median": 1100,
+          "n": 1,
+          "low": 1100,
+          "high": 1100,
+          "few": true,
+          "ids": [
+            "m14698801291"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "海邉 朱莉",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 900,
+          "n": 1,
+          "low": 900,
+          "high": 900,
+          "few": true,
+          "ids": [
+            "m42643001916"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "遠藤 さくら",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 3200,
+          "n": 1,
+          "low": 3200,
+          "high": 3200,
+          "few": true,
+          "ids": [
+            "m68103880087"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-10-detective-comp",
+      "member": "小川 彩",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 2099,
+          "n": 1,
+          "low": 2099,
+          "high": 2099,
+          "few": true,
+          "ids": [
+            "m21763801140"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-10-detective-comp",
+      "member": "中西 アルノ",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 999,
+          "n": 1,
+          "low": 999,
+          "high": 999,
+          "few": true,
+          "ids": [
+            "m13913530873"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "森平 麗心",
+      "single": {
+        "chu": {
+          "median": 300,
+          "n": 1,
+          "low": 300,
+          "high": 300,
+          "few": true,
+          "ids": [
+            "m20266608291"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "海邉 朱莉",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 500,
+          "n": 1,
+          "low": 500,
+          "high": 500,
+          "few": true,
+          "ids": [
+            "m71015550997"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "五百城 茉央",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 888,
+          "n": 1,
+          "low": 888,
+          "high": 888,
+          "few": true,
+          "ids": [
+            "m28398147300"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "小川 彩",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 1222,
+          "n": 1,
+          "low": 1222,
+          "high": 1222,
+          "few": true,
+          "ids": [
+            "m55173544634"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "井上 和",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 1777,
+          "n": 1,
+          "low": 1777,
+          "high": 1777,
+          "few": true,
+          "ids": [
+            "m67287969359"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "賀喜 遥香",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 1589,
+          "n": 2,
+          "low": 1400,
+          "high": 1777,
+          "few": true,
+          "ids": [
+            "m60949602849",
+            "m97643607754"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "菅原 咲月",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 1444,
+          "n": 1,
+          "low": 1444,
+          "high": 1444,
+          "few": true,
+          "ids": [
+            "m29767074709"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "増田 三莉音",
+      "single": {
+        "yori": {
+          "median": 888,
+          "n": 1,
+          "low": 888,
+          "high": 888,
+          "few": true,
+          "ids": [
+            "m53256765306"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "yori"
+    },
+    {
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "賀喜 遥香",
+      "single": {
+        "yori": {
+          "median": 1350,
+          "n": 1,
+          "low": 1350,
+          "high": 1350,
+          "few": true,
+          "ids": [
+            "m36871237876"
+          ]
+        },
+        "hiki": {
+          "median": 999,
+          "n": 2,
+          "low": 999,
+          "high": 999,
+          "few": true,
+          "ids": [
+            "m60294927411",
+            "m23182416629"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "yori"
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "賀喜 遥香",
+      "single": {
+        "chu": {
+          "median": 1200,
+          "n": 1,
+          "low": 1200,
+          "high": 1200,
+          "few": true,
+          "ids": [
+            "m35287692386"
+          ]
+        },
+        "yori": {
+          "median": 1100,
+          "n": 1,
+          "low": 1100,
+          "high": 1100,
+          "few": true,
+          "ids": [
+            "m11797165328"
+          ]
+        }
+      },
+      "pair": {
+        "hiki+yori": {
+          "median": 2500,
+          "n": 1,
+          "low": 2500,
+          "high": 2500,
+          "few": true,
+          "ids": [
+            "m70943847845"
+          ]
+        },
+        "chu+yori": {
+          "median": 3333,
+          "n": 1,
+          "low": 3333,
+          "high": 3333,
+          "few": true,
+          "ids": [
+            "m81618284371"
+          ]
+        }
+      },
+      "topCut": "chu"
+    }
+  ],
+  "listingStats": [
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "池田 瑛紗",
+      "single": {
+        "chu": {
+          "median": 1222,
+          "n": 1,
+          "low": 1222,
+          "high": 1222,
+          "few": true,
+          "ids": [
+            "m46471096585"
+          ]
+        }
+      },
+      "pair": {
+        "chu+hiki": {
+          "median": 3555,
+          "n": 1,
+          "low": 3555,
+          "high": 3555,
+          "few": true,
+          "ids": [
+            "m87436214165"
+          ]
+        }
+      },
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "愛宕 心響",
+      "single": {
+        "chu": {
+          "median": 1666,
+          "n": 1,
+          "low": 1666,
+          "high": 1666,
+          "few": true,
+          "ids": [
+            "m88325418134"
+          ]
+        },
+        "yori": {
+          "median": 1222,
+          "n": 1,
+          "low": 1222,
+          "high": 1222,
+          "few": true,
+          "ids": [
+            "m62962489641"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "大越 ひなの",
+      "single": {
+        "hiki": {
+          "median": 1555,
+          "n": 1,
+          "low": 1555,
+          "high": 1555,
+          "few": true,
+          "ids": [
+            "m79596245924"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "hiki"
+    },
+    {
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "瀬戸口 心月",
+      "single": {
+        "hiki": {
+          "median": 1444,
+          "n": 1,
+          "low": 1444,
+          "high": 1444,
+          "few": true,
+          "ids": [
+            "m68550033911"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "hiki"
+    },
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "瀬戸口 心月",
+      "single": {
+        "chu": {
+          "median": 1222,
+          "n": 1,
+          "low": 1222,
+          "high": 1222,
+          "few": true,
+          "ids": [
+            "m81109258933"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "中西 アルノ",
+      "single": {
+        "yori": {
+          "median": 1333,
+          "n": 1,
+          "low": 1333,
+          "high": 1333,
+          "few": true,
+          "ids": [
+            "m64172592387"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "yori"
+    },
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "一ノ瀬 美空",
+      "single": {
+        "hiki": {
+          "median": 1111,
+          "n": 1,
+          "low": 1111,
+          "high": 1111,
+          "few": true,
+          "ids": [
+            "m98178599550"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "hiki"
+    },
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "筒井 あやめ",
+      "single": {
+        "chu": {
+          "median": 777,
+          "n": 1,
+          "low": 777,
+          "high": 777,
+          "few": true,
+          "ids": [
+            "m46652368710"
+          ]
+        }
+      },
+      "pair": {},
+      "topCut": "chu"
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "菅原 咲月",
+      "single": {
+        "chu": {
+          "median": 1111,
+          "n": 1,
+          "low": 1111,
+          "high": 1111,
+          "few": true,
+          "ids": [
+            "m92777754324"
+          ]
+        },
+        "yori": {
+          "median": 1333,
+          "n": 1,
+          "low": 1333,
+          "high": 1333,
+          "few": true,
+          "ids": [
+            "m89305000914"
+          ]
+        }
+      },
+      "pair": {
+        "chu+hiki": {
+          "median": 1650,
+          "n": 1,
+          "low": 1650,
+          "high": 1650,
+          "few": true,
+          "ids": [
+            "m70478253649"
+          ]
+        }
+      },
+      "topCut": "yori"
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "賀喜 遥香",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 2800,
+          "n": 1,
+          "low": 2800,
+          "high": 2800,
+          "few": true,
+          "ids": [
+            "m87565782712"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "伊藤 理々杏",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 400,
+          "n": 1,
+          "low": 400,
+          "high": 400,
+          "few": true,
+          "ids": [
+            "m15636582203"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "黒見 明香",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 333,
+          "n": 1,
+          "low": 333,
+          "high": 333,
+          "few": true,
+          "ids": [
+            "m49291398539"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "黒見 明香",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 500,
+          "n": 2,
+          "low": 500,
+          "high": 500,
+          "few": true,
+          "ids": [
+            "m55070608801",
+            "m13677817188"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "菅原 咲月",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 1500,
+          "n": 1,
+          "low": 1500,
+          "high": 1500,
+          "few": true,
+          "ids": [
+            "m24461877822"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "川﨑 桜",
+      "single": {},
+      "pair": {
+        "chu+hiki": {
+          "median": 1600,
+          "n": 1,
+          "low": 1600,
+          "high": 1600,
+          "few": true,
+          "ids": [
+            "m41128285550"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "川﨑 桜",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 2222,
+          "n": 1,
+          "low": 2222,
+          "high": 2222,
+          "few": true,
+          "ids": [
+            "m37407821645"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "長嶋 凛桜",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 400,
+          "n": 1,
+          "low": 400,
+          "high": 400,
+          "few": true,
+          "ids": [
+            "m89275925363"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "田村 真佑",
+      "single": {},
+      "pair": {
+        "hiki+yori": {
+          "median": 777,
+          "n": 1,
+          "low": 777,
+          "high": 777,
+          "few": true,
+          "ids": [
+            "m35807630012"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "田村 真佑",
+      "single": {},
+      "pair": {
+        "chu+yori": {
+          "median": 500,
+          "n": 1,
+          "low": 500,
+          "high": 500,
+          "few": true,
+          "ids": [
+            "m55275828413"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-10-detective-comp",
+      "member": "田村 真佑",
+      "single": {},
+      "pair": {
+        "chu+hiki": {
+          "median": 333,
+          "n": 1,
+          "low": 333,
+          "high": 333,
+          "few": true,
+          "ids": [
+            "m53469076382"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "田村 真佑",
+      "single": {},
+      "pair": {
+        "chu+hiki": {
+          "median": 600,
+          "n": 2,
+          "low": 600,
+          "high": 600,
+          "few": true,
+          "ids": [
+            "m84397039295",
+            "m54738399421"
+          ]
+        }
+      },
+      "topCut": null
+    },
+    {
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "筒井 あやめ",
+      "single": {},
+      "pair": {
+        "chu+hiki": {
+          "median": 649,
+          "n": 2,
+          "low": 600,
+          "high": 698,
+          "few": true,
+          "ids": [
+            "m53248535817",
+            "m48223635437"
+          ]
+        }
+      },
+      "topCut": null
+    }
+  ]
 }
