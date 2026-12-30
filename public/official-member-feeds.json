@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "updatedAt": "2026-12-30T07:44:37.133Z",
+  "updatedAt": "2026-12-30T15:54:17.559Z",
   "feeds": {
     "nogi:36749": {
       "blog": [
@@ -2991,6 +2991,12 @@
     "nogi:55397": {
       "blog": [
         {
+          "url": "https://www.nogizaka46.com/s/n46/diary/detail/105130?ima=0000&cd=MEMBER",
+          "title": "作品『永遠』の切り抜きショート紹介動画みたいな人生",
+          "date": "2026-12-30T22:10:00",
+          "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202612/mobl0gudtltd4ie9ibpPz3.png"
+        },
+        {
           "url": "https://www.nogizaka46.com/s/n46/diary/detail/105114?ima=0000&cd=MEMBER",
           "title": "メリークリスマス！",
           "date": "2026-12-25T21:13:00",
@@ -3073,12 +3079,6 @@
           "title": "神様はキミの味方！",
           "date": "2026-08-17T21:10:00",
           "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202608/mob8SZLzf.png"
-        },
-        {
-          "url": "https://www.nogizaka46.com/s/n46/diary/detail/104774?ima=0000&cd=MEMBER",
-          "title": "お腹いっぱいになりたい",
-          "date": "2026-08-16T21:15:00",
-          "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202608/mobdTLIOq.jpg"
         }
       ],
       "schedule": [
@@ -3931,6 +3931,12 @@
     "nogi:63103": {
       "blog": [
         {
+          "url": "https://www.nogizaka46.com/s/n46/diary/detail/105129?ima=0000&cd=MEMBER",
+          "title": "日付感覚を失ったせいでブログの詰め込み具合があまりにも滑り込み感が否めないですがご容赦ください",
+          "date": "2026-12-30T21:31:00",
+          "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202612/mobleuoe4mud9pd1sWjMo8.jpg"
+        },
+        {
           "url": "https://www.nogizaka46.com/s/n46/diary/detail/105123?ima=0000&cd=MEMBER",
           "title": "師走がすぎる",
           "date": "2026-12-29T18:52:00",
@@ -4013,12 +4019,6 @@
           "title": "あなたの心に邪魔すんで〜",
           "date": "2026-07-17T20:18:00",
           "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202607/mobiLPC6M.jpg"
-        },
-        {
-          "url": "https://www.nogizaka46.com/s/n46/diary/detail/104718?ima=0000&cd=MEMBER",
-          "title": "あなごを食わずんば小津玲奈にあらず",
-          "date": "2026-07-14T20:09:00",
-          "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202607/moblAzkM6.jpg"
         }
       ],
       "schedule": [
@@ -4348,6 +4348,12 @@
     "nogi:63106": {
       "blog": [
         {
+          "url": "https://www.nogizaka46.com/s/n46/diary/detail/105128?ima=0000&cd=MEMBER",
+          "title": "君とみた景色",
+          "date": "2026-12-30T20:05:00",
+          "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202612/mob0g0ioqi6je0s98TYYIf.jpg"
+        },
+        {
           "url": "https://www.nogizaka46.com/s/n46/diary/detail/105087?ima=0000&cd=MEMBER",
           "title": "編集",
           "date": "2026-12-14T21:18:00",
@@ -4430,12 +4436,6 @@
           "title": "ひまわり",
           "date": "2026-08-30T21:07:00",
           "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202608/mobpTQvJi.jpg"
-        },
-        {
-          "url": "https://www.nogizaka46.com/s/n46/diary/detail/104795?ima=0000&cd=MEMBER",
-          "title": "残したいと想えることたくさんみつけたよ",
-          "date": "2026-08-26T15:55:00",
-          "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202608/mobQoErDx.jpg"
         }
       ],
       "schedule": [
@@ -5638,6 +5638,12 @@
     "saku:50": {
       "blog": [
         {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72376?ima=0000&cd=blog",
+          "title": "外寒いから着込んで行くと店内とかでは暑いですよね",
+          "date": "2026-12-30",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mob8n2mjf149lflakRfngr.jpg"
+        },
+        {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72301?ima=0000&cd=blog",
           "title": "クリスマス",
           "date": "2026-12-25",
@@ -5702,17 +5708,11 @@
           "title": "OPERA",
           "date": "2026-08-28",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202608/mob7YIJqc.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/70596?ima=0000&cd=blog",
-          "title": "しずおか！ヒョウゴ！広島！",
-          "date": "2026-08-14",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202608/mobnQWU58.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/50: 0 items (sched-html, 36904b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/50: 0 items (sched-html, 36653b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2001-07-10",
@@ -6247,6 +6247,12 @@
     "saku:59": {
       "blog": [
         {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72388?ima=0000&cd=blog",
+          "title": "来年は、208",
+          "date": "2026-12-30",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobd3s5o0flk1tm6k30Q87.png"
+        },
+        {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72298?ima=0000&cd=blog",
           "title": "何が欲しい？、207",
           "date": "2026-12-25",
@@ -6311,17 +6317,11 @@
           "title": "ナンバーワン！、197",
           "date": "2026-09-07",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202609/mob2NLY2I.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/70695?ima=0000&cd=blog",
-          "title": "２６本、196",
-          "date": "2026-08-23",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202608/mobHMpRBz.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/59: 0 items (sched-html, 35525b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/59: 0 items (sched-html, 35770b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2002-01-13",
@@ -6595,6 +6595,12 @@
     "saku:63": {
       "blog": [
         {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72386?ima=0000&cd=blog",
+          "title": "2026年上半期振り返ります!!",
+          "date": "2026-12-30",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mob1jn1dl3r6m9m79h3k3x.jpg"
+        },
+        {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72363?ima=0000&cd=blog",
           "title": "プレゼント",
           "date": "2026-12-29",
@@ -6659,17 +6665,11 @@
           "title": "音楽の日",
           "date": "2026-07-23",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202607/mob3OyBBd.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/69889?ima=0000&cd=blog",
-          "title": "パワフルガール！！！！！",
-          "date": "2026-06-23",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202606/mobJ9AiWz.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/63: 0 items (sched-html, 42394b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/63: 0 items (sched-html, 41356b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2005-04-12",
@@ -6943,6 +6943,12 @@
     "saku:67": {
       "blog": [
         {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72385?ima=0000&cd=blog",
+          "title": "2026",
+          "date": "2026-12-30",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobk4ke0j2bhu20aqa30hi.jpg"
+        },
+        {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72100?ima=0000&cd=blog",
           "title": "（無題）",
           "date": "2026-12-09",
@@ -7007,17 +7013,11 @@
           "title": "（無題）",
           "date": "2026-05-16",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202605/mobyNEEKs.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/69269?ima=0000&cd=blog",
-          "title": "（無題）",
-          "date": "2026-05-09",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202605/mobSusHyI.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/67: 0 items (sched-html, 36198b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/67: 0 items (sched-html, 36562b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2004-08-18",
