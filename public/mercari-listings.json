@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:56:00.999Z",
+  "updatedAt": "2026-12-30T13:29:45.952Z",
   "keepHours": 72,
   "note": "メルカリで出品中の商品。売れた例が無いメンバーだけ、この平均を「出品中」として並べる。売れたら売れた値段に変わり、72時間見えなくなった出品は外す。",
   "items": [
@@ -418,42 +418,6 @@
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
     },
     {
-      "id": "m77025444333",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "鈴木 佑捺",
-      "price": 1222,
-      "title": "乃木坂　鈴木佑捺　デニムセットアップ　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m44403437878",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "岡本 姫奈",
-      "price": 999,
-      "title": "乃木坂　岡本姫奈　デニムセットアップ　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m10269023750",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "冨里 奈央",
-      "price": 888,
-      "title": "冨里奈央 乃木坂46 生写真 デニムセットアップ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m56365647391",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "林 瑠奈",
-      "price": 999,
-      "title": "林瑠奈 乃木坂46 生写真 デニムセットアップ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m89596487145",
       "seriesId": "mercari-2026-11-denim-setup-comp",
       "member": "筒井 あやめ",
@@ -461,24 +425,6 @@
       "title": "筒井あやめ 乃木坂46 生写真 デニムセットアップ 3種コンプ",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
-    },
-    {
-      "id": "m69169262994",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "冨里 奈央",
-      "price": 1111,
-      "title": "冨里奈央　乃木坂46　生写真　コンプ　デニムセットアップ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m25036430026",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "井上 和",
-      "price": 3333,
-      "title": "井上和　乃木坂46 生写真　デニムセットアップ　 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m70534154606",
@@ -508,42 +454,6 @@
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
     },
     {
-      "id": "m76336865962",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "岩本 蓮加",
-      "price": 700,
-      "title": "岩本蓮加　コンプ　② デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m61193360227",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "岩本 蓮加",
-      "price": 700,
-      "title": "岩本蓮加　コンプ　デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m43291990783",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "金川 紗耶",
-      "price": 700,
-      "title": "金川紗耶　コンプ　② デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m45586331556",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "金川 紗耶",
-      "price": 700,
-      "title": "金川紗耶　コンプ　デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m13584083613",
       "seriesId": "mercari-2026-11-denim-setup-comp",
       "member": "黒見 明香",
@@ -562,24 +472,6 @@
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
     },
     {
-      "id": "m27012390416",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "林 瑠奈",
-      "price": 1200,
-      "title": "林瑠奈　コンプ　② デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m25538649671",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "林 瑠奈",
-      "price": 1200,
-      "title": "林瑠奈　コンプ　デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m97849249548",
       "seriesId": "mercari-2026-11-denim-setup-comp",
       "member": "一ノ瀬 美空",
@@ -587,78 +479,6 @@
       "title": "一ノ瀬美空 乃木坂46 生写真 デニムセットアップ コンプ",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
-    },
-    {
-      "id": "m84611088345",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "弓木 奈於",
-      "price": 800,
-      "title": "弓木奈於　コンプ　デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m52806643292",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "岡本 姫奈",
-      "price": 800,
-      "title": "岡本姫奈　コンプ　② デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m53017451297",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "岡本 姫奈",
-      "price": 800,
-      "title": "岡本姫奈　コンプ　デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m25059545251",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "愛宕 心響",
-      "price": 1000,
-      "title": "愛宕心響　コンプ　② デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m79409923685",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "愛宕 心響",
-      "price": 1000,
-      "title": "愛宕心響　コンプ　デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m53509593566",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "瀬戸口 心月",
-      "price": 3666,
-      "title": "瀬戸口心月 乃木坂46 生写真 デニムセットアップ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m80885941351",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "菅原 咲月",
-      "price": 2555,
-      "title": "菅原咲月 乃木坂46 生写真 デニムセットアップ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m99711150665",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "小津 玲奈",
-      "price": 700,
-      "title": "小津玲奈　コンプ　デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m29255060205",
@@ -733,15 +553,6 @@
       "lastSeenAt": "2026-12-29T23:56:26.799Z"
     },
     {
-      "id": "m96060876189",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "筒井 あやめ",
-      "price": 1222,
-      "title": "筒井あやめ 乃木坂46 生写真 デニムセットアップ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m46382083198",
       "seriesId": "mercari-2026-11-denim-setup-comp",
       "member": "中西 アルノ",
@@ -749,24 +560,6 @@
       "title": "中西アルノ 乃木坂46 生写真 デニムセットアップ コンプ",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
-    },
-    {
-      "id": "m41876817086",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "川﨑 桜",
-      "price": 2650,
-      "title": "川﨑桜 乃木坂46 生写真 デニムセットアップ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m63724442975",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "岩本 蓮加",
-      "price": 655,
-      "title": "【匿名配送】 岩本蓮加 乃木坂46 生写真 デニムセットアップ 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m97979751093",
@@ -785,15 +578,6 @@
       "title": "矢田萌華 乃木坂46 生写真 デニムセットアップ コンプ",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
-    },
-    {
-      "id": "m81139479025",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "森平 麗心",
-      "price": 1555,
-      "title": "森平麗心 乃木坂46 生写真 デニムセットアップ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m82883057224",
@@ -841,24 +625,6 @@
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
     },
     {
-      "id": "m69846265086",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "柴田 柚菜",
-      "price": 555,
-      "title": "柴田柚菜 乃木坂46 生写真 デニムセットアップ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m10767354682",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "小津 玲奈",
-      "price": 499,
-      "title": "乃木坂46 小津玲奈 生写真 コンプ デニムセットアップ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m80390646078",
       "seriesId": "mercari-2026-11-denim-setup-comp",
       "member": "田村 真佑",
@@ -877,15 +643,6 @@
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
     },
     {
-      "id": "m50320339088",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "森平 麗心",
-      "price": 1600,
-      "title": "森平麗心　コンプ　デニムセットアップ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m82418196445",
       "seriesId": "mercari-2026-11-denim-setup-comp",
       "member": "矢田 萌華",
@@ -893,24 +650,6 @@
       "title": "矢田萌華　コンプ　デニムセットアップ　生写真",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
-    },
-    {
-      "id": "m80308855206",
-      "seriesId": "mercari-2026-11-denim-setup-comp",
-      "member": "池田 瑛紗",
-      "price": 2860,
-      "title": "池田瑛紗　乃木坂46　生写真　コンプ　デニムセットアップ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m31092707767",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "井上 和",
-      "price": 2111,
-      "title": "乃木坂46 生写真 バブーシュカ コンプ 井上和",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m42163987770",
@@ -949,15 +688,6 @@
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
     },
     {
-      "id": "m82961055070",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "井上 和",
-      "price": 2222,
-      "title": "井上和 乃木坂46 生写真 バブーシュカ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m47568255463",
       "seriesId": "mercari-2026-10-babushka-comp",
       "member": "増田 三莉音",
@@ -976,24 +706,6 @@
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
     },
     {
-      "id": "m15150661508",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "海邉 朱莉",
-      "price": 1111,
-      "title": "乃木坂46 海邉朱莉 生写真 バブーシュカ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m61381605700",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "林 瑠奈",
-      "price": 777,
-      "title": "林瑠奈　乃木坂46　生写真　コンプ　バブーシュカ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m82211358044",
       "seriesId": "mercari-2026-10-babushka-comp",
       "member": "井上 和",
@@ -1003,15 +715,6 @@
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
     },
     {
-      "id": "m93455440171",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "金川 紗耶",
-      "price": 999,
-      "title": "金川紗耶　乃木坂46　生写真　コンプ　バブーシュカ　真夏の全国ツアー　衣装",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m84080681748",
       "seriesId": "mercari-2026-10-babushka-comp",
       "member": "中西 アルノ",
@@ -1019,33 +722,6 @@
       "title": "中西アルノ　乃木坂46　生写真　コンプ　バブーシュカ　真夏の全国ツアー　衣装",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
-    },
-    {
-      "id": "m49730002332",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "冨里 奈央",
-      "price": 1555,
-      "title": "冨里奈央　乃木坂46　生写真　コンプ　バブーシュカ　真夏の全国ツアー　衣装",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m26038886107",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "長嶋 凛桜",
-      "price": 333,
-      "title": "乃木坂46生写真　長嶋凛桜　バブーシュカコンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m45429816177",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "海邉 朱莉",
-      "price": 1111,
-      "title": "乃木坂46 海邉朱莉 生写真 バブーシュカ コンプ ②",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m53071348610",
@@ -1066,168 +742,6 @@
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
     },
     {
-      "id": "m77444627937",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "川端 晃菜",
-      "price": 555,
-      "title": "川端晃菜　乃木坂46　生写真　コンプ　バブーシュカ　真夏の全国ツアー　衣装",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m12710851514",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "森平 麗心",
-      "price": 1666,
-      "title": "乃木坂46　森平麗心　バブーシュカ　生写真　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m34509387299",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "海邉 朱莉",
-      "price": 1222,
-      "title": "乃木坂46 生写真 海邉朱莉 バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m31123990118",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "小津 玲奈",
-      "price": 666,
-      "title": "乃木坂46 生写真 小津玲奈 バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m33286577230",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "田村 真佑",
-      "price": 555,
-      "title": "乃木坂46　田村真佑　バブーシュカ　生写真　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m57815367087",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "奥田 いろは",
-      "price": 666,
-      "title": "乃木坂46 生写真 奥田いろは バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m30301756935",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "小川 彩",
-      "price": 2666,
-      "title": "乃木坂46 生写真 小川彩 バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m82929847353",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "井上 和",
-      "price": 2999,
-      "title": "乃木坂46 生写真 井上和 バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m35986777529",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "林 瑠奈",
-      "price": 999,
-      "title": "乃木坂46 生写真 林瑠奈 バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m23734605395",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "田村 真佑",
-      "price": 666,
-      "title": "乃木坂46 生写真 田村真佑 バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m23998422495",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "柴田 柚菜",
-      "price": 666,
-      "title": "乃木坂46 生写真 柴田柚菜 バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m75113999404",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "黒見 明香",
-      "price": 300,
-      "title": "乃木坂46 生写真 黒見明香 バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m61611159163",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "金川 紗耶",
-      "price": 666,
-      "title": "乃木坂46 生写真 金川紗耶 バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m72303781722",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "遠藤 さくら",
-      "price": 3999,
-      "title": "乃木坂46 生写真 遠藤さくら バブーシュカ 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m98846290796",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "遠藤 さくら",
-      "price": 4444,
-      "title": "乃木坂46　生写真　バブーシュカ　遠藤さくら　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m87686747340",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "金川 紗耶",
-      "price": 777,
-      "title": "乃木坂46　生写真　バブーシュカ　金川紗耶　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m90577327690",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "林 瑠奈",
-      "price": 999,
-      "title": "乃木坂46　生写真　バブーシュカ　林瑠奈　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m29126516252",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "筒井 あやめ",
-      "price": 1222,
-      "title": "乃木坂46 生写真 3種コンプ 筒井あやめ バブーシュカ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m69938488057",
       "seriesId": "mercari-2026-10-babushka-comp",
       "member": "井上 和",
@@ -1235,24 +749,6 @@
       "title": "乃木坂46　生写真　バブーシュカ　井上和　コンプ",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
-    },
-    {
-      "id": "m60286591275",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "岡本 姫奈",
-      "price": 888,
-      "title": "乃木坂46　生写真　バブーシュカ　岡本姫奈　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m78025478162",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "菅原 咲月",
-      "price": 2999,
-      "title": "乃木坂46　生写真　バブーシュカ　菅原咲月　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m98138045121",
@@ -1264,258 +760,6 @@
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
     },
     {
-      "id": "m13784226074",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "鈴木 佑捺",
-      "price": 1222,
-      "title": "乃木坂46　生写真　バブーシュカ　鈴木佑捺　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m31363230992",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "森平 麗心",
-      "price": 1777,
-      "title": "乃木坂46　生写真　バブーシュカ　森平麗心　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m91253713156",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "瀬戸口 心月",
-      "price": 3333,
-      "title": "乃木坂46　生写真　バブーシュカ　瀬戸口心月　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m21758140140",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "増田 三莉音",
-      "price": 1500,
-      "title": "乃木坂46 増田三莉音 生写真 真夏の全国ツアー2026衣装 バブーシュカコンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m21076287671",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "林 瑠奈",
-      "price": 820,
-      "title": "乃木坂46 林瑠奈 生写真 バブーシュカ 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m73124731523",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "井上 和",
-      "price": 3222,
-      "title": "乃木坂46 井上和 生写真 バブーシュカ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m90029206045",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "賀喜 遥香",
-      "price": 4444,
-      "title": "乃木坂46 賀喜遥香 生写真 バブーシュカ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m94942854069",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "川﨑 桜",
-      "price": 3000,
-      "title": "川﨑桜 乃木坂46 生写真 バブーシュカ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m37932583973",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "井上 和",
-      "price": 3500,
-      "title": "乃木坂46 井上和 バブーシュカ 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m67566001812",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "岩本 蓮加",
-      "price": 1200,
-      "title": "乃木坂46 岩本蓮加 生写真 バブーシュカ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m81383663237",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "遠藤 さくら",
-      "price": 4000,
-      "title": "乃木坂46 遠藤さくら　バブーシュカ 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m61990774055",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "伊藤 理々杏",
-      "price": 555,
-      "title": "乃木坂46 伊藤理々杏 生写真 バブーシュカ special コンプ 2026",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m35100886085",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "筒井 あやめ",
-      "price": 1399,
-      "title": "筒井あやめ　乃木坂46 生写真 　バブーシュカ　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m70459317883",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "中西 アルノ",
-      "price": 2499,
-      "title": "中西アルノ　乃木坂46 生写真 バブーシュカ　３種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m13437324178",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "田村 真佑",
-      "price": 666,
-      "title": "乃木坂46 田村真佑 生写真 バブーシュカ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m71019034797",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "金川 紗耶",
-      "price": 777,
-      "title": "乃木坂46 生写真 バブーシュカ 金川紗耶 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m59925663769",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "弓木 奈於",
-      "price": 399,
-      "title": "弓木奈於　乃木坂46　生写真　コンプ　バブーシュカ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m43694385450",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "遠藤 さくら",
-      "price": 4444,
-      "title": "乃木坂46 遠藤さくら 生写真 バブーシュカ　3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m26984346852",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "賀喜 遥香",
-      "price": 5999,
-      "title": "賀喜遥香 バブーシュカ 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m71569872484",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "中西 アルノ",
-      "price": 3999,
-      "title": "中西アルノ バブーシュカ 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m61455296005",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "大越 ひなの",
-      "price": 2444,
-      "title": "乃木坂46 大越ひなの バブーシュカ 生写真　3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m32247326932",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "筒井 あやめ",
-      "price": 1444,
-      "title": "乃木坂46 生写真　コンプ　筒井あやめ　バブーシュカ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m38187391572",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "矢田 萌華",
-      "price": 999,
-      "title": "矢田萌華 乃木坂46 生写真 バブーシュカ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m15312928993",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "弓木 奈於",
-      "price": 333,
-      "title": "乃木坂46　生写真　3種コンプ　弓木奈於　バブーシュカ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m47765669278",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "長嶋 凛桜",
-      "price": 333,
-      "title": "乃木坂46　生写真　3種コンプ　長嶋凛桜　バブーシュカ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m64575071405",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "小川 彩",
-      "price": 2666,
-      "title": "乃木坂46　生写真　3種コンプ　小川彩　バブーシュカ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m48894873861",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "大越 ひなの",
-      "price": 2777,
-      "title": "乃木坂46 生写真 バブーシュカ 大越ひなの コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m38450384213",
-      "seriesId": "mercari-2026-10-babushka-comp",
-      "member": "矢田 萌華",
-      "price": 999,
-      "title": "乃木坂46 矢田萌華 生写真 バブーシュカ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m15350354176",
       "seriesId": "mercari-2026-10-detective-comp",
       "member": "池田 瑛紗",
@@ -1523,15 +767,6 @@
       "title": "池田瑛紗 探偵 コンプ 生写真 乃木坂46",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
-    },
-    {
-      "id": "m73956604680",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "五百城 茉央",
-      "price": 1888,
-      "title": "五百城茉央 探偵 コンプ 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m33119888159",
@@ -1552,15 +787,6 @@
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
     },
     {
-      "id": "m69583400634",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "冨里 奈央",
-      "price": 1555,
-      "title": "冨里奈央 探偵 コンプ 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m23744963913",
       "seriesId": "mercari-2026-10-detective-comp",
       "member": "中西 アルノ",
@@ -1568,33 +794,6 @@
       "title": "中西アルノ 探偵 コンプ 生写真 乃木坂46",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
-    },
-    {
-      "id": "m97009191418",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "井上 和",
-      "price": 2111,
-      "title": "乃木坂46 井上和 探偵 生写真 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m11409017280",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "岩本 蓮加",
-      "price": 1555,
-      "title": "岩本蓮加 探偵 コンプ 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m29803536564",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "一ノ瀬 美空",
-      "price": 1555,
-      "title": "乃木坂46 生写真 一ノ瀬美空 探偵 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m36508712630",
@@ -1615,231 +814,6 @@
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
     },
     {
-      "id": "m38322022045",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "瀬戸口 心月",
-      "price": 3333,
-      "title": "乃木坂46 瀬戸口心月　生写真　探偵　3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m63511452548",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "筒井 あやめ",
-      "price": 1399,
-      "title": "乃木坂46 生写真　筒井あやめ　探偵 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m98894817319",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "遠藤 さくら",
-      "price": 3333,
-      "title": "乃木坂46 遠藤さくら　生写真　探偵3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m54944080852",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "菅原 咲月",
-      "price": 1999,
-      "title": "乃木坂46 菅原咲月 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m81693327402",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "川端 晃菜",
-      "price": 666,
-      "title": "乃木坂46 川端晃菜 生写真 探偵2026.October-II 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m66429463721",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "海邉 朱莉",
-      "price": 1820,
-      "title": "乃木坂46 生写真　探偵　海邉朱莉　3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m23393158244",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "小津 玲奈",
-      "price": 777,
-      "title": "乃木坂46　小津玲奈　生写真　探偵　3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m22054314245",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "愛宕 心響",
-      "price": 1660,
-      "title": "乃木坂46 愛宕心響 生写真 探偵 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m98089282635",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "鈴木 佑捺",
-      "price": 1666,
-      "title": "乃木坂46 鈴木佑捺　生写真　探偵　3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m11116986685",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "森平 麗心",
-      "price": 1555,
-      "title": "乃木坂46 森平麗心 探偵 生写真 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m98678773099",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "愛宕 心響",
-      "price": 1500,
-      "title": "乃木坂46 愛宕心響 探偵 生写真 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m90278249498",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "中西 アルノ",
-      "price": 1555,
-      "title": "乃木坂46 中西アルノ 生写真 探偵　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m68142787843",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "金川 紗耶",
-      "price": 500,
-      "title": "乃木坂46 生写真 探偵　金川紗耶コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m52876680402",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "田村 真佑",
-      "price": 1333,
-      "title": "乃木坂46 田村真佑 生写真 リアルミーグリ リアミ 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m96219880642",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "五百城 茉央",
-      "price": 2222,
-      "title": "乃木坂46 五百城茉央 生写真 リアルミーグリ リアミ 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m96287936283",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "柴田 柚菜",
-      "price": 444,
-      "title": "乃木坂46 生写真 柴田柚菜 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m74451553021",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "菅原 咲月",
-      "price": 1998,
-      "title": "❀乃木坂46 菅原咲月 生写真 探偵 コンプ ①",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m23375434388",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "菅原 咲月",
-      "price": 1998,
-      "title": "❀乃木坂46 菅原咲月 生写真 探偵 コンプ ②",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m12385216104",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "瀬戸口 心月",
-      "price": 3500,
-      "title": "乃木坂46 2026探偵 瀬戸口心月 生写真コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m40047493953",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "遠藤 さくら",
-      "price": 5000,
-      "title": "乃木坂46　遠藤さくら　探偵　生写真　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m59859539162",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "金川 紗耶",
-      "price": 1222,
-      "title": "乃木坂46 金川紗耶 42thリアルミーグリ 探偵衣装 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m49721888531",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "一ノ瀬 美空",
-      "price": 1999,
-      "title": "乃木坂46 生写真 探偵　一ノ瀬美空　3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m33199371364",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "川﨑 桜",
-      "price": 2777,
-      "title": "乃木坂46 川﨑桜 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m78505760243",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "岡本 姫奈",
-      "price": 555,
-      "title": "乃木坂46 岡本姫奈 探偵 2026.October-II 生写真 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m83195271643",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "海邉 朱莉",
-      "price": 1111,
-      "title": "乃木坂46 海邉朱莉 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m28750990244",
       "seriesId": "mercari-2026-10-detective-comp",
       "member": "奥田 いろは",
@@ -1847,357 +821,6 @@
       "title": "乃木坂46 奥田いろは　探偵 コンプ",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
-    },
-    {
-      "id": "m96537460666",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "長嶋 凛桜",
-      "price": 1111,
-      "title": "乃木坂46 長嶋凛桜 生写真 コンプ 探偵",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m61988163057",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "増田 三莉音",
-      "price": 1333,
-      "title": "乃木坂46 増田三莉音 生写真 コンプ 探偵",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m89525960182",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "田村 真佑",
-      "price": 666,
-      "title": "乃木坂46 田村真佑 生写真 コンプ 探偵",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m63956060392",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "岡本 姫奈",
-      "price": 332,
-      "title": "❀乃木坂46 岡本姫奈 生写真 探偵 コンプ ③",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m63123645983",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "矢田 萌華",
-      "price": 1222,
-      "title": "矢田萌華 乃木坂46 生写真 探偵 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m66187321058",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "林 瑠奈",
-      "price": 1111,
-      "title": "乃木坂46 林瑠奈 探偵　生写真コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m64607754469",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "海邉 朱莉",
-      "price": 1444,
-      "title": "乃木坂46 海邉朱莉 探偵 生写真コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m60469762960",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "愛宕 心響",
-      "price": 1666,
-      "title": "乃木坂46 愛宕心響 探偵　生写真コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m69786602815",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "奥田 いろは",
-      "price": 777,
-      "title": "乃木坂46 奥田いろは 探偵 生写真コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m54853086525",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "岡本 姫奈",
-      "price": 999,
-      "title": "乃木坂46 岡本姫奈 探偵 生写真コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m27833064435",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "奥田 いろは",
-      "price": 500,
-      "title": "乃木坂46 生写真 探偵 奥田いろは コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m39101136841",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "愛宕 心響",
-      "price": 1500,
-      "title": "乃木坂46 生写真 愛宕心響 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m53279647707",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "林 瑠奈",
-      "price": 899,
-      "title": "乃木坂46 林瑠奈 生写真 探偵 3種 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m46384179548",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "井上 和",
-      "price": 2555,
-      "title": "乃木坂46 井上和 生写真 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m68793947529",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "池田 瑛紗",
-      "price": 2111,
-      "title": "乃木坂46 池田瑛紗 探偵 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m88535711058",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "岡本 姫奈",
-      "price": 700,
-      "title": "乃木坂46 岡本姫奈 探偵 2026.October-II 生写真 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m71502527662",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "弓木 奈於",
-      "price": 300,
-      "title": "乃木坂46　弓木奈於　探偵　生写真　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m18931562584",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "金川 紗耶",
-      "price": 444,
-      "title": "乃木坂46 金川紗耶 生写真 コンプ 探偵",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m79823845784",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "柴田 柚菜",
-      "price": 499,
-      "title": "乃木坂46 柴田柚菜 生写真 コンプ 探偵",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m52060590103",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "川﨑 桜",
-      "price": 2777,
-      "title": "乃木坂46 川﨑桜 生写真 コンプ 探偵",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m98881913266",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "菅原 咲月",
-      "price": 2444,
-      "title": "乃木坂46 菅原咲月 生写真 コンプ 探偵",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m28329350757",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "愛宕 心響",
-      "price": 1666,
-      "title": "乃木坂46 愛宕心響 生写真 コンプ 探偵",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m26530667722",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "海邉 朱莉",
-      "price": 1222,
-      "title": "乃木坂46 海邉朱莉 生写真 コンプ 探偵",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m54595902192",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "岡本 姫奈",
-      "price": 444,
-      "title": "岡本姫奈 乃木坂46 生写真 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m78148317206",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "川﨑 桜",
-      "price": 2600,
-      "title": "乃木坂46 川﨑桜 生写真 探偵 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m41157089569",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "瀬戸口 心月",
-      "price": 4777,
-      "title": "乃木坂46 瀬戸口心月 生写真 リアルミーグリ リアミ 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m39579588476",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "黒見 明香",
-      "price": 333,
-      "title": "乃木坂46 黒見明香 探偵 生写真コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m14587620173",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "弓木 奈於",
-      "price": 666,
-      "title": "乃木坂46 弓木奈於 探偵 生写真コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m23114544226",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "岡本 姫奈",
-      "price": 422,
-      "title": "乃木坂46　岡本姫奈　探偵　生写真　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m39742367081",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "岡本 姫奈",
-      "price": 444,
-      "title": "乃木坂46 岡本姫奈 生写真 探偵 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m26783536801",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "矢田 萌華",
-      "price": 1444,
-      "title": "乃木坂46 矢田萌華 生写真 探偵コーデ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m56435544500",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "海邉 朱莉",
-      "price": 1065,
-      "title": "❀乃木坂46 海邉朱莉 生写真 探偵 コンプ ②",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m11289743851",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "海邉 朱莉",
-      "price": 1161,
-      "title": "乃木坂　生写真　海邉朱莉　探偵　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m14157385215",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "岡本 姫奈",
-      "price": 777,
-      "title": "岡本姫奈 探偵 生写真 コンプ ヨリ ヒキ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m89917838077",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "海邉 朱莉",
-      "price": 1466,
-      "title": "【最安値‼️】乃木坂46 海邉朱莉 探偵 生写真 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m76805883333",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "林 瑠奈",
-      "price": 999,
-      "title": "林瑠奈 探偵 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m32342362220",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "金川 紗耶",
-      "price": 888,
-      "title": "金川紗耶 探偵 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m53499777409",
-      "seriesId": "mercari-2026-10-detective-comp",
-      "member": "田村 真佑",
-      "price": 888,
-      "title": "田村真佑 探偵 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m78467485575",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "海邉 朱莉",
-      "price": 4444,
-      "title": "乃木坂46 生写真 海邉朱莉 6期生スペシャル3 6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m62763821227",
@@ -2245,15 +868,6 @@
       "lastSeenAt": "2026-12-29T23:56:26.799Z"
     },
     {
-      "id": "m80004692267",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "森平 麗心",
-      "price": 22222,
-      "title": "乃木坂46 森平麗心 生写真 6期生スペシャル3 市営ダンスホール コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m26356149376",
       "seriesId": "mercari-2026-dahlia-bigribbon-comp",
       "member": "川﨑 桜",
@@ -2272,15 +886,6 @@
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
     },
     {
-      "id": "m38700724854",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "愛宕 心響",
-      "price": 3000,
-      "title": "乃木坂46 愛宕心響 生写真 6期生スペシャル3 市営ダンスホール コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m18988046694",
       "seriesId": "mercari-2026-6th-special3-6set-comp",
       "member": "鈴木 佑捺",
@@ -2290,69 +895,6 @@
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
     },
     {
-      "id": "m42176993254",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "小津 玲奈",
-      "price": 1666,
-      "title": "乃木坂46 小津玲奈 6期生スペシャル3 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m60341917122",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "海邉 朱莉",
-      "price": 3888,
-      "title": "乃木坂46 海邉朱莉 6期生スペシャル3 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m44800616733",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "愛宕 心響",
-      "price": 6666,
-      "title": "乃木坂46 愛宕心響 生写真 6期生スペシャル3 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m48821455751",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "増田 三莉音",
-      "price": 2222,
-      "title": "乃木坂46　増田三莉音　生写真　6期生スペシャル3　市営ダンスホール　3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m66654780135",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "愛宕 心響",
-      "price": 6666,
-      "title": "乃木坂46 愛宕心響 6期生スペシャル3 生写真 桜橋市営ダンスホール コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m93201724533",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "森平 麗心",
-      "price": 28888,
-      "title": "乃木坂46 生写真　6期ツアー　6期スペシャル3 6種コンプ　森平麗心",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m12385125393",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "川端 晃菜",
-      "price": 1222,
-      "title": "乃木坂46 生写真　6期ツアー　6期スペシャル3 6種コンプ　川端晃菜",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m75957941781",
       "seriesId": "mercari-2026-6th-special3-6set-comp",
       "member": "大越 ひなの",
@@ -2360,15 +902,6 @@
       "title": "乃木坂46 生写真　6期ツアー　6期スペシャル3 6種コンプ　大越ひなの",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
-    },
-    {
-      "id": "m72662528047",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "森平 麗心",
-      "price": 33333,
-      "title": "乃木坂46 生写真　6期ツアー　6期スペシャル3 6種コンプ　森平麗心",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m54989334016",
@@ -2389,33 +922,6 @@
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
     },
     {
-      "id": "m60402716189",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "鈴木 佑捺",
-      "price": 4333,
-      "title": "乃木坂46 生写真　6期ツアー　6期スペシャル3 6種コンプ　鈴木佑捺",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m99423261802",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "愛宕 心響",
-      "price": 5555,
-      "title": "乃木坂46 生写真　6期ツアー　6期スペシャル3 6種コンプ　愛宕心響",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m71289318979",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "瀬戸口 心月",
-      "price": 7400,
-      "title": "乃木坂46 瀬戸口心月 生写真 6期生スペシャル3 市営ダンスホール コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m82942721383",
       "seriesId": "mercari-2026-6th-special3-comp",
       "member": "増田 三莉音",
@@ -2423,258 +929,6 @@
       "title": "乃木坂46 増田三莉音 生写真 6期生スペシャル3 桜橋を教えてくれた コンプ",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
-    },
-    {
-      "id": "m33153426430",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "森平 麗心",
-      "price": 30000,
-      "title": "乃木坂46 森平麗心　生写真　6期スペシャル3 6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m65192509024",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "矢田 萌華",
-      "price": 1555,
-      "title": "乃木坂46　生写真　矢田萌華　6期生スペシャル3　3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m57187415989",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "海邉 朱莉",
-      "price": 2000,
-      "title": "乃木坂46　生写真　海邉朱莉　6期生スペシャル3　3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m79585397745",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "矢田 萌華",
-      "price": 2888,
-      "title": "乃木坂46　生写真　矢田萌華　6期生スペシャル3　6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m48093288925",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "増田 三莉音",
-      "price": 2222,
-      "title": "増田三莉音 生写真 コンプ 6期生スペシャル3 乃木坂",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m31936739824",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "小津 玲奈",
-      "price": 1555,
-      "title": "乃木坂46　生写真　小津玲奈　6期生スペシャル3　6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m27695633285",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "愛宕 心響",
-      "price": 5333,
-      "title": "乃木坂46　生写真　愛宕心響①　6期生スペシャル3　6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m89998002118",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "愛宕 心響",
-      "price": 5888,
-      "title": "乃木坂46　愛宕心響　生写真　6期生スペシャル3　6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m82767810959",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "長嶋 凛桜",
-      "price": 1333,
-      "title": "乃木坂46　長嶋凛桜　6期生スペシャル 3　6種",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m62053038223",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "鈴木 佑捺",
-      "price": 1900,
-      "title": "乃木坂46 鈴木佑捺 生写真 6期生スペシャル3 桜橋を教えてくれた コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m48003988888",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "川端 晃菜",
-      "price": 900,
-      "title": "乃木坂46 川端晃菜 生写真 6期生スペシャル3 桜橋を教えてくれた コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m23912014930",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "川端 晃菜",
-      "price": 799,
-      "title": "乃木坂46 川端晃菜 6期生スペシャル3 生写真 市営ダンスホール 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m20909066767",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "長嶋 凛桜",
-      "price": 888,
-      "title": "乃木坂46 長嶋凛桜 6期生スペシャル3 生写真 桜橋を教えてくれた 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m92329646631",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "鈴木 佑捺",
-      "price": 1999,
-      "title": "乃木坂46 鈴木佑捺 6期生スペシャル3 生写真 桜橋を教えてくれた 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m39443495235",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "川端 晃菜",
-      "price": 750,
-      "title": "乃木坂46 川端晃菜 生写真 コンプ FINAL! スペシャル3",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m88856944848",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "小津 玲奈",
-      "price": 1000,
-      "title": "乃木坂46 6期生スペシャル3 小津玲奈 1種3枚コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m29525211631",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "海邉 朱莉",
-      "price": 2111,
-      "title": "乃木坂46 海邉朱莉 6期生スペシャル3 市営ダンスホール 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m98885865951",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "海邉 朱莉",
-      "price": 2300,
-      "title": "海邉朱莉　コンプ　6期生スペシャル3　桜橋が教えてくれた　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m93549523113",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "川端 晃菜",
-      "price": 1000,
-      "title": "川端晃菜　コンプ　6期生スペシャル3　桜橋が教えてくれた　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m29205561333",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "増田 三莉音",
-      "price": 4333,
-      "title": "乃木坂46 増田三莉音 生写真 6期生スペシャル3 6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m60859247834",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "長嶋 凛桜",
-      "price": 3333,
-      "title": "乃木坂46 長嶋凛桜 生写真 6期生スペシャル3 6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m49777146420",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "鈴木 佑捺",
-      "price": 2444,
-      "title": "乃木坂46 鈴木佑捺 生写真 6期生スペシャル3 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m83224881075",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "矢田 萌華",
-      "price": 3888,
-      "title": "乃木坂46 矢田萌華 生写真 6期生スペシャル3 6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m36946457480",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "海邉 朱莉",
-      "price": 4999,
-      "title": "乃木坂46 海邉朱莉 生写真 6期生スペシャル3 6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m37990911381",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "鈴木 佑捺",
-      "price": 1999,
-      "title": "乃木坂46 生写真 6期生スペシャル3 鈴木佑捺 桜橋を教えてくれた3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m66512095809",
-      "seriesId": "mercari-2026-6th-special3-comp",
-      "member": "川端 晃菜",
-      "price": 777,
-      "title": "乃木坂46 生写真 6期生スペシャル3 川端晃菜 桜橋を教えてくれた3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m32690124041",
-      "seriesId": "mercari-2026-6th-special3-6set-comp",
-      "member": "瀬戸口 心月",
-      "price": 8888,
-      "title": "乃木坂46 生写真 6期生スペシャル3 瀬戸口心月 6種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m48947823638",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 666,
-      "title": "乃木坂46 生写真 6期生全国ツアー2026 ブレザー 愛宕心響 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m19833662554",
@@ -2686,15 +940,6 @@
       "lastSeenAt": "2026-12-29T23:56:26.799Z"
     },
     {
-      "id": "m90233882104",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1099,
-      "title": "乃木坂46 生写真 6期生全国ツアー2026 ブレザー 増田三莉音 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m43489891447",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "瀬戸口 心月",
@@ -2704,105 +949,6 @@
       "lastSeenAt": "2026-12-29T23:56:26.799Z"
     },
     {
-      "id": "m89207815889",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 777,
-      "title": "乃木坂46 愛宕心響 6期生全国ツアー2026 ブレザー 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m89002701584",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 444,
-      "title": "乃木坂46生写真川端晃菜　6期生全国ツアー2026ブレザー　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m84497942438",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1111,
-      "title": "乃木坂46 生写真増田三莉音　6期生ツアー 2026ブレザーコンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m11395751124",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 2222,
-      "title": "乃木坂46 瀬戸口心月 6期生全国ツアー 生写真 3種コンプ ブレザー",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m70361953870",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 2200,
-      "title": "乃木坂46 生写真 6期生全国ツアー2026 ブレザー 瀬戸口心月 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m83508046046",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1111,
-      "title": "乃木坂46 生写真　6期生全国ツアー　ライブ　ブレザー　3種コンプ　増田三莉音",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m81849578580",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 555,
-      "title": "乃木坂46 生写真　6期生全国ツアー　ライブ　ブレザー　3種コンプ　長嶋凛桜",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m97592093228",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 2222,
-      "title": "乃木坂46 生写真　6期生全国ツアー　ライブ　ブレザー　3種コンプ　瀬戸口心月",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m63303577951",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 1111,
-      "title": "乃木坂46 生写真　6期生全国ツアー　ライブ　ブレザー　3種コンプ　海邉朱莉",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m27830408759",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 300,
-      "title": "乃木坂46 長嶋凛桜　6期生全国ツアー ブレザー 生写真 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m77708060660",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 2199,
-      "title": "瀬戸口心月 ブレザー コンプ 6期生全国ツアー2026 生写真 乃木坂46",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m80204316765",
       "seriesId": "mercari-2026-6th-blazer-comp",
       "member": "矢田 萌華",
@@ -2810,258 +956,6 @@
       "title": "【匿名配送】乃木坂46 矢田萌華 6期生全国ツアー ブレザー 生写真 3種コンプ",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
-    },
-    {
-      "id": "m15977530833",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 800,
-      "title": "乃木坂46　生写真　矢田萌華　ブレザー　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m92115187065",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 550,
-      "title": "乃木坂46 川端晃菜 6期生全国ツアー2026 生写真 ブレザー 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m23719340804",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 444,
-      "title": "乃木坂　生写真　6期生ツアー　ブレザー 長嶋凛桜　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m63445599889",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "大越 ひなの",
-      "price": 2444,
-      "title": "乃木坂　生写真　6期生ツアー　ブレザー 大越ひなの　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m86338550469",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 888,
-      "title": "乃木坂　生写真　6期生ツアー　ブレザー 愛宕心響　コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m17981966969",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "大越 ひなの",
-      "price": 3333,
-      "title": "乃木坂46 大越ひなの 生写真 3種コンプ ブレザー 6期ツアー",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m77327159651",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 499,
-      "title": "乃木坂46 長嶋凛桜 生写真 6期生全国ツアー2026 ブレザー 制服 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m24884710411",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 888,
-      "title": "乃木坂46 生写真 6期生全国ツアー2026 瀬戸口心月 コンプ ブレザー",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m39236812291",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 900,
-      "title": "乃木坂46 6期生全国ツアー 生写真 ブレザー 愛宕心響 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m40103774471",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 555,
-      "title": "乃木坂46生写真6期生全国ツアー2026ブレザー　川端晃菜コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m24926070440",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 1111,
-      "title": "乃木坂46 生写真 コンプ 鈴木佑捺 6期生全国ツアー ブレザー",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m97341272243",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "大越 ひなの",
-      "price": 2500,
-      "title": "大越ひなの ブレザー コンプ 6期生全国ツアー 2026年 乃木坂 生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m29183081750",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "瀬戸口 心月",
-      "price": 2777,
-      "title": "乃木坂46 生写真 コンプ 瀬戸口心月 6期生全国ツアー ブレザー ③",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m87201053390",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 999,
-      "title": "乃木坂46 矢田萌華 生写真 6期生全国ツアー2026 ブレザー 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m24408155076",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1200,
-      "title": "乃木坂46 増田三莉音 生写真 6期生全国ツアー2026 ブレザー 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m78514727466",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 444,
-      "title": "乃木坂46 生写真6期生全国ツアー2026 ブレザー 長嶋凛桜 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m44973328763",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 888,
-      "title": "乃木坂46 生写真 6期生全国ツアー2026 ブレザー 愛宕心響 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m17581400845",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "長嶋 凛桜",
-      "price": 444,
-      "title": "乃木坂46 生写真 6期生全国ツアー2026 ブレザー 長嶋　凛桜 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m91684871818",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 999,
-      "title": "乃木坂46 矢田萌華 生写真 6期生全国ツアー ブレザー コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m98169467479",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "鈴木 佑捺",
-      "price": 1111,
-      "title": "乃木坂46 鈴木佑捺 生写真 6期生全国ツアー2026 ブレザー 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m86836604734",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 799,
-      "title": "愛宕心響　ブレザー　コンプ　生写真　乃木坂46　6期生　6期生全国ツアー2026",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m40238932982",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 800,
-      "title": "乃木坂46 愛宕心響 生写真 6期生全国ツアー2026 ブレザー 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m79617682340",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 888,
-      "title": "乃木坂46 生写真　コンプ　矢田萌華　6期生全国ツアー ブレザー",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m58641174312",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "愛宕 心響",
-      "price": 800,
-      "title": "乃木坂46 6期生全国ツアー2026 ブレザー 制服 愛宕心響 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m34145692579",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "海邉 朱莉",
-      "price": 1999,
-      "title": "乃木坂46 生写真　6期生全国ツアー　ブレザー　3種コンプ　海邉朱莉",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m21707031163",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "増田 三莉音",
-      "price": 1400,
-      "title": "乃木坂46 増田三莉音 6期生全国ツアー2026 ブレザー 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m76811753786",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "矢田 萌華",
-      "price": 1111,
-      "title": "乃木坂46 矢田萌華 生写真 6期生全国ツアー2026 ブレザー 3種コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m19332896719",
-      "seriesId": "mercari-2026-6th-blazer-comp",
-      "member": "川端 晃菜",
-      "price": 777,
-      "title": "乃木坂46 川端晃菜 6期生全国ツアー ブレザー 生写真 3枚コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m40201235077",
@@ -3100,24 +994,6 @@
       "lastSeenAt": "2026-12-29T23:56:26.799Z"
     },
     {
-      "id": "m86814678862",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "森平 麗心",
-      "price": 2600,
-      "title": "乃木坂46 森平麗心 フォーマルコーデ 生写真 コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m15246330944",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "矢田 萌華",
-      "price": 1100,
-      "title": "乃木坂46 矢田萌華 生写真 フォーマルコーデ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m37520545438",
       "seriesId": "mercari-2026-6th-final-formal-comp",
       "member": "増田 三莉音",
@@ -3145,33 +1021,6 @@
       "lastSeenAt": "2026-12-29T23:56:26.799Z"
     },
     {
-      "id": "m88092933151",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "海邉 朱莉",
-      "price": 1200,
-      "title": "乃木坂46 海邉朱莉 生写真 フォーマルコーデ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m68445538021",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "愛宕 心響",
-      "price": 900,
-      "title": "乃木坂46 愛宕心響 生写真 フォーマルコーデ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m81597037095",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "愛宕 心響",
-      "price": 1111,
-      "title": "乃木坂46 愛宕心響 フォーマルコーデ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m96298878313",
       "seriesId": "mercari-2026-6th-final-formal-comp",
       "member": "鈴木 佑捺",
@@ -3179,15 +1028,6 @@
       "title": "乃木坂46 鈴木佑捺 フォーマルコーデ コンプ",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
-    },
-    {
-      "id": "m31394566744",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "矢田 萌華",
-      "price": 1111,
-      "title": "乃木坂46 矢田萌華 生写真 フォーマルコーデ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m32980140441",
@@ -3208,42 +1048,6 @@
       "lastSeenAt": "2026-12-30T05:56:00.999Z"
     },
     {
-      "id": "m29680421323",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "矢田 萌華",
-      "price": 1222,
-      "title": "乃木坂46 矢田萌華 6期生全国ツアー2026 フォーマルコーデコンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m93624987291",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "海邉 朱莉",
-      "price": 1222,
-      "title": "乃木坂46 生写真 海邉朱莉 フォーマルコーデ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m67778698959",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "鈴木 佑捺",
-      "price": 1222,
-      "title": "鈴木佑捺 生写真 コンプ フォーマルコーデ 乃木坂",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m87787061977",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "海邉 朱莉",
-      "price": 1444,
-      "title": "海邉朱莉 生写真 コンプ フォーマルコーデ 乃木坂 6期生",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m96615002251",
       "seriesId": "mercari-2026-6th-final-6set-comp",
       "member": "瀬戸口 心月",
@@ -3253,15 +1057,6 @@
       "lastSeenAt": "2026-12-29T23:56:26.799Z"
     },
     {
-      "id": "m83697078617",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "森平 麗心",
-      "price": 2700,
-      "title": "乃木坂46 森平麗心 生写真 フォーマルコーデ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
       "id": "m10424901938",
       "seriesId": "mercari-2026-6th-final-formal-comp",
       "member": "長嶋 凛桜",
@@ -3269,96 +1064,6 @@
       "title": "乃木坂46 長嶋凛桜 生写真 フォーマルコーデ コンプ",
       "firstSeenAt": "2026-12-27T12:55:50.039Z",
       "lastSeenAt": "2026-12-29T12:57:10.393Z"
-    },
-    {
-      "id": "m24953869539",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "瀬戸口 心月",
-      "price": 2800,
-      "title": "乃木坂46 瀬戸口心月 生写真 フォーマルコーデ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m19842137000",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "愛宕 心響",
-      "price": 1111,
-      "title": "乃木坂46 愛宕心響 生写真 フォーマルコーデ コンプ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m35893726746",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "海邉 朱莉",
-      "price": 1800,
-      "title": "海邉朱莉　コンプ　フォーマルコーデ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m52262950684",
-      "seriesId": "mercari-2026-6th-final-6set-comp",
-      "member": "愛宕 心響",
-      "price": 2222,
-      "title": "乃木坂46 生写真　Tシャツ　フォーマルコーデ　6種コンプ　愛宕心響",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m51302804138",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "川端 晃菜",
-      "price": 666,
-      "title": "乃木坂46　生写真　フォーマルコーデ　コンプ　川端晃菜",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m32003258950",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "小津 玲奈",
-      "price": 1000,
-      "title": "小津玲奈　コンプ　フォーマルコーデ　生写真",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m42425679004",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "瀬戸口 心月",
-      "price": 2999,
-      "title": "乃木坂46 瀬戸口心月 生写真 3種コンプ フォーマルコーデ",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m45429468386",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "小津 玲奈",
-      "price": 777,
-      "title": "小津玲奈 生写真 コンプ フォーマルコーデ 乃木坂 6期生",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m83970222090",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "長嶋 凛桜",
-      "price": 777,
-      "title": "長嶋凛桜 生写真 コンプ フォーマルコーデ 乃木坂 6期生",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
-    },
-    {
-      "id": "m18274824706",
-      "seriesId": "mercari-2026-6th-final-formal-comp",
-      "member": "愛宕 心響",
-      "price": 1888,
-      "title": "乃木坂46 生写真　6期生全国ツアーFINALフォーマルコーデ3種コンプ愛宕心響",
-      "firstSeenAt": "2026-12-27T12:55:50.039Z",
-      "lastSeenAt": "2026-12-27T12:55:50.039Z"
     },
     {
       "id": "m11570421374",

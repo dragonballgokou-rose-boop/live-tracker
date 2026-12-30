@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-30T05:56:00.999Z",
+  "updatedAt": "2026-12-30T13:29:45.952Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m48757736158",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "金川 紗耶",
+      "price": 1000,
+      "title": "乃木坂46 生写真 金川紗耶　ダリア　ビッグリボン",
+      "firstSeenAt": "2026-12-30T13:29:45.952Z"
+    },
     {
       "id": "m14090009815",
       "seriesId": "mercari-2026-december4-outer-skirt-comp",
