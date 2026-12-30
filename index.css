@@ -5233,7 +5233,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .mc-face { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; }
 /* 4つを、幅いっぱいの1行に並べる。数が2けたでも切れない。狭い画面では絵を外す */
 .mc-filter.history-filter { display: flex; gap: 3px; margin: 6px 0 4px; padding-block: 6px; overflow: visible; }
-.mc-chip.history-chip { flex: 1 1 auto; gap: 3px; min-width: 0; min-height: 40px; padding: 0 5px; }
+.mc-chip.history-chip { flex: 1 1 auto; gap: 3px; min-width: 0; min-height: 40px; padding: 0 4px; font-size: 12px; }
 @media (max-width: 365px) { .mc-chip svg { display: none; } }
 .mc-chip:not(.history-chip-active) { opacity: 0.62; }
 .mc-card.card { padding: var(--space-md) 8px !important; }
@@ -5252,11 +5252,10 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .mc-faint .cal-band { background: color-mix(in srgb, var(--c) 14%, transparent); }
 .mc-faint .cal-band-name { opacity: 0.72; }
 .mc-faint.is-off .cal-slot { --t: var(--accent-amber); opacity: 0.9; }
-/* 選んだ人の出ない公演（「出ない」を入れた時だけ）。色も地も画像も付けず、灰色の字と「出ない」で分ける */
+/* 選んだ人の出ない公演（「グループ」を入れた時だけ）。言葉では書かず、色も地も画像も付けない灰色の字だけで分ける */
 .mc-chip.is-out.history-chip-active svg { color: #a3a9c6; }
 .mc-out .cal-slot { --t: #9096b4; padding-block: 2px; background: none; box-shadow: none; }
 .mc-out .cal-slot b { font-weight: 600; }
-.mc-out .cal-slot small { color: #9096b4; }
 .mc-key .mc-gray { font-style: normal; font-weight: 600; color: #9096b4; }
 .mc-row.is-out :is(b, .seat-row-icon) { color: #a3a9c6; }
 .mc-row small.mc-why { font-weight: 600; }

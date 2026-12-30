@@ -22,7 +22,7 @@ import {
 /** live … 出る公演、out … この人の出ないグループの公演（初めは切ってある） */
 type Filter = 'live' | 'media' | 'blog' | 'out';
 const KEY = 'livetracker_member_calendar';
-/** all … 「出ない」を入れてある */
+/** all … 「グループ」（この人の出ない公演）を入れてある */
 const saved: { key?: string; off?: Filter[]; all?: boolean } = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } })();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* 覚えられなくても使える */ } };
 
@@ -41,7 +41,7 @@ const ICON: Record<string, string> = {
   movie: '<rect x="2" y="3" width="20" height="18" rx="2.5"/><path d="M7 3v18M17 3v18M2 12h20M2 7.5h5M2 16.5h5M17 7.5h5M17 16.5h5"/>',
   other: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.200L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.3-.800z"/>',
   blog: '<path d="M12 20h9"/><path d="M16.5 3.500a2.1 2.1 0 0 1 3 3L7.5 18.500l-4 1 1-4z"/>',
-  out: '<circle cx="9.5" cy="7.5" r="3.800"/><path d="M2.500 20.500c0-3.900 3.100-6.500 7-6.500 2.200 0 4.200.800 5.500 2.300"/><path d="M16.500 9.500l5.500 5.500M22 9.500l-5.500 5.500"/>',
+  out: '<circle cx="9" cy="7.5" r="3.800"/><path d="M2 20.500c0-3.900 3-6.500 7-6.500s7 2.600 7 6.500M16 4a3.800 3.800 0 0 1 0 7M18.500 14.500c2.200.900 3.500 3 3.500 6"/>',
   ticket: '<path d="M3 8.500V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.500a3.5 3.5 0 0 0 0 7V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.500a3.5 3.5 0 0 0 0-7z"/><path d="M14 5v2.500M14 11v2M14 16.500V19"/>',
 };
 const CHEVRON = svg('<path d="M9 6l6 6-6 6"/>', 14);
@@ -203,12 +203,12 @@ function draw(box: HTMLElement, index: CalendarIndex, person: CalendarPerson, os
 
   box.innerHTML = `
     <div class="mc-head">${face ? `<img class="mc-face" src="${esc(face)}" alt="" referrerpolicy="no-referrer" />` : ''}<div class="glass-picks">${glassPickHtml(who)}${glassPickHtml(when)}</div></div>
-    <div class="history-filter mc-filter">${chip('live', 'ライブ', ICON.live!)}${chip('media', '出演', ICON.tv!)}${chip('blog', 'ブログ', ICON.blog!)}${chip('out', '出ない', ICON.out!)}</div>
+    <div class="history-filter mc-filter">${chip('live', 'ライブ', ICON.live!)}${chip('media', '出演', ICON.tv!)}${chip('blog', 'ブログ', ICON.blog!)}${chip('out', 'グループ', ICON.out!)}</div>
     <div class="card mc-card">
       <div class="cal-nav"><button type="button" class="cal-nav-btn" id="mc-prev" aria-label="前の月"${month <= first ? ' disabled' : ''}>‹</button>${monthButtonHtml('mc-label', label(month))}<button type="button" class="cal-nav-btn" id="mc-next" aria-label="次の月"${month >= last ? ' disabled' : ''}>›</button></div>
       <div class="cal-weekdays">${[...WD].map((w, i) => `<div class="cal-wd${i === 0 ? ' weekend' : i === 6 ? ' saturday' : ''}">${w}</div>`).join('')}</div>
       <div class="cal-swipe"><div class="cal-pane">${html}</div></div>
-      ${faint || going || outs ? `<p class="mc-key">${going ? `<span><i class="mc-us">${svg(ICON.ticket!, 13)}</i>自分たちが行く日</span>` : ''}${faint ? '<span><i class="mc-dim">薄い字</i>出るかどうか確かめられない公演</span>' : ''}${outs ? `<span><i class="mc-gray">出ない</i>${esc(plainName(person.name))}が出ない公演</span>` : ''}</p>` : ''}
+      ${faint || going || outs ? `<p class="mc-key">${going ? `<span><i class="mc-us">${svg(ICON.ticket!, 13)}</i>自分たちが行く日</span>` : ''}${faint ? '<span><i class="mc-dim">薄い字</i>出るかどうか確かめられない公演</span>' : ''}${outs ? `<span><i class="mc-gray">灰色</i>ほかのメンバーのライブ</span>` : ''}</p>` : ''}
     </div>
     <div class="card mc-list" id="mc-list">${dayHtml(person, picked, seen.get(picked), today)}</div>
     <p class="mc-note">${[gap, old, `公式サイトの一覧を${+stamp.slice(5, 7)}/${+stamp.slice(8, 10)} ${stamp.slice(11, 16)}に読みました。`].filter(Boolean).join('<br>')}</p>`;
@@ -273,7 +273,7 @@ function dayHtml(person: CalendarPerson, ds: string, d: Day | undefined, today: 
     return `<button type="button" class="seat-row mc-row is-live${cast.state === 'yes' ? '' : ' is-group'}" onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"><span class="seat-row-icon">${svg(ICON.live!, 19)}</span><span><b>${nice(shortLiveName(live.name, live.artist))}</b><small>${[lines, nice(place)].filter(Boolean).join('<br>')}</small><small class="mc-why is-${cast.state}">${cast.state === 'off' ? WHY.off : cast.why ?? WHY[cast.state]}</small>${usHtml(live)}</span>${CHEVRON}</button>${cast.state === 'off' && cast.news ? row(ICON.other!, 'is-group', '休演の案内を開く', '公式サイトのニュース', newsUrl(cast.news)) : ''}`;
   }).join('');
   const outs = d.outs.map(o => {
-    const why = `<small class="mc-why">${esc(plainName(person.name))}は出ません</small>`;
+    const why = `<small class="mc-why">ほかのメンバーのライブ</small>`;
     if (!o.live) return row(ICON.live!, 'is-live is-out', esc(o.plan!.t), [timeOf(o.plan!), why].filter(Boolean).join('　'), planUrl(person.group, o.plan!));
     const live = o.live, list = showsOn(live, ds).filter(o.only ?? (() => true)), place = live.venue || list.find(s => s.venue)?.venue || '';
     const lines = list.map(s => [s.slot && `${s.slot}公演`, s.team, s.start && `開演 ${s.start}`].filter(Boolean).map(esc).join('　')).filter(Boolean).join('<br>');

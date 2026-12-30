@@ -218,7 +218,7 @@ const bandOf = (live: Live, n: number, end: boolean, text: string, names: string
 export interface CalendarShows {
   /** その日に出す公演（公式に日程が全部出ている長い期間は、公演の無い日を外す。開演の早い順） */
   on(ds: string, lives: Live[]): Live[];
-  /** only … その日のうち、出す回を絞る（推しメンの出る回だけなど）。note … 帯と時刻の代わりに書く一言（「出ない」など） */
+  /** only … その日のうち、出す回を絞る（推しメンの出る回だけなど）。note … 帯と時刻を付けず、公演名だけを書く時の、読み上げ用の一言（「出ない」など。画面には書かない） */
   event(live: Live, ds: string, o?: { past?: boolean; dots?: string; ring?: string; click?: boolean; only?: (s: Show) => boolean; note?: string }): string;
   /** 下に置く、その月の公演の一覧 */
   caption(): string;
@@ -270,10 +270,10 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
       /** 帯に名前が書いてある日は、下の枠には日ごとに違う所だけを出す */
       const named = go || n > 1;
       const shown = showsOn(live, ds).filter(o.only ?? (() => true));
-      // 一言だけの時は帯が無いので、場所ではなく公演名を書く（回を絞った時は、その日の別の札に名前がある）。同じ名前の昼と夜は1つにまとめる
+      // 公演名だけの時は帯が無いので、場所ではなく公演名を書く（回を絞った時は、その日の別の札に名前がある）。同じ名前の昼と夜は1つにまとめる
       const named1 = (s: Show) => [s.team && o.only ? '' : shortTitle(live), s.team && teamLabel(s.team)].filter(Boolean).join(' ');
       const slots = (o.note ? shown.filter((s, i) => shown.findIndex(x => named1(x) === named1(s)) === i) : shown).map(s => {
-        const parts = chunks(o.note ? named1(s) : named && !s.team && !place(live, s) ? '' : labelOf(live, s)), time = o.note ?? [s.slot, s.start].filter(Boolean).join(' ');
+        const parts = chunks(o.note ? named1(s) : named && !s.team && !place(live, s) ? '' : labelOf(live, s)), time = o.note ? '' : [s.slot, s.start].filter(Boolean).join(' ');
         if (!parts.length && !time && !many) return '';
         const color = teamColor(e, s.team) ?? markColor(live);
         // チームの名前は長さが違っても、同じ大きさの文字でそろえる
