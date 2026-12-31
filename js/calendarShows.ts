@@ -280,14 +280,14 @@ export function calendarShows(items: Live[], year: number, month: number, who: M
         const wide = Math.max(2, ...parts.map(em), ...(s.team ? Object.values(e?.days ?? {}).flat().map(x => (x.team ? em(teamLabel(x.team)) : 0)) : []));
         return `<span class="cal-slot" style="--c:${esc(color)};--em:${wide.toFixed(2)}">${s.team && love.has(s.team) ? HEART : ''}${many ? `<i>${esc((live.artist || '').replace(/46$/, ''))}</i>` : ''}${parts.length ? `<b>${parts.map(esc).join('<br>')}</b>` : ''}${time ? `<small>${esc(time)}</small>` : ''}</span>`;
       }).join('');
-      const label = `${live.name}${shown.map(s => ` ${[s.slot && `${s.slot}公演`, s.team, s.start && `${s.start}開演`].filter(Boolean).join(' ')}`).join('、')}${o.note ? ` ${o.note}` : ''}`;
+      const label = `${live.name}${shown.map(s => ` ${[s.slot && `${s.slot}公演`, s.team, s.start && `${s.start}開演`].filter(Boolean).join(' ')}`).join('、')}`;
       const top = topOf(live), name = shortLiveName(top.name.normalize('NFKC'), live.artist);
       // 長い名前が入る幅がある時だけ全部書く（1マスは全角で約4.6文字）。1日だけの時は印だけにして、名前は下の枠に書く
       const full = em(name) <= n * 4.6 - 1.9, short = shortTitle(top).replace(/\s+/g, ' '), text = n < 2 ? '' : full ? name : short;
       // 入らない時は、短い名前、番号を外した名前（番号は画像か印にある）の順に替える
       const band = o.note ? '' : bandOf(live, n, end, text, [...(full ? [name] : []), short, short.replace(/^\d+(?:st|nd|rd|th)\s*/i, '')]);
       if (text) fitSoon();
-      return `<div class="cal-event cal-show${go ? '' : ' has-name'}${o.past ? ' cal-event-past' : ''}" role="button" data-live-id="${esc(live.id)}" data-day="${ds}"${o.click === false ? '' : ` onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"`} aria-label="${esc(label)}" title="${esc(label)}"${o.ring ? ` data-ring style="--ring:${o.ring}"` : ''}>${band}${slots}${o.dots ? `<div class="cal-member-dots">${o.dots}</div>` : ''}</div>`;
+      return `<div class="cal-event cal-show${go ? '' : ' has-name'}${o.past ? ' cal-event-past' : ''}" role="button" data-live-id="${esc(live.id)}" data-day="${ds}"${o.click === false ? '' : ` onclick="window.showLiveDetailsModal('${esc(live.id)}','${ds}')"`} aria-label="${esc(o.note ? `${label} ${o.note}` : label)}" title="${esc(label)}"${o.ring ? ` data-ring style="--ring:${o.ring}"` : ''}>${band}${slots}${o.dots ? `<div class="cal-member-dots">${o.dots}</div>` : ''}</div>`;
     },
     caption() {
       const groups = new Map<string, Live[]>();
