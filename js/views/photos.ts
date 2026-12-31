@@ -584,7 +584,7 @@ function renderRateRow(
       </button>`;
 
   return `
-    <div class="photo-rate-row${r.market && expandedRowKey === key ? ' is-open' : ''}" data-row-key="${escapeHtml(key)}" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border-color);${r.market ? 'cursor:pointer;' : ''}">
+    <div class="photo-rate-row${r.market && expandedRowKey === key ? ' is-open' : ''}" data-row-key="${escapeHtml(key)}" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:10px 14px;border-bottom:1px solid var(--border-color);${r.market ? 'cursor:pointer;' : ''}">
       <div style="min-width:46px;text-align:center;">${rankCell}</div>
       <div style="min-width:0;flex:1;">
         <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
@@ -607,6 +607,7 @@ function renderRateRow(
         `}
       </div>
       ${rightCell}
+      ${r.market && !edit ? renderRecentLine(r.seriesId, r.memberName, r.market) : ''}
     </div>
     ${r.market && expandedRowKey === key ? renderSoldEvidence(r.seriesId, r.memberName, r.market) : ''}
   `;
@@ -763,6 +764,73 @@ function renderListingRows(ls: ListingItem[]): string {
     </a>`).join('');
 }
 
+// ── 最近売れた値段 ─────────────────────────────────────────
+// 「確認日」は売れた日時ではなく、売り切れを初めて見つけた日時。だから次の3つを守る:
+//  ・集計までの7日に見つけた物だけを「最近」と呼ぶ
+//  ・枠を集め始めた最初の1日分は、いつ売れたかわからないので入れない
+//  ・同じ回に見つけた物は順番がわからないので、選ばずに幅と件数でまとめる
+const RECENT_DAYS = 7;
+const RECENT_COUNT = 3;
+const RECENT_GAP = 0.2;
+/** 最初の1日より後に、まとめて集め直した枠（この日時までは「最近」に入れない） */
+const RECENT_FROM: Record<string, string> = { 'mercari-2026-6th-special3-6set-comp': '2026-12-25T12:00:00Z' };
+let recentFromCache: { items: SoldItem[]; from: Map<string, number> } | null = null;
+function recentFrom(seriesId: string): number {
+  if (recentFromCache?.items !== soldItemsCache) {
+    const from = new Map<string, number>();
+    for (const i of soldItemsCache || []) {
+      const t = Date.parse(i.firstSeenAt);
+      if (!(from.get(i.seriesId)! <= t)) from.set(i.seriesId, t);
+    }
+    recentFromCache = { items: soldItemsCache, from };
+  }
+  const fixed = RECENT_FROM[seriesId];
+  return fixed ? Date.parse(fixed) : (recentFromCache!.from.get(seriesId) ?? 0) + 86400000;
+}
+interface RecentGroup { at: string; low: number; high: number; n: number; }
+/** 新しく見つけた順に、合わせて3件になるまで（同じ回の物は切らずに全部） */
+function recentSold(seriesId: string, memberName: string, market: MarketStats): RecentGroup[] {
+  if (market.source === 'listing') return [];
+  const from = Math.max(recentFrom(seriesId), Date.parse(market.asOf) - RECENT_DAYS * 86400000);
+  const items = (soldItemsCache || [])
+    .filter(i => i.seriesId === seriesId && normalizeName(i.member) === normalizeName(memberName) && Date.parse(i.firstSeenAt) > from)
+    .sort((a, b) => b.firstSeenAt.localeCompare(a.firstSeenAt));
+  const out: RecentGroup[] = [];
+  let count = 0;
+  for (const i of items) {
+    const g = out[out.length - 1];
+    if (g && g.at === i.firstSeenAt) { g.low = Math.min(g.low, i.price); g.high = Math.max(g.high, i.price); g.n++; }
+    else if (count >= RECENT_COUNT) break;
+    else out.push({ at: i.firstSeenAt, low: i.price, high: i.price, n: 1 });
+    count++;
+  }
+  return out;
+}
+/** 値段の行の下に出す1行。無い人には何も出さない。売れたのが1件だけなら中央値と同じなので出さない */
+function renderRecentLine(seriesId: string, memberName: string, market: MarketStats): string {
+  const groups = market.n > 1 ? recentSold(seriesId, memberName, market) : [];
+  if (!groups.length) return '';
+  const cells = groups.map(g => {
+    const dir = g.low >= market.median * (1 + RECENT_GAP) ? 'up' : g.high <= market.median * (1 - RECENT_GAP) ? 'down' : '';
+    const mark = dir ? `<svg width="7" height="7" viewBox="0 0 10 10" role="img" aria-label="中央値より${dir === 'up' ? '高い' : '安い'}"><path d="${dir === 'up' ? 'M5 1 9.5 9H.5z' : 'M5 9 .5 1h9z'}" fill="currentColor"/></svg>` : '';
+    const price = g.low === g.high ? `¥${g.low.toLocaleString()}` : `¥${g.low.toLocaleString()}〜${g.high.toLocaleString()}`;
+    return `<span class="rate-recent-price${dir ? ` is-${dir}` : ''}">${mark}${price}${g.n > 1 ? `<small>${g.n}件</small>` : ''}</span>`;
+  }).join('');
+  return `<div class="rate-recent"><span class="rate-recent-label">最近</span>${cells}</div>`;
+}
+function recentNote(seriesId: string, memberName: string, market: MarketStats): string {
+  const groups = recentSold(seriesId, memberName, market);
+  if (!groups.length) {
+    const since = Date.parse(market.asOf) - RECENT_DAYS * 86400000;
+    const early = (soldItemsCache || []).some(i => i.seriesId === seriesId && normalizeName(i.member) === normalizeName(memberName) && Date.parse(i.firstSeenAt) > since);
+    return early
+      ? '集め始めた日に見つけた物だけで、いつ売れたかわからないので、「最近」は出していません。'
+      : `集計までの${RECENT_DAYS}日に新しく見つけた売り切れが無いので、「最近」は出していません。`;
+  }
+  if (market.n < 2) return '';
+  return `「最近」は、集計までの${RECENT_DAYS}日に見つけた売り切れを、見つけた順に新しい方から並べた値段です。${groups.some(g => g.n > 1) ? '同じ回に見つけた物は順番がわからないので、幅でまとめています。' : ''}三角は中央値より2割以上高い・安い印です。`;
+}
+
 /** S+ の理由（または S+ にしなかった理由）を1行で */
 function splusReason(market: MarketStats): string {
   const s = market.splus;
@@ -809,6 +877,7 @@ function renderSoldEvidence(seriesId: string, memberName: string, market: Market
       <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">
         メルカリで売り切れ（直近30日・${market.n}件${market.n > 1 ? `・¥${market.low.toLocaleString()}〜¥${market.high.toLocaleString()}` : ''}）の中央値。${market.excluded ? `中央値の2.5倍（¥${(market.outlierCutoff ?? 0).toLocaleString()}）以上の高値${market.excluded}件は除いています。` : ''}確認日は売れた日時ではなく、売り切れを初めて確認した日時です。集計 ${escapeHtml(fmtDate(market.asOf))}
       </div>
+      ${(() => { const t = recentNote(seriesId, memberName, market); return t ? `<div class="rate-recent-note" style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">${t}</div>` : ''; })()}
       ${rows || '<div style="font-size:11px;color:var(--text-tertiary);">根拠データを読み込めませんでした。</div>'}
       ${(() => { const ls = listingsFor(seriesId, memberName); return ls.length ? `
       <div style="font-size:11px;color:var(--text-tertiary);margin:10px 0 4px;">出品中（${ls.length}件）。順位は売れた値段で、出品中の値段は混ぜていません。</div>

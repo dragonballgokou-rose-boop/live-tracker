@@ -5460,3 +5460,12 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .mp-cell:active:not(:disabled), .mp-year:active, .mp-today:active:not(:disabled) { transform: scale(1.05); background: rgba(150, 148, 190, 0.30); }
 .mp-today { display: block; min-height: 44px; margin: 6px auto 0; padding: 0 26px; border-radius: 22px; font-size: 15px; font-weight: 700; color: var(--tabbar-accent); }
 @media (prefers-reduced-motion: reduce) { .cal-month-btn svg, .mp-cell { transition: none; } .mp-cell:active:not(:disabled), .mp-year:active, .mp-today:active:not(:disabled) { transform: none; } }
+
+/* 生写真レート: 中央値の行の下に、最近売れた値段を1行で */
+.rate-recent { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 6px; padding-left: 56px; font-size: 11px; line-height: 1.5; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.rate-recent-label { color: var(--text-tertiary); }
+.rate-recent-price { white-space: nowrap; }
+.rate-recent-price svg { margin-right: 3px; }
+.rate-recent-price small { margin-left: 3px; font-size: 10px; color: var(--text-tertiary); }
+.rate-recent-price.is-up { color: #fbbf24; font-weight: 700; }
+.rate-recent-price.is-down { color: #7cc4ff; }
