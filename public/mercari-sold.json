@@ -1,8 +1,144 @@
 {
-  "updatedAt": "2026-12-31T12:56:30.652Z",
+  "updatedAt": "2026-12-31T23:56:38.172Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m15424518878",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "川﨑 桜",
+      "price": 2555,
+      "title": "乃木坂46 生写真　ダリア　3種コンプ　川﨑桜",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m22496860109",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "鈴木 佑捺",
+      "price": 1777,
+      "title": "乃木坂46 鈴木佑捺 6期生スペシャル 3種コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m23393158244",
+      "seriesId": "mercari-2026-10-detective-comp",
+      "member": "小津 玲奈",
+      "price": 720,
+      "title": "乃木坂46　小津玲奈　生写真　探偵　3種コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m25355712969",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "井上 和",
+      "price": 15999,
+      "title": "乃木坂46 生写真 ビッグリボン ダリア 井上和 2種コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m28591845163",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "岩本 蓮加",
+      "price": 777,
+      "title": "乃木坂46　岩本蓮加　バブーシュカ　生写真　コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m32850529862",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "中西 アルノ",
+      "price": 2222,
+      "title": "乃木坂46 中西アルノ 生写真 ビッグリボン コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m36686776383",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "池田 瑛紗",
+      "price": 1333,
+      "title": "池田瑛紗 アウター×スカート コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m40154095691",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "賀喜 遥香",
+      "price": 2999,
+      "title": "乃木坂46 賀喜遥香　アウター×スカート　コンプ　2",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m54315759608",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "一ノ瀬 美空",
+      "price": 1999,
+      "title": "一ノ瀬美空 アウター×スカート コンプ 生写真 乃木坂46　京都リアミ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m57886355350",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "小津 玲奈",
+      "price": 444,
+      "title": "乃木坂46 小津玲奈 生写真 デニムセットアップ コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m65625192744",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "遠藤 さくら",
+      "price": 2300,
+      "title": "遠藤さくら アウター×スカート コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m68306267048",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "長嶋 凛桜",
+      "price": 300,
+      "title": "ぴ*こ様 乃木坂46 長嶋凛桜 ビックリボン 生写真 3種コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m71211738848",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "金川 紗耶",
+      "price": 455,
+      "title": "乃木坂46 金川紗耶 アウター×スカート 京都リアミ 生写真 3種コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m82411733260",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "賀喜 遥香",
+      "price": 4444,
+      "title": "賀喜遥香　乃木坂46　生写真　コンプ　デニムセットアップ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m82762843301",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "大越 ひなの",
+      "price": 1500,
+      "title": "乃木坂46生写真大越ひなのアウター×スカートコンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m86540812196",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "大越 ひなの",
+      "price": 2444,
+      "title": "乃木坂46 大越ひなの　ビックリボン　生写真　大感謝祭　3種コンプ",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
+    {
+      "id": "m87435192631",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "菅原 咲月",
+      "price": 1888,
+      "title": "乃木坂46 菅原咲月　アウター×スカート　コンプ　2",
+      "firstSeenAt": "2026-12-31T23:56:38.172Z"
+    },
     {
       "id": "m11022770124",
       "seriesId": "mercari-2026-december4-outer-skirt-comp",
