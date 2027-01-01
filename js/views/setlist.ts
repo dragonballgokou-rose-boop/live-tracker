@@ -45,7 +45,7 @@ const honest = (s: SetShow): string => [
 
 // ---------- だれの回数か ----------
 
-function defaultWho(members: Member[], near?: Place): string {
+export function defaultWho(members: Member[], near?: Place): string {
   for (const id of [localStorage.getItem(WHO_KEY), lastSeatMember()]) if (id && members.some(m => m.id === id)) return id;
   const going = near ? members.filter(m => getDayAttendanceStatus(near.liveId, near.date, m.id) === 'going') : [];
   if (going.length === 1) return going[0]!.id;

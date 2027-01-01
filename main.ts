@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         activeTab: 'top',
     });
     // 生写真の画面では今開いている枠を、ほかの画面では最新の枠を引き継ぐ
-    mountAskButton(() => showPhotoAsk(router.currentRoute === '/photos' ? openPhotoSeries() : undefined));
+    mountAskButton(() => showPhotoAsk(router.currentRoute === '/photos' ? openPhotoSeries() : undefined, router.currentRoute ?? '/'));
 
     // Initialise physics-based liquid glass filters (Snell's Law refraction + specular)
     initLiquidGlass();

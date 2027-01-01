@@ -76,13 +76,13 @@ export function showsAhead(ctx: LiveContext): Show[] {
 
 // ── 質問を読む ────────────────────────────────────────────────────────────────
 
-const PRICE = K(/いくら|値段|価格|相場|レート|高い|高く|安い|安く|高値|安値|円|ヨリ(?=の|は|$|いく|、|\d)|チュウ|ヒキ|コンプ|生写真|メルカリ|売れ|コーデ|衣装/);
+export const PRICE = K(/いくら|値段|価格|相場|レート|高い|高く|安い|安く|高値|安値|円|ヨリ(?=の|は|$|いく|、|\d)|チュウ|ヒキ|コンプ|生写真|メルカリ|売れ|コーデ|衣装/);
 const LIVE = K(/ライブ(?!T|ティ)|チーム|公演|締切|締め切|〆切|しめきり|申込|申し込|応募|当落|当選|落選|入金|一般発売|チケット|先行|リセール|開演|開場|会場|いつ|何日|何時|出る|出演|でる|ツアー(?!T)|バスラ|アンダラ|スタ誕|卒コン|スマイル|SMILE|エフォート|EFFORT|予定|日程|昼公演|夜公演/);
 /** ライブの質問か。値段の言葉があれば、生写真の質問 */
 export const isLiveQuestion = (text: string): boolean => { const t = kata(norm(text)); return !PRICE.test(t) && LIVE.test(t); };
 
 /** 公演名の略し方。右は公演名（nameKey）に入っている言葉 */
-const NAMES: [string[], string][] = [
+export const NAMES: [string[], string][] = [
   [['バスラ', 'バースデーライブ', 'バースデイライブ', 'BIRTHDAYLIVE', 'バースデー'], 'BIRTHDAYLIVE'],
   [['アンダーライブ', 'アンダラ'], 'アンダーライブ'], [['スター誕生', 'スタ誕'], 'スター誕生'], [['SIXLIVE', 'シックスライブ', 'SIX'], 'SIXLIVE'],
   [['アンコール'], 'アンコール'], [['真夏の全国ツアー', '全国ツアー', '真夏', '全ツ', '夏ツアー', '夏の'], '真夏の全国ツアー'],
@@ -90,12 +90,12 @@ const NAMES: [string[], string][] = [
 ];
 const TEAMS: Record<string, string[]> = { SMILE: ['チームスマイル', 'スマイル', 'TEAMSMILE'], EFFORT: ['チームエフォート', 'エフォート', 'TEAMEFFORT'] };
 /** 都市の名前で聞かれたら、その都道府県の公演で答える */
-const CITY: Record<string, string> = { 名古屋: '愛知', 横浜: '神奈川', 札幌: '北海道', 仙台: '宮城', 神戸: '兵庫', さいたま: '埼玉', 幕張: '千葉', 博多: '福岡' };
+export const CITY: Record<string, string> = { 名古屋: '愛知', 横浜: '神奈川', 札幌: '北海道', 仙台: '宮城', 神戸: '兵庫', さいたま: '埼玉', 幕張: '千葉', 博多: '福岡' };
 /** 受付の呼び方。右は受付の名前に入っている言葉 */
 const ROUNDS: [string[], string][] = [[['モバイル会員', 'モバイル', 'モバ会員', 'モバ先行'], 'モバイル'], [['ファンクラブ', 'FC'], 'ファンクラブ'], [['のぎ動画'], 'のぎ動画'], [['LEMINO', 'レミノ'], 'LEMINO'], [['イオンカード', 'イオン'], 'イオン'], [['ローソンチケット', 'ローソン', 'ローチケ'], 'ローソン'], [['楽天チケット', '楽天'], '楽天'], [['オフィシャル'], 'オフィシャル']];
 const HALL = /(スーパーアリーナ|アリーナ|ドーム|競技場|スタジアム|ホール|体育館|体育センター|メッセ)$/;
 /** 会場の呼び方。「東京・有明アリーナ」→ 有明アリーナ、有明 */
-function placeWords(s: Show): string[] {
+export function placeWords(s: Pick<Show, 'venue' | 'area'>): string[] {
   const out = new Set<string>();
   for (const x of s.venue.split(/[・\s()]+/).filter(Boolean)) {
     if (/^第.体育館$/.test(x)) continue;

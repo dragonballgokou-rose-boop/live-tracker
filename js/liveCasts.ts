@@ -22,7 +22,8 @@ const GEN: Record<number, string[]> = {
   5: list('井上和 一ノ瀬美空 菅原咲月 小川彩 冨里奈央 奥田いろは 中西アルノ 五百城茉央 池田瑛紗 川﨑桜 岡本姫奈'),
   6: list('愛宕心響 大越ひなの 小津玲奈 海邉朱莉 川端晃菜 鈴木佑捺 瀬戸口心月 長嶋凛桜 増田三莉音 森平麗心 矢田萌華'),
 };
-const genOf = (name: string) => +(Object.keys(GEN).find(g => GEN[+g]!.includes(name)) ?? 0);
+/** 何期生か。わからなければ 0 */
+export const genOf = (name: string) => +(Object.keys(GEN).find(g => GEN[+g]!.includes(name)) ?? 0);
 /** 初めて全体の公演に立った日。これより前の全体の公演には出ていない */
 const FIRST: Record<number, string> = { 3: '2017-02-20', 4: '2019-02-21', 5: '2022-05-14', 6: '2025-05-17' };
 const LATER = list('黒見明香 林瑠奈 弓木奈於'); // 4期生で、2020年に加わった人

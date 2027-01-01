@@ -67,6 +67,8 @@ function bindScreenTabs(content: HTMLElement): void {
 let activeSeriesFilter: string | null | undefined = undefined;
 /** 今開いている枠（値段を聞く画面が引き継ぐ）。null は「すべて」 */
 export const openPhotoSeries = (): string | null | undefined => activeSeriesFilter;
+/** 乃木フラの画面を開いているか */
+export const onNogifra = (): boolean => SHOW_NOGIFRA && screen === 'nogifra';
 /** activeSeriesFilter がイベント単位の絞り込みであることを示す接頭辞 */
 const EVENT_PREFIX = 'event:';
 let watchlistOnly = false;
@@ -146,7 +148,7 @@ const RANK_ORDER: Record<Rank, number> = {
 
 // ── メンバーの組（A〜E、1パック5枚に合わせた組。12/27 こうへいさんが決めた顔ぶれ） ──
 // 値段を決めるものではなく、印と絞り込みに使う。衣装ごとの並びは値段順のまま。
-const MEMBER_GROUPS: Record<string, string[]> = {
+export const MEMBER_GROUPS: Record<string, string[]> = {
   A: ['賀喜 遥香', '遠藤 さくら', '瀬戸口 心月', '井上 和', '一ノ瀬 美空', '川﨑 桜', '中西 アルノ', '池田 瑛紗'],
   B: ['大越 ひなの', '五百城 茉央', '菅原 咲月', '小川 彩', '海邉 朱莉', '森平 麗心'],
   C: ['増田 三莉音', '筒井 あやめ', '鈴木 佑捺', '林 瑠奈', '冨里 奈央', '愛宕 心響', '矢田 萌華'],

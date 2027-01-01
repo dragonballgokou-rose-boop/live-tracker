@@ -536,3 +536,4 @@ function pressPic(box: HTMLElement, el: HTMLElement, refresh: () => void): void 
 
 /** 画面を離れる時に、開いたままのメニューを残さない */
 export const leaveNogifra = closeGlassMenu;
+export { MODES, ROLES };

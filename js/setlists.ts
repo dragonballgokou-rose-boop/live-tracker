@@ -82,6 +82,9 @@ export function loadSetlists(): Promise<boolean> {
   return loading;
 }
 
+/** セトリのある公演を全部。古い順 */
+export const allShows = (): SetShow[] => { const own = new Map(ownSetlists().map(s => [s.id, s])); return [...(file ?? []).map(s => own.get(s.id) ?? s), ...[...own.values()].filter(s => !inFile(s.id))].sort((a, b) => a.date.localeCompare(b.date)); };
+
 /** セトリのあるフェスなど合同の公演（同期の候補に出す） */
 export const fesShows = (): { date: string; name: string; venue: string; src: string; count: number }[] =>
   (file ?? []).filter(s => s.fes).map(s => ({ date: s.date, name: s.name, venue: s.venue, src: s.src[0] ?? '', count: songsOf(s).length }));
