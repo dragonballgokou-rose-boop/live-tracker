@@ -7,7 +7,7 @@
 // 効果は、短く言いかえた行（scripts/nogifra/explain.mjs）で見せる。図鑑の文は載せず、そのカードのページへ案内する。
 
 import { isScreen, keepCrop, lastCrop, loadPics, picCount, picOf, readImage, removePic, savePic, setSource, sourceOf, type Crop } from '../cardPics.js';
-import { autoCut, readPack, type PackItem } from '../picPack.js';
+import { autoCut, faceFit, readPack, type PackItem } from '../picPack.js';
 import { openCrop } from '../components/CropBox.js';
 import { showModal, closeModal } from '../components/GlassModal.js';
 import { showToast } from '../utils.js';
@@ -143,7 +143,7 @@ const lookAt = (p: { w: number; h: number }): string => { const r = p.w / p.h; r
 /** 自分で入れた画像か、顔写真。読めない時は名前の頭の字が見える */
 function faceHtml(c: Card): string {
   const own = picOf(c.id);
-  if (own) return `<span class="nf-face is-pic" aria-hidden="true"><img${lookAt(own)} src="${own.url}" alt="" decoding="async"></span>`;
+  if (own) return `<span class="nf-face is-pic" aria-hidden="true"><img${own.face ? ` style="${faceFit(own)}"` : lookAt(own)} src="${own.url}" alt="" decoding="async"></span>`;
   const url = faces.get(c.name);
   return `<span class="nf-face" style="--c:${TYPE_COLOR[c.type]}" aria-hidden="true">${esc(c.name.slice(0, 1))}${url ? `<img src="${esc(url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</span>`;
 }
@@ -289,7 +289,8 @@ async function addPack(file: Blob, cards: Card[], redraw: () => void): Promise<v
       say.textContent = `${done + bad.length + 1}枚目を入れています（全部で${go.length}枚）`;
       try {
         const img = await readImage(x.blob);
-        kept = await savePic(id, img, isScreen(img.naturalWidth, img.naturalHeight) ? autoCut(img) : undefined) && kept;
+        const cut = isScreen(img.naturalWidth, img.naturalHeight) ? autoCut(img) : undefined;
+        kept = await savePic(id, img, cut, cut ? undefined : x.face) && kept;
         URL.revokeObjectURL(img.src);
         done++;
       } catch { bad.push(title(id)); }

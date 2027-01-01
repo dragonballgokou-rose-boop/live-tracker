@@ -1,6 +1,6 @@
 // カードの画像を楽に入れるための道具。Xの画面から絵の所を見つける findCut と、まとめたファイル(zip)を読む readPack。
 // どちらも端末の中だけで動き、外とはやり取りしない
-import type { Crop } from './cardPics.js';
+import type { Crop, Face } from './cardPics.js';
 
 /** いちばん長い続き。gap までの切れ目はつながっているとみなす */
 function longest(on: boolean[], gap: number): [number, number] {
@@ -64,16 +64,28 @@ export function autoCut(img: HTMLImageElement): Crop | undefined {
   try { const c = findCut(g.getImageData(0, 0, w, h).data, w, h); return c && offMarks(c, img.naturalWidth, img.naturalHeight); } catch { return undefined; }
 }
 
-export interface PackItem { name: string; id: string; blob: Blob; }
+/** 一覧の小さい枠で、顔が真ん中（横50%・縦47%）に来る見せ方。枠は横3:縦4。画像の端より外は見せない */
+export function faceFit(p: { w: number; h: number; face?: Face }): string {
+  if (!p.face) return '';
+  const [x, y, size] = p.face, box = 3 / 4, r = p.w / p.h;
+  const seen = Math.min(1, Math.max(0.5, size * 2.5), r / box), h = 100 / seen, w = h * r / box;
+  const at = (want: number, len: number) => Math.min(0, Math.max(100 - len, want)).toFixed(1);
+  return `inset:auto;left:${at(50 - x * w, w)}%;top:${at(47 - y * h, h)}%;width:${w.toFixed(1)}%;height:${h.toFixed(1)}%;max-width:none;object-position:50% 50%`;
+}
+
+export interface PackItem { name: string; id: string; blob: Blob; face?: Face; }
+/** faces.json の1枚分。形が違う物は使わない */
+const asFace = (v: unknown): Face | undefined => (Array.isArray(v) && v.length === 3 && v.every(n => typeof n === 'number' && n >= 0 && n <= 1) && v[2] > 0 ? v as Face : undefined);
 const MIME: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
 const MAX_FILES = 1000, MAX_SIZE = 12e6;
 
 /** ファイルの名前からカードの番号へ。「kaki_haruka__monopoly.jpg」も「kaki_haruka/monopoly.jpg」も読む */
 export const packId = (name: string): string => name.replace(/\.\w+$/, '').split(/__|\//).slice(-2).join('/').toLowerCase();
 
-/** まとめたファイル(zip)の中の画像を取り出す。zip でなければ例外 */
+/** まとめたファイル(zip)の中の画像を取り出す。faces.json があれば、顔の位置も付ける。zip でなければ例外 */
 export async function readPack(file: Blob): Promise<PackItem[]> {
   const buf = await file.arrayBuffer(), v = new DataView(buf), out: PackItem[] = [];
+  let faces: Record<string, unknown> = {};
   let end = buf.byteLength - 22;
   for (const stop = Math.max(0, end - 65535); end >= stop && v.getUint32(end, true) !== 0x06054b50;) end--;
   if (end < 0 || v.getUint32(end, true) !== 0x06054b50) throw new Error('zip');
@@ -82,13 +94,15 @@ export async function readPack(file: Blob): Promise<PackItem[]> {
   for (let i = 0, at = v.getUint32(end + 16, true); i < count; i++) {
     if (v.getUint32(at, true) !== 0x02014b50) throw new Error('zip');
     const how = v.getUint16(at + 10, true), packed = v.getUint32(at + 20, true), size = v.getUint32(at + 24, true), n = v.getUint16(at + 28, true), head = v.getUint32(at + 42, true);
-    const name = new TextDecoder().decode(new Uint8Array(buf, at + 46, n)), type = MIME[name.match(/\.(\w+)$/)?.[1].toLowerCase() ?? ''];
+    const name = new TextDecoder().decode(new Uint8Array(buf, at + 46, n)), isFaces = /(^|\/)faces\.json$/i.test(name), type = isFaces ? 'application/json' : MIME[name.match(/\.(\w+)$/)?.[1].toLowerCase() ?? ''];
     at += 46 + n + v.getUint16(at + 30, true) + v.getUint16(at + 32, true);
     if (!type || /^__MACOSX\/|(^|\/)\./.test(name)) continue;
     const start = head + 30 + v.getUint16(head + 26, true) + v.getUint16(head + 28, true), body = new Blob([buf.slice(start, start + packed)], { type });
     const ok = size <= MAX_SIZE && (how === 0 || (how === 8 && typeof DecompressionStream === 'function'));
     const blob = !ok ? new Blob([]) : how === 0 ? body : new Blob([await new Response(body.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()], { type });
+    if (isFaces) { try { faces = Object(JSON.parse(await blob.text())); } catch { /* 読めない時は、顔の位置なしで入れる */ } continue; }
     out.push({ name, id: packId(name), blob });
   }
-  return out;
+  const byId = new Map(Object.entries(faces).map(([name, v]) => [packId(name), asFace(v)]));
+  return out.map(x => ({ ...x, face: byId.get(x.id) }));
 }
