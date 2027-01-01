@@ -156,4 +156,11 @@ console.log('ok');
   const fx = JSON.parse((await import('node:fs')).readFileSync(new URL('../public/nogifra.json', import.meta.url))).fx, keys = new Set(Object.keys(fx));
   for (const [k, v] of Object.entries(fx)) for (const m of v[3]) assert.ok(keys.has(String(m[0])) && String(m[0]) !== k && m[2] && m[3] && !/[①-⑮]|undefined|ライバル|自身の|場合/.test(m[2] + m[3]), `${k} ${m}`);
   console.log('mates ok');
+  const { placeOf, SLOTS } = await import('./nogifra/place.mjs'), at = (c, t) => placeOf(c.said, t)?.[0];
+  assert.equal(at(up, ['buff']), SLOTS[1]); assert.equal(at(bare, ['attack']), SLOTS[0]); assert.equal(at(hit, ['attack']), SLOTS[2]);
+  const leak = who('混乱の人', '[①]ライバル5名を3ターンの間「混乱」状態にする\n※混乱:行動後に残りHPの3%分のダメージを受ける', ['disrupt']);
+  if (leak.said[0]?.[0].props?.some(p => p.leak)) assert.match(placeOf(leak.said, ['disrupt'])[2], /残りHPの割合/);
+  for (const [k, v] of Object.entries(fx)) { assert.ok(v[5] === 0 || (SLOTS.includes(v[5][0]) && v[5][1] && !/undefined|ライバル|自身の/.test(v[5].join())), `${k} ${v[5]}`); assert.ok(!/場の(?:味方|相手)|(?:味方|相手)が場に/.test(JSON.stringify(v)), `${k} 場のまま`); }
+  assert.ok(Object.values(fx).filter(v => v[5]).length > Object.keys(fx).length * 0.9);
+  console.log('place ok');
 }

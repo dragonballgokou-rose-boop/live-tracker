@@ -9,11 +9,15 @@ import { fileURLToPath } from 'node:url';
 import { rankAll, AXES, MODES } from './score.mjs';
 import { detail } from './explain.mjs';
 import { pairUp } from './mates.mjs';
+import { placeOf } from './place.mjs';
 
 const SITE = 'https://ryomochi0918.github.io/nogifra-characters/';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = path.join(ROOT, 'public/nogifra.json');
 const squash = s => String(s).replace(/\s+/g, '');
+/** 画面では、ゲームと同じ「フロント」と言う */
+const front = s => s.replace(/場の(?=味方|相手)/g, 'フロントの').replace(/(味方|相手)が場に/g, '$1がフロントに');
+const frontAll = x => (typeof x === 'string' ? front(x) : Array.isArray(x) ? x.map(frontAll) : x);
 
 /** 読んだ物が思っていた形かを確かめる。違えば理由を返す */
 export function problem(cards, before) {
@@ -47,7 +51,7 @@ export function build(cards, members, now) {
   const out = rows.map(r => {
     const c = r.card;
     const key = JSON.stringify([c.skills.map(s => s.text.replace(/\s/g, '')), c.passive.map(p => p.effect)]);
-    if (!same.has(key)) { same.set(key, same.size); const d = detail(c, r.types); fx[same.get(key)] = [d.tip, d.lines, d.more ? 1 : 0]; groups.push({ said: d.said, lines: d.said.map(x => x[0]), names: [], score: r.score, types: r.types, left: true }); }
+    if (!same.has(key)) { same.set(key, same.size); const d = detail(c, r.types); fx[same.get(key)] = [d.tip, d.lines, d.more ? 1 : 0]; groups.push({ where: placeOf(d.said, r.types), said: d.said, lines: d.said.map(x => x[0]), names: [], score: r.score, types: r.types, left: true }); }
     const g = groups[same.get(key)], name = squash(c.name), left = gone.has(name) || !here.has(name);
     g.names.push(name); if (!left) g.left = false;
     const slug = c.skills[0].file.replace(/^data\//, '').replace(/_skill\d\.mmd$/i, '');
@@ -61,7 +65,7 @@ export function build(cards, members, now) {
       kind: r.types, ...(r.unknown ? { part: r.unknown } : {}),
     };
   });
-  pairUp(groups).forEach((p, i) => { fx[i].push(p.mates, ...(p.avoid ? [p.avoid] : [])); });
+  pairUp(groups).forEach((p, i) => { fx[i] = frontAll([...fx[i], p.mates, p.avoid || '', groups[i].where || 0]); });
   return { version: 1, updatedAt: now, source: { name: '乃木フラ スキルフローチャート図鑑', url: SITE }, cards: out, fx };
 }
 

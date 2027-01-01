@@ -24,9 +24,11 @@ interface Card {
 }
 /** 効果の1行: どこで（1と2=スキル、3=パッシブ、4=アドバンス、5=アンコール）、役割の番号、だれに、選び方、何を、条件など */
 type Fx = [place: number, role: number, who: string, how: string, what: string, notes: string[]];
+/** 置く場所の目安: 場所、理由、チャレンジでの場所と理由（同じなら空） */
+type Where = [slot: string, why: string, challenge: string];
 /** 相性のいいカード: 相手の番号（Card.same）、順番（0=相手が先、1=このカードが先）、先のカードがすること、後のカードが良くなること */
 type Mate = [same: number, order: 0 | 1, give: string, take: string];
-interface NogifraFile { updatedAt: string; source: { name: string; url: string }; cards: Card[]; fx?: Record<string, [tip: string, lines: Fx[], more: 0 | 1, mates: Mate[], avoid?: string]>; }
+interface NogifraFile { updatedAt: string; source: { name: string; url: string }; cards: Card[]; fx?: Record<string, [tip: string, lines: Fx[], more: 0 | 1, mates: Mate[], avoid: string, where: Where | 0]>; }
 
 /** 5つの役割。カードの「型」も同じ言葉を使う。決め方は scripts/nogifra/score.mjs の typesOf */
 const ROLES: [Role, string][] = [['attack', 'アタック'], ['defense', 'ディフェンス'], ['heal', 'サポート'], ['buff', 'バフ'], ['disrupt', 'デバフ']];
@@ -183,7 +185,7 @@ function matesHtml(mates: Mate[], avoid = ''): string {
 }
 
 function detailHtml(r: Row): string {
-  const [c] = r.cards, [tip, lines, more, mates, avoid] = cache!.fx?.[String(c.same)] ?? ['', [] as Fx[], 0, [] as Mate[]];
+  const [c] = r.cards, [tip, lines, more, mates, avoid, where] = cache!.fx?.[String(c.same)] ?? ['', [] as Fx[], 0, [] as Mate[], '', 0];
   // スキルの中の、命中率など自分だけの細かい物はたたむ。パッシブは全部出しておく
   const main = lines.filter(([place, role]) => role !== 5 || place > 2), rest = lines.filter(x => !main.includes(x));
   const total = c.skills.map(([plain, full], i) => (full ? `<span>スキル${i + 1}<b>${pct(plain)}${full > plain ? `〜${pct(full)}` : ''}</b></span>` : '')).join('');
@@ -192,6 +194,7 @@ function detailHtml(r: Row): string {
       ${back ? `<button type="button" class="nf-back" data-back>${esc(back.name)}に戻る</button>` : ''}
       ${r.cards.length > 1 ? `<p>効果が同じ${r.cards.length}人: ${r.cards.map(x => `<span class="nf-who">${dot(x.type)}${esc(x.name)}</span>`).join(' ')}</p>` : ''}
       ${tip ? `<p class="nf-tip"><b>使い方</b>${esc(tip)}</p>` : ''}
+      ${where ? `<p class="nf-tip"><b>置く場所の目安</b><strong>${esc(where[0])}</strong>${esc(where[1])}。</p>${where[2] ? `<p class="nf-tip nf-where"><b>チャレンジの時</b><strong>${esc(where[2].split('。')[0])}</strong>${esc(where[2].slice(where[2].indexOf('。') + 1))}。</p>` : ''}<p class="nf-more-note">センターを1番目と数えています。</p>` : ''}
       ${fxGroups(main)}
       ${rest.length ? `<details class="nf-rest"><summary>スキルの細かい効果（${rest.length}）</summary>${fxGroups(rest)}</details>` : ''}
       ${more ? '<p class="nf-more-note">短く言いかえられなかった条件があります。くわしくは図鑑の全文で見られます。</p>' : ''}
@@ -263,6 +266,7 @@ function draw(data: NogifraFile, body: HTMLElement): void {
         <li><b>型</b>この5つで、いちばん点の高い物です。2つ目も80点以上で、差が10点以内なら、両方を出します。</li>
         <li><b>パッシブスキル</b>点に入っています。アピール力とHPの上がり幅、自動回復、HP吸収、復活、ライブの始まりに自分へ付く状態を、ディフェンスとアタックに足します。アドバンススキルは出るターンの分、アンコールスキルは4分の1で数えます。</li>
         <li><b>使い方</b>カードの効果の文から、決まった形で作っています。編成や相手との相性までは見ていません。</li>
+        <li><b>置く場所の目安</b>効果の文と、お見立て会で遊ぶ人の書き込み（2021〜2022年）にある並べ方から出しています。センターから順番に動き、止めるデバフ、バフ、アタック、回復の順に並べる、という物です。公式の説明は見つかっていません。フロントはセンターを入れて6人、サポートは6人として数えています。</li>
         <li><b>相性のいいカード</b>片方の効果が、もう片方の条件を満たす組です。効果の文だけで選んでいて、実戦で試した組ではありません。</li>
         <li><b>遊び方</b>上の点に、1〜2人へのアピール、3人以上へのアピール、長くもつ力（復活、無効化、回復）を加え、ルールに合わせて重さを変えています。</li>
         <li><b>割合で削る</b>「相手のHP上限の1%」と、行動ごとに残りHPを失う混乱や衰弱を、回数とターン数で。「HP減少分の8%」は自分のアピールの上限で止まるので、ふつうのアピールとして数えます。</li>
