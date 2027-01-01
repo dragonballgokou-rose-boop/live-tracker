@@ -74,8 +74,9 @@ const people = [
   ...saku.map(m => ({ group: 'saku', code: m.code, name: m.name })),
 ];
 
+// weekly … 毎週の乃木坂工事中と期別の番組も入れて読んだ月。まだの月は、過去の分と同じように1回に2か月ずつ読み直す
 if (!byHand) {
-  const have = new Set((index.months.nogi || []).filter(m => (index.months.saku || []).includes(m)));
+  const have = new Set((index.months.nogi || []).filter(m => (index.months.saku || []).includes(m) && (index.weekly || []).includes(m)));
   const past = [];
   for (let [y, m] = PLAN_FROM.split('-').map(Number); ; m === 12 ? (y++, m = 1) : m++) { const s = `${y}-${String(m).padStart(2, '0')}`; if (s >= months[0]) break; if (!have.has(s)) past.push(s); }
   months.push(...past.reverse().slice(0, 2));
@@ -149,5 +150,5 @@ for (const g of ['nogi', 'saku']) {
   await writeFile(file, JSON.stringify({ v: 1, plans: mergeMonths(old?.plans, liveShows(plans[g]), done[g]), shows: mergeMonths(old?.shows, genShows(plans[g]), done[g]) }) + '\n');
 }
 const span = g => [...new Set([...(index.months?.[g] || []), ...done[g]])].sort();
-await writeFile(resolve(OUT, 'index.json'), JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), months: { nogi: span('nogi'), saku: span('saku') }, members: list }) + '\n');
+await writeFile(resolve(OUT, 'index.json'), JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), months: { nogi: span('nogi'), saku: span('saku') }, weekly: [...new Set([...(index.weekly || []), ...done.nogi])].sort(), members: list }) + '\n');
 console.log(`読んだ回数 ${requests}、${Math.round(bytes / 1024)}KB、${list.length}人`);
