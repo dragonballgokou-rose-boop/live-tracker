@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "updatedAt": "2026-12-31T18:32:06.468Z",
+  "updatedAt": "2027-01-01T00:07:03.210Z",
   "feeds": {
     "nogi:36749": {
       "blog": [
@@ -96,41 +96,6 @@
         }
       ],
       "schedule": [
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和、伊藤理々杏、岩本蓮加",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "tv",
-          "title": "TBSチャンネル1「乃木坂お試し中」伊藤理々杏、金川紗耶、岡本姫奈、長嶋凛桜",
-          "dayOfMonth": 12
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「乃木坂46の「の」」伊藤理々杏、大越ひなの",
-          "dayOfMonth": 13
-        },
-        {
-          "cate": "book",
-          "title": "日刊スポーツ「坂道の火曜日」伊藤理々杏、岩本蓮加",
-          "dayOfMonth": 15
-        },
-        {
-          "cate": "mobile",
-          "title": "のぎ動画「乃木坂ぶらり#23 永遠の絆ぶらり」伊藤理々杏、岡本姫奈",
-          "dayOfMonth": 15
-        },
-        {
-          "cate": "live",
-          "title": "「リアル脱出ゲーム『終わらないクリスマスからの脱出』」伊藤理々杏",
-          "dayOfMonth": 26
-        },
-        {
-          "cate": "live",
-          "title": "「リアル脱出ゲーム『終わらないクリスマスからの脱出』」伊藤理々杏",
-          "dayOfMonth": 27
-        },
         {
           "cate": "tv",
           "title": "TBSチャンネル1「乃木坂46アンダードキュメンタリー〜43rdSGアンダーライブ舞台裏〜」",
@@ -242,11 +207,6 @@
       "schedule": [
         {
           "cate": "radio",
-          "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和、伊藤理々杏、岩本蓮加",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "radio",
           "title": "文化放送「乃木坂46の「の」」鈴木佑捺、岩本蓮加",
           "dayOfMonth": 3
         },
@@ -254,21 +214,6 @@
           "cate": "book",
           "title": "「anan」 岩本蓮加",
           "dayOfMonth": 6
-        },
-        {
-          "cate": "book",
-          "title": "「EX大衆」大越ひなの、池田瑛紗、一ノ瀬美空、岩本蓮加、瀬戸口心月、田村真佑、林瑠奈",
-          "dayOfMonth": 15
-        },
-        {
-          "cate": "book",
-          "title": "日刊スポーツ「坂道の火曜日」伊藤理々杏、岩本蓮加",
-          "dayOfMonth": 15
-        },
-        {
-          "cate": "web",
-          "title": "SHOWROOM「猫舌SHOWROOM」岩本蓮加、遠藤さくら、田村真佑",
-          "dayOfMonth": 23
         },
         {
           "cate": "tv",
@@ -385,29 +330,9 @@
           "dayOfMonth": 4
         },
         {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」遠藤さくら",
-          "dayOfMonth": 15
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「乃木坂46の「の」」大越ひなの、遠藤さくら、金川紗耶",
-          "dayOfMonth": 20
-        },
-        {
           "cate": "book",
           "title": "「non-no」井上和、遠藤さくら",
           "dayOfMonth": 20
-        },
-        {
-          "cate": "web",
-          "title": "SHOWROOM「猫舌SHOWROOM」岩本蓮加、遠藤さくら、田村真佑",
-          "dayOfMonth": 23
-        },
-        {
-          "cate": "mobile",
-          "title": "のぎ動画「乃木坂あそぶだけ #88 “こたつであそぼう！2026”」遠藤さくら、賀喜遥香",
-          "dayOfMonth": 31
         }
       ],
       "errors": [],
@@ -514,18 +439,13 @@
       ],
       "schedule": [
         {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」賀喜遥香",
-          "dayOfMonth": 2
+          "cate": "book",
+          "title": "「日経エンタテインメント！」菅原咲月、池田瑛紗、井上和、遠藤さくら、小川彩、賀喜遥香、川﨑桜、瀬戸口心月、中西アルノ、林瑠奈",
+          "dayOfMonth": 4
         },
         {
           "cate": "radio",
           "title": "TOKYO FM「SCHOOL OF LOCK!（ARTIST LOCKS!「乃木坂LOCKS!」）」賀喜遥香",
-          "dayOfMonth": 3
-        },
-        {
-          "cate": "book",
-          "title": "「日経エンタテインメント！」菅原咲月、池田瑛紗、井上和、遠藤さくら、小川彩、賀喜遥香、川﨑桜、瀬戸口心月、中西アルノ、林瑠奈",
           "dayOfMonth": 4
         },
         {
@@ -535,8 +455,8 @@
         },
         {
           "cate": "radio",
-          "title": "TOKYO FM「SCHOOL OF LOCK!」賀喜遥香、川﨑桜、瀬戸口心月",
-          "dayOfMonth": 10
+          "title": "TOKYO FM「SCHOOL OF LOCK!（ARTIST LOCKS!「乃木坂LOCKS!」）」賀喜遥香",
+          "dayOfMonth": 11
         },
         {
           "cate": "radio",
@@ -545,12 +465,7 @@
         },
         {
           "cate": "radio",
-          "title": "TOKYO FM「SCHOOL OF LOCK!（ARTIST LOCKS!「乃木坂LOCKS!」）」賀喜遥香、川﨑桜、瀬戸口心月",
-          "dayOfMonth": 17
-        },
-        {
-          "cate": "web",
-          "title": "YouTube「『エヴァンゲリオン』インフォメーション 2026-2027 YouTube」池田瑛紗、賀喜遥香",
+          "title": "TOKYO FM「SCHOOL OF LOCK!（ARTIST LOCKS!「乃木坂LOCKS!」）」賀喜遥香",
           "dayOfMonth": 18
         },
         {
@@ -561,27 +476,12 @@
         {
           "cate": "radio",
           "title": "TOKYO FM「SCHOOL OF LOCK!（ARTIST LOCKS!「乃木坂LOCKS!」）」賀喜遥香",
-          "dayOfMonth": 24
-        },
-        {
-          "cate": "radio",
-          "title": "TBSラジオ「JUNK バナナマンのバナナムーンGOLD」賀喜遥香、田村真佑、弓木奈於",
           "dayOfMonth": 25
         },
         {
           "cate": "radio",
           "title": "TOKYO FM「SCHOOL OF LOCK!（ARTIST LOCKS!「乃木坂LOCKS!」）」賀喜遥香",
           "dayOfMonth": 28
-        },
-        {
-          "cate": "mobile",
-          "title": "のぎ動画「乃木坂あそぶだけ #88 “こたつであそぼう！2026”」遠藤さくら、賀喜遥香",
-          "dayOfMonth": 31
-        },
-        {
-          "cate": "radio",
-          "title": "TOKYO FM「SCHOOL OF LOCK!（ARTIST LOCKS!「乃木坂LOCKS!」）」賀喜遥香",
-          "dayOfMonth": 31
         }
       ],
       "errors": [],
@@ -693,64 +593,14 @@
           "dayOfMonth": 1
         },
         {
-          "cate": "book",
-          "title": "「TV station」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "book",
-          "title": "「週刊テレビガイド」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "web",
-          "title": "「ダ・ヴィンチWeb」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "web",
-          "title": "「モデルプレス」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "radio",
-          "title": "AIR-G' FM北海道「IMAREAL（乃木坂46 金川紗耶のイマレコ！）」金川紗耶",
-          "dayOfMonth": 4
-        },
-        {
-          "cate": "web",
-          "title": "ニコニコ生放送「生のアイドルが好き」田村真佑、金川紗耶",
-          "dayOfMonth": 5
-        },
-        {
           "cate": "tv",
           "title": "テレビ東京系「ピックルボール始めませんか？」金川紗耶",
           "dayOfMonth": 5
         },
         {
-          "cate": "web",
-          "title": "「RUNWAY+ by GirlsAward」金川紗耶、弓木奈於",
-          "dayOfMonth": 10
-        },
-        {
           "cate": "radio",
-          "title": "JFN系列（10局ネット）「FRIDAY GOES ON～あっ、それいただきっ！～」金川紗耶",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "tv",
-          "title": "TBSチャンネル1「乃木坂お試し中」伊藤理々杏、金川紗耶、岡本姫奈、長嶋凛桜",
-          "dayOfMonth": 12
-        },
-        {
-          "cate": "book",
-          "title": "「TV LIFE」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "radio",
-          "title": "FM FUJI「フニャフニャ伝説」金川紗耶",
-          "dayOfMonth": 15
+          "title": "AIR-G' FM北海道「IMAREAL（乃木坂46 金川紗耶のイマレコ！）」金川紗耶",
+          "dayOfMonth": 5
         },
         {
           "cate": "radio",
@@ -760,12 +610,7 @@
         {
           "cate": "radio",
           "title": "AIR-G' FM北海道「IMAREAL（乃木坂46 金川紗耶のイマレコ！）」金川紗耶",
-          "dayOfMonth": 18
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「乃木坂46の「の」」大越ひなの、遠藤さくら、金川紗耶",
-          "dayOfMonth": 20
+          "dayOfMonth": 19
         },
         {
           "cate": "book",
@@ -773,24 +618,9 @@
           "dayOfMonth": 22
         },
         {
-          "cate": "book",
-          "title": "「Ray」金川紗耶",
-          "dayOfMonth": 23
-        },
-        {
-          "cate": "radio",
-          "title": "AIR-G' FM北海道「IMAREAL（乃木坂46 金川紗耶のイマレコ！）」金川紗耶",
-          "dayOfMonth": 25
-        },
-        {
           "cate": "radio",
           "title": "AIR-G' FM北海道「IMAREAL（乃木坂46 金川紗耶のイマレコ！）」金川紗耶",
           "dayOfMonth": 29
-        },
-        {
-          "cate": "web",
-          "title": "「RUNWAY+ by GirlsAward」金川紗耶、弓木奈於",
-          "dayOfMonth": 31
         }
       ],
       "errors": [],
@@ -899,7 +729,7 @@
         {
           "cate": "radio",
           "title": "BAYFM「乃木坂46 柴田柚菜のDreaming time」柴田柚菜",
-          "dayOfMonth": 1
+          "dayOfMonth": 2
         },
         {
           "cate": "radio",
@@ -909,17 +739,7 @@
         {
           "cate": "radio",
           "title": "BAYFM「乃木坂46 柴田柚菜のDreaming time」柴田柚菜",
-          "dayOfMonth": 8
-        },
-        {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」柴田柚菜",
-          "dayOfMonth": 10
-        },
-        {
-          "cate": "radio",
-          "title": "NHK FM（千葉放送局）「花ラジちば」柴田柚菜",
-          "dayOfMonth": 11
+          "dayOfMonth": 9
         },
         {
           "cate": "radio",
@@ -929,7 +749,7 @@
         {
           "cate": "radio",
           "title": "BAYFM「乃木坂46 柴田柚菜のDreaming time」柴田柚菜",
-          "dayOfMonth": 15
+          "dayOfMonth": 16
         },
         {
           "cate": "radio",
@@ -939,22 +759,12 @@
         {
           "cate": "radio",
           "title": "BAYFM「乃木坂46 柴田柚菜のDreaming time」柴田柚菜",
-          "dayOfMonth": 22
-        },
-        {
-          "cate": "book",
-          "title": "「アップトゥボーイ」森平麗心、柴田柚菜",
           "dayOfMonth": 23
         },
         {
           "cate": "radio",
           "title": "BAYFM「乃木坂46 柴田柚菜のDreaming time」柴田柚菜",
           "dayOfMonth": 26
-        },
-        {
-          "cate": "radio",
-          "title": "BAYFM「乃木坂46 柴田柚菜のDreaming time」柴田柚菜",
-          "dayOfMonth": 29
         },
         {
           "cate": "tv",
@@ -1071,23 +881,8 @@
           "dayOfMonth": 1
         },
         {
-          "cate": "tv",
-          "title": "日本テレビ系「ヒルナンデス！」川﨑桜、田村真佑",
-          "dayOfMonth": 2
-        },
-        {
           "cate": "radio",
           "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
-          "dayOfMonth": 4
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 4
-        },
-        {
-          "cate": "web",
-          "title": "ニコニコ生放送「生のアイドルが好き」田村真佑、金川紗耶",
           "dayOfMonth": 5
         },
         {
@@ -1097,30 +892,10 @@
         },
         {
           "cate": "radio",
-          "title": "TBSラジオ「パンサー向井の#ふらっと」田村真佑",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "radio",
           "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "web",
-          "title": "YouTube「ジャンプチャンネル『俺だけ気づいちゃった大賞』」田村真佑",
           "dayOfMonth": 12
         },
         {
-          "cate": "book",
-          "title": "「EX大衆」大越ひなの、池田瑛紗、一ノ瀬美空、岩本蓮加、瀬戸口心月、田村真佑、林瑠奈",
-          "dayOfMonth": 15
-        },
-        {
           "cate": "radio",
           "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
           "dayOfMonth": 15
@@ -1128,11 +903,6 @@
         {
           "cate": "radio",
           "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
-          "dayOfMonth": 18
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
           "dayOfMonth": 19
         },
         {
@@ -1141,24 +911,9 @@
           "dayOfMonth": 22
         },
         {
-          "cate": "web",
-          "title": "SHOWROOM「猫舌SHOWROOM」岩本蓮加、遠藤さくら、田村真佑",
-          "dayOfMonth": 23
-        },
-        {
           "cate": "radio",
           "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
-          "dayOfMonth": 25
-        },
-        {
-          "cate": "radio",
-          "title": "TBSラジオ「JUNK バナナマンのバナナムーンGOLD」賀喜遥香、田村真佑、弓木奈於",
-          "dayOfMonth": 25
-        },
-        {
-          "cate": "web",
-          "title": "ニコニコ生放送「生のアイドルが好き」田村真佑、愛宕心響",
-          "dayOfMonth": 29
+          "dayOfMonth": 26
         },
         {
           "cate": "radio",
@@ -1270,16 +1025,6 @@
       ],
       "schedule": [
         {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」筒井あやめ",
-          "dayOfMonth": 4
-        },
-        {
-          "cate": "mobile",
-          "title": "のぎ動画「あやめにオススメ #11 巨大生物をオススメ！」筒井あやめ、鈴木佑捺",
-          "dayOfMonth": 4
-        },
-        {
           "cate": "tv",
           "title": "TBSチャンネル1「乃木坂46アンダードキュメンタリー〜43rdSGアンダーライブ舞台裏〜」",
           "dayOfMonth": 30
@@ -1388,16 +1133,6 @@
         }
       ],
       "schedule": [
-        {
-          "cate": "live",
-          "title": "「プロスピAファンフェスタ2026 in 大阪」黒見明香",
-          "dayOfMonth": 26
-        },
-        {
-          "cate": "tv",
-          "title": "NHK総合・NHK ONE「弾丸旅行でＳＨＯＷＴＩＭＥ！大リーグ超満喫」黒見明香",
-          "dayOfMonth": 30
-        },
         {
           "cate": "tv",
           "title": "TBSチャンネル1「乃木坂46アンダードキュメンタリー〜43rdSGアンダーライブ舞台裏〜」",
@@ -1508,31 +1243,6 @@
       ],
       "schedule": [
         {
-          "cate": "mobile",
-          "title": "のぎ動画「良質で文化的な最大限度の乃木坂46を営む。#19 14th YEAR BIRTHDAY LIVE DAY2 ミュージカルパート」池田瑛紗、林瑠奈",
-          "dayOfMonth": 1
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 7
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 8
-        },
-        {
-          "cate": "mobile",
-          "title": "のぎ動画「良質で文化的な最大限度の乃木坂46を営む。#20 真夏の全国ツアー2026 DAY2 本編ラスト」池田瑛紗、林瑠奈",
-          "dayOfMonth": 8
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 9
-        },
-        {
           "cate": "musical",
           "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
           "dayOfMonth": 10
@@ -1541,91 +1251,6 @@
           "cate": "musical",
           "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
           "dayOfMonth": 11
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 12
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 13
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "book",
-          "title": "「EX大衆」大越ひなの、池田瑛紗、一ノ瀬美空、岩本蓮加、瀬戸口心月、田村真佑、林瑠奈",
-          "dayOfMonth": 15
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 15
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 17
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 18
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 19
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 19
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 20
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 22
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 23
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 24
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 25
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 26
-        },
-        {
-          "cate": "musical",
-          "title": "ミュージカル『FOUR MINUTES -4分間のピアニスト-』林瑠奈",
-          "dayOfMonth": 27
         }
       ],
       "errors": [],
@@ -1733,18 +1358,8 @@
       "schedule": [
         {
           "cate": "radio",
-          "title": "FM FUJI「フニャフニャ伝説」弓木奈於",
-          "dayOfMonth": 1
-        },
-        {
-          "cate": "radio",
           "title": "FM FUJI「沈黙の金曜日」弓木奈於",
-          "dayOfMonth": 4
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 4
+          "dayOfMonth": 5
         },
         {
           "cate": "radio",
@@ -1757,24 +1372,9 @@
           "dayOfMonth": 9
         },
         {
-          "cate": "web",
-          "title": "「RUNWAY+ by GirlsAward」金川紗耶、弓木奈於",
-          "dayOfMonth": 10
-        },
-        {
           "cate": "radio",
           "title": "FM FUJI「沈黙の金曜日」弓木奈於",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」弓木奈於",
-          "dayOfMonth": 14
+          "dayOfMonth": 12
         },
         {
           "cate": "radio",
@@ -1782,59 +1382,24 @@
           "dayOfMonth": 15
         },
         {
-          "cate": "tv",
-          "title": "フジテレビ系「ナゾトレMAXXX」弓木奈於",
-          "dayOfMonth": 17
-        },
-        {
           "cate": "radio",
           "title": "FM FUJI「沈黙の金曜日」弓木奈於",
-          "dayOfMonth": 18
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
           "dayOfMonth": 19
         },
         {
-          "cate": "musical",
-          "title": "『私、こんな役、演じてみたいんですけど。』弓木奈於",
-          "dayOfMonth": 22
-        },
-        {
-          "cate": "tv",
-          "title": "ABCテレビ「千鳥ナイト「大悟's BET」」弓木奈於",
-          "dayOfMonth": 22
-        },
-        {
           "cate": "radio",
           "title": "FM FUJI「沈黙の金曜日」弓木奈於",
           "dayOfMonth": 22
         },
         {
-          "cate": "tv",
-          "title": "ABCテレビ「千鳥ナイト「大悟's BET」」弓木奈於",
-          "dayOfMonth": 23
-        },
-        {
           "cate": "radio",
-          "title": "FM FUJI「沈黙の金曜日」弓木奈於、菅原咲月",
-          "dayOfMonth": 25
-        },
-        {
-          "cate": "radio",
-          "title": "TBSラジオ「JUNK バナナマンのバナナムーンGOLD」賀喜遥香、田村真佑、弓木奈於",
-          "dayOfMonth": 25
+          "title": "FM FUJI「沈黙の金曜日」弓木奈於",
+          "dayOfMonth": 26
         },
         {
           "cate": "radio",
           "title": "FM FUJI「沈黙の金曜日」弓木奈於",
           "dayOfMonth": 29
-        },
-        {
-          "cate": "web",
-          "title": "「RUNWAY+ by GirlsAward」金川紗耶、弓木奈於",
-          "dayOfMonth": 31
         }
       ],
       "errors": [],
@@ -1942,32 +1507,7 @@
       "schedule": [
         {
           "cate": "radio",
-          "title": "ニッポン放送「ナイツ ザ・ラジオショー」井上和",
-          "dayOfMonth": 1
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「峯村健司と松本秀夫のジェントル！ジェントル？」井上和",
-          "dayOfMonth": 1
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「高田文夫のラジオビバリー昼ズ」井上和",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和、伊藤理々杏、岩本蓮加",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「上柳昌彦 あさぼらけ」井上和",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「垣花正あなたとハッピー！」井上和",
+          "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和",
           "dayOfMonth": 3
         },
         {
@@ -1977,28 +1517,8 @@
         },
         {
           "cate": "radio",
-          "title": "ニッポン放送「八木亜希子 LOVE & MELODY」井上和",
-          "dayOfMonth": 5
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「三宅裕司 サンデーヒットパラダイス」井上和",
-          "dayOfMonth": 6
-        },
-        {
-          "cate": "tv",
-          "title": "NHK総合「大河ドラマ『豊臣兄弟！』」井上和",
-          "dayOfMonth": 6
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和、川﨑桜、瀬戸口心月",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "tv",
-          "title": "NHK総合「大河ドラマ『豊臣兄弟！』」井上和",
-          "dayOfMonth": 13
+          "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和",
+          "dayOfMonth": 10
         },
         {
           "cate": "radio",
@@ -2008,7 +1528,7 @@
         {
           "cate": "radio",
           "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和",
-          "dayOfMonth": 16
+          "dayOfMonth": 17
         },
         {
           "cate": "book",
@@ -2021,29 +1541,14 @@
           "dayOfMonth": 20
         },
         {
-          "cate": "release",
-          "title": "「『トイ・ストーリー５』ブルーレイ/DVD/4K UHD」井上和",
-          "dayOfMonth": 23
-        },
-        {
           "cate": "radio",
           "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和",
-          "dayOfMonth": 23
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「第52回 ラジオ・チャリティ・ミュージックソン」井上和",
-          "dayOfMonth": 25
+          "dayOfMonth": 24
         },
         {
           "cate": "radio",
           "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和",
           "dayOfMonth": 27
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和",
-          "dayOfMonth": 30
         }
       ],
       "errors": [],
@@ -2157,7 +1662,7 @@
         {
           "cate": "radio",
           "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
-          "dayOfMonth": 4
+          "dayOfMonth": 5
         },
         {
           "cate": "radio",
@@ -2166,23 +1671,8 @@
         },
         {
           "cate": "book",
-          "title": "「メンズノンノ１・２月合併号」一ノ瀬美空、川﨑桜",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "book",
-          "title": "「週刊少年マガジン」一ノ瀬美空",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "book",
           "title": "「ar」一ノ瀬美空",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "radio",
-          "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
-          "dayOfMonth": 11
+          "dayOfMonth": 10
         },
         {
           "cate": "book",
@@ -2190,9 +1680,9 @@
           "dayOfMonth": 12
         },
         {
-          "cate": "book",
-          "title": "「EX大衆」大越ひなの、池田瑛紗、一ノ瀬美空、岩本蓮加、瀬戸口心月、田村真佑、林瑠奈",
-          "dayOfMonth": 15
+          "cate": "radio",
+          "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
+          "dayOfMonth": 12
         },
         {
           "cate": "radio",
@@ -2200,14 +1690,9 @@
           "dayOfMonth": 15
         },
         {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」一ノ瀬美空",
-          "dayOfMonth": 16
-        },
-        {
           "cate": "radio",
           "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
-          "dayOfMonth": 18
+          "dayOfMonth": 19
         },
         {
           "cate": "radio",
@@ -2217,32 +1702,12 @@
         {
           "cate": "radio",
           "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
-          "dayOfMonth": 25
-        },
-        {
-          "cate": "tv",
-          "title": "フジテレビ「仮想サスペンス劇場」一ノ瀬美空",
-          "dayOfMonth": 27
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「乃木坂46の「の」」大越ひなの、一ノ瀬美空",
-          "dayOfMonth": 27
-        },
-        {
-          "cate": "radio",
-          "title": "NHK AM「らじらー！サンデー」五百城茉央、愛宕心響、一ノ瀬美空",
-          "dayOfMonth": 27
+          "dayOfMonth": 26
         },
         {
           "cate": "radio",
           "title": "TOKYO FM「ベルク presents 乃木坂46の乃木坂に相談だ！」田村真佑、一ノ瀬美空",
           "dayOfMonth": 29
-        },
-        {
-          "cate": "mobile",
-          "title": "のぎ動画「のぎ動画リポーター・一ノ瀬美空のドーナツ大感謝祭」",
-          "dayOfMonth": 30
         }
       ],
       "errors": [],
@@ -2350,68 +1815,13 @@
       "schedule": [
         {
           "cate": "book",
-          "title": "「日経エンタテインメント！」菅原咲月",
-          "dayOfMonth": 4
-        },
-        {
-          "cate": "book",
           "title": "「日経エンタテインメント！」菅原咲月、池田瑛紗、井上和、遠藤さくら、小川彩、賀喜遥香、川﨑桜、瀬戸口心月、中西アルノ、林瑠奈",
           "dayOfMonth": 4
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「乃木坂46の「の」」大越ひなの、菅原咲月",
-          "dayOfMonth": 6
-        },
-        {
-          "cate": "web",
-          "title": "YouTube「週刊乃木坂ニュース」菅原咲月",
-          "dayOfMonth": 7
         },
         {
           "cate": "tv",
           "title": "フジテレビ系「ミキティダイニング」菅原咲月、弓木奈於",
           "dayOfMonth": 9
-        },
-        {
-          "cate": "web",
-          "title": "YouTube「週刊乃木坂ニュース」菅原咲月",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "web",
-          "title": "YouTube「週刊乃木坂ニュース」菅原咲月",
-          "dayOfMonth": 21
-        },
-        {
-          "cate": "book",
-          "title": "日刊スポーツ「坂道の火曜日」菅原咲月",
-          "dayOfMonth": 22
-        },
-        {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」菅原咲月",
-          "dayOfMonth": 22
-        },
-        {
-          "cate": "book",
-          "title": "「千葉県フリーマガジン『チーマガ』」菅原咲月",
-          "dayOfMonth": 25
-        },
-        {
-          "cate": "book",
-          "title": "「B.L.T.」奥田いろは、菅原咲月",
-          "dayOfMonth": 25
-        },
-        {
-          "cate": "radio",
-          "title": "FM FUJI「沈黙の金曜日」弓木奈於、菅原咲月",
-          "dayOfMonth": 25
-        },
-        {
-          "cate": "web",
-          "title": "YouTube「週刊乃木坂ニュース」菅原咲月",
-          "dayOfMonth": 28
         }
       ],
       "errors": [],
@@ -2520,11 +1930,6 @@
         {
           "cate": "radio",
           "title": "BAYFM「乃木坂46 小川彩のbaby baby maybe」小川彩",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "tv",
-          "title": "フジテレビ系「波うららかに、めおと日和」小川彩",
           "dayOfMonth": 3
         },
         {
@@ -2535,16 +1940,6 @@
         {
           "cate": "radio",
           "title": "BAYFM「乃木坂46 小川彩のbaby baby maybe」小川彩",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "book",
-          "title": "「週刊少年チャンピオン」小川彩",
-          "dayOfMonth": 10
-        },
-        {
-          "cate": "tv",
-          "title": "フジテレビ系「波うららかに、めおと日和」小川彩",
           "dayOfMonth": 10
         },
         {
@@ -2555,11 +1950,6 @@
         {
           "cate": "radio",
           "title": "BAYFM「乃木坂46 小川彩のbaby baby maybe」小川彩",
-          "dayOfMonth": 16
-        },
-        {
-          "cate": "tv",
-          "title": "フジテレビ系「波うららかに、めおと日和」小川彩",
           "dayOfMonth": 17
         },
         {
@@ -2570,22 +1960,12 @@
         {
           "cate": "radio",
           "title": "BAYFM「乃木坂46 小川彩のbaby baby maybe」小川彩",
-          "dayOfMonth": 23
-        },
-        {
-          "cate": "tv",
-          "title": "フジテレビ系「波うららかに、めおと日和」小川彩",
           "dayOfMonth": 24
         },
         {
           "cate": "radio",
           "title": "BAYFM「乃木坂46 小川彩のbaby baby maybe」小川彩",
           "dayOfMonth": 27
-        },
-        {
-          "cate": "radio",
-          "title": "BAYFM「乃木坂46 小川彩のbaby baby maybe」小川彩",
-          "dayOfMonth": 30
         }
       ],
       "errors": [],
@@ -2694,22 +2074,12 @@
         {
           "cate": "book",
           "title": "「月刊GoodsPress」冨里奈央",
-          "dayOfMonth": 4
-        },
-        {
-          "cate": "book",
-          "title": "「月刊GoodsPress」冨里奈央",
           "dayOfMonth": 6
         },
         {
           "cate": "book",
           "title": "「20±SWEET 2027 JANUARY」 冨里奈央",
           "dayOfMonth": 15
-        },
-        {
-          "cate": "web",
-          "title": "フラクタル生配信 「佑捺の部屋」鈴木佑捺、冨里奈央",
-          "dayOfMonth": 22
         },
         {
           "cate": "tv",
@@ -2821,11 +2191,6 @@
       ],
       "schedule": [
         {
-          "cate": "book",
-          "title": "「B.L.T.」奥田いろは、菅原咲月",
-          "dayOfMonth": 25
-        },
-        {
           "cate": "tv",
           "title": "TBSチャンネル1「乃木坂46アンダードキュメンタリー〜43rdSGアンダーライブ舞台裏〜」",
           "dayOfMonth": 30
@@ -2933,34 +2298,10 @@
           "thumbnail": "https://www.nogizaka46.com/images/46/b79/326b8add7fdcaf0a5739eb4e23e70.jpg"
         }
       ],
-      "schedule": [
-        {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」中西アルノ",
-          "dayOfMonth": 1
-        },
-        {
-          "cate": "book",
-          "title": "「BOMB」大越ひなの、中西アルノ",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "radio",
-          "title": "NHK-FM「ミュージックライン」中西アルノ",
-          "dayOfMonth": 16
-        },
-        {
-          "cate": "radio",
-          "title": "NHK AM「らじらー！サンデー」川﨑桜、中西アルノ、池田瑛紗",
-          "dayOfMonth": 20
-        },
-        {
-          "cate": "tv",
-          "title": "TBSチャンネル1「Spicy Sessions -THE LIVE- 2026 with K・家入レオ」出演：中西アルノ",
-          "dayOfMonth": 26
-        }
+      "schedule": [],
+      "errors": [
+        "schedule: /s/n46/api/list/schedule: 0 items (json, 29b) body=res({\"count\":\"0\",\"data\":[]}); | /s/n46/api/list/schedule: 0 items (json, 29b) body=res({\"count\":\"0\",\"data\":[]}); | /s/n46/artist/55395: 0 items (sched-html, 63287b) hdr=Member's Schedule</h2> <div class=\"md--ttl a--tx\"> <div class=\"m--bg c--typd js-bg\" data-src=\"/files/46/assets/img/member-detail/schedule.png\"></div> </div> </h | api=/s/n46/api/list/schedule?list[]=55395&dy=202701,/s/n46/api/list/blog,/s/n46/api/list/member | data=/files/46/assets/img/common/menubtn.png,/files/46/assets/img/common/menubtn-w.png,/files/46/assets/img/common/gnav/news.png | /s/n46/api/list/schedule: 0 items (json, 29b) body=res({\"count\":\"0\",\"data\":[]});"
       ],
-      "errors": [],
       "profile": {
         "birthday": "2003-03-17",
         "height": "157cm",
@@ -3064,29 +2405,24 @@
       ],
       "schedule": [
         {
-          "cate": "book",
-          "title": "「TV station」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
+          "cate": "musical",
+          "title": "「ミュージカル『JUMP』〜ヨルがオちてくるそのマエに〜」五百城 茉央",
+          "dayOfMonth": 3
         },
         {
-          "cate": "book",
-          "title": "「週刊テレビガイド」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
+          "cate": "musical",
+          "title": "「ミュージカル『JUMP』〜ヨルがオちてくるそのマエに〜」五百城 茉央",
+          "dayOfMonth": 5
         },
         {
-          "cate": "web",
-          "title": "「ダ・ヴィンチWeb」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
+          "cate": "musical",
+          "title": "「ミュージカル『JUMP』〜ヨルがオちてくるそのマエに〜」五百城 茉央",
+          "dayOfMonth": 6
         },
         {
-          "cate": "web",
-          "title": "「モデルプレス」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 4
+          "cate": "musical",
+          "title": "「ミュージカル『JUMP』〜ヨルがオちてくるそのマエに〜」五百城 茉央",
+          "dayOfMonth": 7
         },
         {
           "cate": "radio",
@@ -3094,19 +2430,9 @@
           "dayOfMonth": 10
         },
         {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 11
-        },
-        {
           "cate": "book",
           "title": "「週刊ヤングマガジン」五百城茉央、一ノ瀬美空、鈴木佑捺",
           "dayOfMonth": 12
-        },
-        {
-          "cate": "book",
-          "title": "「TV LIFE」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 14
         },
         {
           "cate": "musical",
@@ -3114,29 +2440,14 @@
           "dayOfMonth": 18
         },
         {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 19
-        },
-        {
           "cate": "musical",
           "title": "「ミュージカル『JUMP』〜ヨルがオちてくるそのマエに〜」五百城 茉央",
           "dayOfMonth": 20
         },
         {
-          "cate": "book",
-          "title": "「日経マネ-2月号」五百城茉央",
-          "dayOfMonth": 21
-        },
-        {
           "cate": "musical",
           "title": "「ミュージカル『JUMP』〜ヨルがオちてくるそのマエに〜」五百城 茉央",
           "dayOfMonth": 21
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ系「踊る！さんま御殿!! 年末爆笑4時間SP」五百城茉央",
-          "dayOfMonth": 22
         },
         {
           "cate": "musical",
@@ -3154,19 +2465,9 @@
           "dayOfMonth": 24
         },
         {
-          "cate": "web",
-          "title": "「Mikiki」五百城茉央",
-          "dayOfMonth": 25
-        },
-        {
           "cate": "musical",
           "title": "「ミュージカル『JUMP』〜ヨルがオちてくるそのマエに〜」五百城 茉央",
           "dayOfMonth": 26
-        },
-        {
-          "cate": "radio",
-          "title": "NHK AM「らじらー！サンデー」五百城茉央、愛宕心響、一ノ瀬美空",
-          "dayOfMonth": 27
         },
         {
           "cate": "musical",
@@ -3298,24 +2599,14 @@
       ],
       "schedule": [
         {
-          "cate": "mobile",
-          "title": "のぎ動画「良質で文化的な最大限度の乃木坂46を営む。#19 14th YEAR BIRTHDAY LIVE DAY2 ミュージカルパート」池田瑛紗、林瑠奈",
+          "cate": "radio",
+          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
           "dayOfMonth": 1
         },
         {
           "cate": "tv",
           "title": "TOKYO MX「小峠英二のなんて美だ！」池田瑛紗",
-          "dayOfMonth": 1
-        },
-        {
-          "cate": "radio",
-          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
-          "dayOfMonth": 1
-        },
-        {
-          "cate": "radio",
-          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
-          "dayOfMonth": 4
+          "dayOfMonth": 2
         },
         {
           "cate": "tv",
@@ -3328,29 +2619,19 @@
           "dayOfMonth": 5
         },
         {
-          "cate": "mobile",
-          "title": "のぎ動画「良質で文化的な最大限度の乃木坂46を営む。#20 真夏の全国ツアー2026 DAY2 本編ラスト」池田瑛紗、林瑠奈",
+          "cate": "radio",
+          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
+          "dayOfMonth": 5
+        },
+        {
+          "cate": "radio",
+          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
           "dayOfMonth": 8
         },
         {
           "cate": "tv",
           "title": "TOKYO MX「小峠英二のなんて美だ！」池田瑛紗",
-          "dayOfMonth": 8
-        },
-        {
-          "cate": "radio",
-          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
-          "dayOfMonth": 8
-        },
-        {
-          "cate": "book",
-          "title": "「Fine」池田瑛紗、鈴木佑捺",
           "dayOfMonth": 9
-        },
-        {
-          "cate": "radio",
-          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
-          "dayOfMonth": 11
         },
         {
           "cate": "tv",
@@ -3358,34 +2639,19 @@
           "dayOfMonth": 12
         },
         {
-          "cate": "tv",
-          "title": "TBS系「サンデー・ジャポン」池田瑛紗",
-          "dayOfMonth": 13
+          "cate": "radio",
+          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
+          "dayOfMonth": 12
         },
         {
-          "cate": "book",
-          "title": "「EX大衆」大越ひなの、池田瑛紗、一ノ瀬美空、岩本蓮加、瀬戸口心月、田村真佑、林瑠奈",
+          "cate": "radio",
+          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
           "dayOfMonth": 15
         },
         {
           "cate": "tv",
           "title": "TOKYO MX「小峠英二のなんて美だ！」池田瑛紗",
-          "dayOfMonth": 15
-        },
-        {
-          "cate": "radio",
-          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
-          "dayOfMonth": 15
-        },
-        {
-          "cate": "web",
-          "title": "YouTube「『エヴァンゲリオン』インフォメーション 2026-2027 YouTube」池田瑛紗、賀喜遥香",
-          "dayOfMonth": 18
-        },
-        {
-          "cate": "radio",
-          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
-          "dayOfMonth": 18
+          "dayOfMonth": 16
         },
         {
           "cate": "tv",
@@ -3394,28 +2660,18 @@
         },
         {
           "cate": "radio",
-          "title": "NHK AM「らじらー！サンデー」川﨑桜、中西アルノ、池田瑛紗",
-          "dayOfMonth": 20
+          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
+          "dayOfMonth": 19
+        },
+        {
+          "cate": "radio",
+          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
+          "dayOfMonth": 22
         },
         {
           "cate": "tv",
           "title": "TOKYO MX「小峠英二のなんて美だ！」池田瑛紗",
-          "dayOfMonth": 22
-        },
-        {
-          "cate": "radio",
-          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
-          "dayOfMonth": 22
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ系「賞金先渡しクイズ SAVE MONEY クリスマスSP」池田瑛紗",
           "dayOfMonth": 23
-        },
-        {
-          "cate": "radio",
-          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
-          "dayOfMonth": 25
         },
         {
           "cate": "tv",
@@ -3423,14 +2679,9 @@
           "dayOfMonth": 26
         },
         {
-          "cate": "tv",
-          "title": "NHK総合「ニュースなるほどゼミ 年末スペシャル 先行き見通せない日本・世界2027羅針盤は」池田瑛紗",
-          "dayOfMonth": 27
-        },
-        {
-          "cate": "tv",
-          "title": "TOKYO MX「小峠英二のなんて美だ！」池田瑛紗",
-          "dayOfMonth": 29
+          "cate": "radio",
+          "title": "J-WAVE「SYNCREATE（THE REVERSE）」池田瑛紗",
+          "dayOfMonth": 26
         },
         {
           "cate": "radio",
@@ -3543,36 +2794,6 @@
       "schedule": [
         {
           "cate": "book",
-          "title": "日刊スポーツ「坂道の火曜日」川﨑桜、瀬戸口心月",
-          "dayOfMonth": 1
-        },
-        {
-          "cate": "book",
-          "title": "「TV station」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "book",
-          "title": "「週刊テレビガイド」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "web",
-          "title": "「ダ・ヴィンチWeb」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "web",
-          "title": "「モデルプレス」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ系「ヒルナンデス！」川﨑桜、田村真佑",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "book",
           "title": "「日経エンタテインメント！」菅原咲月、池田瑛紗、井上和、遠藤さくら、小川彩、賀喜遥香、川﨑桜、瀬戸口心月、中西アルノ、林瑠奈",
           "dayOfMonth": 4
         },
@@ -3587,94 +2808,14 @@
           "dayOfMonth": 7
         },
         {
-          "cate": "book",
-          "title": "「メンズノンノ１・２月合併号」一ノ瀬美空、川﨑桜",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和、川﨑桜、瀬戸口心月",
-          "dayOfMonth": 9
-        },
-        {
           "cate": "tv",
           "title": "フジテレビ系「逃走中」川﨑桜",
           "dayOfMonth": 9
         },
         {
-          "cate": "radio",
-          "title": "TOKYO FM「SCHOOL OF LOCK!」賀喜遥香、川﨑桜、瀬戸口心月",
-          "dayOfMonth": 10
-        },
-        {
-          "cate": "tv",
-          "title": "NHK総合「2026NHK杯フィギュア 総集編」川﨑桜",
-          "dayOfMonth": 13
-        },
-        {
-          "cate": "book",
-          "title": "「TV LIFE」五百城茉央、金川紗耶、川﨑桜",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "radio",
-          "title": "TOKYO FM「SCHOOL OF LOCK!（ARTIST LOCKS!「乃木坂LOCKS!」）」賀喜遥香、川﨑桜、瀬戸口心月",
-          "dayOfMonth": 17
-        },
-        {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」川﨑桜",
-          "dayOfMonth": 18
-        },
-        {
-          "cate": "radio",
-          "title": "NHK AM「らじらー！サンデー」川﨑桜、中西アルノ、池田瑛紗",
-          "dayOfMonth": 20
-        },
-        {
-          "cate": "web",
-          "title": "「マイナビニュース」川﨑桜",
-          "dayOfMonth": 21
-        },
-        {
-          "cate": "tv",
-          "title": "フジテレビ系「フレンチ オン アイス～聖夜のLevel4～」川﨑桜",
-          "dayOfMonth": 21
-        },
-        {
-          "cate": "tv",
-          "title": "フジテレビ系「フレンチ オン アイス～聖夜のLevel4～」川﨑桜",
-          "dayOfMonth": 22
-        },
-        {
           "cate": "book",
           "title": "「CanCam」川﨑桜",
           "dayOfMonth": 22
-        },
-        {
-          "cate": "book",
-          "title": "「CanCam」川﨑桜",
-          "dayOfMonth": 23
-        },
-        {
-          "cate": "tv",
-          "title": "フジテレビ系「フレンチ オン アイス～聖夜のLevel4～」川﨑桜",
-          "dayOfMonth": 23
-        },
-        {
-          "cate": "tv",
-          "title": "フジテレビ系「フレンチ オン アイス～聖夜のLevel4～」川﨑桜",
-          "dayOfMonth": 24
-        },
-        {
-          "cate": "tv",
-          "title": "フジテレビ系「めざましどようび」川﨑桜",
-          "dayOfMonth": 26
-        },
-        {
-          "cate": "radio",
-          "title": "LuckyFM茨城放送「レバレジーズ presents MUSIC COUNTDOWN 10&10」川﨑桜",
-          "dayOfMonth": 27
         }
       ],
       "errors": [],
@@ -3781,11 +2922,6 @@
       ],
       "schedule": [
         {
-          "cate": "tv",
-          "title": "BSテレビ東京「漫画クリスタル」岡本姫奈",
-          "dayOfMonth": 2
-        },
-        {
           "cate": "radio",
           "title": "TOKAI RADIO「乃木坂46 岡本姫奈のおかひな時間」岡本姫奈",
           "dayOfMonth": 2
@@ -3793,7 +2929,7 @@
         {
           "cate": "radio",
           "title": "TOKAI RADIO「乃木坂46 岡本姫奈のおかひな時間」岡本姫奈",
-          "dayOfMonth": 5
+          "dayOfMonth": 6
         },
         {
           "cate": "book",
@@ -3801,44 +2937,14 @@
           "dayOfMonth": 7
         },
         {
-          "cate": "tv",
-          "title": "CBCテレビ「生放送！デララバ！愛知岐阜三重の日本一を徹底調査２時間ＳＰ」岡本姫奈",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "tv",
-          "title": "BSテレビ東京「漫画クリスタル」岡本姫奈",
-          "dayOfMonth": 9
-        },
-        {
           "cate": "radio",
           "title": "TOKAI RADIO「乃木坂46 岡本姫奈のおかひな時間」岡本姫奈",
           "dayOfMonth": 9
         },
         {
-          "cate": "tv",
-          "title": "TBSチャンネル1「乃木坂お試し中」伊藤理々杏、金川紗耶、岡本姫奈、長嶋凛桜",
-          "dayOfMonth": 12
-        },
-        {
           "cate": "radio",
           "title": "TOKAI RADIO「乃木坂46 岡本姫奈のおかひな時間」岡本姫奈",
-          "dayOfMonth": 12
-        },
-        {
-          "cate": "tv",
-          "title": "TBSチャンネル1「VIVANT AKASAKA MISSION」岡本姫奈",
-          "dayOfMonth": 12
-        },
-        {
-          "cate": "mobile",
-          "title": "のぎ動画「乃木坂ぶらり#23 永遠の絆ぶらり」伊藤理々杏、岡本姫奈",
-          "dayOfMonth": 15
-        },
-        {
-          "cate": "tv",
-          "title": "BSテレビ東京「漫画クリスタル」岡本姫奈",
-          "dayOfMonth": 16
+          "dayOfMonth": 13
         },
         {
           "cate": "radio",
@@ -3848,7 +2954,7 @@
         {
           "cate": "radio",
           "title": "TOKAI RADIO「乃木坂46 岡本姫奈のおかひな時間」岡本姫奈",
-          "dayOfMonth": 19
+          "dayOfMonth": 20
         },
         {
           "cate": "radio",
@@ -3858,7 +2964,7 @@
         {
           "cate": "radio",
           "title": "TOKAI RADIO「乃木坂46 岡本姫奈のおかひな時間」岡本姫奈",
-          "dayOfMonth": 26
+          "dayOfMonth": 27
         },
         {
           "cate": "radio",
@@ -3970,13 +3076,13 @@
       ],
       "schedule": [
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 1
         },
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
+          "cate": "radio",
+          "title": "FM FUJI「フニャフニャ伝説」愛宕心響",
           "dayOfMonth": 2
         },
         {
@@ -3992,7 +3098,12 @@
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
+          "dayOfMonth": 8
+        },
+        {
+          "cate": "radio",
+          "title": "FM FUJI「フニャフニャ伝説」愛宕心響",
+          "dayOfMonth": 9
         },
         {
           "cate": "tv",
@@ -4005,14 +3116,14 @@
           "dayOfMonth": 12
         },
         {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
+          "dayOfMonth": 15
+        },
+        {
+          "cate": "radio",
+          "title": "FM FUJI「フニャフニャ伝説」愛宕心響",
+          "dayOfMonth": 16
         },
         {
           "cate": "tv",
@@ -4025,19 +3136,14 @@
           "dayOfMonth": 19
         },
         {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」愛宕心響",
-          "dayOfMonth": 21
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
+          "dayOfMonth": 22
         },
         {
           "cate": "radio",
           "title": "FM FUJI「フニャフニャ伝説」愛宕心響",
-          "dayOfMonth": 22
+          "dayOfMonth": 23
         },
         {
           "cate": "tv",
@@ -4048,21 +3154,6 @@
           "cate": "radio",
           "title": "FM FUJI「フニャフニャ伝説」愛宕心響",
           "dayOfMonth": 26
-        },
-        {
-          "cate": "radio",
-          "title": "NHK AM「らじらー！サンデー」五百城茉央、愛宕心響、一ノ瀬美空",
-          "dayOfMonth": 27
-        },
-        {
-          "cate": "web",
-          "title": "ニコニコ生放送「生のアイドルが好き」田村真佑、愛宕心響",
-          "dayOfMonth": 29
-        },
-        {
-          "cate": "radio",
-          "title": "FM FUJI「フニャフニャ伝説」愛宕心響、鈴木佑捺",
-          "dayOfMonth": 29
         },
         {
           "cate": "tv",
@@ -4174,54 +3265,19 @@
       ],
       "schedule": [
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 1
         },
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 4
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 4
         },
         {
-          "cate": "radio",
-          "title": "文化放送「乃木坂46の「の」」大越ひなの、菅原咲月",
-          "dayOfMonth": 6
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
-        },
-        {
-          "cate": "book",
-          "title": "「BOMB」大越ひなの、中西アルノ",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」大越ひなの",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「夜バゲット」大越ひなの",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 11
+          "dayOfMonth": 8
         },
         {
           "cate": "tv",
@@ -4229,28 +3285,8 @@
           "dayOfMonth": 11
         },
         {
-          "cate": "radio",
-          "title": "文化放送「乃木坂46の「の」」伊藤理々杏、大越ひなの",
-          "dayOfMonth": 13
-        },
-        {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「レコメン！」矢田萌華、大越ひなの",
-          "dayOfMonth": 14
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "book",
-          "title": "「EX大衆」大越ひなの、池田瑛紗、一ノ瀬美空、岩本蓮加、瀬戸口心月、田村真佑、林瑠奈",
           "dayOfMonth": 15
         },
         {
@@ -4260,28 +3296,13 @@
         },
         {
           "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 19
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「乃木坂46の「の」」大越ひなの、遠藤さくら、金川紗耶",
-          "dayOfMonth": 20
-        },
-        {
-          "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
+          "dayOfMonth": 22
         },
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 25
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「乃木坂46の「の」」大越ひなの、一ノ瀬美空",
-          "dayOfMonth": 27
         }
       ],
       "errors": [],
@@ -4388,14 +3409,9 @@
       ],
       "schedule": [
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 1
-        },
-        {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 2
         },
         {
           "cate": "tv",
@@ -4405,7 +3421,7 @@
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
+          "dayOfMonth": 8
         },
         {
           "cate": "tv",
@@ -4413,14 +3429,9 @@
           "dayOfMonth": 11
         },
         {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
+          "dayOfMonth": 15
         },
         {
           "cate": "tv",
@@ -4430,7 +3441,7 @@
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
+          "dayOfMonth": 22
         },
         {
           "cate": "tv",
@@ -4547,14 +3558,9 @@
       ],
       "schedule": [
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 1
-        },
-        {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 2
         },
         {
           "cate": "tv",
@@ -4564,7 +3570,7 @@
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
+          "dayOfMonth": 8
         },
         {
           "cate": "tv",
@@ -4572,14 +3578,9 @@
           "dayOfMonth": 11
         },
         {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
+          "dayOfMonth": 15
         },
         {
           "cate": "tv",
@@ -4589,7 +3590,7 @@
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
+          "dayOfMonth": 22
         },
         {
           "cate": "tv",
@@ -4706,14 +3707,9 @@
       ],
       "schedule": [
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 1
-        },
-        {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 2
         },
         {
           "cate": "tv",
@@ -4723,7 +3719,7 @@
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
+          "dayOfMonth": 8
         },
         {
           "cate": "tv",
@@ -4731,14 +3727,9 @@
           "dayOfMonth": 11
         },
         {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
+          "dayOfMonth": 15
         },
         {
           "cate": "tv",
@@ -4748,7 +3739,7 @@
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
+          "dayOfMonth": 22
         },
         {
           "cate": "tv",
@@ -4865,19 +3856,14 @@
       ],
       "schedule": [
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 1
-        },
-        {
           "cate": "radio",
           "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
           "dayOfMonth": 1
         },
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 2
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
+          "dayOfMonth": 1
         },
         {
           "cate": "radio",
@@ -4885,29 +3871,14 @@
           "dayOfMonth": 3
         },
         {
-          "cate": "mobile",
-          "title": "のぎ動画「あやめにオススメ #11 巨大生物をオススメ！」筒井あやめ、鈴木佑捺",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 4
         },
         {
           "cate": "radio",
           "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
-          "dayOfMonth": 4
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 4
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 4
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
+          "dayOfMonth": 5
         },
         {
           "cate": "radio",
@@ -4915,24 +3886,14 @@
           "dayOfMonth": 8
         },
         {
-          "cate": "book",
-          "title": "「Fine」池田瑛紗、鈴木佑捺",
-          "dayOfMonth": 9
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
+          "dayOfMonth": 8
         },
         {
           "cate": "radio",
           "title": "NHK AM「らじらー！サンデー」五百城茉央、大越ひなの、瀬戸口心月",
           "dayOfMonth": 10
-        },
-        {
-          "cate": "radio",
-          "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
-          "dayOfMonth": 11
         },
         {
           "cate": "tv",
@@ -4945,14 +3906,9 @@
           "dayOfMonth": 12
         },
         {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
+          "cate": "radio",
+          "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
+          "dayOfMonth": 12
         },
         {
           "cate": "radio",
@@ -4960,9 +3916,9 @@
           "dayOfMonth": 15
         },
         {
-          "cate": "radio",
-          "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
-          "dayOfMonth": 18
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
+          "dayOfMonth": 15
         },
         {
           "cate": "tv",
@@ -4970,29 +3926,19 @@
           "dayOfMonth": 18
         },
         {
-          "cate": "tv",
-          "title": "テレビ東京系「東京パソコンクラブ」弓木奈於、大越ひなの、五百城茉央、田村真佑、林瑠奈 ※ナレーション：鈴木佑捺",
+          "cate": "radio",
+          "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
           "dayOfMonth": 19
         },
         {
+          "cate": "radio",
+          "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
+          "dayOfMonth": 22
+        },
+        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
-        },
-        {
-          "cate": "web",
-          "title": "フラクタル生配信 「佑捺の部屋」鈴木佑捺、冨里奈央",
           "dayOfMonth": 22
-        },
-        {
-          "cate": "radio",
-          "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
-          "dayOfMonth": 22
-        },
-        {
-          "cate": "radio",
-          "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
-          "dayOfMonth": 25
         },
         {
           "cate": "tv",
@@ -5001,8 +3947,8 @@
         },
         {
           "cate": "radio",
-          "title": "FM FUJI「フニャフニャ伝説」愛宕心響、鈴木佑捺",
-          "dayOfMonth": 29
+          "title": "FM FUJI「～DJ KOO PRESENTS～ BEAT GOES ON」鈴木佑捺",
+          "dayOfMonth": 26
         },
         {
           "cate": "radio",
@@ -5119,19 +4065,9 @@
       ],
       "schedule": [
         {
-          "cate": "book",
-          "title": "日刊スポーツ「坂道の火曜日」川﨑桜、瀬戸口心月",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 1
-        },
-        {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 1
-        },
-        {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 2
         },
         {
           "cate": "book",
@@ -5144,29 +4080,9 @@
           "dayOfMonth": 4
         },
         {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」瀬戸口心月",
-          "dayOfMonth": 7
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「レコメン！」長嶋凛桜、瀬戸口心月",
-          "dayOfMonth": 7
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
-        },
-        {
-          "cate": "radio",
-          "title": "ニッポン放送「乃木坂46のオールナイトニッポン」井上和、川﨑桜、瀬戸口心月",
-          "dayOfMonth": 9
-        },
-        {
-          "cate": "radio",
-          "title": "TOKYO FM「SCHOOL OF LOCK!」賀喜遥香、川﨑桜、瀬戸口心月",
-          "dayOfMonth": 10
+          "dayOfMonth": 8
         },
         {
           "cate": "tv",
@@ -5174,24 +4090,9 @@
           "dayOfMonth": 11
         },
         {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "book",
-          "title": "「EX大衆」大越ひなの、池田瑛紗、一ノ瀬美空、岩本蓮加、瀬戸口心月、田村真佑、林瑠奈",
           "dayOfMonth": 15
-        },
-        {
-          "cate": "radio",
-          "title": "TOKYO FM「SCHOOL OF LOCK!（ARTIST LOCKS!「乃木坂LOCKS!」）」賀喜遥香、川﨑桜、瀬戸口心月",
-          "dayOfMonth": 17
         },
         {
           "cate": "tv",
@@ -5201,7 +4102,7 @@
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
+          "dayOfMonth": 22
         },
         {
           "cate": "tv",
@@ -5313,19 +4214,14 @@
       ],
       "schedule": [
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
+          "cate": "radio",
+          "title": "文化放送「レコメン！」長嶋凛桜",
           "dayOfMonth": 1
         },
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 2
-        },
-        {
           "cate": "tv",
-          "title": "日本テレビ「夜バゲット」長嶋凛桜",
-          "dayOfMonth": 4
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
+          "dayOfMonth": 1
         },
         {
           "cate": "radio",
@@ -5338,39 +4234,24 @@
           "dayOfMonth": 4
         },
         {
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
+          "dayOfMonth": 8
+        },
+        {
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
+          "dayOfMonth": 11
+        },
+        {
           "cate": "radio",
-          "title": "文化放送「レコメン！」長嶋凛桜、瀬戸口心月",
-          "dayOfMonth": 7
+          "title": "文化放送「レコメン！」長嶋凛桜",
+          "dayOfMonth": 15
         },
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
-        },
-        {
-          "cate": "mobile",
-          "title": "のぎ動画「ひとりでできるもん セカンド #8」長嶋凛桜",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 11
-        },
-        {
-          "cate": "tv",
-          "title": "TBSチャンネル1「乃木坂お試し中」伊藤理々杏、金川紗耶、岡本姫奈、長嶋凛桜",
-          "dayOfMonth": 12
-        },
-        {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
+          "dayOfMonth": 15
         },
         {
           "cate": "radio",
@@ -5383,14 +4264,9 @@
           "dayOfMonth": 18
         },
         {
-          "cate": "radio",
-          "title": "文化放送「レコメン！」長嶋凛桜",
-          "dayOfMonth": 21
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
+          "dayOfMonth": 22
         },
         {
           "cate": "tv",
@@ -5507,19 +4383,9 @@
       ],
       "schedule": [
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 1
-        },
-        {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 2
-        },
-        {
-          "cate": "book",
-          "title": "「週刊少年チャンピオン」増田三莉音",
-          "dayOfMonth": 3
         },
         {
           "cate": "tv",
@@ -5529,7 +4395,7 @@
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
+          "dayOfMonth": 8
         },
         {
           "cate": "tv",
@@ -5537,19 +4403,9 @@
           "dayOfMonth": 11
         },
         {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "tv",
-          "title": "日本テレビ「夜バゲット」増田三莉音",
-          "dayOfMonth": 18
+          "dayOfMonth": 15
         },
         {
           "cate": "tv",
@@ -5559,17 +4415,7 @@
         {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
-        },
-        {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」増田三莉音",
-          "dayOfMonth": 23
-        },
-        {
-          "cate": "mobile",
-          "title": "のぎ動画「ひとりでできるもん セカンド #9」増田三莉音",
-          "dayOfMonth": 25
+          "dayOfMonth": 22
         },
         {
           "cate": "tv",
@@ -5686,14 +4532,9 @@
       ],
       "schedule": [
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 1
-        },
-        {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 2
         },
         {
           "cate": "tv",
@@ -5701,19 +4542,14 @@
           "dayOfMonth": 4
         },
         {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
-        },
-        {
           "cate": "book",
           "title": "「週刊ヤングジャンプ」岡本姫奈、川﨑桜、森平麗心",
           "dayOfMonth": 7
         },
         {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」森平麗心",
-          "dayOfMonth": 11
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
+          "dayOfMonth": 8
         },
         {
           "cate": "tv",
@@ -5721,14 +4557,9 @@
           "dayOfMonth": 11
         },
         {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
+          "dayOfMonth": 15
         },
         {
           "cate": "tv",
@@ -5736,24 +4567,14 @@
           "dayOfMonth": 18
         },
         {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
-        },
-        {
           "cate": "book",
           "title": "「アップトゥボーイ」森平麗心",
           "dayOfMonth": 22
         },
         {
-          "cate": "book",
-          "title": "「アップトゥボーイ」森平麗心、柴田柚菜",
-          "dayOfMonth": 23
-        },
-        {
           "cate": "tv",
-          "title": "日本テレビ「夜バゲット」森平麗心",
-          "dayOfMonth": 25
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
+          "dayOfMonth": 22
         },
         {
           "cate": "tv",
@@ -5870,14 +4691,9 @@
       ],
       "schedule": [
         {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 1
-        },
-        {
-          "cate": "live",
-          "title": "「6期生全国ツアー2026 福岡公演」",
-          "dayOfMonth": 2
         },
         {
           "cate": "tv",
@@ -5885,13 +4701,13 @@
           "dayOfMonth": 4
         },
         {
-          "cate": "tv",
-          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 7
+          "cate": "radio",
+          "title": "文化放送「レコメン！」矢田萌華",
+          "dayOfMonth": 8
         },
         {
-          "cate": "web",
-          "title": "SHOWROOM「のぎおび」矢田萌華",
+          "cate": "tv",
+          "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 8
         },
         {
@@ -5910,19 +4726,9 @@
           "dayOfMonth": 11
         },
         {
-          "cate": "web",
-          "title": "YouTube「「乃木坂46分TV」6期生全国ツアー2026 FINAL! 前々夜祭！」6期生",
-          "dayOfMonth": 14
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「レコメン！」矢田萌華、大越ひなの",
-          "dayOfMonth": 14
-        },
-        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 14
+          "dayOfMonth": 15
         },
         {
           "cate": "tv",
@@ -5930,9 +4736,14 @@
           "dayOfMonth": 18
         },
         {
+          "cate": "radio",
+          "title": "文化放送「レコメン！」矢田萌華",
+          "dayOfMonth": 22
+        },
+        {
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
-          "dayOfMonth": 21
+          "dayOfMonth": 22
         },
         {
           "cate": "radio",
@@ -5943,16 +4754,6 @@
           "cate": "tv",
           "title": "日本テレビ「乃木坂スター誕生！SIX」6期生",
           "dayOfMonth": 25
-        },
-        {
-          "cate": "web",
-          "title": "「秋田魁新報電子版（さきがけ電子版）」矢田萌華",
-          "dayOfMonth": 27
-        },
-        {
-          "cate": "radio",
-          "title": "文化放送「レコメン！」矢田萌華",
-          "dayOfMonth": 28
         }
       ],
       "errors": [],
@@ -7533,6 +6334,12 @@
     "saku:67": {
       "blog": [
         {
+          "url": "https://sakurazaka46.com/s/s46/diary/detail/72412?ima=0000&cd=blog",
+          "title": "2027",
+          "date": "2027-01-01",
+          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202612/mobh7fmjkt3i3kpey0sQlO.jpg"
+        },
+        {
           "url": "https://sakurazaka46.com/s/s46/diary/detail/72385?ima=0000&cd=blog",
           "title": "2026",
           "date": "2026-12-30",
@@ -7597,17 +6404,11 @@
           "title": "（無題）",
           "date": "2026-05-16",
           "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202605/mobVqbAa8.jpg"
-        },
-        {
-          "url": "https://sakurazaka46.com/s/s46/diary/detail/69343?ima=0000&cd=blog",
-          "title": "（無題）",
-          "date": "2026-05-16",
-          "thumbnail": "https://sakurazaka46.com/files/14/diary/s46/blog/moblog/202605/mobyNEEKs.jpg"
         }
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/67: 0 items (sched-html, 36562b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/67: 0 items (sched-html, 37015b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2004-08-18",
