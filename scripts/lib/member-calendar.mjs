@@ -113,7 +113,7 @@ export function parseSakuMembers(html) {
 /**
  * 乃木坂46: メンバーの番号が付いていない予定の行き先を決める
  *   題名に名前が書かれている … その人たち（番号の付け忘れ）
- *   名前の無いテレビ番組     … グループの出演（紅白歌合戦、年越しの音楽番組など）。毎週の冠番組と、期で分かれる物は入れない
+ *   名前の無いテレビ番組     … グループの出演（紅白歌合戦、毎週の乃木坂工事中など）。期で分かれる物は入れない
  *   ほか                     … 誰の予定にもしない。ライブは公演の一覧の方で扱う
  */
 export function placeUnnamed(events, people) {
@@ -121,7 +121,7 @@ export function placeUnnamed(events, people) {
     if (e.codes.length || e.kind === 'live' || e.kind === 'birthday') return e;
     const t = squash(e.title), named = people.filter(p => t.includes(squash(p.name))).map(p => p.code);
     if (named.length) return { ...e, codes: named };
-    return e.kind === 'tv' && !/乃木坂工事中|\d期生/.test(t) ? { ...e, codes: ['group'] } : e;
+    return e.kind === 'tv' && !/\d期生/.test(t) ? { ...e, codes: ['group'] } : e;
   });
 }
 
@@ -133,6 +133,10 @@ export function plansFor(code, events) {
 
 /** 公演の一覧。m は名前が書かれたメンバーの番号（空なら出演者の記載なし、group ならグループ全体） */
 export const liveShows = events => events.filter(e => e.kind === 'live').map(e => ({ d: e.date, s: e.start, e: e.end, k: 'live', c: e.cate, t: e.title, id: e.id, m: e.codes }));
+
+/** 期別のテレビ番組（スター誕生！SIX など）。その期でない人の画面に、ほかのメンバーの番組として出す。m は出る人の番号 */
+export const genShows = events => events.filter(e => e.kind === 'tv' && /\d期生/.test(squash(e.title)) && e.codes.length && !e.codes.includes('group'))
+  .map(e => ({ d: e.date, s: e.start, e: e.end, k: 'tv', c: e.cate, t: e.title, id: e.id, m: e.codes }));
 
 /** 読み直した月だけ入れ替え、ほかの月は前のまま残す */
 export function mergeMonths(old, fresh, months) {

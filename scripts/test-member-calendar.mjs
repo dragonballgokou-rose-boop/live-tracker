@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { SAKU_OLD, trueCode } from './lib/saku-codes.mjs';
-import { parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers, plansFor, liveShows, mergeMonths, mergeBlog, isoOf, clean, kindOf, datesIn, parseAbsences, parseSakuNewest, placeUnnamed } from './lib/member-calendar.mjs';
+import { parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers, plansFor, liveShows, genShows, mergeMonths, mergeBlog, isoOf, clean, kindOf, datesIn, parseAbsences, parseSakuNewest, placeUnnamed } from './lib/member-calendar.mjs';
 let n = 0; const ok = (name, a, b) => { assert.deepEqual(a, b, name); n++; };
 
 ok('日時', [isoOf('2026/9/27'), isoOf('2026.12.26 18:39:01'), isoOf('')], ['2026-09-27', '2026-12-26T18:39', null]);
@@ -20,8 +20,9 @@ ok('公演と、名前の書かれた人', liveShows(nogi).map(p => [p.id, p.m])
 
 const bare = (id, kind, title, codes = []) => ({ id, date: '2026-12-31', start: null, end: null, cate: kind, kind, title, codes });
 const placed = placeUnnamed([bare('1', 'tv', 'NHK総合「第77回NHK紅白歌合戦」'), bare('2', 'radio', '「らじらー！」川﨑桜、岩本蓮加'), bare('3', 'tv', 'テレビ東京系「乃木坂工事中」'), bare('4', 'live', '「大感謝祭2026」'), bare('5', 'radio', '「らじらー！」'), bare('6', 'tv', '「スター誕生」6期生'), bare('7', 'tv', '「御殿」五百城茉央', ['55396'])], [{ code: '55400', name: '川﨑 桜' }, { code: '48006', name: '遠藤 さくら' }]);
-ok('番号の無い予定の行き先', placed.map(x => x.codes), [['group'], ['55400'], [], [], [], [], ['55396']]);
-ok('グループの出演は、全員の予定に all を付けて出す', plansFor('48008', placed).map(p => [p.id, p.all]), [['1', 1]]);
+ok('番号の無い予定の行き先', placed.map(x => x.codes), [['group'], ['55400'], ['group'], [], [], [], ['55396']]);
+ok('グループの出演は、全員の予定に all を付けて出す', plansFor('48008', placed).map(p => [p.id, p.all]), [['1', 1], ['3', 1]]);
+ok('期別の番組（番号のある物だけ。公演と、1人の出演は入れない）', genShows([bare('1', 'tv', '「スター誕生！SIX」6期生', ['63101', '63102']), bare('2', 'tv', '「スター誕生」6期生'), bare('3', 'live', '6期生ツアー', ['63101']), bare('4', 'tv', '「御殿」五百城茉央', ['55396'])]).map(p => [p.id, p.m]), [['1', ['63101', '63102']]]);
 
 const box = (id, day, when, type, title, members) => `<div class="module-modal js-schedule-detail count_${id}_${day}"> <div class="txt fx"> <p class="date wf-a">2027.01.${day}&nbsp;&nbsp;${when}</p> <p class="type">${type}</p> <h2 class="title">${title}</h2> <div class="memlist fxpc"> ${members ? `<p class="midashi">メンバー</p><ul class="members fx">${members.map(c => `<li><a href="/s/s46/artist/${c}?ima=0000">名前</a></li>`).join('')}</ul>` : ''} </div> <p class="lead">12:34 の説明</p> </div></div>`;
 const saku = parseSakuSchedule('<html>' + box(10371, '07', '25:56～', 'テレビ', '「サクラミーツ」', ['55', '62']) + box(12408, '28', '', 'ライブ', '「卒業コンサート」', ['kanji']) + box(8110, '05', '', 'ファンクラブ', '「さくみみ」', null) + box(9, '03', '23:00～23:30', 'ラジオ', '「有楽町」', ['62']));

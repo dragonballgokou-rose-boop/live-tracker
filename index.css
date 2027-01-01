@@ -5253,6 +5253,7 @@ body.modal-open .liquid-bg-source::after { animation-play-state: paused; }
 .mc-faint .cal-band-name { opacity: 0.72; }
 .mc-faint.is-off .cal-slot { --t: var(--accent-amber); opacity: 0.9; }
 /* 選んだ人の出ない公演（「グループ」を入れた時だけ）。言葉では書かず、色も地も画像も付けない灰色の字だけで分ける */
+.mc-mark.is-out { color: #767c9c; }
 .mc-chip.is-out.history-chip-active svg { color: #a3a9c6; }
 .mc-out .cal-slot { --t: #9096b4; padding-block: 2px; background: none; box-shadow: none; }
 .mc-out .cal-slot b { font-weight: 600; }

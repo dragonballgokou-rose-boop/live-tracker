@@ -20,7 +20,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   parseNogiSchedule, parseSakuSchedule, parseNogiBlog, parseSakuBlog, parseSakuMembers,
-  parseSakuNewest, parseAbsences, placeUnnamed, plansFor, liveShows, mergeMonths, mergeBlog, squash,
+  parseSakuNewest, parseAbsences, placeUnnamed, plansFor, liveShows, genShows, mergeMonths, mergeBlog, squash,
 } from './lib/member-calendar.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -146,7 +146,7 @@ for (const p of people) {
 }
 for (const g of ['nogi', 'saku']) {
   const file = resolve(OUT, `${g}-group.json`), old = await read(file);
-  await writeFile(file, JSON.stringify({ v: 1, plans: mergeMonths(old?.plans, liveShows(plans[g]), done[g]) }) + '\n');
+  await writeFile(file, JSON.stringify({ v: 1, plans: mergeMonths(old?.plans, liveShows(plans[g]), done[g]), shows: mergeMonths(old?.shows, genShows(plans[g]), done[g]) }) + '\n');
 }
 const span = g => [...new Set([...(index.months?.[g] || []), ...done[g]])].sort();
 await writeFile(resolve(OUT, 'index.json'), JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), months: { nogi: span('nogi'), saku: span('saku') }, members: list }) + '\n');

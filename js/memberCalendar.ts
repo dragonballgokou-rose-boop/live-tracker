@@ -14,14 +14,14 @@ import { offOn, verdict } from './liveCasts.js';
 import type { Live } from './types.js';
 
 export type PlanKind = 'live' | 'stage' | 'event' | 'tv' | 'radio' | 'web' | 'book' | 'movie' | 'other';
-/** d 日付, s 開始, e 終わり, k 種類, c 公式の分類名, t 題名, id 公式の番号, all グループ全体の予定, m 名前が書かれた人の番号, news 休演の案内の番号、sure 出ると確かめた物、why その理由（どれも見せる時に足す） */
-export interface Plan { d: string; s: string | null; e: string | null; k: PlanKind; c: string; t: string; id: string; all?: 1; m?: string[]; news?: string; sure?: 1; why?: string }
+/** d 日付, s 開始, e 終わり, k 種類, c 公式の分類名, t 題名, id 公式の番号, all グループ全体の予定, m 名前が書かれた人の番号, news 休演の案内の番号、sure 出ると確かめた物、why その理由、url 公式の予定に無い物の行き先（どれも見せる時に足す） */
+export interface Plan { d: string; s: string | null; e: string | null; k: PlanKind; c: string; t: string; id: string; all?: 1; m?: string[]; url?: string; news?: string; sure?: 1; why?: string }
 /** [番号, 日時, 題名] */
 export type BlogPost = [string, string, string];
 export interface CalendarPerson { key: string; group: 'nogi' | 'saku'; code: string; name: string; blogs: number; from: string | null; full?: 1 }
 export interface CalendarIndex { version: number; updatedAt: string; months: Record<string, string[]>; members: CalendarPerson[] }
-/** off … 休演の案内 [日付, 案内の番号] */
-export interface PersonCalendar { name: string; blog: BlogPost[]; plans: Plan[]; off?: [string, string][] }
+/** off … 休演の案内 [日付, 案内の番号]、others … この人の出ない期別の番組（見せる時に足す） */
+export interface PersonCalendar { name: string; blog: BlogPost[]; plans: Plan[]; off?: [string, string][]; others?: Plan[] }
 
 const BASE = './member-calendar';
 const kept = new Map<string, Promise<any>>();
@@ -36,8 +36,8 @@ function once<T>(name: string): Promise<T | null> {
 }
 export const loadIndex = () => once<CalendarIndex>('index');
 export const loadPerson = (key: string) => once<PersonCalendar>(key);
-/** グループの公演の一覧（出演者の記載が無い物も入っている） */
-export const loadLives = (group: string) => once<{ plans: Plan[] }>(`${group}-group`);
+/** グループの公演の一覧（出演者の記載が無い物も入っている）。shows は期別のテレビ番組 */
+export const loadLives = (group: string) => once<{ plans: Plan[]; shows?: Plan[] }>(`${group}-group`);
 /** 次に開いた時に読み直す */
 export const forget = () => kept.clear();
 
@@ -45,6 +45,7 @@ export const plainName = (s: string | null | undefined) => (s || '').normalize('
 export const ARTIST: Record<string, string> = { nogi: '乃木坂46', saku: '櫻坂46' };
 
 export function planUrl(group: string, p: Plan): string {
+  if (p.url) return p.url;
   const [y, m, d] = p.d.split('-');
   return group === 'nogi'
     ? `https://www.nogizaka46.com/s/n46/media/detail/${p.id}?pri1=${y}${m}&wd00=${y}&wd01=${m}&wd02=${d}`
@@ -116,13 +117,27 @@ export const outPlans = (p: CalendarPerson, lives: Plan[], off?: PersonCalendar[
   ? !x.m.includes(p.code) && !x.m.includes('group') && /[\d一二三四五六]期生|アンダーライブ|スター誕生|BACKS LIVE|卒業(?:コンサート|セレモニー)|ツアー|TOUR/i.test(x.t.normalize('NFKC'))
   : othersTour(p, x.t, lives) || !judged(p, x, off)));
 
+const KOJI = /「乃木坂工事中」/;
+/**
+ * 毎週の番組を足す。
+ *   乃木坂工事延長中 … 公式の予定には載らない。工事中と同じ回が、その夜の 24:45（月曜 0:45）に Lemino で配信されるので、
+ *                       工事中の放送がある日にだけ置く。工事中の時刻がいつもと違う日は、配信の時刻も書かない
+ *   期別の番組       … この人の期でない物は others に分ける（「グループ」で灰色に出す）
+ */
+export function withWeekly(p: CalendarPerson, data: PersonCalendar, shows: Plan[] = []): PersonCalendar {
+  const plans = data.plans.flatMap(x => (x.k === 'tv' && KOJI.test(x.t)
+    ? [x, { ...x, s: x.s === '24:15' ? '24:45' : null, e: null, k: 'web' as const, c: 'web', t: 'Lemino「乃木坂工事延長中」', id: `${x.id}-lemino`, url: 'https://lemino.docomo.ne.jp/ft/0000046/', why: x.s === '24:15' ? 'いつもの時刻' : '時刻は未確認' }]
+    : [x]));
+  return { ...data, plans, others: shows.filter(x => !x.m?.includes(p.code)) };
+}
+
 export const KINDS: Record<string, string> = { live: 'ライブ', tv: 'テレビ', radio: 'ラジオ', web: '配信', book: '雑誌・本', stage: '舞台', event: 'イベント', movie: '映画', other: 'そのほか' };
 export const timeOf = (p: Plan) => (p.s ? `${p.s}${p.e ? `〜${p.e}` : ''}` : '');
 
-/** 今日（日本時間）からの出演予定を、近い順に。名前の書かれていないグループの公演は、カレンダーの方だけに出す */
+/** 今日（日本時間）からの出演予定を、近い順に。名前の書かれていないグループの公演と、毎週の工事中は、カレンダーの方だけに出す */
 export function upcoming(data: PersonCalendar, now = Date.now()): Plan[] {
   const today = new Date(now + 9 * 3600_000).toISOString().slice(0, 10);
-  return data.plans.filter(p => p.d >= today && !(p.k === 'live' && p.all));
+  return data.plans.filter(p => p.d >= today && !(p.all && (p.k === 'live' || KOJI.test(p.t))));
 }
 /** 推しメンの画面の「直近の出演予定」。カレンダーと同じ物を読む。null は読めなかった時 */
 export async function upcomingOf(group: string, code: string): Promise<Plan[] | null> {
