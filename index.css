@@ -5550,6 +5550,7 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-pic-own { display: flex; align-items: center; gap: 18px; padding-top: 6px; }
 .nf-pic-own img { flex: 0 1 auto; display: block; width: auto; max-width: 56%; height: auto; max-height: 260px; border-radius: 14px; }
 .nf-pic-own > div { flex: none; display: grid; }
+.nf-pic-own.is-wide { display: block; } .nf-pic-own.is-wide img { width: 100%; max-width: 100%; } .nf-pic-own.is-wide > div { display: block; }
 .nf-pic .nf-pic-who button { margin-right: 14px; font-weight: 500; color: var(--text-secondary); }
 .nf-pic .nf-pic-who button[aria-pressed=true] { font-weight: 700; color: var(--text-primary); }
 .crop p { margin: 0 0 12px; font-size: 13px; color: var(--text-secondary); }
@@ -5586,5 +5587,11 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-rule ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
 .nf-rule b { margin-right: 8px; color: var(--text-primary); }
 .nf-rule p { margin: 0 0 8px; }
+.nf-pack { margin: 22px 4px 8px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
+.nf-pack h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 2px; font-size: 15px; color: var(--text-primary); } .nf-pack h3 span { font-size: 13px; font-weight: 500; color: var(--text-secondary); } .nf-pack p { margin: 0; }
+.nf-pack button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--tabbar-accent); cursor: pointer; touch-action: manipulation; }
+.nf-packing { font-size: 14px; color: var(--text-secondary); } .nf-pack-say { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.nf-packing summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; } .nf-packing summary b { color: var(--text-primary); } .nf-packing details p { margin: 0 0 8px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.nf-packing .form-actions { margin-top: 14px; } .nf-packing .form-actions[hidden] { display: none; }
 .nf-source { margin: 10px 4px 0; font-size: 12px; line-height: 1.6; color: var(--text-tertiary); }
 .nf-source a { color: var(--text-secondary); }

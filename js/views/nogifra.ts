@@ -7,7 +7,9 @@
 // 効果は、短く言いかえた行（scripts/nogifra/explain.mjs）で見せる。図鑑の文は載せず、そのカードのページへ案内する。
 
 import { isScreen, keepCrop, lastCrop, loadPics, picCount, picOf, readImage, removePic, savePic, setSource, sourceOf, type Crop } from '../cardPics.js';
+import { autoCut, readPack, type PackItem } from '../picPack.js';
 import { openCrop } from '../components/CropBox.js';
+import { showModal, closeModal } from '../components/GlassModal.js';
 import { showToast } from '../utils.js';
 import { fetchOfficialMembers } from '../officialMembers.js';
 import { glassPickHtml, bindGlassPick, closeGlassMenu, type Pick } from '../components/GlassMenu.js';
@@ -134,10 +136,14 @@ export async function renderNogifra(body: HTMLElement): Promise<void> {
 
 const dot = (t: Card['type']) => `<i class="nf-dot" style="background:${TYPE_COLOR[t]}"></i>`;
 
+/** Xの動画の題名の絵のような横長の画像か */
+const isWide = (p: { w: number; h: number }): boolean => p.w / p.h > 1.3;
+/** 行の小さい絵で見せる所。題名の絵は左寄りに写真の人がいるので、切り方ごとに合わせる */
+const lookAt = (p: { w: number; h: number }): string => { const r = p.w / p.h; return r > 1.3 ? ` style="object-position:${r < 1.65 ? 0 : r < 2.15 ? 17 : 29}% 50%"` : ''; };
 /** 自分で入れた画像か、顔写真。読めない時は名前の頭の字が見える */
 function faceHtml(c: Card): string {
   const own = picOf(c.id);
-  if (own) return `<span class="nf-face is-pic" aria-hidden="true"><img src="${own.url}" alt="" decoding="async"></span>`;
+  if (own) return `<span class="nf-face is-pic" aria-hidden="true"><img${lookAt(own)} src="${own.url}" alt="" decoding="async"></span>`;
   const url = faces.get(c.name);
   return `<span class="nf-face" style="--c:${TYPE_COLOR[c.type]}" aria-hidden="true">${esc(c.name.slice(0, 1))}${url ? `<img src="${esc(url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</span>`;
 }
@@ -193,21 +199,25 @@ function matesHtml(mates: Mate[], avoid = ''): string {
   return `<h4>相性のいいカード</h4>${avoid ? `<p class="nf-avoid">${esc(avoid)}</p>` : ''}${rows ? `<div class="nf-mates">${rows}</div>` : ''}`;
 }
 
+/** コピーした画像を読める端末か */
+const canPaste = (): boolean => typeof navigator.clipboard?.read === 'function';
+
 /** 自分で選んだ画像を付ける所 */
 const PIC_ICON = 'M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5zM4.5 17l4.6-4.6a1.6 1.6 0 0 1 2.3 0L16 17M14 14.5l1.2-1.2a1.6 1.6 0 0 1 2.3 0l2.3 2.3M15.5 8.6h.01';
 function picHtml(r: Row): string {
   const c = r.cards.find(x => x.id === picFor) ?? r.cards[0], own = picOf(c.id);
   const who = r.cards.length > 1 ? `<p class="nf-pic-who" role="group" aria-label="だれのカードの画像か">${r.cards.map(x => `<button type="button" data-pic-who="${esc(x.id)}" aria-pressed="${x === c}">${esc(x.name)}</button>`).join('')}</p>` : '';
+  const paste = canPaste() ? '<button type="button" data-pic-paste>貼り付ける</button>' : '';
   const input = '<input type="file" accept="image/*" data-pic-file hidden aria-hidden="true" tabindex="-1">';
-  if (own) return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<div class="nf-pic-own"><img src="${own.url}" width="${own.w}" height="${own.h}" alt="${esc(c.name)}「${esc(c.costume)}」に自分で入れた画像"><div><button type="button" data-pic-add>画像を変える</button><button type="button" data-pic-crop>切り取る</button><button type="button" data-pic-off>画像を外す</button></div></div>${input}</div>`;
-  return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<button type="button" data-pic-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC_ICON}"/></svg>カードの画像を入れる</button>${undo?.id === c.id ? '<button type="button" data-pic-undo>外した画像を戻す</button>' : ''}${picCount() ? '' : '<p class="nf-more-note">スクショや、Xから写真に保存した画像を選べます。画像はこの端末の中だけに残り、どこにも送りません。アプリを消すと一緒に消えるので、もとの画像は写真アプリにも残しておいてください。</p>'}${input}</div>`;
+  if (own) return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<div class="nf-pic-own${isWide(own) ? ' is-wide' : ''}"><img src="${own.url}" width="${own.w}" height="${own.h}" alt="${esc(c.name)}「${esc(c.costume)}」に自分で入れた画像"><div><button type="button" data-pic-add>画像を変える</button>${paste}<button type="button" data-pic-crop>切り取る</button><button type="button" data-pic-off>画像を外す</button></div></div>${input}</div>`;
+  return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<button type="button" data-pic-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC_ICON}"/></svg>カードの画像を入れる</button>${paste}${undo?.id === c.id ? '<button type="button" data-pic-undo>外した画像を戻す</button>' : ''}${picCount() ? '' : '<p class="nf-more-note">スクショや保存した画像を選ぶか、コピーした画像を貼り付けます。Xの投稿の画面を撮った物は、絵の所を自動で切り取ります。画像はこの端末の中だけに残り、どこにも送りません。アプリを消すと一緒に消えるので、もとの画像は写真アプリにも残しておいてください。</p>'}${input}</div>`;
 }
 
-/** 選んだ画像を入れる。カードだけの画像はそのまま、画面を撮った物は使う所を選ぶ（2枚目からは前と同じ所） */
-async function addPic(id: string, blob: Blob, redraw: () => void, again = false): Promise<void> {
+/** 選んだ画像を入れる。カードだけの画像はそのまま。画面を撮った物は、Xの投稿の絵なら自動で、ほかは使う所を選んで切り取る（2枚目からは前と同じ所） */
+async function addPic(id: string, blob: Blob, redraw: () => void, again = false, from: '' | 'paste' = ''): Promise<void> {
   let img: HTMLImageElement;
   try { img = await readImage(blob); } catch { showToast('この画像は読めませんでした', 'error'); return; }
-  const w = img.naturalWidth, h = img.naturalHeight, screen = isScreen(w, h), before = screen ? lastCrop(w, h) : undefined;
+  const w = img.naturalWidth, h = img.naturalHeight, screen = isScreen(w, h), before = screen ? lastCrop(w, h, from) : undefined, cut = screen ? autoCut(img) : undefined;
   const save = async (c: Crop | undefined, said: string) => {
     try { showToast(await savePic(id, img, c) ? said : '端末に残せませんでした。アプリを閉じると消えます', 'success'); } catch { showToast('画像を入れられませんでした', 'error'); }
     undo = null;
@@ -215,11 +225,67 @@ async function addPic(id: string, blob: Blob, redraw: () => void, again = false)
   };
   if (!again) setSource(id, blob);
   if (!again && !screen) { await save(undefined, '画像を入れました'); return; }
+  if (!again && cut) { await save(cut, '絵の所を切り取って入れました'); return; }
   if (!again && before) { await save(before, '前と同じ所を切り取って入れました'); return; }
   const wide = 0.84, tall = Math.min(0.7, wide * (w / h) * (4 / 3));
-  openCrop(img, before ?? (screen ? { x: 0.08, y: (1 - tall) / 2, w: wide, h: tall } : { x: 0.04, y: 0.04, w: 0.92, h: 0.92 }), c => {
-    if (c && screen) keepCrop(w, h, c);
+  openCrop(img, cut ?? before ?? (screen ? { x: 0.08, y: (1 - tall) / 2, w: wide, h: tall } : { x: 0.04, y: 0.04, w: 0.92, h: 0.92 }), c => {
+    if (c && screen) keepCrop(w, h, c, from);
     void save(c ?? undefined, '画像を入れました');
+  });
+}
+
+const packSection = (): string => `
+    <section class="nf-pack">
+      <h3>自分で入れた画像${picCount() ? `<span>${picCount()}枚</span>` : ''}</h3>
+      <p>カードごとの画像を並べた1つのファイル（zip）から、まとめて入れられます。画像はこの端末の中だけに残ります。</p>
+      <button type="button" data-pack-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC_ICON}"/></svg>まとめて入れる</button>
+      <input type="file" accept=".zip,application/zip" data-pack-file hidden aria-hidden="true" tabindex="-1">
+    </section>`;
+
+/** まとめたファイルを読み、何枚入るかを見せてから入れる。もう画像があるカードは、入れ替えるかを聞く */
+async function addPack(file: Blob, cards: Card[], redraw: () => void): Promise<void> {
+  let items: PackItem[];
+  try { items = await readPack(file); } catch { showToast('このファイルは読めませんでした。zipのファイルを選んでください', 'error'); return; }
+  const byId = new Map(cards.map(c => [c.id.toLowerCase(), c])), hit = new Map<string, PackItem>(), stray: string[] = [];
+  for (const x of items) { const c = byId.get(x.id); if (c && !hit.has(c.id)) hit.set(c.id, x); else stray.push(x.name); }
+  const had = [...hit.keys()].filter(id => picOf(id)), fresh = hit.size - had.length;
+  const title = (id: string) => { const c = byId.get(id.toLowerCase())!; return `${c.name}「${c.costume}」`; };
+  const list = (head: string, names: string[]) => (names.length ? `<details><summary>${head}<b>${names.length}枚</b></summary><p>${names.map(esc).join('<br>')}</p></details>` : '');
+  const strayHtml = (names: string[]) => list('カードと合わない', names);
+  showModal('まとめて入れる', `
+    <div class="nf-packing">
+      <p class="nf-pack-say" aria-live="polite">${hit.size ? `新しく入る画像は${fresh}枚です。${had.length ? `もう画像がある${had.length}枚は、どうしますか？` : ''}` : 'カードと合う画像がありませんでした。'}</p>
+      ${list('もう画像がある', had.map(title))}${strayHtml(stray)}
+      <div class="form-actions">${!hit.size ? '<button type="button" class="btn btn-secondary" data-pack-close>閉じる</button>'
+      : had.length ? `<button type="button" class="btn btn-secondary" data-pack-go="all">今の画像も入れ替える</button><button type="button" class="btn btn-primary" data-pack-go="new">${fresh ? '今の画像は残す' : '何もしない'}</button>`
+      : '<button type="button" class="btn btn-primary" data-pack-go="all">入れる</button>'}</div>
+    </div>`);
+  const root = document.querySelector<HTMLElement>('#modal-body .nf-packing')!, say = root.querySelector<HTMLElement>('.nf-pack-say')!, foot = root.querySelector<HTMLElement>('.form-actions')!;
+  root.addEventListener('click', async e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    if ('packClose' in b.dataset) { closeModal(); return; }
+    const go = [...hit].filter(([id]) => b.dataset.packGo === 'all' || !picOf(id));
+    if (!go.length) { closeModal(); return; }
+    root.querySelectorAll('details').forEach(x => x.remove());
+    foot.hidden = true;
+    const bad: string[] = [];
+    let done = 0, kept = true;
+    for (const [id, x] of go) {
+      say.textContent = `${done + bad.length + 1}枚目を入れています（全部で${go.length}枚）`;
+      try {
+        const img = await readImage(x.blob);
+        kept = await savePic(id, img, isScreen(img.naturalWidth, img.naturalHeight) ? autoCut(img) : undefined) && kept;
+        URL.revokeObjectURL(img.src);
+        done++;
+      } catch { bad.push(title(id)); }
+    }
+    undo = null;
+    redraw();
+    say.textContent = `${done}枚入りました。${hit.size - go.length ? `${hit.size - go.length}枚は、今の画像を残しました。` : ''}${kept ? '' : '端末に残せない画像がありました。アプリを閉じると消えます。'}`;
+    say.insertAdjacentHTML('afterend', list('読めなかった', bad) + strayHtml(stray));
+    foot.innerHTML = '<button type="button" class="btn btn-primary" data-pack-close>閉じる</button>';
+    foot.hidden = false;
   });
 }
 
@@ -295,6 +361,7 @@ function draw(data: NogifraFile, body: HTMLElement): void {
       ${rows.slice(0, shown).map(rowHtml).join('') || '<p class="nf-none">当てはまるカードがありません。</p>'}
     </div>
     ${rows.length > shown ? `<button type="button" class="btn btn-secondary nf-more">続きを見る（残り${rows.length - shown}）</button>` : ''}
+    ${packSection()}
     <details class="nf-rule">
       <summary>点の付け方</summary>
       <ul>
@@ -328,6 +395,9 @@ function draw(data: NogifraFile, body: HTMLElement): void {
   const list = body.querySelector<HTMLElement>('.nf-list')!;
   /** 画像を入れ替えた後に、同じ所を見せたまま描き直す */
   const refresh = () => { if (!list.isConnected) return; const y = window.scrollY; draw(data, body); window.scrollTo({ top: y, behavior: 'instant' }); };
+  const packFile = body.querySelector<HTMLInputElement>('[data-pack-file]')!;
+  body.querySelector('[data-pack-add]')!.addEventListener('click', () => packFile.click());
+  packFile.addEventListener('change', () => { const file = packFile.files?.[0]; if (file) void addPack(file, data.cards, refresh); packFile.value = ''; });
   list.addEventListener('change', e => {
     const input = e.target as HTMLInputElement, file = input.files?.[0], box = input.closest<HTMLElement>('.nf-pic');
     if (file && box) void addPic(box.dataset.pic!, file, refresh);
@@ -353,11 +423,25 @@ function draw(data: NogifraFile, body: HTMLElement): void {
   });
 }
 
+/** コピーした画像を読む。iPhoneでは、押すと出る「ペースト」を選ぶ */
+async function pastePic(id: string, refresh: () => void): Promise<void> {
+  let blob: Blob | undefined;
+  try {
+    for (const item of await navigator.clipboard.read()) {
+      const type = item.types.find(t => t.startsWith('image/'));
+      if (type) { blob = await item.getType(type); break; }
+    }
+  } catch { showToast('貼り付けできませんでした。もう一度押して「ペースト」を選んでください', 'error'); return; }
+  if (!blob) { showToast('コピーした画像がありません', 'error'); return; }
+  await addPic(id, blob, refresh, false, 'paste');
+}
+
 function pressPic(box: HTMLElement, el: HTMLElement, refresh: () => void): void {
   const id = box.dataset.pic!, b = el.closest<HTMLElement>('button');
   if (!b) return;
   if (b.dataset.picWho) { picFor = b.dataset.picWho; refresh(); }
   else if ('picAdd' in b.dataset) box.querySelector<HTMLInputElement>('[data-pic-file]')!.click();
+  else if ('picPaste' in b.dataset) void pastePic(id, refresh);
   else if ('picCrop' in b.dataset) { const s = sourceOf(id); if (s) void addPic(id, s, refresh, true); }
   else if ('picOff' in b.dataset) void removePic(id).then(run => { undo = { id, run }; refresh(); });
   else if ('picUndo' in b.dataset && undo) void undo.run().then(() => { undo = null; refresh(); });

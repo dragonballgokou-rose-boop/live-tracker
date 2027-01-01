@@ -46,8 +46,8 @@ export const isScreen = (w: number, h: number): boolean => h / w > 1.9;
 const shape = (w: number, h: number) => (h / w).toFixed(2);
 const crops = (): Record<string, Crop> => { try { return JSON.parse(localStorage.getItem(CROP_KEY) ?? '{}'); } catch { return {}; } };
 /** 同じ形のスクショを、前にどこで切り取ったか */
-export const lastCrop = (w: number, h: number): Crop | undefined => crops()[shape(w, h)];
-export function keepCrop(w: number, h: number, c: Crop): void { try { localStorage.setItem(CROP_KEY, JSON.stringify({ ...crops(), [shape(w, h)]: c })); } catch { /* 覚えないだけ */ } }
+export const lastCrop = (w: number, h: number, from = ''): Crop | undefined => crops()[from + shape(w, h)];
+export function keepCrop(w: number, h: number, c: Crop, from = ''): void { try { localStorage.setItem(CROP_KEY, JSON.stringify({ ...crops(), [from + shape(w, h)]: c })); } catch { /* 覚えないだけ */ } }
 
 export function readImage(blob: Blob): Promise<HTMLImageElement> {
   const img = new Image(), url = URL.createObjectURL(blob);
