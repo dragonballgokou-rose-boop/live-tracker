@@ -282,7 +282,7 @@ const PLUS = '(HP吸収|自動HP回復|リフレクト|リフレクト耐性|会
 function passives(card, out) {
   const all = card.passive.flatMap(p => p.effect), text = all.join('\n');
   const defs = Object.fromEntries(defsOf(text)), props = readStates(text);
-  const me = { side: 'self', n: 1, who: '自分', how: '' }, always = [], put = l => out.lines.push({ place: 3, notes: [], ...me, ...l });
+  const me = { side: 'self', n: 1, who: '自分', how: '' }, always = [], stats = [], fixedUp = [], put = l => out.lines.push({ place: 3, notes: [], ...me, ...l });
   const states = names => names.map(n => ({ name: n, text: defs[n] ? stateText(defs[n]) : GLOSS[n] || '' }));
   const window = all.map(e => e.match(/^※発動条件[:：](.*)$/)?.[1]).find(Boolean) || '';
   const from = window.match(/(\d+)ターン目から/)?.[1], to = window.match(/(\d+)ターン目まで/)?.[1];
@@ -302,10 +302,11 @@ function passives(card, out) {
       const when = `${hit ? 'アピールされる' : 'アピールする'}たびに${same ? `（${same}が相手以上なら）` : /会心アピールではない/.test(c) ? '（会心でなければ）' : /会心/.test(c) ? '（会心なら）' : ''}`;
       const l = out.lines.find(x => x.place === 3 && x.names?.includes(m[1])), say = `${when}${m[2]}ターン延びる${m[3] ? `（最大${m[3]}ターン）` : ''}`;
       if (l) l.notes.push(say); else put({ kind: 'mine', role: 'defense', what: `「${m[1]}」が${say}` });
-    } else if (!/C\.Rank|^(?:表現力|演技力|歌唱力)|発動条件を満たした|^(?:命中|回避|会心)値|バイタリティ|エフォート|サンクス|スマイル|SP上限/.test(e)) { out.more++; (out.lost ||= []).push(e); }
+    } else if ((m = e.match(/^([^をC×]{2,6})を?C\.Rank/))) { if (!stats.includes(m[1])) stats.push(m[1]); } else if ((m = e.match(/^(表現力|演技力|歌唱力)を?\+?([\d,]+)/))) fixedUp.push(`${m[1]}+${m[2]}`);
+    else if (!/C\.Rank|^(?:表現力|演技力|歌唱力)|発動条件を満たした|^(?:命中|回避|会心)値|バイタリティ|エフォート|サンクス|スマイル|SP上限/.test(e)) { out.more++; (out.lost ||= []).push(e); }
   }
   for (const l of out.lines) if (l.place === 4) { const w = from && to ? `${from}〜${to}ターン目` : from ? `${from}ターン目から` : to ? `${to}ターン目まで` : ''; l.window = w; }
-  if (always.length) put({ kind: 'always', role: 'self', what: always.join('、'), notes: ['いつも'] });
+  if (always.length) put({ kind: 'always', role: 'self', what: always.join('、'), notes: [[...fixedUp, stats.length ? `${stats.join('・')}も上がる（C.Rankが高いほど大きい）` : ''].filter(Boolean).join('、')].filter(Boolean) });
 }
 const defsOf = text => text.split('※').slice(1).map(p => p.replace(/\n(?=(?:アピール力|ディフェンス|HP|会心|命中|回避|ライブ開始|バイタリティ|サンクス|スマイル|エフォート|SP|リフレクト|表現力|演技力|歌唱力|自身|スキルを|自動|サゲ|デバフ|リタイア|ライブ中|アンコール|転倒|センター))[\s\S]*$/, '')).map(p => p.match(/^([^:：\n]{1,24})[:：]([\s\S]*)$/)).filter(m => m && !/スキル$|発動条件/.test(m[1])).map(m => [m[1].trim(), m[2]]);
 
@@ -447,6 +448,7 @@ export function detail(card, types) {
     return [l.place, ROLE_KEYS.indexOf(l.role), l.who, l.how || '', what, [l.window || '', l.chance && l.chance < 100 ? `${l.chance}%の確率で` : '', ...notes].filter(Boolean)];
   };
   let bad = 0;
+  const said = []; // 元の行と、言いかえた行の組。相性（mates.mjs）で使う
   const clean = ([place, role, who, how, what, notes]) => {
     what = tidy(what); how = tidy(how);
     if (ODD.test(what) || NEVER.test(what)) { bad++; const base = what.match(/^\d[\d,.〜]*%/)?.[0]; if (role !== 0 || !base) return null; what = `${base}＋条件しだいの上乗せ${what.match(/を\d+回$/)?.[0] || ''}`; }
@@ -454,5 +456,5 @@ export function detail(card, types) {
     return [place, role, who, how, what, notes.map(tidy).filter(n => { const ok = n && !ODD.test(n) && !NEVER.test(n); if (!ok) bad++; return ok; })];
   };
   const tip = tipOf(lines, types);
-  return { tip: NEVER.test(tip) ? '' : tip, lines: lines.map((l, i) => [l, i]).sort(([a, i], [b, j]) => a.place - b.place || rank(a) - rank(b) || i - j).map(([l]) => clean(show(l))).filter(Boolean), more: more + bad };
+  return { tip: NEVER.test(tip) ? '' : tip, lines: lines.map((l, i) => [l, i]).sort(([a, i], [b, j]) => a.place - b.place || rank(a) - rank(b) || i - j).map(([l]) => { const x = clean(show(l)); if (x) said.push([l, x]); return x; }).filter(Boolean), more: more + bad, said };
 }

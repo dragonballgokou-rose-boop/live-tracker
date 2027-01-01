@@ -360,7 +360,7 @@ export function scoreCard(card, u = UNITS) {
   const skills = card.skills.map(s => { sides = {}; return readSkill(s.text, { ...pstates, ...readStates(s.text) }, u, turnCap); });
   const inner = (re, e) => { sides = {}; return readSkill(e.replace(re, ''), pstates, u, turnCap); };
   // アンコールスキルは、アンコールの時だけなので4分の1で数える
-  const encore = passive.filter(e => /^※アンコールスキル/.test(e)).map(e => ({ ...inner(/^※[^:：]+[:：]/, e), part: 0.25 }));
+  const encore = passive.filter(e => /^※?アンコールスキル[:：]/.test(e)).map(e => ({ ...inner(/^※?[^:：]+[:：]/, e), part: 0.25 }));
   // アドバンススキルは、条件のターンの間、行動のたびに出る。最初の10ターンのうち何ターン出るかを掛ける
   const window = passive.reduce((v, e) => {
     if (!/^※発動条件/.test(e)) return v;
@@ -372,8 +372,9 @@ export function scoreCard(card, u = UNITS) {
 
   const appeal = passive.reduce((a, e) => a + grab(new RegExp(`^アピール力を${N}%アップ`), e), 0);
   const hp = passive.reduce((a, e) => a + grab(new RegExp(`^HP上限を${N}%アップ`), e), 0);
-  const auto = passive.reduce((a, e) => a + grab(new RegExp(`^自動HP回復を\\+${N}%`), e), 0);
-  const drain = passive.reduce((a, e) => a + grab(new RegExp(`^HP吸収を\\+${N}%`), e), 0);
+  const auto = passive.reduce((a, e) => a + grab(new RegExp(`^自動HP回復を?\\+${N}%`), e), 0);
+  const drain = passive.reduce((a, e) => a + grab(new RegExp(`^HP吸収を?\\+${N}%`), e), 0);
+  const firm = passive.reduce((a, e) => a + grab(new RegExp(`^ディフェンスを${N}%アップ`), e), 0);
   const revive = passive.reduce((a, e) => { const m = e.match(/(\d+)度だけ.*リタイアした時.*?(\d+)%分回復/); return a + (m ? num(m[1]) * num(m[2]) : 0); }, 0);
 
   const self = [];
@@ -402,7 +403,7 @@ export function scoreCard(card, u = UNITS) {
   const part = k => (skills.reduce((a, s) => a + mid(s[k]) * crit(s), 0) / skills.length + extra.reduce((a, s) => a + mid(s[k]) * s.part, 0)) * (1 + up / 100);
   // 割合で削る分は、自分のアピール力が上がっても増えないので、そのまま数える
   const cut = skills.reduce((a, s) => a + mid(s.cut), 0) / skills.length + extra.reduce((a, s) => a + mid(s.cut) * s.part, 0);
-  const keep = all.reduce((a, x) => a * (1 - Math.min(0.9, x.s.cut / 100 + (x.s.def / (100 + x.s.def)) / 2 + x.s.dodge / 200) * share(x)), 1);
+  const keep = all.reduce((a, x) => a * (1 - Math.min(0.9, x.s.cut / 100 + (x.s.def / (100 + x.s.def)) / 2 + x.s.dodge / 200) * share(x)), 1 - firm / (100 + firm) / 2);
   const guard = all.reduce((a, x) => a + x.s.guard * 30 * x.w, 0);
   const heal = (auto + sum(s => s.heal)) * 4 + drain * 2 + skills.reduce((a, s) => a + (s.selfHeal || 0) * 15, 0) / 2 + extra.reduce((a, s) => a + (s.selfHeal || 0) * 15 * s.part, 0);
   const defense = (100 + hp) * (1 + (revive + guard + heal) / 100) / Math.max(keep, 0.15);

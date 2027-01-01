@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rankAll, AXES, MODES } from './score.mjs';
 import { detail } from './explain.mjs';
+import { pairUp } from './mates.mjs';
 
 const SITE = 'https://ryomochi0918.github.io/nogifra-characters/';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -41,23 +42,26 @@ export function build(cards, members, now) {
   const gone = new Set(members.filter(m => m.graduated).map(m => squash(m.name)));
   const here = new Set(members.filter(m => !m.graduated).map(m => squash(m.name)));
   // 効果がまったく同じカード（13thバスラなど）は、画面で1行にまとめる
-  const same = new Map(), fx = {};
+  const same = new Map(), fx = {}, groups = [];
   const rows = rankAll(cards);
   const out = rows.map(r => {
     const c = r.card;
     const key = JSON.stringify([c.skills.map(s => s.text.replace(/\s/g, '')), c.passive.map(p => p.effect)]);
-    if (!same.has(key)) { same.set(key, same.size); const d = detail(c, r.types); fx[same.get(key)] = [d.tip, d.lines, ...(d.more ? [1] : [])]; }
+    if (!same.has(key)) { same.set(key, same.size); const d = detail(c, r.types); fx[same.get(key)] = [d.tip, d.lines, d.more ? 1 : 0]; groups.push({ said: d.said, lines: d.said.map(x => x[0]), names: [], score: r.score, types: r.types, left: true }); }
+    const g = groups[same.get(key)], name = squash(c.name), left = gone.has(name) || !here.has(name);
+    g.names.push(name); if (!left) g.left = false;
     const slug = c.skills[0].file.replace(/^data\//, '').replace(/_skill\d\.mmd$/i, '');
     return {
-      id: slug, name: squash(c.name), costume: c.costume.trim(), type: c.attribute, tier: /^(?:NOGI|S{0,2}R|UR|LR)$/.test(c.tier) ? c.tier : '', // 知らない値や空なら、画面には出さない
+      id: slug, name, costume: c.costume.trim(), type: c.attribute, tier: /^(?:NOGI|S{0,2}R|UR|LR)$/.test(c.tier) ? c.tier : '', // 知らない値や空なら、画面には出さない
       added: c.addedDate,
-      ...(gone.has(squash(c.name)) || !here.has(squash(c.name)) ? { left: true } : {}),
+      ...(left ? { left: true } : {}),
       same: same.get(key),
       score: Object.fromEntries(['total', ...AXES, ...Object.keys(MODES)].map(k => [k, Math.round(r.score[k] * 10) / 10])),
       skills: r.skills.map(s => [s.plain, s.full]),
       kind: r.types, ...(r.unknown ? { part: r.unknown } : {}),
     };
   });
+  pairUp(groups).forEach((p, i) => { fx[i].push(p.mates, ...(p.avoid ? [p.avoid] : [])); });
   return { version: 1, updatedAt: now, source: { name: '乃木フラ スキルフローチャート図鑑', url: SITE }, cards: out, fx };
 }
 

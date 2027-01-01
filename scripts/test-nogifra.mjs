@@ -126,3 +126,34 @@ console.log('ok');
   assert.ok(words.length > 1000 && !words.some(w => /[①-⑮＃]|undefined|NaN|ライバル|自身の|アピールを行う|固定値|場合/.test(w)), '短い言葉だけ');
   console.log('explain ok');
 }
+{
+  // パッシブスキル: 点に入れる物と、画面に出す行
+  const p0 = s('[①]ライバルに500%のアピールを行う').raw, p = e => s('[①]ライバルに500%のアピールを行う', [e]).raw;
+  assert.ok(p('ディフェンスを50%アップ').defense > p0.defense && p('ディフェンスをC.Rank×100アップ').defense === p0.defense);
+  assert.equal(p('HP吸収+10%').defense, p('HP吸収を+10%').defense); assert.ok(p('HP吸収+10%').defense > p0.defense);
+  assert.ok(p('アンコールスキル:自身を除く最大アピールが最も高い味方3名のHPを対象のHP上限の30%分回復する').heal > 0);
+  const { detail } = await import('./nogifra/explain.mjs');
+  const d = detail(card(['[①]ライバルに500%のアピールを行う'], ['アピール力を40%アップ', 'サンクスをC.Rank×100アップ', '演技力を+800']), ['attack']);
+  const pas = d.lines.find(l => l[0] === 3); assert.match(pas[4], /アピール力\+40%/); assert.match(pas[5].join(), /演技力\+800.*サンクスも上がる（C\.Rankが高いほど大きい）/); assert.ok(!d.more);
+  console.log('passive ok');
+}
+{
+  // 相性: 片方の効果が、もう片方の条件を満たす時だけ組にする
+  const { detail } = await import('./nogifra/explain.mjs'), { pairUp } = await import('./nogifra/mates.mjs');
+  const who = (name, text, types, effects = []) => { const d = detail(card([text], effects), types); return { said: d.said, lines: d.said.map(x => x[0]), names: [name], score: { total: 80, attack: types.includes('attack') ? 90 : 10 }, types, left: false }; };
+  const giver = who('先の人', '[①]ライバル4名を100%の確率で3ターンの間「ぐるぐる」状態にする\n※ぐるぐる:行動毎に残りHP3%分を失う', ['disrupt']);
+  const taker = who('後の人', '[①]ライバルに3回、400%のアピールを行う[②]①の各アピール前、①のアピール対象が「ぐるぐる」状態の場合、①のアピール倍率が2倍になる', ['defense']);
+  const plain = who('ふつうの人', '[①]ライバルに500%のアピールを行う', ['defense']);
+  const [g, t2, o] = pairUp([giver, taker, plain]);
+  assert.deepEqual(g.mates, [[1, 1, '相手4人に「ぐるぐる」を3ターン付ける', 'スキル1のアピールが2倍']]);
+  assert.deepEqual(t2.mates.map(m => m.slice(0, 2)), [[0, 0]]); assert.deepEqual(o.mates, []);
+  assert.deepEqual(pairUp([giver, { ...taker, names: ['先の人'] }])[0].mates, [], '本人どうしは組にしない');
+  assert.deepEqual(pairUp([{ ...giver, left: true }, taker])[1].mates, [], '卒業した人はすすめない');
+  const up = who('強くする人', '[①]最大アピールが最も高い味方3名を3ターンの間「ぐんぐん」状態にする\n※ぐんぐん:アピール力が60%上昇する', ['buff']);
+  const bare = who('はだかの人', '[①]ライバルに3回、400%のアピールを行う[②]①の各アピール前、自身がバフ・アゲ効果・特殊状態ではない場合、①のアピール倍率が4倍になる', ['attack']);
+  const hit = who('当てる人', '[①]ライバルに3回、900%のアピールを行う', ['attack']);
+  const r = pairUp([up, bare, hit]); assert.ok(r[2].mates.some(m => m[0] === 0) && r[0].mates.every(m => m[0] !== 1), 'バフが付くと弱くなるカードには、バフをすすめない');
+  const fx = JSON.parse((await import('node:fs')).readFileSync(new URL('../public/nogifra.json', import.meta.url))).fx, keys = new Set(Object.keys(fx));
+  for (const [k, v] of Object.entries(fx)) for (const m of v[3]) assert.ok(keys.has(String(m[0])) && String(m[0]) !== k && m[2] && m[3] && !/[①-⑮]|undefined|ライバル|自身の|場合/.test(m[2] + m[3]), `${k} ${m}`);
+  console.log('mates ok');
+}

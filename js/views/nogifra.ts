@@ -24,7 +24,9 @@ interface Card {
 }
 /** 効果の1行: どこで（1と2=スキル、3=パッシブ、4=アドバンス、5=アンコール）、役割の番号、だれに、選び方、何を、条件など */
 type Fx = [place: number, role: number, who: string, how: string, what: string, notes: string[]];
-interface NogifraFile { updatedAt: string; source: { name: string; url: string }; cards: Card[]; fx?: Record<string, [tip: string, lines: Fx[], more?: 1]>; }
+/** 相性のいいカード: 相手の番号（Card.same）、順番（0=相手が先、1=このカードが先）、先のカードがすること、後のカードが良くなること */
+type Mate = [same: number, order: 0 | 1, give: string, take: string];
+interface NogifraFile { updatedAt: string; source: { name: string; url: string }; cards: Card[]; fx?: Record<string, [tip: string, lines: Fx[], more: 0 | 1, mates: Mate[], avoid?: string]>; }
 
 /** 5つの役割。カードの「型」も同じ言葉を使う。決め方は scripts/nogifra/score.mjs の typesOf */
 const ROLES: [Role, string][] = [['attack', 'アタック'], ['defense', 'ディフェンス'], ['heal', 'サポート'], ['buff', 'バフ'], ['disrupt', 'デバフ']];
@@ -62,6 +64,8 @@ let kind = '';
 let withLeft = false;
 let shown = PAGE;
 let openKey: string | null = null;
+/** 相性のいいカードから移った時の、元の画面 */
+let back: { axis: Axis; member: string; type: string; kind: string; shown: number; openKey: string | null; name: string } | null = null;
 let cache: NogifraFile | null = null;
 /** 公式サイトの顔写真（アプリのほかの画面と同じ、公式のアドレスから出す）。カードの絵は、ゲームの配信ガイドラインで使えない */
 let faces = new Map<string, string>();
@@ -115,6 +119,7 @@ export async function renderNogifra(body: HTMLElement): Promise<void> {
   }
   shown = PAGE;
   openKey = null;
+  back = null;
   draw(data, body);
 }
 
@@ -153,8 +158,8 @@ function rowHtml(r: Row): string {
 }
 
 /** explain.mjs の ROLE_KEYS と同じ並び。最後は、命中率など自分だけの細かい物 */
-const FX_ROLES: [Role | 'self', string][] = [['attack', 'アピール'], ['defense', 'ディフェンス'], ['heal', 'サポート'], ['buff', 'バフ'], ['disrupt', 'デバフ'], ['self', '自分']];
-const PLACES: Record<number, string> = { 1: 'スキル1', 2: 'スキル2', 3: 'いつも・自動', 4: 'アドバンススキル（行動の前に自動）', 5: 'アンコールスキル' };
+const FX_ROLES: [Role | 'self', string][] = [['attack', 'アピール'], ['defense', 'ディフェンス'], ['heal', 'サポート'], ['buff', 'バフ'], ['disrupt', 'デバフ'], ['self', '能力']];
+const PLACES: Record<number, string> = { 1: 'スキル1', 2: 'スキル2', 3: 'パッシブスキル', 4: 'アドバンススキル', 5: 'アンコールスキル' };
 const SELF_ICON = 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5';
 const roleSvg = (k: Role | 'self') => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${k === 'self' ? SELF_ICON : ROLE_ICON[k]}"/></svg>`;
 
@@ -165,18 +170,32 @@ const fxLine = ([, role, who, how, what, notes]: Fx) => {
 /** スキルごとに分けて並べる */
 const fxGroups = (lines: Fx[]) => [1, 2, 3, 4, 5].map(p => { const l = lines.filter(x => x[0] === p); return l.length ? `<h4>${PLACES[p]}</h4><ul class="nf-fx">${l.map(fxLine).join('')}</ul>` : ''; }).join('');
 
+/** 相性のいいカード。押すと、そのカードを開く */
+function matesHtml(mates: Mate[], avoid = ''): string {
+  const rows = mates.map(([same, order, give, take]) => {
+    const all = cache!.cards.filter(x => x.same === same), o = all.find(x => !x.left) ?? all[0];
+    if (!o) return '';
+    const other = esc(o.name), steps = order ? [['このカード', give], [other, take]] : [[other, give], ['このカード', take]];
+    return `<button type="button" data-mate="${same}">${faceHtml(o)}<span><b>${other}${all.length > 1 ? ` <small>ほか${all.length - 1}人</small>` : ''}</b><span>${dot(o.type)}${esc(o.costume)}</span></span><span class="nf-steps">${steps.map(([w, t], i) => `<span><i>${i ? 'あと' : '先'}</i><span><b>${w}</b> ${esc(t)}</span></span>`).join('')}</span></button>`;
+  }).join('');
+  if (!rows && !avoid) return '';
+  return `<h4>相性のいいカード</h4>${avoid ? `<p class="nf-avoid">${esc(avoid)}</p>` : ''}${rows ? `<div class="nf-mates">${rows}</div>` : ''}`;
+}
+
 function detailHtml(r: Row): string {
-  const [c] = r.cards, [tip, lines, more] = cache!.fx?.[String(c.same)] ?? ['', [] as Fx[]];
-  // スキルの効果と、型に合う物は出しておく。命中率など細かい物と、型と違う自動の効果はたたむ
-  const main = lines.filter(([place, role]) => role !== 5 && (place <= 2 || c.kind.includes(FX_ROLES[role][0] as Role))), rest = lines.filter(x => !main.includes(x));
+  const [c] = r.cards, [tip, lines, more, mates, avoid] = cache!.fx?.[String(c.same)] ?? ['', [] as Fx[], 0, [] as Mate[]];
+  // スキルの中の、命中率など自分だけの細かい物はたたむ。パッシブは全部出しておく
+  const main = lines.filter(([place, role]) => role !== 5 || place > 2), rest = lines.filter(x => !main.includes(x));
   const total = c.skills.map(([plain, full], i) => (full ? `<span>スキル${i + 1}<b>${pct(plain)}${full > plain ? `〜${pct(full)}` : ''}</b></span>` : '')).join('');
   return `
     <div class="nf-detail">
+      ${back ? `<button type="button" class="nf-back" data-back>${esc(back.name)}に戻る</button>` : ''}
       ${r.cards.length > 1 ? `<p>効果が同じ${r.cards.length}人: ${r.cards.map(x => `<span class="nf-who">${dot(x.type)}${esc(x.name)}</span>`).join(' ')}</p>` : ''}
       ${tip ? `<p class="nf-tip"><b>使い方</b>${esc(tip)}</p>` : ''}
       ${fxGroups(main)}
-      ${rest.length ? `<details class="nf-rest"><summary>ほかの効果（${rest.length}）</summary>${fxGroups(rest)}</details>` : ''}
+      ${rest.length ? `<details class="nf-rest"><summary>スキルの細かい効果（${rest.length}）</summary>${fxGroups(rest)}</details>` : ''}
       ${more ? '<p class="nf-more-note">短く言いかえられなかった条件があります。くわしくは図鑑の全文で見られます。</p>' : ''}
+      ${matesHtml(mates, avoid)}
       <h4>点</h4>
       <dl>${ROLES.map(([k, label]) => `<div><dt>${label}</dt><dd><i style="width:${Math.max(1, Math.round(c.score[k]))}%"></i></dd><dd>${Math.round(c.score[k])}</dd></div>`).join('')}</dl>
       <p class="nf-modes">${MODES.map(m => `<span>${m.label}<b>${Math.round(c.score[m.id])}</b></span>`).join('')}</p>
@@ -188,6 +207,17 @@ function detailHtml(r: Row): string {
 
 /** 「LR 369枚、UR 1枚」 */
 const tierCount = (cards: Card[]) => { const n = new Map<string, number>(); for (const c of cards) n.set(c.tier, (n.get(c.tier) ?? 0) + 1); return [...n].sort((a, b) => b[1] - a[1]).map(([t, k]) => `${t || 'レアリティ不明'} ${k}枚`).join('、'); };
+
+/** そのカードを開く。今の見方に出ないカードなら、総合に切り替える */
+function openCard(data: NogifraFile, body: HTMLElement, c: Card, scroll = false): void {
+  const now = scroll && openKey ? data.cards.filter(x => String(x.same) === openKey) : [];
+  back = now.length ? { axis, member, type, kind, shown, openKey, name: `${(now.find(x => !x.left) ?? now[0]).name}「${now[0].costume}」` } : null;
+  member = c.name; type = ''; kind = ''; shown = PAGE; openKey = String(c.same);
+  if (!rowsFor(data.cards, axis, { member, withLeft }).some(r => r.key === openKey)) axis = 'total';
+  draw(data, body);
+  if (scroll) showOpen(body);
+}
+function showOpen(body: HTMLElement): void { const row = body.querySelector<HTMLElement>('.nf-row.is-open'); row?.scrollIntoView({ block: 'start' }); row?.focus({ preventScroll: true }); }
 
 function draw(data: NogifraFile, body: HTMLElement): void {
   const rows = rowsFor(data.cards, axis, { member, type, kind, withLeft });
@@ -202,7 +232,7 @@ function draw(data: NogifraFile, body: HTMLElement): void {
     { id: 'nf-member', label: 'メンバー', allLabel: '全員', selected: member ? [member] : [], options: names.map(n => ({ value: n, label: n, note: `${count(n)}枚` })), onChange: ([v]) => { member = v ?? ''; again(); } },
     { id: 'nf-type', label: 'タイプ', allLabel: 'すべて', selected: type ? [type] : [], options: (Object.keys(TYPE_COLOR) as Card['type'][]).map(t => ({ value: t, label: t, color: TYPE_COLOR[t] })), onChange: ([v]) => { type = v ?? ''; again(); } },
   ];
-  const again = () => { shown = PAGE; openKey = null; draw(data, body); };
+  const again = () => { shown = PAGE; openKey = null; back = null; draw(data, body); };
   const all = rowsFor(data.cards, axis, { withLeft });
   const fresh = data.cards.filter(c => c.added > DAILY_FROM).sort((a, b) => b.added.localeCompare(a.added)).slice(0, 3);
   const d = new Date(data.updatedAt), mode = MODES.find(m => m.id === axis);
@@ -231,14 +261,16 @@ function draw(data: NogifraFile, body: HTMLElement): void {
         <li><b>バフ</b>味方に付ける強化を、人数とターン数で。</li>
         <li><b>デバフ</b>相手を弱める、動きを止める、強化を消す効果を、人数とターン数と確率で。</li>
         <li><b>型</b>この5つで、いちばん点の高い物です。2つ目も80点以上で、差が10点以内なら、両方を出します。</li>
+        <li><b>パッシブスキル</b>点に入っています。アピール力とHPの上がり幅、自動回復、HP吸収、復活、ライブの始まりに自分へ付く状態を、ディフェンスとアタックに足します。アドバンススキルは出るターンの分、アンコールスキルは4分の1で数えます。</li>
         <li><b>使い方</b>カードの効果の文から、決まった形で作っています。編成や相手との相性までは見ていません。</li>
+        <li><b>相性のいいカード</b>片方の効果が、もう片方の条件を満たす組です。効果の文だけで選んでいて、実戦で試した組ではありません。</li>
         <li><b>遊び方</b>上の点に、1〜2人へのアピール、3人以上へのアピール、長くもつ力（復活、無効化、回復）を加え、ルールに合わせて重さを変えています。</li>
         <li><b>割合で削る</b>「相手のHP上限の1%」と、行動ごとに残りHPを失う混乱や衰弱を、回数とターン数で。「HP減少分の8%」は自分のアピールの上限で止まるので、ふつうのアピールとして数えます。</li>
         <li><b>総合</b>得意な役割から順に 60・25・10・5 の重さで足します。</li>
       </ul>
       <p>それぞれ、全${data.cards.length}枚の中での位置を0〜100点にしています。サポート、バフ、デバフ、割合で削る力は、持っていないカードが多いので、持っているカードどうしで比べます（持っていなければ0点）。</p>
       <p>「種類数×」「回数×」で増える効果は、書いてある上限まで、上限がなければ3回分で数えます。毎ターン出るアドバンススキルは、出るターンの分だけ足します。固定値の上乗せは、ゲームの計算式が公開されていないので仮の重さです。</p>
-      <p>数えていない物: 命中（元の確率が分からない）、リフレクト（返す量は相手しだい）、耐性と貫通（相手がその効果を使うかしだい）、SPの消費（図鑑に書いていない）、育て具合、編成の相性。</p>
+      <p>数えていない物: 命中（元の確率が分からない）、C.Rankで増える能力値や演技力などの数（元の値と計算式が分からない）、リフレクト（返す量は相手しだい）、耐性と貫通（相手がその効果を使うかしだい）、SPの消費（図鑑に書いていない）、育て具合、編成の相性。</p>
       <p>キミプロライブ、フラクタルライブ、メンバー育成ライブ、軍団ライブは、どの効果が点になるかを確かめられなかったので、順位を出していません。</p>
       <p>S+は上から3%、Sは10%、Aは30%、Bは60%まで。</p>
     </details>
@@ -248,14 +280,18 @@ function draw(data: NogifraFile, body: HTMLElement): void {
   picks.forEach(bindGlassPick);
   body.querySelector<HTMLInputElement>('#nf-left')!.addEventListener('change', e => { withLeft = (e.target as HTMLInputElement).checked; if (!withLeft && member && data.cards.some(c => c.name === member && c.left)) member = ''; again(); });
   body.querySelector('.nf-more')?.addEventListener('click', () => { shown += PAGE; const y = window.scrollY; draw(data, body); window.scrollTo({ top: y, behavior: 'instant' }); });
-  body.querySelectorAll<HTMLElement>('[data-new]').forEach(b => b.addEventListener('click', () => { member = data.cards.find(c => c.id === b.dataset.new)!.name; kind = ''; shown = PAGE; openKey = String(data.cards.find(c => c.id === b.dataset.new)!.same); draw(data, body); }));
+  body.querySelectorAll<HTMLElement>('[data-new]').forEach(b => b.addEventListener('click', () => openCard(data, body, data.cards.find(c => c.id === b.dataset.new)!)));
   const list = body.querySelector<HTMLElement>('.nf-list')!;
   list.addEventListener('click', e => {
+    if (back && (e.target as HTMLElement).closest('[data-back]')) { ({ axis, member, type, kind, shown, openKey } = back); back = null; draw(data, body); showOpen(body); return; }
+    const mate = (e.target as HTMLElement).closest<HTMLElement>('[data-mate]');
+    if (mate) { const all = data.cards.filter(c => c.same === Number(mate.dataset.mate)); openCard(data, body, all.find(c => !c.left) ?? all[0], true); return; }
     const row = (e.target as HTMLElement).closest<HTMLElement>('[data-nf]');
     if (!row) return;
     // 押した行は画面の上で動かさない。前に開いていた行だけ閉じる
     const top = row.getBoundingClientRect().top, key = row.dataset.nf!;
     openKey = openKey === key ? null : key;
+    back = null;
     list.innerHTML = rows.slice(0, shown).map(rowHtml).join('');
     watchFaces(list);
     const now = list.querySelector<HTMLElement>(`[data-nf="${key}"]`)!;
