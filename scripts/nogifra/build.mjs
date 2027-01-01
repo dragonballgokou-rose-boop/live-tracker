@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // 乃木フラのカードを取り込み、public/nogifra.json を作る。
 // 元: 「乃木フラ スキルフローチャート図鑑」（個人制作・非公式）。
-//   アプリに入れるのは、カードの名前・衣装・タイプと、文面から数えた数字だけ。効果の文面、図、画像は写さない。
+//   アプリに入れるのは、カードの名前・衣装・タイプ、文面から数えた数字、効果を短く言いかえた行（explain.mjs）。図鑑の文、図、画像は写さない。
 // 元が読めない、または様子がおかしい時は、前のデータを残して終わる。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rankAll, AXES, MODES } from './score.mjs';
+import { detail } from './explain.mjs';
 
 const SITE = 'https://ryomochi0918.github.io/nogifra-characters/';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -40,12 +41,12 @@ export function build(cards, members, now) {
   const gone = new Set(members.filter(m => m.graduated).map(m => squash(m.name)));
   const here = new Set(members.filter(m => !m.graduated).map(m => squash(m.name)));
   // 効果がまったく同じカード（13thバスラなど）は、画面で1行にまとめる
-  const same = new Map();
+  const same = new Map(), fx = {};
   const rows = rankAll(cards);
   const out = rows.map(r => {
     const c = r.card;
     const key = JSON.stringify([c.skills.map(s => s.text.replace(/\s/g, '')), c.passive.map(p => p.effect)]);
-    if (!same.has(key)) same.set(key, same.size);
+    if (!same.has(key)) { same.set(key, same.size); const d = detail(c, r.types); fx[same.get(key)] = [d.tip, d.lines, ...(d.more ? [1] : [])]; }
     const slug = c.skills[0].file.replace(/^data\//, '').replace(/_skill\d\.mmd$/i, '');
     return {
       id: slug, name: squash(c.name), costume: c.costume.trim(), type: c.attribute, tier: /^(?:NOGI|S{0,2}R|UR|LR)$/.test(c.tier) ? c.tier : '', // 知らない値や空なら、画面には出さない
@@ -53,11 +54,11 @@ export function build(cards, members, now) {
       ...(gone.has(squash(c.name)) || !here.has(squash(c.name)) ? { left: true } : {}),
       same: same.get(key),
       score: Object.fromEntries(['total', ...AXES, ...Object.keys(MODES)].map(k => [k, Math.round(r.score[k] * 10) / 10])),
-      skills: r.skills.map(s => [s.plain, s.full, s.targets, s.hits]),
-      kind: r.types, up: r.up, hp: r.hp, tags: r.tags, ...(r.unknown ? { part: r.unknown } : {}),
+      skills: r.skills.map(s => [s.plain, s.full]),
+      kind: r.types, ...(r.unknown ? { part: r.unknown } : {}),
     };
   });
-  return { version: 1, updatedAt: now, source: { name: '乃木フラ スキルフローチャート図鑑', url: SITE }, cards: out };
+  return { version: 1, updatedAt: now, source: { name: '乃木フラ スキルフローチャート図鑑', url: SITE }, cards: out, fx };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -82,8 +83,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (why) { console.log(`::warning::${why}。前のデータを残します`); process.exit(0); }
   const members = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/official-members.json'), 'utf8')).members.filter(m => m.group === 'nogi');
   const data = build(cards, members, new Date().toISOString());
-  if (before && JSON.stringify(before.cards) === JSON.stringify(data.cards)) { console.log(`図鑑を読みました（${data.cards.length}枚）。変わりなし`); process.exit(0); }
+  if (before && JSON.stringify([before.cards, before.fx]) === JSON.stringify([data.cards, data.fx])) { console.log(`図鑑を読みました（${data.cards.length}枚）。変わりなし`); process.exit(0); }
   const old = new Set(before?.cards.map(c => c.id));
-  fs.writeFileSync(OUT, `{"version":1,"updatedAt":${JSON.stringify(data.updatedAt)},"source":${JSON.stringify(data.source)},"cards":[\n${data.cards.map(c => JSON.stringify(c)).join(',\n')}\n]}\n`);
+  fs.writeFileSync(OUT, `{"version":1,"updatedAt":${JSON.stringify(data.updatedAt)},"source":${JSON.stringify(data.source)},"cards":[\n${data.cards.map(c => JSON.stringify(c)).join(',\n')}\n],\n"fx":{\n${Object.entries(data.fx).map(([k, v]) => `"${k}":${JSON.stringify(v)}`).join(',\n')}\n}}\n`);
   console.log(`${data.cards.length}枚。新しく入ったカード: ${data.cards.filter(c => !old.has(c.id)).slice(0, 10).map(c => `${c.name} ${c.costume}`).join('、') || 'なし'}`);
 }

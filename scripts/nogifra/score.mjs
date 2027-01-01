@@ -87,7 +87,7 @@ function critOf(s) {
   };
 }
 /** ※状態:説明 を読む */
-function readStates(text) {
+export function readStates(text) {
   const out = {};
   for (const part of text.split('※').slice(1)) {
     const m = part.match(/^([^:：\n]{1,24})[:：]([\s\S]*)$/);
@@ -120,13 +120,13 @@ const buffValue = s => clamp((s.up + s.cut + s.def / 2 + s.dodge + s.heal * 3) /
 const debuffValue = s => clamp((s.down + s.open + s.soft / 2) / 50 + (s.stop ? 2 : 0) + (s.noHeal ? 0.7 : 0), 0.5, 3);
 
 /** 番号にかっこが無い文（①…する②…行う③…）にも、[①] の形で番号を付ける */
-function numbered(body) {
+export function numbered(body) {
   if (/\[[①-⑮]\]/.test(body)) return body;
   let next = 0;
   return body.replace(/(^|[るう）)])([①-⑮])/g, (m, before, mark) => (mark === MARKS[next] ? (next++, `${before}[${mark}]`) : m));
 }
 /** 「アピールを行い、対象が…の場合、…」は、先のアピールに条件が付かないので、2つに分ける */
-const split2 = ({ mark, t }) => {
+export const split2 = ({ mark, t }) => {
   const m = t.match(/^(.*?アピールを行い、)(.*?場合、.*)$/s);
   return m && !/場合、/.test(m[1]) ? [{ mark, t: m[1].replace(/行い、$/, '行う') }, { mark: mark + '+', t: `${mark}の各アピール後、${m[2]}` }] : [{ mark, t }];
 };

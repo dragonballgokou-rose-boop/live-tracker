@@ -4,7 +4,7 @@
 //
 // public/nogifra.json（scripts/nogifra/build.mjs が1日1回つくる）を並べる。
 // 点は、カードの効果の文面から数えた目安。実戦の強さではないので、画面でもそう書く。
-// 効果の文面は載せず、元の図鑑のそのカードのページへ案内する。
+// 効果は、短く言いかえた行（scripts/nogifra/explain.mjs）で見せる。図鑑の文は載せず、そのカードのページへ案内する。
 
 import { fetchOfficialMembers } from '../officialMembers.js';
 import { glassPickHtml, bindGlassPick, closeGlassMenu, type Pick } from '../components/GlassMenu.js';
@@ -20,9 +20,11 @@ type Mode = 'challenge' | 'produce' | 'match' | 'tour' | 'encore';
 type Axis = 'total' | Role | Mode;
 interface Card {
   id: string; name: string; costume: string; type: '努力' | '感謝' | '笑顔'; tier: string; added: string; left?: boolean; same: number;
-  score: Record<Axis, number>; skills: [plain: number, full: number, targets: number, hits: number][]; kind: Role[]; up: number; hp: number; tags: string[]; part?: number;
+  score: Record<Axis, number>; skills: [plain: number, full: number][]; kind: Role[]; part?: number;
 }
-interface NogifraFile { updatedAt: string; source: { name: string; url: string }; cards: Card[]; }
+/** 効果の1行: どこで（1と2=スキル、3=パッシブ、4=アドバンス、5=アンコール）、役割の番号、だれに、選び方、何を、条件など */
+type Fx = [place: number, role: number, who: string, how: string, what: string, notes: string[]];
+interface NogifraFile { updatedAt: string; source: { name: string; url: string }; cards: Card[]; fx?: Record<string, [tip: string, lines: Fx[], more?: 1]>; }
 
 /** 5つの役割。カードの「型」も同じ言葉を使う。決め方は scripts/nogifra/score.mjs の typesOf */
 const ROLES: [Role, string][] = [['attack', 'アタック'], ['defense', 'ディフェンス'], ['heal', 'サポート'], ['buff', 'バフ'], ['disrupt', 'デバフ']];
@@ -150,17 +152,35 @@ function rowHtml(r: Row): string {
     ${open ? detailHtml(r) : ''}`;
 }
 
+/** explain.mjs の ROLE_KEYS と同じ並び。最後は、命中率など自分だけの細かい物 */
+const FX_ROLES: [Role | 'self', string][] = [['attack', 'アピール'], ['defense', 'ディフェンス'], ['heal', 'サポート'], ['buff', 'バフ'], ['disrupt', 'デバフ'], ['self', '自分']];
+const PLACES: Record<number, string> = { 1: 'スキル1', 2: 'スキル2', 3: 'いつも・自動', 4: 'アドバンススキル（行動の前に自動）', 5: 'アンコールスキル' };
+const SELF_ICON = 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5';
+const roleSvg = (k: Role | 'self') => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${k === 'self' ? SELF_ICON : ROLE_ICON[k]}"/></svg>`;
+
+const fxLine = ([, role, who, how, what, notes]: Fx) => {
+  const [k, label] = FX_ROLES[role];
+  return `<li>${roleSvg(k)}<div><p><em>${label}</em><b>${esc(who)}</b>${how ? ` <span>${esc(how)}</span>` : ''}</p><p>${esc(what)}</p>${notes.map(n => `<small>${esc(n)}</small>`).join('')}</div></li>`;
+};
+/** スキルごとに分けて並べる */
+const fxGroups = (lines: Fx[]) => [1, 2, 3, 4, 5].map(p => { const l = lines.filter(x => x[0] === p); return l.length ? `<h4>${PLACES[p]}</h4><ul class="nf-fx">${l.map(fxLine).join('')}</ul>` : ''; }).join('');
+
 function detailHtml(r: Row): string {
-  const [c] = r.cards;
-  const skill = ([plain, full, targets, hits]: Card['skills'][number], i: number) => `<li><b>スキル${i + 1}</b>${!full ? 'アピールなし（味方や自分を助ける効果）'
-    : `アピール合計 ${pct(plain)}${full > plain ? `、条件がそろうと最大 ${pct(full)}` : ''}<small>${targets > 1 ? `最大${targets}人に` : '1人に'}${hits > 1 ? `、${hits}回` : ''}</small>`}</li>`;
+  const [c] = r.cards, [tip, lines, more] = cache!.fx?.[String(c.same)] ?? ['', [] as Fx[]];
+  // スキルの効果と、型に合う物は出しておく。命中率など細かい物と、型と違う自動の効果はたたむ
+  const main = lines.filter(([place, role]) => role !== 5 && (place <= 2 || c.kind.includes(FX_ROLES[role][0] as Role))), rest = lines.filter(x => !main.includes(x));
+  const total = c.skills.map(([plain, full], i) => (full ? `<span>スキル${i + 1}<b>${pct(plain)}${full > plain ? `〜${pct(full)}` : ''}</b></span>` : '')).join('');
   return `
     <div class="nf-detail">
       ${r.cards.length > 1 ? `<p>効果が同じ${r.cards.length}人: ${r.cards.map(x => `<span class="nf-who">${dot(x.type)}${esc(x.name)}</span>`).join(' ')}</p>` : ''}
+      ${tip ? `<p class="nf-tip"><b>使い方</b>${esc(tip)}</p>` : ''}
+      ${fxGroups(main)}
+      ${rest.length ? `<details class="nf-rest"><summary>ほかの効果（${rest.length}）</summary>${fxGroups(rest)}</details>` : ''}
+      ${more ? '<p class="nf-more-note">短く言いかえられなかった条件があります。くわしくは図鑑の全文で見られます。</p>' : ''}
+      <h4>点</h4>
       <dl>${ROLES.map(([k, label]) => `<div><dt>${label}</dt><dd><i style="width:${Math.max(1, Math.round(c.score[k]))}%"></i></dd><dd>${Math.round(c.score[k])}</dd></div>`).join('')}</dl>
       <p class="nf-modes">${MODES.map(m => `<span>${m.label}<b>${Math.round(c.score[m.id])}</b></span>`).join('')}</p>
-      <ul>${c.skills.map(skill).join('')}</ul>
-      ${c.tags.length ? `<p class="nf-tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
+      ${total ? `<p class="nf-modes">アピール合計 ${total}</p>` : ''}
       ${c.part ? '<p class="nf-part">数えられなかった効果があります。点は確かめ中です。</p>' : ''}
       ${r.cards.slice(0, 1).map(x => `<a href="${esc(cache!.source.url)}c/${esc(x.id)}/" target="_blank" rel="noopener">効果の全文を図鑑で見る</a>`).join('')}
     </div>`;
@@ -211,6 +231,7 @@ function draw(data: NogifraFile, body: HTMLElement): void {
         <li><b>バフ</b>味方に付ける強化を、人数とターン数で。</li>
         <li><b>デバフ</b>相手を弱める、動きを止める、強化を消す効果を、人数とターン数と確率で。</li>
         <li><b>型</b>この5つで、いちばん点の高い物です。2つ目も80点以上で、差が10点以内なら、両方を出します。</li>
+        <li><b>使い方</b>カードの効果の文から、決まった形で作っています。編成や相手との相性までは見ていません。</li>
         <li><b>遊び方</b>上の点に、1〜2人へのアピール、3人以上へのアピール、長くもつ力（復活、無効化、回復）を加え、ルールに合わせて重さを変えています。</li>
         <li><b>割合で削る</b>「相手のHP上限の1%」と、行動ごとに残りHPを失う混乱や衰弱を、回数とターン数で。「HP減少分の8%」は自分のアピールの上限で止まるので、ふつうのアピールとして数えます。</li>
         <li><b>総合</b>得意な役割から順に 60・25・10・5 の重さで足します。</li>

@@ -101,3 +101,28 @@ console.log('ok');
   assert.ok(out.every(c => c.kind.length >= 1 && c.kind.length <= 2));
   console.log('kind ok');
 }
+{
+  // カードを開いた時の説明。図鑑の文ではなく、短い言葉に直して出す
+  const { detail } = await import('./nogifra/explain.mjs');
+  const one = (texts, types, effects) => detail(card([].concat(texts), effects), types);
+  const a = one('[①]自身以外の最大アピールが最も高い味方2名を3ターンの間「元気」状態にする[②]①の各効果前、①の効果対象の残りHP割合が40%未満の場合、①の効果対象のHPを自身のHP上限の10%分回復する[③]①の効果が全て終了後、ライバルに5回、300%のアピールを行う\n※元気:アピール力が25%上昇する', ['buff']);
+  const buff = a.lines.find(l => l[1] === 3), heal = a.lines.find(l => l[1] === 2), hit = a.lines.find(l => l[1] === 0);
+  assert.ok(a.lines.indexOf(buff) === 0 && a.lines.at(-1) === hit, 'バフ型は、バフの行が先でアピールは後');
+  assert.equal(buff[2], '味方2人'); assert.match(buff[3], /アピールが高い順/); assert.match(buff[4], /^「元気」3ターン：アピール力\+25%/);
+  assert.match(heal[5].join(), /残りHPが40%未満なら/); assert.match(hit[4], /^300%を5回/);
+  assert.match(a.tip, /スキル1で.*味方2人.*3ターン/); assert.ok(!a.more);
+  // アタック型は、アピールが先
+  const b = one('[①]ライバル3名を2ターンの間「しょんぼり」状態にする[②]①の効果後、ライバル3名に900%のアピールを行う[③]②の各アピール前、②のアピール対象の残りHP割合が60%以上の場合、②のアピール倍率が2倍になる\n※しょんぼり:アピール力が30%低下する', ['attack']);
+  assert.equal(b.lines[0][1], 0); assert.match(b.lines[0][5].join(), /相手の残りHPが60%以上なら、アピールが2倍/); assert.match(b.tip, /60%以上あるうち/);
+  // 文から言えない時は、使い方を出さない。読めない所は「ほかにある」と知らせる
+  assert.equal(one('[①]ライバルに500%のアピールを行う', ['attack']).tip, '');
+  assert.ok(one('[①]ライバルに500%のアピールを行う[②]①の後、まだ知らない不思議な事が起きる', ['attack']).more);
+  // 自動で始まる効果は、いつ始まるかが付く
+  assert.match(JSON.stringify(one('[①]ライバルに500%のアピールを行う', ['defense'], ['ライブ開始時、自身を4ターンの間「ほっこり」状態にする', '※ほっこり:受けるアピールが50%低下する']).lines), /「ほっこり」4ターン：受けるアピール-50%.*ライブの始まり/);
+  // 作ったデータに、番号や図鑑の言い回しが残っていない
+  const { readFileSync } = await import('node:fs');
+  const fx = JSON.parse(readFileSync(new URL('../public/nogifra.json', import.meta.url))).fx;
+  const words = Object.values(fx).flatMap(([tip, lines]) => [tip, ...lines.flatMap(l => [l[2], l[3], l[4], ...l[5]])]);
+  assert.ok(words.length > 1000 && !words.some(w => /[①-⑮＃]|undefined|NaN|ライバル|自身の|アピールを行う|固定値|場合/.test(w)), '短い言葉だけ');
+  console.log('explain ok');
+}
