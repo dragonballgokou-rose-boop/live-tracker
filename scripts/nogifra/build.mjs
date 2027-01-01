@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rankAll, topTypes, AXES, MODES } from './score.mjs';
+import { rankAll, topTypes, AXES, MODES, JOBS } from './score.mjs';
 import { detail } from './explain.mjs';
 import { pairUp } from './mates.mjs';
 import { placeOf } from './place.mjs';
@@ -60,7 +60,7 @@ export function build(cards, members, now) {
       added: c.addedDate,
       ...(left ? { left: true } : {}),
       same: same.get(key),
-      score: Object.fromEntries(['total', ...AXES, ...Object.keys(MODES)].map(k => [k, Math.round(r.score[k] * 10) / 10])),
+      score: Object.fromEntries(['total', ...AXES, ...Object.keys(MODES), ...Object.keys(JOBS)].map(k => [k, Math.round(r.score[k] * 10) / 10])),
       skills: r.skills.map(s => [s.plain, s.full]),
       kind: r.types, ...(r.unknown ? { part: r.unknown } : {}),
     };

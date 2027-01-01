@@ -31,9 +31,10 @@ assert.equal(refused('User-agent: Foo\nDisallow: /\n\nUser-agent: *\nDisallow: /
 assert.equal(refused('User-agent: Foo\nUser-agent: *\nDisallow: /nogifra-characters/', at), true);
 console.log('ok');
 {
-  const { MODES } = await import('./nogifra/score.mjs');
+  const { MODES, JOBS } = await import('./nogifra/score.mjs');
   for (const [k, w] of Object.entries(MODES)) assert.equal(Object.values(w).reduce((a, b) => a + b), 100, k);
-  assert.ok(out.every(c => Object.keys(MODES).every(k => c.score[k] >= 0 && c.score[k] <= 100)));
+  for (const [k, j] of Object.entries(JOBS)) for (const w of [j.share, ...j.of.map(x => Object.values(x))]) assert.equal(w.reduce((a, b) => a + b), 100, k);
+  assert.ok(out.every(c => [...Object.keys(MODES), ...Object.keys(JOBS)].every(k => c.score[k] >= 0 && c.score[k] <= 100)));
   const w = s('[①]ライバル6名に400%のアピールを行う').raw, f = s('[①]ライバルに6回、400%のアピールを行う').raw;
   assert.ok(w.wide > 0 && w.focus === 0 && f.focus > 0 && f.wide === 0);
   console.log('modes ok');
@@ -179,11 +180,15 @@ console.log('ok');
   console.log('rules ok');
 }
 {
-  // 両方のスキルで味方のHPを回復するカードには、ヒーラーが付く
+  // 味方4人に50%の強化を付けるカードは、プロデュースで、弱いアタックより上。両方のスキルで回復するカードにはヒーラーが付く
   const { rankAll, typesOf } = await import('./nogifra/score.mjs');
+  const hits = Array.from({ length: 12 }, (_, i) => card([`[①]ライバル4名に${300 + i * 100}%のアピールを行う`, `[①]ライバル4名に${300 + i * 100}%のアピールを行う`]));
+  const buffer = card(['[①]最大アピールが最も高い味方4名を2ターンの間「全力」状態にする', '[①]ライバル4名に200%のアピールを行う'], ['※全力:アピール力が50%上昇する']);
+  const all = rankAll([...hits, buffer]), b = all.at(-1);
+  assert.equal(Math.round(b.score.boost), 100); assert.ok(b.score.produce > all[8].score.produce, 'バフは弱いアタックより上');
   const two = '[①]残りHP割合が最も低い味方3名のHPを自身のHP上限の20%分回復する';
   assert.equal(rankAll([card([two, two])])[0].mends, true); assert.equal(rankAll([card([two, '[①]自身のHPを自身のHP上限の20%分回復する'])])[0].mends, false);
   const sc = { attack: 9, defense: 86, heal: 67, buff: 60, disrupt: 21 };
   assert.deepEqual(typesOf(sc, true), ['defense', 'heal']); assert.deepEqual(typesOf(sc), ['defense']);
-  console.log('healer ok');
+  console.log('jobs ok');
 }

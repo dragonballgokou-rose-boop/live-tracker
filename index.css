@@ -5497,7 +5497,6 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-mode { margin: 0 2px 12px; font-size: 13px; line-height: 1.65; color: var(--text-secondary); }
 .nf-mode h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 2px; font-size: 15px; color: var(--text-primary); }
 .nf-mode h3 span { padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fcd34d; background: rgba(252, 211, 77, 0.14); }
-.nf-mode h3 .is-ok { color: #86efac; background: rgba(134, 239, 172, 0.14); }
 .nf-mode p { margin: 0 0 4px; }
 .nf-modes { display: flex; flex-wrap: wrap; gap: 2px 14px; }
 .nf-modes b { margin-left: 5px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
