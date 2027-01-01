@@ -1,11 +1,14 @@
-// 乃木フラのカードの「目安の点」を、効果の文面から機械で数える。
-// 実戦の強さではない。相手との数値の差、会心、命中、反射、耐性、SPは数えない。
-//   攻め: アピール倍率×回数×人数。条件なしの値と、条件が全部そろった値の真ん中（掛け算の平均）。スキル2つの平均
-//   守り: HPの上がり幅、受けるアピールの減り方、復活と無効化の回数、自動回復
-//   支え: 味方への回復、強化、不調の解除（人数とターン数）
-//   妨害: 相手への不調、行動の停止、強化の解除（人数とターン数と確率）
+// 乃木フラのカードの「目安の点」を、効果の文面から機械で数える。実戦の強さではない。
+//   アタック: アピール倍率×回数×人数。条件なしの値と、条件が全部そろった値の真ん中（掛け算の平均）。スキル2つの平均に、毎ターン出るアドバンススキルを足す
+//   ディフェンス: HPの上がり幅、受けるアピールの減り方、復活と無効化の回数、自動回復（能力値の「ディフェンス」とは別の、守る力の点）
+//   サポート: 味方の回復と、不調の解除（人数）
+//   バフ: 味方に付ける強化（人数とターン数）
+//   デバフ: 相手への不調、行動の停止、強化の解除（人数とターン数と確率）
 //   割合削り: 相手のHPの何%を削るか。「HP上限の1%」は1、「残りHPの1%」と「行動毎に残りHPを失う」状態は、減っていくので半分で数える。
 //             「HP減少分の8%（自身の最大アピールの500%まで）」は、HPが多い相手では上限で止まるので、割合ではなくアピールの上乗せとして数える
+//   会心: カードに書いてある「会心率の上がり幅」と「会心アピールの上がり幅」を掛けた分だけ、アタックに足す（元の会心率と倍率は分からないので、いちばん少ない見積もり）
+// 数えない物: 命中と、能力値の回避・会心（元の確率が分からない）、リフレクト（返る量は相手のアピールしだい）、
+//             各種の耐性と貫通（相手がその効果を使うかしだい）、消費SP（図鑑に無い）、能力値（ディフェンスなど）を無視する効果
 const num = s => parseFloat(s);
 /** "40~60" は真ん中をとる */
 const range = s => { const a = s.split(/[~〜]/).map(num); return a.reduce((x, y) => x + y, 0) / a.length; };
@@ -16,19 +19,50 @@ const MARKS = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
 /** 固定値の上乗せを「アピール倍率の何%ぶん」とみなすか。公開の計算式が無いので仮に置いた値 */
 export const UNITS = { stat: 100, hp: 10, rivalHp: 200, sp: 1 };
 
+const STAT = '(?:エフォート|サンクス|スマイル|バイタリティ|ディフェンス)';
+/** 文の中の上乗せを数える。fixedOf は「1つぶん」、fixedTop は種類数や回数がいちばん多い時 */
 function fixedOf(s, u, note = s) {
   let f = 0;
   const top = grab(new RegExp(`自身の最大アピールの?${N}%まで`), note) || Infinity;
   s = s.replace(/[（(][^）)]*[）)]/g, ''); // かっこの中は上限などの注記
-  for (const m of s.matchAll(new RegExp(`自身の(?:エフォート|サンクス|スマイル|バイタリティ|ディフェンス)の?${N}倍`, 'g'))) f += range(m[1]) * u.stat;
-  if (!f && /自身の(?:エフォート|サンクス|スマイル|バイタリティ)を固定値/.test(s)) f += u.stat;
-  f += grab(new RegExp(`自身の最大アピールの?${N}%`), s);
+  for (const m of s.matchAll(new RegExp(`自身の${STAT}の?${N}倍`, 'g'))) f += range(m[1]) * u.stat;
+  f += grab(new RegExp(`自身の${STAT}の?${N}%`), s) / 100 * u.stat;
+  if (!f && new RegExp(`自身の${STAT}(?:の?固定値|を固定値|」?を[①-⑮]の)|自身の${STAT}」を`).test(s)) f += u.stat;
+  f += grab(new RegExp(`(?:自身|味方\\d*名)の最大アピールの?(?:合計)?${N}%`), s);
+  if (/自身の最大アピールを固定値/.test(s)) f += 100;
+  if (!f && new RegExp(`「自身の${STAT}×[^」]*」を倍率とした`).test(s)) f += u.stat;
   f += grab(new RegExp(`自身の(?:残りHP|HP上限)の?${N}%`), s) * u.hp;
-  f += grab(new RegExp(`アピール対象のHP上限の?${N}%`), s) * u.rivalHp;
+  f += grab(new RegExp(`自身の低下したHPの?${N}%`), s) * u.hp / 2; // 減っているHPは、平均で半分とみなす
+  f += grab(new RegExp(`対象のHP上限の?${N}%`), s) * u.rivalHp;
   f += grab(new RegExp(`SP上限の?${N}倍`), s) * u.sp;
+  f += grab(new RegExp(`残りSPの?${N}倍`), s) * u.sp / 2;
   f += grab(new RegExp(`対象の残りHPの?${N}%`), s) * u.rivalHp / 2;
   f += Math.min(top, grab(new RegExp(`対象のHP減少分の?${N}%`), s) * u.rivalHp / 2);
   return f;
+}
+/** 「種類数×」「ターン数×」「回数×」のように、数に応じて増えるか */
+const COUNTED = /(?:種類数(?:\+1)?|ターン数|回数|効果の数|状態の数|人数)」?×|×[①-⑮]のアピールで発生した会心アピールの回数|×自身の「[^」]+」状態の(?:合計)?ターン数/;
+/** 上限が書いていない回数や種類数は、3回ぶんで数える */
+const MANY = 3;
+/** かっこの中に書いてある、上乗せの上限 */
+function capOf(note, u) {
+  let c = 0;
+  for (const m of note.matchAll(/[（(]([^（）()]*(?:まで|倍率は最大)[^（）()]*)[）)]/g)) {
+    const t = m[1];
+    if (/対象のHP上限/.test(t)) c ||= grab(new RegExp(`対象のHP上限の?${N}%`), t) * u.rivalHp;
+    else if (/SP上限/.test(t)) c ||= grab(new RegExp(`SP上限の?${N}倍`), t) * u.sp;
+    else if (/残りHPの|自身のHP上限の/.test(t)) c ||= grab(new RegExp(`(?:残りHP|HP上限)の?${N}%`), t) * u.hp;
+    else if (/倍率の最大は|アピール倍率/.test(t)) continue;
+    else c ||= grab(new RegExp(`(?:上限|最大|${STAT}の)は?${N}倍`), t) * u.stat || grab(new RegExp(`${N}%まで`), t);
+  }
+  return c;
+}
+/** 数に応じて増える上乗せの、いちばん多い時の値。turnCap は「ターン数の上限」 */
+function fixedTop(s, u, note, turnCap) {
+  const one = fixedOf(s, u, note);
+  if (!one || !COUNTED.test(s.replace(/[（(][^）)]*[）)]/g, ''))) return one;
+  const cap = capOf(note, u);
+  return Math.max(one, cap || one * (/ターン数/.test(s) ? turnCap || MANY : MANY));
 }
 
 /** 割合で削る力がいちばん効くチャレンジは、相手が少人数（攻略サイトの説明、2021年）。大人数への効果も2人分までで数える */
@@ -42,6 +76,16 @@ function cutOf(s) {
   return { one, top: Math.max(one, cap) };
 }
 
+/** 会心率と会心アピールの上がり幅。耐性は別の物 */
+function critOf(s) {
+  const t = s.replace(/会心(?:アピール)?耐性/g, '').replace(/増加倍率[^、]*/g, '');
+  const n = `[をが]?\\+?${N}%`, other = '(?:と[^、をが「]{2,12})?';
+  const many = /会心率を「[^」]*×/.test(t) || /会心率と命中率を「[^」]*×/.test(t) ? grab(/会心率(?:と命中率)?の増加上限は\+?(\d+)%/, t) / 2 : 0;
+  return {
+    rate: /会心アピールにな/.test(t) ? 100 : many || grab(new RegExp(`会心率${other}${n}`), t),
+    bonus: grab(new RegExp(`会心アピール${other}${n}`), t),
+  };
+}
 /** ※状態:説明 を読む */
 function readStates(text) {
   const out = {};
@@ -50,43 +94,61 @@ function readStates(text) {
     if (!m || /スキル$|発動条件/.test(m[1])) continue;
     const d = m[2];
     out[m[1].trim()] = {
-      up: grab(new RegExp(`アピール力[がを]\\+?${N}%(?:上昇|増加|アップ)`), d) || grab(new RegExp(`アピール力\\+${N}%`), d),
+      up: grab(new RegExp(`アピール力[がを]\\+?${N}%(?:上昇|増加|アップ)`), d) || grab(new RegExp(`アピール力\\+${N}%`), d)
+        || grab(new RegExp(`アピール力が「${N}%×重ねがけ回数分」上昇`), d) * (1 + (grab(/最大(\d+)回/, d) || 1)) / 2, // 重ねがけは、1回と最大の真ん中
       cut: grab(new RegExp(`受ける(?:アピール|ダメージ)[がを]${N}%(?:低下|減少)`), d),
       def: grab(new RegExp(`ディフェンス[がを]${N}%上昇`), d),
       dodge: grab(new RegExp(`回避率[がを]${N}%上昇`), d),
       heal: grab(new RegExp(`自動HP回復を\\+${N}%`), d),
       down: grab(new RegExp(`アピール力[がを]${N}%(?:低下|減少)`), d),
       open: grab(new RegExp(`受けるアピール[がを]${N}%(?:増加|上昇)`), d),
+      soft: grab(new RegExp(`(?:ディフェンス|フィジカル|メンタル)[がを]${N}%(?:低下|減少|ダウン)`), d) + grab(new RegExp(`命中率[がを]-?${N}%(?:され|低下|減少)`), d),
+      dot: grab(new RegExp(`行ったアピールの?${N}%を行動毎に受ける`), d) / 200, // 心労: 与えた時のアピールの50%を、行動毎に受ける。途中で倒れたり消されたりするので、混乱や衰弱と同じく半分で数える
       stop: /行動ができなくなる|アクティブスキルが使用できなく/.test(d),
       noHeal: /HPが回復しなくなる/.test(d),
       guard: /無効化/.test(d) ? grab(/最大(\d+)回/, d) || 1 : 0,
       leak: grab(new RegExp(`残りHPの?${N}%分?を失う`), d),
+      crit: critOf(d),
       counter: grab(/アピールされた場合、(\d+)%の確率でライバル/, d) || grab(/受けた際に(\d+)%の確率でライバル/, d),
     };
   }
   return out;
 }
-const ONE = { up: 0, cut: 0, def: 0, dodge: 0, heal: 0, down: 0, open: 0, stop: false, noHeal: false, guard: 0, leak: 0, counter: 0 };
+const ONE = { up: 0, cut: 0, def: 0, dodge: 0, heal: 0, down: 0, open: 0, stop: false, noHeal: false, guard: 0, leak: 0, counter: 0, soft: 0, dot: 0, crit: { rate: 0, bonus: 0 } };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const buffValue = s => clamp((s.up + s.cut + s.def / 2 + s.dodge + s.heal * 3) / 50 + s.guard * 0.5, 0.5, 3);
-const debuffValue = s => clamp((s.down + s.open) / 50 + (s.stop ? 2 : 0) + (s.noHeal ? 0.7 : 0), 0.5, 3);
+const debuffValue = s => clamp((s.down + s.open + s.soft / 2) / 50 + (s.stop ? 2 : 0) + (s.noHeal ? 0.7 : 0), 0.5, 3);
 
-/** 効果の文を読む。返すのは、攻め（条件なし・あり）、支え、妨害、自分に付ける状態 */
-function readSkill(text, states, u) {
-  const body = text.split('※')[0];
+/** 番号にかっこが無い文（①…する②…行う③…）にも、[①] の形で番号を付ける */
+function numbered(body) {
+  if (/\[[①-⑮]\]/.test(body)) return body;
+  let next = 0;
+  return body.replace(/(^|[るう）)])([①-⑮])/g, (m, before, mark) => (mark === MARKS[next] ? (next++, `${before}[${mark}]`) : m));
+}
+/** 「アピールを行い、対象が…の場合、…」は、先のアピールに条件が付かないので、2つに分ける */
+const split2 = ({ mark, t }) => {
+  const m = t.match(/^(.*?アピールを行い、)(.*?場合、.*)$/s);
+  return m && !/場合、/.test(m[1]) ? [{ mark, t: m[1].replace(/行い、$/, '行う') }, { mark: mark + '+', t: `${mark}の各アピール後、${m[2]}` }] : [{ mark, t }];
+};
+const CUT = /(?:場合、|度に、|(?<!再)度、|ごとに)/g;
+
+/** 効果の文を読む。返すのは、アタック（条件なし・あり）、サポート、バフ、デバフ、自分に付ける状態 */
+function readSkill(text, states, u, turnCap = 0) {
+  const body = numbered(text.split('※')[0]);
   let steps = body.split(/\[([①-⑮])\]/);
   steps = steps.length > 1 ? steps.slice(1).reduce((a, s, i, all) => (i % 2 ? a : [...a, { mark: s, t: all[i + 1].trim() }]), []) : [{ mark: '①', t: body.trim() }];
+  steps = steps.flatMap(split2);
   const hit = {};            // mark → 攻撃
-  const r = { plain: 0, full: 0, support: 0, disrupt: 0, self: [], targets: 1, hits: 0, unknown: 0, steps: steps.length, tags: new Set(), multi: false, leak: 0 };
-  const targetsOf = {}, branch = new Set();
+  const r = { plain: 0, full: 0, heal: 0, buff: 0, disrupt: 0, self: [], targets: 1, hits: 0, unknown: 0, steps: steps.length, tags: new Set(), multi: false, leak: 0, rate: 0, bonus: 0 };
+  const targetsOf = {}, branch = new Set(), alias = {}, given = {};
   let again = 1;
 
   for (const { mark, t } of steps) {
     let known = false;
     const bare = /に応じて順番に/.test(t) ? t : t.replace(/[（(](?![^）)]*状態の?[）)])[^）)]*[）)]/g, m => (/努力|感謝|笑顔/.test(m) && m.length < 6 ? m : '')); // かっこの注記を外す
-    const cut = Math.max(bare.lastIndexOf('場合、') + 3, bare.lastIndexOf('度に、') + 3);
-    const cond = cut > 2 ? bare.slice(0, cut) : '';
-    const main = cut > 2 ? bare.slice(cut) : bare;
+    const ends = [...bare.matchAll(CUT)].map(m => m.index + m[0].length);
+    const cut = ends.length ? ends[ends.length - 1] : 0;
+    const cond = bare.slice(0, cut), main = bare.slice(cut);
     const conditional = !!cond;
     const ref = (main.match(/[①-⑮]/) || t.match(/[①-⑮]/) || [])[0];
     const refs = [...new Set((main.match(/[①-⑮]/g) || []))];
@@ -94,34 +156,61 @@ function readSkill(text, states, u) {
     // 「③か④のどちらかを適用」は、両方を半分ずつ数える
     if (/どちらかを適[用応]|か[①-⑮]の効果を適用/.test(t)) { for (const k of t.match(/[①-⑮]/g).slice(-2)) branch.add(k); continue; }
     const half = branch.has(mark) ? 0.5 : 1;
+    const each = (cond + main).match(/^(?:[①-⑮]と)*([①-⑮])の各アピール後、/)?.[1]; // 「①の各アピール後」は、①のアピールの数だけ起こる
 
     // 攻撃
     const pct = main.match(new RegExp(`${N}%のアピール`));
     const rel = main.match(new RegExp(`(?:行った(?:合計|直前の)?アピール|合計アピール)の?${N}%分のアピール`));
     const only = /アピールを行[うい]/.test(main) && !pct && !rel;
+    const relFix = main.match(new RegExp(`合計アピールの?${N}%分?を固定値`));
     if (/アピールを行[うい]/.test(main)) {
-      const people = grab(/ライバル(\d+)名に?/, main) || (/状態(?:では?ない)?のライバルに/.test(main) ? 3 : 1);
-      const times = grab(/に(\d+)回/, main) || 1;
+      const people = grab(/ライバル(\d+)名に?/, main) || (/状態(?:では?ない)?の(?:ライバル|メンバー)に/.test(main) ? 3 : 1);
+      const from = each && hit[each]; // ①の各アピール後に行うアピール
+      const vary = /をアピール回数として/.test(main); // 回数が、会心や解除の回数で決まる。0回のこともあるので、条件つきと同じに数える
+      const src = vary && hit[(main.match(/[①-⑮]/) || t.match(/[①-⑮]/) || [])[0]];
+      const times = vary ? grab(/最大で?(\d+)回/, t) || Math.min(8, Math.max(0, grab(/「(\d)-/, t) - 1) || (src ? src.people * src.times : 1)) : (grab(/に(\d+)回/, main) || 1) * (from ? from.people * from.times : 1);
       const few = x => (/人数が少ないほど/.test(t) && people > 2 ? x.replace(/[~〜]\d+(?:\.\d+)?%/g, '%') : x);
-      const a = { m: pct ? range(few(pct[1] + '%').replace('%', '')) : 0, f: only || pct ? fixedOf(few(main.replace(pct ? pct[0] : '', '')), u, t) : 0, people: Math.min(6, people), times, mul: 1, fmul: 1, add: 0, extra: 0, more: 0, redo: 1, cond: conditional, half, rel: rel ? range(rel[1]) / 100 : 0, cut: cutOf(t.slice(cond ? t.indexOf('場合、') + 3 : 0)).one, cutMore: 0 };
+      const own = few(main.replace(pct ? pct[0] : '', ''));
+      const f = only || pct ? fixedOf(own, u, t) : 0;
+      const a = { m: pct ? range(few(pct[1] + '%').replace('%', '')) : 0, f: f + (relFix ? grab(new RegExp(`自身の最大アピールの?${N}%まで`), t) : 0), people: Math.min(6, people), times, mul: 1, fmul: 1, add: 0, extra: only || pct ? fixedTop(own, u, t, turnCap) - f : 0, extraMul: 1, more: 0, redo: 1, redoMul: 1, step: 0, relMul: 1, relTop: 0, low: 0, dots: [], follow: from, cond: conditional || vary, half, rel: rel ? range(rel[1]) / 100 : 0, cut: cutOf(t.slice(cond ? t.indexOf('場合、') + 3 : 0)).one, cutMore: 0 };
+      { const c = cutOf(t.slice(cond ? t.indexOf('場合、') + 3 : 0)); a.cutMore = c.top - c.one; }
+      // 「回数×600%の倍率を上乗せした」
+      const plus = main.match(new RegExp(`×${N}%の倍率を上乗せ`));
+      if (plus) a.add = grab(/上乗せは最大(\d+)%/, t) || range(plus[1]) * MANY;
+      // ランダムな相手に何回も当てる時、当たる人数の見込み
+      const same = /最大アピールが最も|割合が最も低い|ディフェンスが最も|対象を変更せず/.test(t) && !/選び直す/.test(t);
+      a.distinct = same ? a.people : 6 * (1 - (1 - a.people / 6) ** Math.min(times, 12));
       hit[mark] = a; targetsOf[mark] = a.people; known = true;
     }
+    if (/自身の[^「]*会心|必ず会心|会心アピールになる/.test(main) && !/倍率が[^、]*になる$/.test(main)) { const c = critOf(main + (t.match(/[（(][^）)]*会心[^）)]*[）)]/) || [''])[0]); const k = conditional ? 0.5 : 1; r.rate += k * c.rate; r.bonus += k * c.bonus; known = true; }
     // 攻撃を強める条件
-    if (ref && hit[ref] && !hit[mark]) {
+    if (ref && (hit[ref] || refs.some(k => hit[k] || alias[k])) && !hit[mark]) {
       for (const k of refs.length ? refs : [ref]) {
-        const a = hit[k]; if (!a) continue;
+        const a = hit[k] || alias[k]; if (!a) continue;
+        const viaAlias = !hit[k];
         let m;
-        if ((m = main.match(new RegExp(`(?:アピール|[①-⑮]の)倍率(と(?:固定値倍率|固定値|上乗せ倍率))?(?:と固定値の上限値?)?[がを]${N}倍`)))) {
-          a.mul *= range(m[2]); if (m[1]) a.fmul *= range(m[2]); known = true;
+        if ((m = main.match(new RegExp(`参照割合[がを](?:${N}倍|\\+${N}%)`)))) { if (m[1]) a.relMul *= range(m[1]); else a.relTop = grab(/最大で?(\d+)%/, t) / 100; known = true; }
+        else if (/倍率が自身が受けている.*×1倍/.test(main)) { a.step = Math.max(a.step, grab(/最大(\d+)倍/, t)); known = true; }
+        else if (/アピール対象の最大アピールの\d+%分、自身のアピール力を上昇/.test(main)) { a.mul *= 1 + grab(new RegExp(`最大アピールの${N}%分`), main) / 100; known = true; } // 相手の最大アピールは自分と同じとみなす
+        else if (/アピール倍率が半分になる/.test(main)) { a.low = grab(new RegExp(`最低倍率は${N}%`), t) || 1; known = true; }
+        else if (/(?:度に?、)$/.test(cond) && (m = main.match(new RegExp(`倍率(と固定値倍率)?が${N}倍`)))) { // そのたびに2倍: 回を追うごとに増える
+          a.grow = { by: range(m[2]), fixed: !!m[1], first: /各アピール後/.test(t) ? 0 : 1, cap: num((t.match(/(?:最大は?|上限値は)(\d{3,5})%/) || [])[1] || 'NaN') || Infinity }; known = true;
+        } else if (/再度/.test(main) && (m = main.match(new RegExp(`倍率(?:と固定値倍率)?[がを]${N}倍`)))) { a.redoMul *= range(m[1]); known = true; }
+        else if ((m = main.match(new RegExp(`(?:アピール|[①-⑮]の)倍率(と(?:固定値倍率|固定値|上乗せ倍率))?(?:と固定値の上限値?)?[がを]${N}倍`)))) {
+          if (a.rel) a.relMul *= range(m[2]); else { a.mul *= range(m[2]); if (m[1] || !a.m) a.fmul *= range(m[2]); } known = true;
           const caps = [...t.matchAll(/(?:最大は?|まで|倍率)(\d{3,5})%/g)].map(x => num(x[1])); if (caps.length && a.m) a.cap = Math.max(a.cap || 0, ...caps);
-        } else if ((m = main.match(new RegExp(`固定値倍率[がを]${N}倍`)))) { a.fmul *= range(m[1]); known = true; }
-        if (/倍率に.*上乗せ/.test(main)) { a.add += 3 * grab(new RegExp(`${N}%の倍率を上乗せ`), main); known = true; }
-        else if (/上乗せ(?:する|し)/.test(main)) { a.extra += fixedOf(main, u, t); a.cutMore += cutOf(t).top; known = true; }
+        } else if ((m = main.match(new RegExp(`固定値倍率[がを]${N}倍`)))) { if (viaAlias) a.extraMul *= range(m[1]); else a.fmul *= range(m[1]); known = true; }
+        if (/倍率に.*上乗せ/.test(main)) { a.add += MANY * grab(new RegExp(`${N}%(?:の倍率を|をアピール倍率に)上乗せ`), main); known = true; }
+        else if (/アピール倍率が上昇/.test(main) && /×/.test(main)) { a.add += grab(/最大で?(\d+)%/, t) || MANY * grab(new RegExp(`×${N}%`), main); known = true; }
+        else if (/固定値(?:に|として)加算/.test(main)) { a.extra += Math.max(0, (capOf(t, u) || MANY * u.stat + a.f) - a.f); known = true; }
+        else if (/合計アピールの?\d+%分?を固定値/.test(main)) { const k = a.times * grab(new RegExp(`合計アピールの?${N}%`), main) / 100; if (/再度/.test(main)) a.redoMul *= 1 + k; else again += k; known = true; } // くり返しの時だけ、合計の10%などが毎回乗る
+        else if (/上乗せ(?:する|し)/.test(main)) { a.extra += fixedTop(main, u, t, turnCap); a.cutMore += cutOf(t).top; known = true; }
         if (/アピール回数/.test(main)) { a.more += grab(/最大で?(\d+)回/, t) || grab(/(\d+)回増加/, main) || 1; known = true; }
-        if (/対象[がを].*名増加/.test(main)) { a.people = Math.min(6, a.people + (grab(/最大で?(\d+)名/, t) || grab(/(\d+)名増加/, main) || 1)); known = true; }
+        if (new RegExp(`${k}(?:と[①-⑮])?の(?:各)?(?:アピール)?対象(?:人数)?[がを].*名増加`).test(main) && hit[k]) { a.people0 ??= a.people; a.people = Math.min(6, a.people + (grab(/最大で?(\d+)名/, t) || grab(/(\d+)名増加/, main) || 1)); known = true; }
       }
     }
-    if (/再度/.test(main)) {
+    if (ref && !hit[mark] && !alias[mark]) { const a = hit[ref] || alias[ref]; if (a) alias[mark] = a; }
+    if (/再度|を再実行する/.test(main)) {
       const n = grab(/再実行は最大で?(\d+)回/, t) || 1;
       if (/からスキルを実行/.test(main)) again += n;
       else for (const k of refs) { if (hit[k]) hit[k].redo += n; }
@@ -131,76 +220,129 @@ function readSkill(text, states, u) {
     // だれに効くか（直前に出てくる相手）
     const who = at => {
       let last = null;
-      for (const m of main.matchAll(/味方(\d+)名|ライバル(\d+)名|ライバル(?=を|の|に)|(?:アピール|効果)対象|自身(?=を|の残り?HP|のHP|に|と)/g)) {
+      for (const m of main.matchAll(/味方(\d+)名|ライバル(\d+)名|味方(?=の|を|に)|ライバル(?=を|の|に)|(?:アピール|効果)対象|自身(?=を|の残り?HP|のHP|のアピール力の|に|と)/g)) {
         if (m.index >= at) break;
         last = m;
       }
       if (!last) return ref && hit[ref] ? { side: 'rival', n: targetsOf[ref] } : { side: 'self', n: 1 };
       if (last[1]) return { side: 'ally', n: num(last[1]) };
       if (last[2]) return { side: 'rival', n: num(last[2]) };
+      if (last[0] === '味方') return { side: 'ally', n: /人数とし[てた]|人数」を効果人数|させた数だけ/.test(t) ? (grab(/最大(?:人数は)?(\d+)[名人]/, t) || MANY * 2) / 2 : 1 }; // 人数が回数で決まる時は、最大の半分
       if (last[0] === 'ライバル') return { side: 'rival', n: 1 };
-      if (/対象/.test(last[0])) return sides[ref] || { side: 'rival', n: targetsOf[ref] || 1 };
+      if (/対象/.test(last[0])) { const p = sides[ref] || { side: 'rival', n: targetsOf[ref] || 1 }; return p.side === 'rival' ? spread(p, hit[ref] || hit[mark]) : p; }
       return { side: 'self', n: 1 };
     };
+    // ランダムに何回も当てるアピールに付く効果は、当たる見込みの人数に付く
+    const spread = (p, a) => (a && p.n === a.people && !a.rel ? { ...p, n: Math.max(p.n, a.distinct) } : p);
     const w = (conditional ? 0.5 : 1) * half;
+    const repeat = each && hit[each] ? hit[each].people * hit[each].times : sides[ref]?.repeat || 1;
     // 状態を付ける
-    for (const m of main.matchAll(/(\d+)ターンの?間?、?((?:「[^」]+」(?:状態)?と?、?)+)(?:状態)?に(?:する|し)/g)) {
-      const names = [...m[2].matchAll(/「([^」]+)」/g)].map(x => x[1]);
-      const p = who(m.index);
+    for (const m of main.matchAll(/(\d+)ターンの?間?、?([^「、]*(?:、[^「、]*)?上昇量を持つ)?((?:「[^」]+」(?:状態)?と?、?)+)(?:(?:状態)?に(?:する|し)|(?<=と)(?=\d+ターン))/g)) {
+      const names = [...m[3].matchAll(/「([^」]+)」/g)].map(x => x[1]);
+      let p = who(m.index);
+      if (p.side === 'rival' && hit[mark]) p = spread(p, hit[mark]);
+      if (p.side === 'ally' && repeat > 1) p = { ...p, n: Math.min(6, p.n * repeat) };
+      // 「最大アピールの合計30%分の上昇量を持つ熱中」は、その分だけアピール力が上がるのと同じ
+      const gain = m[2] ? grab(new RegExp(`${N}%`), m[2]) * (/合計/.test(m[2]) && ref && hit[ref] ? hit[ref].people : 1) : 0;
       const prob = (grab(/(\d+)%の確率で$/, main.slice(0, m.index)) || 100) / 100;
       for (const name of names) {
-        const s = states[name] || ONE;
-        if (p.side === 'ally') { r.support += w * p.n * num(m[1]) * buffValue(s); r.tags.add('味方を強化'); }
-        else if (p.side === 'rival') { r.disrupt += w * p.n * num(m[1]) * prob * debuffValue(s); r.leak += w * Math.min(p.n, FEW) * num(m[1]) * prob * s.leak / 2; r.tags.add(s.stop ? '行動を止める' : s.noHeal ? '回復を止める' : '相手を弱める'); }
+        const s = gain ? { ...ONE, up: gain } : states[name] || ONE;
+        if (p.side === 'ally') { const v = w * num(m[1]) * buffValue(s); r.buff += v * p.n; (given[mark] ||= []).push(['buff', v, p.n, num(m[1])]); r.tags.add('味方を強化'); }
+        else if (p.side === 'rival') { const v = w * num(m[1]) * prob * debuffValue(s), a = hit[mark] || hit[ref]; r.disrupt += v * p.n; (given[mark] ||= []).push(['disrupt', v, p.n, num(m[1])]); if (s.dot && a && !a.rel) a.dots.push({ n: p.n, rate: s.dot * num(m[1]) * prob, cond: conditional }); r.leak += w * Math.min(p.n, FEW) * num(m[1]) * prob * s.leak / 2; r.tags.add(s.stop ? '行動を止める' : s.noHeal ? '回復を止める' : '相手を弱める'); }
         if (p.side === 'self' || /自身と/.test(main.slice(0, m.index))) r.self.push({ name, turns: num(m[1]), w: w * 0.5, s });
       }
       sides[mark] = p; known = true;
     }
+    // 「1回目:空腹、2回目:嫉妬…」のように、回数で変わる状態
+    if (/回数に応じた/.test(t) && /1回目[:：]/.test(t)) {
+      const rival = /対象を[^（(]*状態にする/.test(main), base = grab(/(\d+)ターン/, main);
+      for (const m of t.matchAll(/(\d)回目[:：]([^、）)※]+)/g)) {
+        const own = m[2].match(/(\d+)ターンの間「([^」]+)」/), s = states[own ? own[2] : m[2].trim()] || ONE, turns = own ? num(own[1]) : base;
+        if (rival) { r.disrupt += turns * debuffValue(s); r.leak += turns * s.leak / 2; r.tags.add(s.stop ? '行動を止める' : s.noHeal ? '回復を止める' : '相手を弱める'); }
+        else r.self.push({ name: own ? own[2] : m[2].trim(), turns, w: 0.5 / num(m[1]), s });
+      }
+      known = true;
+    }
+    if (/自身を「[^」]+」状態にする$/.test(main)) { const name = main.match(/自身を「([^」]+)」/)[1]; r.self.push({ name, turns: 6, w, s: states[name] || ONE }); known = true; } // ターン数が書いていない状態は、続くとみなす
+    // 効果の対象が増える
+    if (given[ref] && !hit[ref] && !hit[mark]) { const m = main.match(/対象(?:人数)?[がを](\d+)名増加/); if (m) { for (const [k, v] of given[ref]) r[k] += 0.5 * (grab(/最大で?(\d+)名/, t) || num(m[1])) * v; known = true; } }
+    // 条件で強くなる分（回復倍率、ターン数、解除の数、くり返し）。条件つきなので半分
+    if (given[ref] && !hit[mark]) {
+      const more = grab(new RegExp(`回復倍率[がを]${N}倍`), main) - 1, turns = grab(/ターン数を\+(\d+)/, main);
+      const redo = /再度/.test(main) && !hit[ref] ? grab(/再実行は最大で?(\d+)回/, t) || 1 : 0;
+      for (const [k, v, n, long] of given[ref]) {
+        if (more > 0 && k === 'heal') r[k] += 0.5 * more * v * n;
+        if (turns && long && k !== 'heal') r[k] += 0.5 * turns / long * v * n;
+        r[k] += 0.5 * redo * v * n;
+      }
+    }
+    if (hit[ref] && !hit[mark]) { const m = main.match(/(?<!デ)バフ・アゲ効果の?解除数[がを](\d+)つ(?:増加|追加)/); if (m) { const a = hit[ref]; r.disrupt += 0.5 * num(m[1]) * a.people * Math.min(a.times, 5); known = true; } }
     // 回復
-    for (const m of main.matchAll(new RegExp(`HPを([^、]*?)${N}%分?回復`, 'g'))) {
-      const p = who(m.index + 1);
-      if (p.side === 'ally') { r.support += w * p.n * 3 * clamp(range(m[2]) / 50, 0.5, 2); r.tags.add('味方を回復'); }
+    for (const m of main.matchAll(new RegExp(`(?:HPを|(?=(?:自身の(?:HP上限|アピール力)|[①-⑮]の合計アピール)の?[\\d.]+%分?回復))(?:(\\d+)回、)?([^、]*?)(?:${N}%分?|残りSP×\\d+分)回復`, 'g'))) {
+      const p = who(m.index || 1);
+      // 各アピール後の回復は回数ぶん。「直前のアピールの30%」は、合計の30%と同じなので1回ぶん
+      const size = m[3] ? range(m[3]) * (num(m[1]) || grab(/味方に(\d+)回/, main) || 1) * (/直前|合計/.test(m[2]) ? 1 : repeat) : 30;
+      if (p.side === 'ally') { const v = w * 3 * clamp(size / 50, 0.5, 2); r.heal += v * p.n; (given[mark] ||= []).push(['heal', v, p.n]); r.tags.add('味方を回復'); }
       else r.tags.add('自分を回復');
-      if (p.side !== 'ally') r.selfHeal = (r.selfHeal || 0) + w * clamp(range(m[2]) / 50, 0.5, 2);
-      sides[mark] ||= p; known = true;
+      if (p.side !== 'ally') r.selfHeal = (r.selfHeal || 0) + w * clamp(size / 50, 0.5, 2);
+      sides[mark] ||= { ...p, repeat }; known = true;
     }
     // 解除
     for (const m of main.matchAll(/デバフ・サゲ効果(?:状態)?を(?:(\d+)つ|全て|すべて)?(?:全て)?解除/g)) {
       const p = who(m.index);
-      if (p.side === 'ally') { r.support += w * p.n * (m[1] ? num(m[1]) : 2); r.tags.add('不調を解除'); }
+      if (p.side === 'ally') { r.heal += w * Math.min(6, p.n * repeat) * (m[1] ? num(m[1]) : 2); r.tags.add('不調を解除'); }
       sides[mark] ||= p; known = true;
     }
-    for (const m of main.matchAll(/バフ・アゲ効果(?:状態)?を(?:(\d+)つ|全て|すべて)?(?:全て)?解除/g)) {
+    for (const m of main.matchAll(/バフ・アゲ効果(?:状態)?を(?:(\d+)つ|全て|すべて|リタイアした人数分)?(?:全て)?解除/g)) {
       if (/デバフ・サゲ効果と?$/.test(main.slice(0, m.index))) continue;
       const a = hit[mark] || hit[ref];
       const n = a ? a.people * (/各アピール/.test(t) || a === hit[mark] ? Math.min(a.times, 5) : 1) : who(m.index).n;
-      r.disrupt += w * n * (m[1] ? num(m[1]) : 3); r.tags.add('強化を消す'); known = true;
+      const many = /を回数として/.test(main) ? (grab(/最大で?(\d+)回/, t) || MANY * 2) / 2 : 1; // 回数が決まっていない時は、最大の半分
+      r.disrupt += w * n * many * (m[1] ? num(m[1]) : /人数分/.test(m[0]) ? 1 : 3); r.tags.add('強化を消す'); sides[mark] ||= { side: 'rival', n: a ? a.people : n }; known = true;
     }
+    if (/特殊状態1つを1ターン減少/.test(main)) { r.disrupt += w * (who(main.indexOf('特殊状態1つ')).n || 1) / 3; r.tags.add('強化を消す'); known = true; } // 1つ消すのを、3ターンぶんとみなす
     if (!sides[mark]) { const m = main.match(/味方(\d+)名/); sides[mark] = m ? { side: 'ally', n: num(m[1]) } : hit[mark] ? { side: 'rival', n: hit[mark].people } : ref ? sides[ref] : undefined; }
     // 数えないと決めている物（会心、命中、耐性、反射、状態の強まり、自分の状態を消す）
-    if (!known && /(?:会心|命中|回避|耐性|貫通|リフレクト|HP吸収)|効果倍率|増加倍率|回復倍率|低下倍率|状態に変更|解除数|ターン数|確率|対象[がを].*増加|無視|SP|自身の「[^」]+」状態を解除|状態を「[^」]+」状態にする|-\d+%する/.test(main)) known = true;
+    if (!known && /(?:会心|命中|回避|耐性|貫通|リフレクト|HP吸収)|効果倍率|増加倍率|回復倍率|低下倍率|状態に変更|解除数|ターン数|確率|対象[がを].*増加|対象を.*に変更する|固定値の上限|リセットされる|種類数-2|残りのアピールは.*倍率になる|無視|SP|自身の「[^」]+」状態を解除|状態を「[^」]+」状態にする|-\d+%する/.test(main)) known = true;
     if (!known) { r.unknown++; (r.unknownText ||= []).push(t); }
   }
 
   const list = Object.values(hit);
   let plainSum = 0, fullSum = 0;
   const wide = { plain: 0, full: 0 }, focus = { plain: 0, full: 0 }, cut = { plain: 0, full: 0 };
+  const dot = { plain: 0, full: 0 };
   for (const a of list) {
     const base = a.people0 ?? a.people;
-    const plain = a.rel ? a.rel * plainSum * a.people : (a.m + a.f) * base * a.times;
-    const full = a.rel ? a.rel * fullSum * a.people * a.redo : (Math.min((a.m + a.add) * Math.min(a.mul, 20), a.cap || Infinity) + (a.f + a.extra) * Math.min(a.fmul, 20)) * a.people * (a.times + a.more) * Math.min(a.redo, 6);
+    const count = a.times + a.more, redo = Math.min(1 + (a.redo - 1) * a.redoMul, 6) * (a.follow ? Math.min(a.follow.redo, 6) : 1);
+    // そのたびに2倍になる時の、平均の倍率
+    const grown = cap => { let t = 0; for (let k = 0; k < count; k++) t += Math.min(a.grow.by ** (k + a.grow.first), cap); return t / count; };
+    const g = a.grow && a.m ? grown(Math.max(1, a.grow.cap / a.m)) : 1;
+    const mul = Math.min(a.mul * Math.max(a.step, 1), 20), fmul = Math.min(a.fmul * Math.max(a.step, 1), 20) * (a.grow?.fixed ? g : 1);
+    // 当てるたびに半分になる時は、条件なしの値だけ下げる
+    let m0 = a.m; if (a.low) { m0 = 0; for (let k = 0; k < a.times; k++) m0 += Math.max(a.m / 2 ** k, a.low); m0 /= a.times; }
+    const one0 = m0 + a.f, one1 = Math.min((a.m + a.add) * mul, a.cap || Infinity) * g + (a.f + a.extra * a.extraMul) * fmul;
+    const rel1 = Math.max(a.rel * a.relMul, a.relTop);
+    const plain = a.rel ? a.rel * plainSum * base * a.times : one0 * base * a.times;
+    const full = a.rel ? rel1 * fullSum * a.people * count * redo : one1 * a.people * count * redo;
     if (!a.cond) plainSum += plain * a.half;
     fullSum += full * a.half;
-    const to = a.people >= 3 ? wide : focus;
+    const to = Math.max(a.people, a.follow?.people || 0) >= 3 ? wide : focus;
     if (!a.cond) to.plain += plain * a.half;
     to.full += full * a.half;
-    const c0 = a.rel ? a.rel * cut.plain : a.cut * Math.min(base, FEW) * a.times;
-    const c1 = a.rel ? a.rel * cut.full : (a.cut + a.cutMore) * Math.min(a.fmul, 20) * Math.min(a.people, FEW) * (a.times + a.more) * Math.min(a.redo, 6);
+    for (const d of a.dots) {
+      const d0 = d.cond || a.cond ? 0 : one0 * d.n * d.rate, d1 = one1 * d.n * d.rate;
+      dot.plain += d0; dot.full += d1; to.plain += d0; to.full += d1;
+    }
+    const few = Math.min(a.people, FEW);
+    const c0 = a.rel ? a.rel * cut.plain * a.times : a.cut * Math.min(base, FEW) * a.times;
+    const c1 = a.rel ? rel1 * cut.full * count : (a.cut + a.cutMore * a.extraMul) * Math.min(a.fmul, 20) * few * count * Math.min(a.redo, 6);
     if (!a.cond) cut.plain += c0 * a.half;
     cut.full += c1 * a.half;
     r.hits += a.times;
     r.targets = Math.max(r.targets, a.people);
   }
+  plainSum += dot.plain; fullSum += dot.full;
+  { const k = Math.min(again, 3); wide.full *= k; focus.full *= k; cut.full *= k; }
   cut.plain += r.leak; cut.full += r.leak;
   r.wide = wide; r.focus = focus; r.cut = cut;
   if (cut.full) r.tags.add('相手のHPを割合で削る');
@@ -214,9 +356,19 @@ export function scoreCard(card, u = UNITS) {
   const passive = card.passive.flatMap(p => p.effect);
   const ptext = passive.join('\n');
   const pstates = readStates(ptext);
-  const skills = card.skills.map(s => { sides = {}; return readSkill(s.text, { ...pstates, ...readStates(s.text) }, u); });
-  // アドバンス・アンコールは、いつも出るわけではないので半分で数える
-  const extra = passive.filter(e => /^※(?:アドバンス|アンコール)スキル/.test(e)).map(e => { sides = {}; return readSkill(e.replace(/^※[^:：]+[:：]/, ''), pstates, u); });
+  const turnCap = grab(/ターン数の上限は(\d+)ターン/, ptext);
+  const skills = card.skills.map(s => { sides = {}; return readSkill(s.text, { ...pstates, ...readStates(s.text) }, u, turnCap); });
+  const inner = (re, e) => { sides = {}; return readSkill(e.replace(re, ''), pstates, u, turnCap); };
+  // アンコールスキルは、アンコールの時だけなので4分の1で数える
+  const encore = passive.filter(e => /^※アンコールスキル/.test(e)).map(e => ({ ...inner(/^※[^:：]+[:：]/, e), part: 0.25 }));
+  // アドバンススキルは、条件のターンの間、行動のたびに出る。最初の10ターンのうち何ターン出るかを掛ける
+  const window = passive.reduce((v, e) => {
+    if (!/^※発動条件/.test(e)) return v;
+    const from = grab(/(\d+)ターン目から/, e) || 1, to = grab(/(\d+)ターン目まで/, e) || 10;
+    return clamp((Math.min(to, 10) - from + 1) / 10, 0.1, 1);
+  }, 1);
+  const advance = passive.filter(e => /^※アドバンススキル/.test(e)).map(e => ({ ...inner(/^※[^:：]+[:：]/, e), part: window }));
+  const extra = [...advance, ...encore];
 
   const appeal = passive.reduce((a, e) => a + grab(new RegExp(`^アピール力を${N}%アップ`), e), 0);
   const hp = passive.reduce((a, e) => a + grab(new RegExp(`^HP上限を${N}%アップ`), e), 0);
@@ -229,56 +381,73 @@ export function scoreCard(card, u = UNITS) {
     if (/^※/.test(e)) continue;
     for (const x of m[2].matchAll(/「([^」]+)」/g)) self.push({ name: x[1], turns: num(m[1]), w: /ライブ開始時/.test(e) || /^自身を/.test(e) ? 1 : 0.5, s: pstates[x[1]] || ONE });
   }
-  const extraSelf = extra.flatMap(x => x.self.map(s => ({ ...s, w: s.w * 0.5 })));
-  const all = [...self, ...skills.flatMap(s => s.self.map(x => ({ ...x, w: x.w * 0.5 }))), ...extraSelf];
-  const share = x => x.w * Math.min(x.turns, 6) / 6;
+  // 「自身のアピールのたびにターン数を+1」する状態は、始めのターン数と上限（6ターンまでで見る）の真ん中だけ続くとみなす
+  for (const x of self) { const e = passive.find(e => !/^※/.test(e) && new RegExp(`自身の「?${x.name}」?(?:状態)?のターン数を\\+`).test(e)); if (e) x.turns = Math.max(x.turns, (Math.min(x.turns, 6) + Math.min(6, grab(/上限は(\d+)ターン/, e) || 6)) / 2); }
+  // スキルの中で自分に付ける状態は、スキルが2つあるので半分（readSkill で半分にしてある）。アドバンスは行動のたびに付け直すので、切れずに続く
+  const extraSelf = [...advance.flatMap(x => x.self.map(s => ({ ...s, turns: 6, w: Math.min(1, s.w * 2) * window }))), ...encore.flatMap(x => x.self.map(s => ({ ...s, w: s.w * 0.5 })))];
+  const all = [...self, ...skills.flatMap(s => s.self), ...extraSelf];
+  // 同じ名前の状態は重ならないので、合わせて「ずっと付いている」までで止める
+  const left = {};
+  for (const x of all) { const s = Math.min(x.w * Math.min(x.turns, 6) / 6, left[x.name] ?? 1); left[x.name] = (left[x.name] ?? 1) - s; x.share = s; }
+  const share = x => x.share;
   const sum = f => all.reduce((a, x) => a + f(x.s) * share(x), 0);
 
   const up = appeal + sum(s => s.up);
   const mid = s => (s.plain ? Math.sqrt(s.plain * s.full) : s.full / 2);
-  const attack = (skills.reduce((a, s) => a + mid(s), 0) / skills.length + extra.reduce((a, s) => a + mid(s), 0) / 4) * (1 + up / 100);
+  // 会心でふえる分
+  const rate0 = sum(s => s.crit.rate), bonus0 = passive.reduce((a, e) => a + (/^会心アピールを?\+/.test(e) ? critOf(e).bonus : 0), 0) + sum(s => s.crit.bonus);
+  const crit = s => 1 + Math.min(100, s.rate + rate0) / 100 * (s.bonus + bonus0) / 100;
+  const attack = (skills.reduce((a, s) => a + mid(s) * crit(s), 0) / skills.length + extra.reduce((a, s) => a + mid(s) * s.part, 0)) * (1 + up / 100);
 
-  const part = k => skills.reduce((a, s) => a + mid(s[k]), 0) / skills.length * (1 + up / 100);
+  const part = k => (skills.reduce((a, s) => a + mid(s[k]) * crit(s), 0) / skills.length + extra.reduce((a, s) => a + mid(s[k]) * s.part, 0)) * (1 + up / 100);
   // 割合で削る分は、自分のアピール力が上がっても増えないので、そのまま数える
-  const cut = skills.reduce((a, s) => a + mid(s.cut), 0) / skills.length + extra.reduce((a, s) => a + mid(s.cut), 0) / 4;
+  const cut = skills.reduce((a, s) => a + mid(s.cut), 0) / skills.length + extra.reduce((a, s) => a + mid(s.cut) * s.part, 0);
   const keep = all.reduce((a, x) => a * (1 - Math.min(0.9, x.s.cut / 100 + (x.s.def / (100 + x.s.def)) / 2 + x.s.dodge / 200) * share(x)), 1);
   const guard = all.reduce((a, x) => a + x.s.guard * 30 * x.w, 0);
-  const heal = (auto + sum(s => s.heal)) * 4 + drain * 2 + skills.reduce((a, s) => a + (s.selfHeal || 0) * 15, 0) / 2;
+  const heal = (auto + sum(s => s.heal)) * 4 + drain * 2 + skills.reduce((a, s) => a + (s.selfHeal || 0) * 15, 0) / 2 + extra.reduce((a, s) => a + (s.selfHeal || 0) * 15 * s.part, 0);
   const defense = (100 + hp) * (1 + (revive + guard + heal) / 100) / Math.max(keep, 0.15);
 
-  const avg = k => skills.reduce((a, s) => a + s[k], 0) / skills.length + extra.reduce((a, s) => a + s[k], 0) / 4;
-  const counter = self.reduce((a, x) => a + x.s.counter / 100 * x.turns / 2 * x.w, 0);
+  const avg = k => skills.reduce((a, s) => a + s[k], 0) / skills.length + extra.reduce((a, s) => a + s[k] * s.part, 0);
+  const counter = all.reduce((a, x) => a + x.s.counter / 100 * Math.min(x.turns, 6) / 2 * x.w, 0);
   const tags = new Set([...skills, ...extra].flatMap(s => [...s.tags]));
   if (revive) tags.add('復活');
   if (self.some(x => x.s.guard)) tags.add('とどめを無効');
   const steps = [...skills, ...extra].reduce((a, s) => a + s.steps, 0);
   const unknown = [...skills, ...extra].reduce((a, s) => a + s.unknown, 0);
   return {
-    raw: { attack, defense, support: avg('support'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut },
+    raw: { attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut },
     skills: skills.map(s => ({ plain: Math.round(s.plain), full: Math.round(s.full), targets: s.targets, hits: s.hits })),
     up: Math.round(appeal), hp: Math.round(hp), tags: [...tags], steps, unknown,
     unknownText: [...skills, ...extra].flatMap(s => s.unknownText || []),
   };
 }
 
-export const AXES = ['attack', 'defense', 'support', 'disrupt'];
-/** 遊び方ごとの重さ（合わせて100）。wide=3人以上へのアピール、focus=1〜2人へのアピール、last=復活・無効化・回復で長くもつ力、cut=相手のHPを割合で削る力。
+export const AXES = ['attack', 'defense', 'heal', 'buff', 'disrupt']; // アタック、ディフェンス、サポート、バフ、デバフ
+/** 遊び方ごとの重さ（合わせて100）。wide=3人以上へのアピール、focus=1〜2人へのアピール、last=復活・無効化・回復で長くもつ力、cut=相手のHPを割合で削る力、ally=サポートとバフを合わせた力。
  *  ルールから考えた見立てで、ゲームが決めている数ではない。画面の説明（js/views/nogifra.ts の MODES）とそろえる */
 export const MODES = {
-  challenge: { cut: 45, focus: 15, defense: 15, disrupt: 15, support: 10 },
+  challenge: { cut: 45, focus: 15, defense: 15, disrupt: 15, ally: 10 },
   produce: { wide: 50, last: 20, attack: 15, defense: 15 },
   match: { attack: 45, disrupt: 30, defense: 25 },
   tour: { last: 40, defense: 25, attack: 25, disrupt: 10 },
-  encore: { last: 40, support: 30, defense: 15, attack: 15 },
+  encore: { last: 40, ally: 30, defense: 15, attack: 15 },
 };
-const PARTS = [...AXES, 'wide', 'focus', 'last', 'cut'];
+const PARTS = [...AXES, 'ally', 'wide', 'focus', 'last', 'cut'];
+/** 持っていないカードが多い力は、持っているカードどうしで比べる（持っていなければ0点） */
+const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut']);
+
+/** カードの型。5つの役割でいちばん高い点の物。2つ目は、80点以上で、1つ目との差が10点以内の時だけ */
+export const TYPE_RULE = { second: 80, gap: 10 };
+export function typesOf(score) {
+  const s = AXES.map(k => [k, Math.round(score[k])]).sort((a, b) => b[1] - a[1]);
+  return s[1][1] >= TYPE_RULE.second && s[0][1] - s[1][1] <= TYPE_RULE.gap ? [s[0][0], s[1][0]] : [s[0][0]];
+}
 
 /** 生の値を、全カードの中での位置（0〜100点）に直す。総合は得意な役割ほど重く数える（60:25:10:5） */
 export function rankAll(cards, u = UNITS) {
   const rows = cards.map(c => ({ card: c, ...scoreCard(c, u), score: {} }));
   for (const k of PARTS) {
-    // 割合で削るカードは全体の一部なので、持っているカードどうしで比べる（持っていなければ0点）
-    const v = rows.map(r => r.raw[k]).filter(x => k !== 'cut' || x > 0).sort((a, b) => a - b);
+    const v = rows.map(r => r.raw[k]).filter(x => !SOME.has(k) || x > 0).sort((a, b) => a - b);
     for (const r of rows) {
       const below = v.filter(x => x < r.raw[k]).length, same = v.filter(x => x === r.raw[k]).length;
       r.score[k] = r.raw[k] <= 0 ? 0 : (below + same / 2) / v.length * 100;
@@ -286,7 +455,8 @@ export function rankAll(cards, u = UNITS) {
   }
   for (const r of rows) {
     const s = AXES.map(k => r.score[k]).sort((a, b) => b - a);
-    r.score.total = s[0] * 0.6 + s[1] * 0.25 + s[2] * 0.1 + s[3] * 0.05;
+    r.score.total = s[0] * 0.6 + s[1] * 0.25 + s[2] * 0.1 + s[3] * 0.05; // 5つ目は数えない
+    r.types = typesOf(r.score);
     for (const [mode, w] of Object.entries(MODES)) r.score[mode] = Object.entries(w).reduce((a, [k, n]) => a + r.score[k] * n, 0) / 100;
   }
   return rows;

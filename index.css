@@ -5483,8 +5483,8 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-new button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 0; text-align: left; color: var(--text-primary); font-size: 13px; }
 .nf-new time { flex: none; width: 40px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
 .nf-new span { flex: 1; min-width: 0; line-height: 1.5; }
-.nf-new b { margin-right: 8px; }
-.nf-new em { flex: none; font-style: normal; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.nf-new b { display: block; }
+.nf-new em { flex: none; font-style: normal; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; line-height: 1.5; }
 .nf-list { padding: 0; overflow: hidden; }
 .nf-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 9px 14px 9px 10px; text-align: left; color: var(--text-primary); border-bottom: 1px solid var(--border-color); touch-action: manipulation; }
 .nf-row:last-child { border-bottom: 0; }
@@ -5506,6 +5506,11 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-name small { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
 .nf-tier { margin-left: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--text-secondary); }
 .nf-name > span { font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
+.nf-picks { grid-template-columns: 1fr 1fr; }
+.nf-name > .nf-kind, .nf-new .nf-kind { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--text-primary); }
+.nf-kind > span { display: inline-flex; align-items: center; gap: 4px; flex: none; white-space: nowrap; }
+.nf-kind svg { flex: none; }
+.nf-new .nf-kind { justify-content: flex-end; }
 .nf-name > span .nf-dot + .nf-dot { margin-left: -2px; }
 .nf-score { flex: none; display: grid; justify-items: end; gap: 3px; font-size: 17px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
 .nf-score small { margin-left: 2px; font-size: 11px; font-weight: 500; color: var(--text-tertiary); }
@@ -5513,7 +5518,7 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-detail p { margin: 0 0 10px; }
 .nf-who { display: inline-block; margin-right: 8px; white-space: nowrap; }
 .nf-detail dl { margin: 0 0 10px; display: grid; gap: 4px; }
-.nf-detail dl div { display: grid; grid-template-columns: 34px 1fr 28px; align-items: center; gap: 8px; }
+.nf-detail dl div { display: grid; grid-template-columns: 80px 1fr 28px; align-items: center; gap: 8px; }
 .nf-detail dd { margin: 0; }
 .nf-detail dd:nth-child(2) { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
 .nf-detail dd i { display: block; height: 100%; border-radius: 3px; background: var(--tabbar-accent); }

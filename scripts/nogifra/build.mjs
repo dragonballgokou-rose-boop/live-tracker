@@ -54,7 +54,7 @@ export function build(cards, members, now) {
       same: same.get(key),
       score: Object.fromEntries(['total', ...AXES, ...Object.keys(MODES)].map(k => [k, Math.round(r.score[k] * 10) / 10])),
       skills: r.skills.map(s => [s.plain, s.full, s.targets, s.hits]),
-      up: r.up, hp: r.hp, tags: r.tags, ...(r.unknown ? { part: r.unknown } : {}),
+      kind: r.types, up: r.up, hp: r.hp, tags: r.tags, ...(r.unknown ? { part: r.unknown } : {}),
     };
   });
   return { version: 1, updatedAt: now, source: { name: '乃木フラ スキルフローチャート図鑑', url: SITE }, cards: out };

@@ -44,7 +44,7 @@ const pageTitles: Record<string, string> = {
     '/tally':    '集計表',
     '/lives':    'ライブ管理',
     '/members':  'メンバー管理',
-    '/photos':   '生写真レート',
+    '/photos':   'ランキング',
     '/history':  'ライブ管理',
 };
 
