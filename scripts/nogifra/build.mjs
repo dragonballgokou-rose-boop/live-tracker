@@ -48,7 +48,8 @@ export function build(cards, members, now) {
     if (!same.has(key)) same.set(key, same.size);
     const slug = c.skills[0].file.replace(/^data\//, '').replace(/_skill\d\.mmd$/i, '');
     return {
-      id: slug, name: squash(c.name), costume: c.costume.trim(), type: c.attribute, tier: c.tier === 'UR' ? 'UR' : 'LR', added: c.addedDate,
+      id: slug, name: squash(c.name), costume: c.costume.trim(), type: c.attribute, tier: /^(?:NOGI|S{0,2}R|UR|LR)$/.test(c.tier) ? c.tier : '', // 知らない値や空なら、画面には出さない
+      added: c.addedDate,
       ...(gone.has(squash(c.name)) || !here.has(squash(c.name)) ? { left: true } : {}),
       same: same.get(key),
       score: Object.fromEntries(['total', ...AXES, ...Object.keys(MODES)].map(k => [k, Math.round(r.score[k] * 10) / 10])),

@@ -5504,6 +5504,7 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-name { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .nf-name b { font-size: 14px; font-weight: 700; }
 .nf-name small { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.nf-tier { margin-left: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--text-secondary); }
 .nf-name > span { font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
 .nf-name > span .nf-dot + .nf-dot { margin-left: -2px; }
 .nf-score { flex: none; display: grid; justify-items: end; gap: 3px; font-size: 17px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }

@@ -27,16 +27,16 @@ interface NogifraFile { updatedAt: string; source: { name: string; url: string }
 const ROLES: [Role, string][] = [['attack', '攻め'], ['defense', '守り'], ['support', '支え'], ['disrupt', '妨害']];
 /** 遊び方ごとの見方。重さは scripts/nogifra/score.mjs の MODES とそろえる */
 const MODES: { id: Mode; label: string; sub: string; state: string; rule: string; weight: string }[] = [
-  { id: 'challenge', label: 'チャレンジ', sub: '1人に集中する力', state: 'ルール未確認',
-    rule: 'ステージごとに、CPUのチームを倒して進みます。2021年の攻略サイトの説明で、今のルールは確かめられていません。', weight: '1〜2人へのアピール45、守り25、支え20、妨害10' },
-  { id: 'produce', label: 'プロデュース', sub: '大人数を続けて倒す力', state: 'ルール未確認',
-    rule: 'ふだんの自動で進むライブです。2021年の攻略サイトの説明で、今のルールは確かめられていません。', weight: '3人以上へのアピール60、攻め20、長くもつ力20' },
-  { id: 'match', label: 'お見立て会', sub: '人のチームに撃ち勝つ力', state: 'ルール未確認',
-    rule: 'ほかの人のチームと自動で戦います。2021年の攻略サイトの説明で、今のルールは確かめられていません。', weight: '攻め35、妨害35、守り30' },
+  { id: 'challenge', label: 'チャレンジ', sub: '相手のHPを割合で削る力', state: '公式では未確認',
+    rule: 'ステージごとの相手を倒して進みます。相手はHPが多く少人数なので、HPを割合で削る効果がいちばん効きます（遊んでいる人の話。2021年、2023年、2027年1月）。相手の人数とターン数は分かっていません。', weight: '相手のHPを割合で削る45、1〜2人へのアピール15、守り15、妨害15、支え10' },
+  { id: 'produce', label: 'プロデュース', sub: '大人数を早く、安定して倒す力', state: '公式では未確認',
+    rule: 'ふだん自動で続くライブです。複数の相手を早く倒すほど経験値の効率が上がり（攻略サイト、2021年）、回復や軽減で倒れないことも大事です（遊んでいる人の話、2025年12月）。', weight: '3人以上へのアピール50、長くもつ力20、攻め15、守り15' },
+  { id: 'match', label: 'お見立て会', sub: '決まったターンまでに勝ち切る力', state: '公式では未確認',
+    rule: 'ほかの人のチームと戦います。決まったターンまでにアピールゲージを100%にできないと失敗なので、攻めを重く見ます（攻略サイトの説明、2023年3月）。何ターンかは分かっていません。', weight: '攻め45、妨害30、守り25' },
   { id: 'tour', label: '対抗ツアー', sub: '連戦で長くもつ力', state: '一部だけ確認',
-    rule: '会場入り1回ごとに、復活や無効化の回数が戻ります（カードの効果の文で確認）。勝っても傷が残る連戦というのは、2021年の攻略サイトの説明です。', weight: '長くもつ力45、守り25、3人以上へのアピール20、妨害10' },
+    rule: '会場入り1回ごとに、復活や無効化の回数が戻ります（カードの効果の文で確認）。前の戦いの傷が残ったまま連戦し、攻める側が先に動きます（攻略サイト、2022年3月のベータ版の時の説明）。', weight: '長くもつ力40、守り25、攻め25、妨害10' },
   { id: 'encore', label: 'アンコールライブ', sub: 'HPを残して進む力', state: 'ルール確認済み',
-    rule: 'ライブが終わってもHPとSPが引き継がれ、その状態で全ステージのクリアを目指します（公式のお知らせ、2024年9月）。', weight: '長くもつ力40、支え30、守り15、攻め15' },
+    rule: 'ライブが終わってもHPとSPが引き継がれ、その状態で全ステージのクリアを目指します（公式のお知らせ、2025年10月）。', weight: '長くもつ力40、支え30、守り15、攻め15' },
 ];
 const LABEL: Record<Axis, string> = Object.fromEntries([['total', '総合'], ...ROLES, ...MODES.map(m => [m.id, m.label])]) as Record<Axis, string>;
 const AXIS_SUB: Record<'total' | Role, string> = { total: '得意な役割を重く数える', attack: 'アピールの大きさ', defense: '倒れにくさ', support: '味方の回復と強化', disrupt: '相手を弱める、止める' };
@@ -117,6 +117,9 @@ function faceHtml(c: Card): string {
 /** 読めなかった写真は見せない */
 const watchFaces = (el: HTMLElement) => el.querySelectorAll<HTMLImageElement>('.nf-face img').forEach(i => i.addEventListener('error', () => { i.hidden = true; }));
 
+/** レアリティ。データに無ければ何も出さない */
+const tierHtml = (cs: Card[]) => { const t = [...new Set(cs.map(c => c.tier).filter(Boolean))]; return t.length ? `<small class="nf-tier">${t.map(esc).join('・')}</small>` : ''; };
+
 function nameOf(r: Row): string {
   const [c] = r.cards;
   return r.cards.length > 1 ? `${esc(c.name)} <small>ほか${r.cards.length - 1}人</small>` : esc(c.name);
@@ -129,7 +132,7 @@ function rowHtml(r: Row): string {
     <button type="button" class="nf-row${open ? ' is-open' : ''}" data-nf="${r.key}" aria-expanded="${open}">
       <span class="nf-place">${r.place}</span>
       ${faceHtml(c)}
-      <span class="nf-name"><b>${nameOf(r)}</b><span>${types.map(dot).join('')}${esc(c.costume)}${c.tier === 'UR' ? '・UR' : ''}</span></span>
+      <span class="nf-name"><b>${nameOf(r)}${tierHtml(r.cards)}</b><span>${types.map(dot).join('')}${esc(c.costume)}</span></span>
       <span class="nf-score"><span class="rate-rank-badge ${rank.cls}">${rank.label}</span><span>${Math.round(c.score[axis])}<small>点</small></span></span>
     </button>
     ${open ? detailHtml(r) : ''}`;
@@ -150,6 +153,9 @@ function detailHtml(r: Row): string {
       ${r.cards.slice(0, 1).map(x => `<a href="${esc(cache!.source.url)}c/${esc(x.id)}/" target="_blank" rel="noopener">効果の全文を図鑑で見る</a>`).join('')}
     </div>`;
 }
+
+/** 「LR 369枚、UR 1枚」 */
+const tierCount = (cards: Card[]) => { const n = new Map<string, number>(); for (const c of cards) n.set(c.tier, (n.get(c.tier) ?? 0) + 1); return [...n].sort((a, b) => b[1] - a[1]).map(([t, k]) => `${t || 'レアリティ不明'} ${k}枚`).join('、'); };
 
 function draw(data: NogifraFile, body: HTMLElement): void {
   const rows = rowsFor(data.cards, axis, { member, type, withLeft });
@@ -177,7 +183,7 @@ function draw(data: NogifraFile, body: HTMLElement): void {
       <section class="card nf-new">
         <h3>新しく入ったカード</h3>
         ${fresh.map(c => { const r = all.find(x => x.key === String(c.same)); return `
-          <button type="button" data-new="${esc(c.id)}"><time>${md(c.added)}</time>${faceHtml(c)}<span><b>${esc(c.name)}</b>${dot(c.type)}${esc(c.costume)}</span>${r ? `<em>${LABEL[axis]} ${r.place}位</em>` : '<em>効果なし</em>'}</button>`; }).join('')}
+          <button type="button" data-new="${esc(c.id)}"><time>${md(c.added)}</time>${faceHtml(c)}<span><b>${esc(c.name)}${tierHtml([c])}</b>${dot(c.type)}${esc(c.costume)}</span>${r ? `<em>${LABEL[axis]} ${r.place}位</em>` : '<em>効果なし</em>'}</button>`; }).join('')}
       </section>` : ''}
     <div class="card photos-list-card nf-list">
       ${rows.slice(0, shown).map(rowHtml).join('') || '<p class="nf-none">当てはまるカードがありません。</p>'}
@@ -191,13 +197,14 @@ function draw(data: NogifraFile, body: HTMLElement): void {
         <li><b>支え</b>味方の回復、強化、不調の解除を、人数とターン数で。</li>
         <li><b>妨害</b>相手を弱める、動きを止める、強化を消す効果を、人数とターン数と確率で。</li>
         <li><b>遊び方</b>上の点に、1〜2人へのアピール、3人以上へのアピール、長くもつ力（復活、無効化、回復）を加え、ルールに合わせて重さを変えています。</li>
+        <li><b>割合で削る</b>「相手のHP上限の1%」と、行動ごとに残りHPを失う混乱や衰弱を、回数とターン数で。持っているカードどうしで比べ、持っていなければ0点です。「HP減少分の8%」は自分のアピールの上限で止まるので、ふつうのアピールとして数えます。</li>
         <li><b>総合</b>得意な役割から順に 60・25・10・5 の重さで足します。</li>
       </ul>
       <p>それぞれ、全${data.cards.length}枚の中での位置を0〜100点にしています。会心、命中、反射、耐性、SP、育て具合、編成の相性は数えていません。固定値の上乗せは、ゲームの計算式が公開されていないので仮の重さです。</p>
       <p>キミプロライブ、フラクタルライブ、メンバー育成ライブ、軍団ライブは、どの効果が点になるかを確かめられなかったので、順位を出していません。</p>
       <p>S+は上から3%、Sは10%、Aは30%、Bは60%まで。</p>
     </details>
-    <p class="nf-source">データ: <a href="${esc(data.source.url)}" target="_blank" rel="noopener">${esc(data.source.name)}</a>（個人制作・非公式）。LRを中心に${data.cards.length}枚、${d.getMonth() + 1}/${d.getDate()}に更新。読み取りの誤りが含まれることがあります。顔写真は乃木坂46公式サイトの物です。</p>`;
+    <p class="nf-source">データ: <a href="${esc(data.source.url)}" target="_blank" rel="noopener">${esc(data.source.name)}</a>（個人制作・非公式）。${tierCount(data.cards)}、${d.getMonth() + 1}/${d.getDate()}に更新。読み取りの誤りが含まれることがあります。顔写真は乃木坂46公式サイトの物です。</p>`;
   watchFaces(body);
 
   picks.forEach(bindGlassPick);
