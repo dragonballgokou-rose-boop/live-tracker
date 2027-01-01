@@ -5545,7 +5545,7 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-face.is-pic img { object-position: 50% 22%; }
 .nf-new .nf-face.is-pic { height: 43px; }
 .nf-pic { margin: 4px 0 10px; }
-.nf-pic button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-right: 16px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--tabbar-accent); cursor: pointer; touch-action: manipulation; }
+.nf-pic button, .nf-pic a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-right: 16px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--tabbar-accent); cursor: pointer; touch-action: manipulation; }
 .nf-detail .nf-pic p { margin: 0; }
 .nf-pic-own { display: flex; align-items: center; gap: 18px; padding-top: 6px; }
 .nf-pic-own img { flex: 0 1 auto; display: block; width: auto; max-width: 56%; height: auto; max-height: 260px; border-radius: 14px; }

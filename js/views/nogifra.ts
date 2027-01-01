@@ -199,7 +199,20 @@ function matesHtml(mates: Mate[], avoid = ''): string {
   return `<h4>相性のいいカード</h4>${avoid ? `<p class="nf-avoid">${esc(avoid)}</p>` : ''}${rows ? `<div class="nf-mates">${rows}</div>` : ''}`;
 }
 
-/** コピーした画像を読める端末か */
+/** ライブ衣装のカード。公式Xでは何人かまとめて告知していて、1人ずつの投稿は見つかっていない */
+const X_LIVE: [RegExp, string][] = [[/^(\d+th)バスラ/, '$1バスラ'], [/^真夏の全国ツアー(\d+)/, '真夏の全国ツアー$1" OR "全ツ$1']];
+/**
+ * ゲームの公式X（@nogifra。公式サイトからのリンクで確認）を、そのカードの言葉で探すアドレス。押すとXが開くだけで、アプリはXから何も読まない。
+ * 投稿の形は「#賀喜遥香 #乃木坂46_Monopoly」。2025年7月までは「#Monopoly」。
+ * 新カードの投稿は動画なので、filter:videos で動画の投稿だけにする。欄を選ぶ f= は付けない（iPhoneのXのアプリでは f=video で「画像」の欄が開いた。2027年1月）
+ */
+export function xSearchUrl(c: CardName): string {
+  const live = X_LIVE.find(([r]) => r.test(c.costume));
+  const tag = c.costume.replace(/\s*MV$/, '').replace(/[^\p{L}\p{N}ー]/gu, '');
+  const q = live ? `from:nogifra ("${c.costume.match(live[0])![0].replace(live[0], live[1])}")` : `from:nogifra filter:videos #${c.name} (#乃木坂46_${tag} OR #${tag} OR "${tag}")`;
+  return `https://x.com/search?q=${encodeURIComponent(q)}`;
+}
+type CardName = { name: string; costume: string };
 const canPaste = (): boolean => typeof navigator.clipboard?.read === 'function';
 
 /** 自分で選んだ画像を付ける所 */
@@ -208,9 +221,10 @@ function picHtml(r: Row): string {
   const c = r.cards.find(x => x.id === picFor) ?? r.cards[0], own = picOf(c.id);
   const who = r.cards.length > 1 ? `<p class="nf-pic-who" role="group" aria-label="だれのカードの画像か">${r.cards.map(x => `<button type="button" data-pic-who="${esc(x.id)}" aria-pressed="${x === c}">${esc(x.name)}</button>`).join('')}</p>` : '';
   const paste = canPaste() ? '<button type="button" data-pic-paste>貼り付ける</button>' : '';
+  const x = `<a href="${esc(xSearchUrl(c))}" target="_blank" rel="noopener noreferrer">公式Xで探す</a>`;
   const input = '<input type="file" accept="image/*" data-pic-file hidden aria-hidden="true" tabindex="-1">';
-  if (own) return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<div class="nf-pic-own${isWide(own) ? ' is-wide' : ''}"><img src="${own.url}" width="${own.w}" height="${own.h}" alt="${esc(c.name)}「${esc(c.costume)}」に自分で入れた画像"><div><button type="button" data-pic-add>画像を変える</button>${paste}<button type="button" data-pic-crop>切り取る</button><button type="button" data-pic-off>画像を外す</button></div></div>${input}</div>`;
-  return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<button type="button" data-pic-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC_ICON}"/></svg>カードの画像を入れる</button>${paste}${undo?.id === c.id ? '<button type="button" data-pic-undo>外した画像を戻す</button>' : ''}${picCount() ? '' : '<p class="nf-more-note">スクショや保存した画像を選ぶか、コピーした画像を貼り付けます。Xの投稿の画面を撮った物は、絵の所を自動で切り取ります。画像はこの端末の中だけに残り、どこにも送りません。アプリを消すと一緒に消えるので、もとの画像は写真アプリにも残しておいてください。</p>'}${input}</div>`;
+  if (own) return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<div class="nf-pic-own${isWide(own) ? ' is-wide' : ''}"><img src="${own.url}" width="${own.w}" height="${own.h}" alt="${esc(c.name)}「${esc(c.costume)}」に自分で入れた画像"><div><button type="button" data-pic-add>画像を変える</button>${paste}<button type="button" data-pic-crop>切り取る</button><button type="button" data-pic-off>画像を外す</button>${x}</div></div>${input}</div>`;
+  return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<button type="button" data-pic-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC_ICON}"/></svg>カードの画像を入れる</button>${paste}${x}${undo?.id === c.id ? '<button type="button" data-pic-undo>外した画像を戻す</button>' : ''}${picCount() ? '' : '<p class="nf-more-note">スクショや保存した画像を選ぶか、コピーした画像を貼り付けます。公式Xの新カードの投稿は動画です。見つからない時は、Xの上の「動画」を押してください。Xの画面を撮った物は、絵の所を自動で切り取ります。画像はこの端末の中だけに残り、どこにも送りません。アプリを消すと一緒に消えるので、もとの画像は写真アプリにも残しておいてください。</p>'}${input}</div>`;
 }
 
 /** 選んだ画像を入れる。カードだけの画像はそのまま。画面を撮った物は、Xの投稿の絵なら自動で、ほかは使う所を選んで切り取る（2枚目からは前と同じ所） */
