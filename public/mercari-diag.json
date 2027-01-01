@@ -1,5 +1,5 @@
 {
-  "startedAt": "2027-01-01T12:30:06.534Z",
+  "startedAt": "2027-01-01T23:30:04.531Z",
   "dryRun": false,
   "pages": [
     {
@@ -13,8 +13,8 @@
       "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
       "page": 1,
       "status": 200,
-      "items": 113,
-      "sold": 113
+      "items": 115,
+      "sold": 115
     },
     {
       "q": "乃木坂 生写真 ダリア ビックリボン コンプ",
@@ -27,8 +27,8 @@
       "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
       "page": 0,
       "status": 200,
-      "items": 102,
-      "sold": 102
+      "items": 104,
+      "sold": 104
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン コンプ",
@@ -48,22 +48,22 @@
       "q": "乃木坂 生写真 ダリア ビックリボン",
       "page": 1,
       "status": 200,
-      "items": 116,
-      "sold": 116
+      "items": 117,
+      "sold": 117
     },
     {
       "q": "乃木坂 生写真 ダリア ビックリボン",
       "page": 2,
       "status": 200,
-      "items": 109,
-      "sold": 109
+      "items": 110,
+      "sold": 110
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン",
       "page": 0,
       "status": 200,
-      "items": 116,
-      "sold": 116
+      "items": 118,
+      "sold": 118
     },
     {
       "q": "乃木坂 生写真 ダリア ビッグリボン",
@@ -97,15 +97,15 @@
       "q": "乃木坂 生写真 ビックリボン コンプ",
       "page": 0,
       "status": 200,
-      "items": 116,
-      "sold": 116
+      "items": 117,
+      "sold": 117
     },
     {
       "q": "乃木坂 生写真 ビックリボン コンプ",
       "page": 1,
       "status": 200,
-      "items": 116,
-      "sold": 116
+      "items": 117,
+      "sold": 117
     },
     {
       "q": "乃木坂 生写真 ビックリボン コンプ",
@@ -125,8 +125,8 @@
       "q": "乃木坂 生写真 ビッグリボン コンプ",
       "page": 1,
       "status": 200,
-      "items": 58,
-      "sold": 58
+      "items": 60,
+      "sold": 60
     },
     {
       "q": "乃木坂 生写真 ビッグリボン コンプ",
@@ -209,8 +209,8 @@
       "q": "乃木坂 生写真 6期生全国ツアー FINAL ライブT コンプ",
       "page": 0,
       "status": 200,
-      "items": 70,
-      "sold": 70
+      "items": 71,
+      "sold": 71
     },
     {
       "q": "乃木坂 生写真 6期生全国ツアー FINAL ライブT コンプ",
@@ -286,8 +286,8 @@
       "q": "乃木坂 生写真 6期生スペシャル3 コンプ",
       "page": 2,
       "status": 200,
-      "items": 116,
-      "sold": 116
+      "items": 117,
+      "sold": 117
     },
     {
       "q": "乃木坂 生写真 6期生Special3 コンプ",
@@ -335,15 +335,15 @@
       "q": "乃木坂 生写真 アウター スカート コンプ",
       "page": 1,
       "status": 200,
-      "items": 114,
-      "sold": 114
+      "items": 115,
+      "sold": 115
     },
     {
       "q": "乃木坂 生写真 アウター スカート コンプ",
       "page": 2,
       "status": 200,
-      "items": 118,
-      "sold": 118
+      "items": 117,
+      "sold": 117
     },
     {
       "q": "乃木坂 生写真 2026.December-IV",
@@ -356,8 +356,8 @@
       "q": "乃木坂 生写真 2026.December-IV",
       "page": 1,
       "status": 200,
-      "items": 62,
-      "sold": 62
+      "items": 63,
+      "sold": 63
     },
     {
       "q": "乃木坂 生写真 2026.December-IV",
@@ -419,15 +419,15 @@
       "q": "乃木坂 生写真 コンプ",
       "page": 0,
       "status": 200,
-      "items": 116,
-      "sold": 116
+      "items": 118,
+      "sold": 118
     },
     {
       "q": "乃木坂 生写真 コンプ",
       "page": 1,
       "status": 200,
-      "items": 120,
-      "sold": 120
+      "items": 119,
+      "sold": 119
     },
     {
       "q": "乃木坂 生写真 フォルテシモ コンプ",
@@ -441,7 +441,7 @@
       "q": "乃木坂 生写真 6期生全国ツアー FINAL ライブT コンプ",
       "page": 0,
       "status": 200,
-      "items": 57,
+      "items": 56,
       "sold": 0,
       "search": "on_sale"
     },
@@ -486,15 +486,7 @@
       "search": "on_sale"
     },
     {
-      "q": "乃木坂46 生写真 小津玲奈 コンプ",
-      "page": 0,
-      "status": 200,
-      "items": 120,
-      "sold": 0,
-      "search": "on_sale"
-    },
-    {
-      "q": "乃木坂46 生写真 森平麗心 コンプ",
+      "q": "乃木坂46 生写真 弓木奈於 コンプ",
       "page": 0,
       "status": 200,
       "items": 119,
@@ -502,7 +494,7 @@
       "search": "on_sale"
     },
     {
-      "q": "乃木坂46 生写真 瀬戸口心月 コンプ",
+      "q": "乃木坂46 生写真 金川紗耶 コンプ",
       "page": 0,
       "status": 200,
       "items": 120,
@@ -510,7 +502,39 @@
       "search": "on_sale"
     },
     {
-      "q": "乃木坂46 生写真 川端晃菜 コンプ",
+      "q": "乃木坂46 生写真 五百城茉央 コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 120,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂46 生写真 柴田柚菜 コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 118,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂46 生写真 小川彩 コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 120,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂46 生写真 菅原咲月 コンプ",
+      "page": 0,
+      "status": 200,
+      "items": 120,
+      "sold": 0,
+      "search": "on_sale"
+    },
+    {
+      "q": "乃木坂46 生写真 川﨑桜 コンプ",
       "page": 0,
       "status": 200,
       "items": 119,
@@ -518,34 +542,10 @@
       "search": "on_sale"
     },
     {
-      "q": "乃木坂46 生写真 増田三莉音 コンプ",
+      "q": "乃木坂46 生写真 池田瑛紗 コンプ",
       "page": 0,
       "status": 200,
       "items": 120,
-      "sold": 0,
-      "search": "on_sale"
-    },
-    {
-      "q": "乃木坂46 生写真 大越ひなの コンプ",
-      "page": 0,
-      "status": 200,
-      "items": 120,
-      "sold": 0,
-      "search": "on_sale"
-    },
-    {
-      "q": "乃木坂46 生写真 矢田萌華 コンプ",
-      "page": 0,
-      "status": 200,
-      "items": 120,
-      "sold": 0,
-      "search": "on_sale"
-    },
-    {
-      "q": "乃木坂46 生写真 鈴木佑捺 コンプ",
-      "page": 0,
-      "status": 200,
-      "items": 119,
       "sold": 0,
       "search": "on_sale"
     },
@@ -553,17 +553,17 @@
       "q": "乃木坂46 生写真 賀喜遥香",
       "page": 0,
       "status": 200,
-      "items": 116,
-      "sold": 116,
+      "items": 117,
+      "sold": 117,
       "search": "sold_out"
     }
   ],
   "pageErrors": [],
   "blocked": false,
   "error": null,
-  "rawItems": 6538,
-  "matched": 1616,
-  "unmatchedFresh": 651,
+  "rawItems": 6553,
+  "matched": 1620,
+  "unmatchedFresh": 649,
   "candidates": [
     {
       "label": "期生全国ツアー",
@@ -573,17 +573,17 @@
     {
       "label": "乃木コレ",
       "members": 31,
-      "items": 96
+      "items": 99
     },
     {
       "label": "期生全国ツアー2026",
       "members": 11,
-      "items": 68
+      "items": 69
     },
     {
       "label": "Ver.",
       "members": 25,
-      "items": 41
+      "items": 42
     },
     {
       "label": "大感謝祭2026",
@@ -593,7 +593,7 @@
     {
       "label": "ホリデーカラー",
       "members": 13,
-      "items": 17
+      "items": 18
     },
     {
       "label": "真夏の全国ツアー",
@@ -626,6 +626,11 @@
       "items": 8
     },
     {
+      "label": "君ロス",
+      "members": 7,
+      "items": 7
+    },
+    {
       "label": "真夏の全国ツアー2026衣装",
       "members": 7,
       "items": 7
@@ -639,19 +644,14 @@
       "label": "nd制服",
       "members": 6,
       "items": 6
-    },
-    {
-      "label": "君ロス",
-      "members": 6,
-      "items": 6
     }
   ],
-  "listingsFresh": 291,
-  "cutsFresh": 91,
+  "listingsFresh": 229,
+  "cutsFresh": 84,
   "cutsKept": 146,
-  "listingsKept": 829,
-  "finishedAt": "2027-01-01T12:57:08.568Z",
-  "observationsInWindow": 2265,
+  "listingsKept": 772,
+  "finishedAt": "2027-01-01T23:56:36.363Z",
+  "observationsInWindow": 2289,
   "series": [
     {
       "id": "mercari-2026-dahlia-bigribbon-comp",
@@ -699,7 +699,7 @@
     },
     {
       "id": "mercari-2026-10-detective-comp",
-      "members": 31
+      "members": 30
     },
     {
       "id": "mercari-2026-02-special48-comp",
