@@ -353,7 +353,7 @@ function peaks(lines) {
   const out = new Map();
   for (const l of lines) if (l.kind === 'attack' && l.place <= 2) for (const n of l.notes) {
     const x = +(n.match(/アピールが(\d+(?:\.\d+)?)倍/)?.[1] || 0); if (x < 1.5) continue;
-    for (const [re, say, mate] of WHEN) { const m = n.match(re); if (m) { const k = say(m), o = out.get(k); if (!o || o.x < x) out.set(k, { k, x, mate, place: l.place }); break; } }
+    for (const [re, say, mate] of WHEN) { const m = n.match(re); if (m) { const k = say(m), o = out.get(k); if (!o || o.x < x) out.set(k, { k, x, mate, place: l.place, n: n.split('なら')[0] }); break; } }
   }
   return [...out.values()].sort((a, b) => b.x - a.x);
 }
@@ -415,6 +415,48 @@ export function tipOf(lines, types) {
   return hp(first.slice(0, 3).join(''));
 }
 
+/**
+ * 使い方を、1行に1つの [絵, 言葉, 数字, 添える言葉] にした物。選ぶ効果は tipOf と同じで、画面では絵と一緒に出す。
+ * 絵が when の行の言葉は条件（「相手の残りHPが80%以上」）で、画面が短くして、合う絵を付ける（js/nogifraShort.ts）
+ */
+export function usesOf(lines, types) {
+  const [t] = types, sk = lines.filter(l => l.place !== 3), all = [];
+  const at = l => (l.place <= 2 ? `スキル${l.place}` : l.place === 4 ? 'アドバンス' : 'アンコール'), whom = l => reach(l).replace('場の味方みんな', '味方みんな'), say = {
+    attack: () => peaks(lines).slice(0, 2).map(p => ['when', p.n, `${p.x}倍`, `スキル${p.place}`]),
+    buff() {
+      const l = best(sk, x => x.role === 'buff' && x.kind === 'state'); if (!l) return [];
+      const v = k => sumOf(l, k), crit = Math.max(0, ...l.props.map(p => p.crit.rate || 0)), bonus = Math.max(0, ...l.props.map(p => p.crit.bonus || 0)), hits = l.gain || has(l, ATTACK_STATE), keeps = has(l, p => p.cut || p.def || p.dodge || p.guard || p.heal) || l.states.some(s => /無効にする|受けるアピール-/.test(s.text));
+      const [what, n] = v('up') ? ['アピール力', `+${v('up')}%`] : crit ? ['会心率', `+${crit}%`] : bonus ? ['会心アピール', `+${bonus}%`] : hits ? ['アピールを強く', ''] : v('cut') ? ['受けるアピール', `-${v('cut')}%`] : v('def') ? ['ディフェンス', `+${v('def')}%`] : [keeps ? '倒れにくく' : '助ける', ''];
+      return [['buff', `${whom(l)}${n ? 'の' : 'を'}${what}`, n, `${l.turns}ターン`], ...(l.place <= 2 && (hits || keeps) ? [['first', hits ? '味方のアタックより先に使う' : '相手が動く前に使う', '', at(l)]] : [])];
+    },
+    heal() {
+      const l = best(sk, x => x.role === 'heal'); if (!l) return [];
+      const near = sk.filter(x => x.place === l.place && x.role === 'heal' && x.who === l.who), h = near.some(x => x.kinds.includes('heal')), c = near.some(x => x.kinds.includes('clear'));
+      const up = sk.filter(x => x.place === l.place && x.role === 'heal').flatMap(x => x.notes).map(n => n.match(/(その味方の残りHPが\d+%未満)なら、回復が([\d.]+)倍/)).find(Boolean);
+      return [[h ? 'heal' : 'clear', `${whom(l)}${h ? `のHPを回復${c ? '、デバフも消す' : ''}` : 'のデバフを消す'}`, '', at(l)], ...(up ? [['when', up[1], `${up[2]}倍`, '回復']] : [])];
+    },
+    disrupt() {
+      const l = best(sk, x => x.role === 'disrupt'); if (!l) return [];
+      const v = k => (l.props ? sumOf(l, k) : 0), who = l.n > 1 ? `相手${l.n}人` : l.rank === '最大アピール' ? 'アピール最高の相手' : '相手', w = l.turns ? `${l.turns}ターン` : at(l);
+      const row = l.kind === 'clear' ? ['clear', `${who}のバフを消す`, ''] : has(l, x => x.stop) ? ['stop', /スキルを使えない/.test(l.states.map(s => s.text).join()) ? `${who}のスキルを止める` : `${who}の動きを止める`, '']
+        : v('open') ? ['disrupt', `${who}の受けるアピール`, `+${v('open')}%`] : v('soft') ? ['disrupt', `${who}の守りの能力`, `-${v('soft')}%`] : v('down') ? ['disrupt', `${who}のアピール力`, `-${v('down')}%`]
+        : v('leak') ? ['hp', `${who}のHPを、動くたびに削る`, ''] : v('dot') ? ['hp', `${who}に、動くたびにダメージ`, ''] : has(l, x => x.noHeal) ? ['stop', `${who}を回復できなくする`, ''] : null;
+      if (!row) return [];
+      const first = l.place > 2 || l.kind === 'clear' ? '' : v('open') || v('soft') ? '味方のアタックより先に使う' : has(l, x => x.stop) || v('down') ? '相手が動く前に使う' : '';
+      return [[...row, w], ...(first ? [['first', first, '', at(l)]] : [])];
+    },
+    defense() {
+      const own = lines.filter(x => x.role === 'defense' && x.side === 'self'), start = own.filter(x => x.place === 3 && x.kind === 'state' && /始まり/.test(x.notes[0])), cut = Math.max(0, ...start.map(x => sumOf(x, 'cut'))), s0 = start.find(x => sumOf(x, 'cut') === cut);
+      const guard = own.find(x => x.states?.some(s => /倒れるアピール/.test(s.text))), times = guard && guard.states.map(s => s.text.match(/最大(\d+)回/)?.[1]).find(Boolean), rev = own.find(x => x.kind === 'revive')?.what.match(/(\d+)回だけ、HP([\d.]+%)/);
+      const pull = own.find(x => x.states?.some(s => /狙われやすく/.test(s.text)) || x.names?.some(n => n === '魅了' || n === '決心')), back = own.concat(lines.filter(x => x.role === 'buff' && x.self)).some(x => x.states?.some(s => /アピールされると\d+%で相手に/.test(s.text)));
+      return [cut && ['cut', '受けるアピール', `-${cut}%`, `始まりから${s0.turns}ターン`], guard && ['cut', '倒れるアピールを無効', times ? `${times}回` : '', ''], rev && ['revive', '倒れても復活', `${rev[1]}回`, `HP${rev[2]}`], pull ? ['pull', '相手のねらいを引き受ける', '', ''] : back && ['disrupt', 'アピールされると相手を弱らせる', '', '']].filter(Boolean);
+    },
+  };
+  all.push(...say[t]().slice(0, 3), ...(types[1] ? say[types[1]]().slice(0, 2) : []));
+  const rows = all.map(([i, a, n, b]) => [i, tidy(a), n, b]);
+  return rows.some(r => NEVER.test(r.join())) ? [] : rows.slice(0, 4);
+}
+
 const PLAIN = { 落胆: '動けない', 転倒: '動けない', 雑音: 'スキルを使えない', 嫉妬: '回復できない', 空腹: '受けるアピールが増え、アピール力が下がる', 不調: 'アピール力と会心率が下がる', 緊張: 'アピール力とディフェンスが下がる' };
 const ORDER = ['buff', 'heal', 'disrupt', 'defense', 'attack', 'self'];
 export const ROLE_KEYS = ['attack', 'defense', 'heal', 'buff', 'disrupt', 'self'];
@@ -456,5 +498,5 @@ export function detail(card, types) {
     return [place, role, who, how, what, notes.map(tidy).filter(n => { const ok = n && !ODD.test(n) && !NEVER.test(n); if (!ok) bad++; return ok; })];
   };
   const tip = tipOf(lines, types);
-  return { tip: NEVER.test(tip) ? '' : tip, lines: lines.map((l, i) => [l, i]).sort(([a, i], [b, j]) => a.place - b.place || rank(a) - rank(b) || i - j).map(([l]) => { const x = clean(show(l)); if (x) said.push([l, x]); return x; }).filter(Boolean), more: more + bad, said };
+  return { tip: NEVER.test(tip) ? '' : tip, uses: usesOf(lines, types), lines: lines.map((l, i) => [l, i]).sort(([a, i], [b, j]) => a.place - b.place || rank(a) - rank(b) || i - j).map(([l]) => { const x = clean(show(l)); if (x) said.push([l, x]); return x; }).filter(Boolean), more: more + bad, said };
 }

@@ -12,7 +12,8 @@ import { openCrop } from '../components/CropBox.js';
 import { showModal, closeModal } from '../components/GlassModal.js';
 import { showToast } from '../utils.js';
 import { fetchOfficialMembers } from '../officialMembers.js';
-import { glassPickHtml, bindGlassPick, closeGlassMenu, type Pick } from '../components/GlassMenu.js';
+import { glassPickHtml, bindGlassPick, closeGlassMenu, floatGlass, type Pick } from '../components/GlassMenu.js';
+import { ICON, shortCond, shortHow, shortNote, slotsOf, statsOf, type Icon } from '../nogifraShort.js';
 
 /**
  * 乃木フラの画面を出すか。図鑑の作者から取り下げを頼まれたら、ここを false にして public/nogifra.json を消す。
@@ -29,11 +30,13 @@ interface Card {
 }
 /** 効果の1行: どこで（1と2=スキル、3=パッシブ、4=アドバンス、5=アンコール）、役割の番号、だれに、選び方、何を、条件など */
 type Fx = [place: number, role: number, who: string, how: string, what: string, notes: string[]];
-/** 置く場所の目安: 場所、理由、チャレンジでの場所と理由（同じなら空） */
-type Where = [slot: string, why: string, challenge: string, bench?: string];
+/** 置く場所の目安: 場所、理由、チャレンジでの場所と理由（同じなら空）、サポート枠に置くなら、短い理由、チャレンジの短い理由 */
+type Where = [slot: string, why: string, challenge: string, bench: string, brief: string, challengeBrief: string];
+/** 使い方の1行: 絵、短い言葉、数、添え書き */
+type Use = [icon: Icon | 'when', words: string, num: string, sub: string];
 /** 相性のいいカード: 相手の番号（Card.same）、順番（0=相手が先、1=このカードが先）、先のカードがすること、後のカードが良くなること */
 type Mate = [same: number, order: 0 | 1, give: string, take: string];
-interface NogifraFile { updatedAt: string; source: { name: string; url: string }; cards: Card[]; fx?: Record<string, [tip: string, lines: Fx[], more: 0 | 1, mates: Mate[], avoid: string, where: Where | 0]>; }
+interface NogifraFile { updatedAt: string; source: { name: string; url: string }; cards: Card[]; fx?: Record<string, [tip: string, lines: Fx[], more: 0 | 1, mates: Mate[], avoid: string, where: Where | 0, uses: Use[]]>; }
 
 /** 5つの役割。カードの「型」も同じ言葉を使う。決め方は scripts/nogifra/score.mjs の typesOf */
 const ROLES: [Role, string][] = [['attack', 'アタック'], ['defense', 'ディフェンス'], ['heal', 'サポート'], ['buff', 'バフ'], ['disrupt', 'デバフ']];
@@ -180,20 +183,54 @@ const PLACES: Record<number, string> = { 1: 'スキル1', 2: 'スキル2', 3: '�
 const SELF_ICON = 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5';
 const roleSvg = (k: Role | 'self') => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${k === 'self' ? SELF_ICON : ROLE_ICON[k]}"/></svg>`;
 
-const fxLine = ([, role, who, how, what, notes]: Fx) => {
-  const [k, label] = FX_ROLES[role];
-  return `<li>${roleSvg(k)}<div><p><em>${label}</em><b>${esc(who)}</b>${how ? ` <span>${esc(how)}</span>` : ''}</p><p>${esc(what)}</p>${notes.map(n => `<small>${esc(n)}</small>`).join('')}</div></li>`;
+const icon = (k: Icon, size = 15) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+/** 見た目は短く、読み上げは元の文で */
+const said = (full: string, short: string) => `<span class="visually-hidden">${esc(full)}</span><span aria-hidden="true">${short}</span>`;
+
+/** C.Rankで変わる物は、大きさが分からないので細かい効果の方へ */
+const byRank = (n: string) => /C\.Rank/.test(n);
+const noteHtml = (n: string) => { const b = shortNote(n); return `<li>${icon(b.icon, 13)}<span>${said(n, `${esc(b.cond)}${b.get ? ` <b>${esc(b.get)}</b>` : ''}`)}</span></li>`; };
+const fxLine = ([place, role, who, how, what, notes]: Fx) => {
+  const [k, label] = FX_ROLES[role], ifs = notes.filter(n => !byRank(n));
+  const body = k === 'self' ? `<p class="nf-stats">${statsOf(what.replace(/（このスキルの間）$/, '')).map(([w, n]) => `<span>${esc(w)}${n ? ` <b>${esc(n)}</b>` : ''}</span>`).join('')}</p>`
+    : `<p><b>${esc(who)}</b>${how ? ` <span>${esc(shortHow(how))}</span>` : ''} ${esc(what)}</p>`;
+  return `<li>${roleSvg(k)}<div><span class="visually-hidden">${place > 2 && k === 'self' ? '自分の能力' : label}</span>${body}${ifs.length ? `<ul class="nf-ifs">${ifs.map(noteHtml).join('')}</ul>` : ''}</div></li>`;
 };
 /** スキルごとに分けて並べる */
 const fxGroups = (lines: Fx[]) => [1, 2, 3, 4, 5].map(p => { const l = lines.filter(x => x[0] === p); return l.length ? `<h4>${PLACES[p]}</h4><ul class="nf-fx">${l.map(fxLine).join('')}</ul>` : ''; }).join('');
 
-/** 相性のいいカード。押すと、そのカードを開く */
-function matesHtml(mates: Mate[], avoid = ''): string {
+/** 使い方。1つの効果を、絵と短い言葉と数の1行にする */
+const usesHtml = (uses: Use[]) => `<ul class="nf-uses">${uses.map(([k, words, num, sub]) => {
+  const c = k === 'when' ? shortCond(words) : { icon: k, cond: words.replace(/残りHP/g, 'HP') };
+  return `<li>${icon(c.icon, 20)}<span>${esc(c.cond)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>${num ? `<b>${esc(num)}</b>` : ''}</li>`;
+}).join('')}</ul>`;
+
+/** 置く場所を、フロント6つとサポート枠6つの並びで見せる。塗り=ふつう、輪=チャレンジの時 */
+const STAR = 'M12 4.6l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L12 16l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z';
+function placeHtml([slot, why, challenge, bench, brief, challengeBrief]: Where): string {
+  const any = slot === 'どちらでも', head = (s: string) => s.split('。')[0];
+  const on = slotsOf(any ? `${head(why)} ${head(bench)}` : slot), alt = challenge ? slotsOf(head(challenge)) : { front: [], bench: [] };
+  const row = (name: string, lit: number[], ring: number[], front: boolean) => `<span class="nf-row-name">${name}</span><span class="nf-slots">${[1, 2, 3, 4, 5, 6].map(n => `<i class="${lit.includes(n) ? 'is-on' : ''}${ring.includes(n) ? ' is-alt' : ''}">${front && n === 1 ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${STAR}"/></svg>` : n}</i>`).join('')}</span>`;
+  const label = `${any ? `どちらでも。${head(why)}` : slot}${challenge ? `。チャレンジの時は${head(challenge)}` : ''}`;
+  return `
+      <h4>置く場所の目安${any ? '<small>どちらでも</small>' : ''}</h4>
+      <div class="nf-stage" role="img" aria-label="${esc(label)}">
+        ${row('フロント', on.front, alt.front, true)}
+        <span></span><span class="nf-center">センター</span>
+        ${row('サポート枠', on.bench, alt.bench, false)}
+      </div>
+      <p class="nf-brief"><span><i class="is-on"></i>${esc(brief)}</span>${challenge ? `<span><i class="is-alt"></i><b>チャレンジ</b> ${esc(challengeBrief)}</span>` : ''}</p>`;
+}
+/** 元の文。図と絵だけでは足りない時に読む */
+const proseHtml = (tip: string, where: Where | 0) => (tip || where ? `<details class="nf-rest"><summary>文で読む</summary>${tip ? `<p><b>使い方</b> ${esc(tip)}</p>` : ''}${where ? `<p><b>置く場所</b> ${esc(where[0])}。${esc(where[1])}。${where[2] ? `</p><p><b>チャレンジの時</b> ${esc(where[2])}。` : ''}${where[3] ? `</p><p><b>サポート枠に置くなら</b> ${esc(where[3])}。` : ''}</p><p class="nf-more-note">センターから順に動きます。サポート枠の6人は控えで、フロントのだれかが倒れると、上から順にその場所へ入ります。</p>` : ''}</details>` : '');
+
+/** 相性のいいカード。押すと、そのカードを開く。動く順に、顔とすることを並べる */
+function matesHtml(mates: Mate[], avoid: string, me: Card): string {
   const rows = mates.map(([same, order, give, take]) => {
-    const all = cache!.cards.filter(x => x.same === same), o = all.find(x => !x.left) ?? all[0];
+    const many = cache!.cards.filter(x => x.same === same), o = many.find(x => !x.left) ?? many[0];
     if (!o) return '';
-    const other = esc(o.name), steps = order ? [['このカード', give], [other, take]] : [[other, give], ['このカード', take]];
-    return `<button type="button" data-mate="${same}">${faceHtml(o)}<span><b>${other}${all.length > 1 ? ` <small>ほか${all.length - 1}人</small>` : ''}</b><span>${dot(o.type)}${esc(o.costume)}</span></span><span class="nf-steps">${steps.map(([w, t], i) => `<span><i>${i ? 'あと' : '先'}</i><span><b>${w}</b> ${esc(t)}</span></span>`).join('')}</span></button>`;
+    const steps: [Card, string][] = order ? [[me, give], [o, take]] : [[o, give], [me, take]];
+    return `<button type="button" data-mate="${same}"><span class="nf-mate-name"><b>${esc(o.name)}${many.length > 1 ? ` <small>ほか${many.length - 1}人</small>` : ''}</b> ${dot(o.type)}${esc(o.costume)}</span>${steps.map(([c, t], i) => `<span class="nf-step">${faceHtml(c)}<i aria-hidden="true">${i + 1}</i><span><span class="visually-hidden">${i ? 'あとに' : '先に'}${c === me ? 'このカード' : esc(o.name)}: </span>${esc(t)}</span></span>`).join('')}</button>`;
   }).join('');
   if (!rows && !avoid) return '';
   return `<h4>相性のいいカード</h4>${avoid ? `<p class="nf-avoid">${esc(avoid)}</p>` : ''}${rows ? `<div class="nf-mates">${rows}</div>` : ''}`;
@@ -217,14 +254,45 @@ const canPaste = (): boolean => typeof navigator.clipboard?.read === 'function';
 
 /** 自分で選んだ画像を付ける所 */
 const PIC_ICON = 'M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5zM4.5 17l4.6-4.6a1.6 1.6 0 0 1 2.3 0L16 17M14 14.5l1.2-1.2a1.6 1.6 0 0 1 2.3 0l2.3 2.3M15.5 8.6h.01';
+const MENU_ICON = {
+  paste: 'M9 5H7.5A1.5 1.5 0 0 0 6 6.5v12A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 16.5 5H15M9 4h6v3.5H9zM12 11v5M9.8 14L12 16.2l2.2-2.2',
+  crop: 'M7 3v12a2 2 0 0 0 2 2h12M3 7h12a2 2 0 0 1 2 2v12',
+  find: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.2 16.2L20.5 20.5',
+  off: 'M5 7h14M10 7V4.5h4V7M7 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h5.4a1.5 1.5 0 0 0 1.5-1.4L17 7',
+};
+const lineSvg = (d: string, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const DOTS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg>';
+/** 画像のほかの操作は「…」にまとめ、押した所の横のメニューで出す */
 function picHtml(r: Row): string {
   const c = r.cards.find(x => x.id === picFor) ?? r.cards[0], own = picOf(c.id);
   const who = r.cards.length > 1 ? `<p class="nf-pic-who" role="group" aria-label="だれのカードの画像か">${r.cards.map(x => `<button type="button" data-pic-who="${esc(x.id)}" aria-pressed="${x === c}">${esc(x.name)}</button>`).join('')}</p>` : '';
-  const paste = canPaste() ? '<button type="button" data-pic-paste>貼り付ける</button>' : '';
-  const x = `<a href="${esc(xSearchUrl(c))}" target="_blank" rel="noopener noreferrer">公式Xで探す</a>`;
+  const more = `<button type="button" class="nf-pic-more" id="nf-pic-more" data-pic-more aria-haspopup="menu" aria-expanded="false" aria-label="画像のメニュー"><span>${DOTS}</span></button>`;
   const input = '<input type="file" accept="image/*" data-pic-file hidden aria-hidden="true" tabindex="-1">';
-  if (own) return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<div class="nf-pic-own${isWide(own) ? ' is-wide' : ''}"><img src="${own.url}" width="${own.w}" height="${own.h}" alt="${esc(c.name)}「${esc(c.costume)}」に自分で入れた画像"><div><button type="button" data-pic-add>画像を変える</button>${paste}<button type="button" data-pic-crop>切り取る</button><button type="button" data-pic-off>画像を外す</button>${x}</div></div>${input}</div>`;
-  return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<button type="button" data-pic-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC_ICON}"/></svg>カードの画像を入れる</button>${paste}${x}${undo?.id === c.id ? '<button type="button" data-pic-undo>外した画像を戻す</button>' : ''}${picCount() ? '' : '<p class="nf-more-note">スクショや保存した画像を選ぶか、コピーした画像を貼り付けます。公式Xの新カードの投稿は動画です。見つからない時は、Xの上の「動画」を押してください。Xの画面を撮った物は、絵の所を自動で切り取ります。画像はこの端末の中だけに残り、どこにも送りません。アプリを消すと一緒に消えるので、もとの画像は写真アプリにも残しておいてください。</p>'}${input}</div>`;
+  if (own) return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<div class="nf-pic-own${isWide(own) ? ' is-wide' : ''}"><img src="${own.url}" width="${own.w}" height="${own.h}" alt="${esc(c.name)}「${esc(c.costume)}」に自分で入れた画像">${more}</div>${input}</div>`;
+  return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<div class="nf-pic-none"><button type="button" data-pic-add>${lineSvg(PIC_ICON)}カードの画像を入れる</button>${undo?.id === c.id ? '<button type="button" data-pic-undo>戻す</button>' : ''}${more}</div>${picCount() ? '' : '<p class="nf-more-note">画像はこの端末の中だけに残ります。アプリを消すと一緒に消えるので、もとの画像は写真アプリにも残しておいてください。</p>'}${input}</div>`;
+}
+function openPicMenu(box: HTMLElement, refresh: () => void): void {
+  const id = box.dataset.pic!, c = cache!.cards.find(x => x.id === id)!, own = picOf(id);
+  const item = (k: string, d: string, label: string, sub = '') => `<button type="button" role="menuitem" class="glass-menu-item" data-do="${k}">${lineSvg(d)}<span class="glass-menu-name">${label}${sub ? `<span class="glass-menu-sub">${sub}</span>` : ''}</span></button>`;
+  const menu = floatGlass('nf-pic-more', `<div class="glass-menu-list nf-pic-menu" role="menu" aria-label="画像のメニュー">
+    ${own ? item('add', PIC_ICON, '画像を変える') : ''}${canPaste() ? item('paste', MENU_ICON.paste, '貼り付ける', 'コピーした画像を入れる') : ''}${own ? item('crop', MENU_ICON.crop, '切り取る') : ''}
+    <a role="menuitem" class="glass-menu-item" href="${esc(xSearchUrl(c))}" target="_blank" rel="noopener noreferrer">${lineSvg(MENU_ICON.find)}<span class="glass-menu-name">公式Xで探す<span class="glass-menu-sub">新カードは動画の投稿。画面を撮って入れると、絵だけ切り取ります</span></span></a>
+    ${own ? item('off', MENU_ICON.off, '画像を外す') : ''}</div>`, {
+    onKey: e => {
+      const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, all = [...document.querySelectorAll<HTMLElement>('.nf-pic-menu .glass-menu-item')];
+      if (!step) return;
+      e.preventDefault();
+      all[(all.indexOf(document.activeElement as HTMLElement) + step + all.length) % all.length].focus();
+    },
+  });
+  if (!menu) return;
+  menu.scroll.querySelector<HTMLElement>('.glass-menu-item')?.focus({ preventScroll: true });
+  menu.scroll.addEventListener('click', e => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('.glass-menu-item');
+    if (!el) return;
+    menu.shut();
+    if (el.dataset.do) doPic(el.dataset.do, id, box, refresh);
+  });
 }
 
 /** 選んだ画像を入れる。カードだけの画像はそのまま。画面を撮った物は、Xの投稿の絵なら自動で、ほかは使う所を選んで切り取る（2枚目からは前と同じ所） */
@@ -305,27 +373,26 @@ async function addPack(file: Blob, cards: Card[], redraw: () => void): Promise<v
 }
 
 function detailHtml(r: Row): string {
-  const [c] = r.cards, [tip, lines, more, mates, avoid, where] = cache!.fx?.[String(c.same)] ?? ['', [] as Fx[], 0, [] as Mate[], '', 0];
-  // スキルの中の、命中率など自分だけの細かい物はたたむ。パッシブは全部出しておく
-  const main = lines.filter(([place, role]) => role !== 5 || place > 2), rest = lines.filter(x => !main.includes(x));
+  const [c] = r.cards, [tip, lines, more, mates, avoid, where, uses] = cache!.fx?.[String(c.same)] ?? ['', [] as Fx[], 0, [] as Mate[], '', 0, [] as Use[]];
+  // スキルの中の、命中率など自分だけの細かい物と、C.Rankで変わる物はたたむ。パッシブは出しておく
+  const main = lines.filter(([place, role]) => role !== 5 || place > 2), rest = lines.filter(x => !main.includes(x)), ranks = lines.flatMap(x => x[5].filter(byRank));
   const total = c.skills.map(([plain, full], i) => (full ? `<span>スキル${i + 1}<b>${pct(plain)}${full > plain ? `〜${pct(full)}` : ''}</b></span>` : '')).join('');
   return `
     <div class="nf-detail">
       ${back ? `<button type="button" class="nf-back" data-back>${esc(back.name)}に戻る</button>` : ''}
       ${picHtml(r)}
       ${r.cards.length > 1 ? `<p>効果が同じ${r.cards.length}人: ${r.cards.map(x => `<span class="nf-who">${dot(x.type)}${esc(x.name)}</span>`).join(' ')}</p>` : ''}
-      ${tip ? `<p class="nf-tip"><b>使い方</b>${esc(tip)}</p>` : ''}
-      ${where ? `<p class="nf-tip"><b>置く場所の目安</b><strong>${esc(where[0])}</strong>${esc(where[1])}。</p>${where[2] ? `<p class="nf-tip nf-where"><b>チャレンジの時</b><strong>${esc(where[2].split('。')[0])}</strong>${esc(where[2].slice(where[2].indexOf('。') + 1))}。</p>` : ''}${where[3] ? `<p class="nf-tip nf-where"><b>サポート枠に置くなら</b><strong>${esc(where[3].split('。')[0])}</strong>${esc(where[3].slice(where[3].indexOf('。') + 1))}。</p>` : ''}<p class="nf-more-note">${/^フロント/.test(where[0]) ? 'センターを1番目と数えています。' : `サポート枠は、最初の6人のあとに控える6人です。フロントのだれかが倒れると、上から順にその場所へ入ります。${/番目/.test(where[1] + where[2]) ? '番号はセンターを1番目と数えています。' : ''}`}</p>` : ''}
+      ${uses?.length ? `<h4>使い方</h4>${usesHtml(uses)}` : ''}
+      ${where ? placeHtml(where) : ''}
+      ${proseHtml(tip, where)}
       ${fxGroups(main)}
-      ${rest.length ? `<details class="nf-rest"><summary>スキルの細かい効果（${rest.length}）</summary>${fxGroups(rest)}</details>` : ''}
-      ${more ? '<p class="nf-more-note">短く言いかえられなかった条件があります。くわしくは図鑑の全文で見られます。</p>' : ''}
-      ${matesHtml(mates, avoid)}
+      ${matesHtml(mates, avoid, c)}
       <h4>点</h4>
-      <dl>${ROLES.map(([k, label]) => `<div><dt>${label}</dt><dd><i style="width:${Math.max(1, Math.round(c.score[k]))}%"></i></dd><dd>${Math.round(c.score[k])}</dd></div>`).join('')}</dl>
+      <dl>${ROLES.map(([k, label]) => `<div><dt>${roleSvg(k)}${label}</dt><dd><i style="width:${Math.max(1, Math.round(c.score[k]))}%"></i></dd><dd>${Math.round(c.score[k])}</dd></div>`).join('')}</dl>
       <p class="nf-modes">${MODES.map(m => `<span>${m.label}<b>${Math.round(c.score[m.id])}</b></span>`).join('')}</p>
-      ${total ? `<p class="nf-modes">アピール合計 ${total}</p>` : ''}
       ${c.part ? '<p class="nf-part">数えられなかった効果があります。点は確かめ中です。</p>' : ''}
-      ${r.cards.slice(0, 1).map(x => `<a href="${esc(cache!.source.url)}c/${esc(x.id)}/" target="_blank" rel="noopener">効果の全文を図鑑で見る</a>`).join('')}
+      <details class="nf-rest"><summary>細かい効果</summary>${fxGroups(rest)}${ranks.length ? `<h4>C.Rankで上がる能力</h4>${ranks.map(n => `<p>${esc(n.replace(/も上がる（C\.Rankが高いほど大きい）$/, ''))}</p>`).join('')}` : ''}${total ? `<h4>アピール合計</h4><p class="nf-modes">${total}</p>` : ''}${more ? '<p class="nf-more-note">短く言いかえられなかった条件があります。くわしくは図鑑の全文で見られます。</p>' : ''}
+      ${r.cards.slice(0, 1).map(x => `<a href="${esc(cache!.source.url)}c/${esc(x.id)}/" target="_blank" rel="noopener">効果の全文を図鑑で見る</a>`).join('')}</details>
     </div>`;
 }
 
@@ -451,14 +518,19 @@ async function pastePic(id: string, refresh: () => void): Promise<void> {
   await addPic(id, blob, refresh, false, 'paste');
 }
 
+/** 画像のメニューとボタンの中身 */
+function doPic(what: string, id: string, box: HTMLElement, refresh: () => void): void {
+  if (what === 'add') box.querySelector<HTMLInputElement>('[data-pic-file]')!.click();
+  else if (what === 'paste') void pastePic(id, refresh);
+  else if (what === 'crop') { const s = sourceOf(id); if (s) void addPic(id, s, refresh, true); }
+  else if (what === 'off') void removePic(id).then(run => { undo = { id, run }; refresh(); });
+}
 function pressPic(box: HTMLElement, el: HTMLElement, refresh: () => void): void {
-  const id = box.dataset.pic!, b = el.closest<HTMLElement>('button');
+  const b = el.closest<HTMLElement>('button');
   if (!b) return;
   if (b.dataset.picWho) { picFor = b.dataset.picWho; refresh(); }
-  else if ('picAdd' in b.dataset) box.querySelector<HTMLInputElement>('[data-pic-file]')!.click();
-  else if ('picPaste' in b.dataset) void pastePic(id, refresh);
-  else if ('picCrop' in b.dataset) { const s = sourceOf(id); if (s) void addPic(id, s, refresh, true); }
-  else if ('picOff' in b.dataset) void removePic(id).then(run => { undo = { id, run }; refresh(); });
+  else if ('picMore' in b.dataset) openPicMenu(box, refresh);
+  else if ('picAdd' in b.dataset) doPic('add', box.dataset.pic!, box, refresh);
   else if ('picUndo' in b.dataset && undo) void undo.run().then(() => { undo = null; refresh(); });
 }
 
