@@ -283,7 +283,7 @@ function readSkill(text, states, u, turnCap = 0) {
       const p = who(m.index || 1);
       // 各アピール後の回復は回数ぶん。「直前のアピールの30%」は、合計の30%と同じなので1回ぶん
       const size = m[3] ? range(m[3]) * (num(m[1]) || grab(/味方に(\d+)回/, main) || 1) * (/直前|合計/.test(m[2]) ? 1 : repeat) : 30;
-      if (p.side === 'ally') { const v = w * 3 * clamp(size / 50, 0.5, 2); r.heal += v * p.n; (given[mark] ||= []).push(['heal', v, p.n]); r.tags.add('味方を回復'); }
+      if (p.side === 'ally') { const v = w * 3 * clamp(size / 50, 0.5, 2); r.heal += v * p.n; r.mend = true; (given[mark] ||= []).push(['heal', v, p.n]); r.tags.add('味方を回復'); }
       else r.tags.add('自分を回復');
       if (p.side !== 'ally') r.selfHeal = (r.selfHeal || 0) + w * clamp(size / 50, 0.5, 2);
       sides[mark] ||= { ...p, repeat }; known = true;
@@ -432,6 +432,7 @@ function countCard(card, u) {
   return {
     raw: { attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut },
     skills: skills.map(s => ({ plain: Math.round(s.plain), full: Math.round(s.full), targets: s.targets, hits: s.hits })),
+    mends: skills.length > 1 && skills.every(s => s.mend),
     up: Math.round(appeal), hp: Math.round(hp), tags: [...tags], steps, unknown,
     unknownText: [...skills, ...extra].flatMap(s => s.unknownText || []),
   };
@@ -456,8 +457,14 @@ const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold'];
 const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold']);
 
 /** カードの型。5つの役割でいちばん高い点の物。2つ目は、80点以上で、1つ目との差が10点以内の時だけ */
-export const TYPE_RULE = { second: 80, gap: 10 };
-export function typesOf(score) {
+export const TYPE_RULE = { second: 80, gap: 10, heal: 60 };
+/** スキル1と2の両方で味方のHPを回復するカード（mends）は、回復の点が60点以上なら、いちばん高い物が別でもヒーラーを付ける */
+export function typesOf(score, mends = false) {
+  const t = topTypes(score);
+  return mends && Math.round(score.heal) >= TYPE_RULE.heal && !t.includes('heal') ? [...t, 'heal'] : t;
+}
+/** 点だけで決めた型。置く場所は、こちらで決める */
+export function topTypes(score) {
   const s = AXES.map(k => [k, Math.round(score[k])]).sort((a, b) => b[1] - a[1]);
   return s[1][1] >= TYPE_RULE.second && s[0][1] - s[1][1] <= TYPE_RULE.gap ? [s[0][0], s[1][0]] : [s[0][0]];
 }
@@ -476,7 +483,7 @@ export function rankAll(cards, u = UNITS) {
   for (const r of rows) {
     const s = AXES.map(k => r.score[k]).sort((a, b) => b - a);
     r.score.total = s[0] * 0.6 + s[1] * 0.25 + s[2] * 0.1 + s[3] * 0.05; // 5つ目は数えない
-    r.types = typesOf(r.score);
+    r.types = typesOf(r.score, r.mends);
     for (const [mode, w] of Object.entries(MODES)) r.score[mode] = Object.entries(w).reduce((a, [k, n]) => a + r.score[k] * n, 0) / 100;
   }
   return rows;

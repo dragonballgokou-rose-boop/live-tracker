@@ -178,3 +178,12 @@ console.log('ok');
   assert.ok(Math.abs(d(6) - plain * 2) < 0.01 && d(1) < d(6) && d(1) > plain);
   console.log('rules ok');
 }
+{
+  // 両方のスキルで味方のHPを回復するカードには、ヒーラーが付く
+  const { rankAll, typesOf } = await import('./nogifra/score.mjs');
+  const two = '[①]残りHP割合が最も低い味方3名のHPを自身のHP上限の20%分回復する';
+  assert.equal(rankAll([card([two, two])])[0].mends, true); assert.equal(rankAll([card([two, '[①]自身のHPを自身のHP上限の20%分回復する'])])[0].mends, false);
+  const sc = { attack: 9, defense: 86, heal: 67, buff: 60, disrupt: 21 };
+  assert.deepEqual(typesOf(sc, true), ['defense', 'heal']); assert.deepEqual(typesOf(sc), ['defense']);
+  console.log('healer ok');
+}

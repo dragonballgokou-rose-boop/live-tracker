@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rankAll, AXES, MODES } from './score.mjs';
+import { rankAll, topTypes, AXES, MODES } from './score.mjs';
 import { detail } from './explain.mjs';
 import { pairUp } from './mates.mjs';
 import { placeOf } from './place.mjs';
@@ -51,7 +51,7 @@ export function build(cards, members, now) {
   const out = rows.map(r => {
     const c = r.card;
     const key = JSON.stringify([c.skills.map(s => s.text.replace(/\s/g, '')), c.passive.map(p => p.effect)]);
-    if (!same.has(key)) { same.set(key, same.size); const d = detail(c, r.types); fx[same.get(key)] = [d.tip, d.lines, d.more ? 1 : 0]; groups.push({ uses: d.uses, where: placeOf(d.said, r.types), said: d.said, lines: d.said.map(x => x[0]), names: [], score: r.score, types: r.types, left: true }); }
+    if (!same.has(key)) { same.set(key, same.size); const d = detail(c, r.types); fx[same.get(key)] = [d.tip, d.lines, d.more ? 1 : 0]; groups.push({ uses: d.uses, where: placeOf(d.said, topTypes(r.score)), said: d.said, lines: d.said.map(x => x[0]), names: [], score: r.score, types: r.types, left: true }); }
     const g = groups[same.get(key)], name = squash(c.name), left = gone.has(name) || !here.has(name);
     g.names.push(name); if (!left) g.left = false;
     const slug = c.skills[0].file.replace(/^data\//, '').replace(/_skill\d\.mmd$/i, '');
