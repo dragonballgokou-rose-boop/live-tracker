@@ -6,6 +6,9 @@
 // 点は、カードの効果の文面から数えた目安。実戦の強さではないので、画面でもそう書く。
 // 効果は、短く言いかえた行（scripts/nogifra/explain.mjs）で見せる。図鑑の文は載せず、そのカードのページへ案内する。
 
+import { isScreen, keepCrop, lastCrop, loadPics, picCount, picOf, readImage, removePic, savePic, setSource, sourceOf, type Crop } from '../cardPics.js';
+import { openCrop } from '../components/CropBox.js';
+import { showToast } from '../utils.js';
 import { fetchOfficialMembers } from '../officialMembers.js';
 import { glassPickHtml, bindGlassPick, closeGlassMenu, type Pick } from '../components/GlassMenu.js';
 
@@ -69,6 +72,10 @@ let openKey: string | null = null;
 /** 相性のいいカードから移った時の、元の画面 */
 let back: { axis: Axis; member: string; type: string; kind: string; shown: number; openKey: string | null; name: string } | null = null;
 let cache: NogifraFile | null = null;
+/** 画像を付ける相手。効果が同じカードが何枚かある時に、どれかを選ぶ */
+let picFor = '';
+/** 外した画像を戻す */
+let undo: { id: string; run: () => Promise<void> } | null = null;
 /** 公式サイトの顔写真（アプリのほかの画面と同じ、公式のアドレスから出す）。カードの絵は、ゲームの配信ガイドラインで使えない */
 let faces = new Map<string, string>();
 
@@ -112,7 +119,7 @@ async function load(): Promise<NogifraFile | null> {
 }
 
 export async function renderNogifra(body: HTMLElement): Promise<void> {
-  const [data, official] = await Promise.all([load(), fetchOfficialMembers().catch(() => null)]);
+  const [data, official] = await Promise.all([load(), fetchOfficialMembers().catch(() => null), loadPics()]);
   if (official) faces = new Map(official.members.filter(m => m.group === 'nogi' && m.name && m.imgUrl).map(m => [m.name!.replace(/\s/g, ''), m.imgUrl!]));
   if (!body.isConnected) return;
   if (!data) {
@@ -127,8 +134,10 @@ export async function renderNogifra(body: HTMLElement): Promise<void> {
 
 const dot = (t: Card['type']) => `<i class="nf-dot" style="background:${TYPE_COLOR[t]}"></i>`;
 
-/** 顔写真。読めない時は名前の頭の字が見える */
+/** 自分で入れた画像か、顔写真。読めない時は名前の頭の字が見える */
 function faceHtml(c: Card): string {
+  const own = picOf(c.id);
+  if (own) return `<span class="nf-face is-pic" aria-hidden="true"><img src="${own.url}" alt="" decoding="async"></span>`;
   const url = faces.get(c.name);
   return `<span class="nf-face" style="--c:${TYPE_COLOR[c.type]}" aria-hidden="true">${esc(c.name.slice(0, 1))}${url ? `<img src="${esc(url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</span>`;
 }
@@ -184,6 +193,36 @@ function matesHtml(mates: Mate[], avoid = ''): string {
   return `<h4>相性のいいカード</h4>${avoid ? `<p class="nf-avoid">${esc(avoid)}</p>` : ''}${rows ? `<div class="nf-mates">${rows}</div>` : ''}`;
 }
 
+/** 自分で選んだ画像を付ける所 */
+const PIC_ICON = 'M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5zM4.5 17l4.6-4.6a1.6 1.6 0 0 1 2.3 0L16 17M14 14.5l1.2-1.2a1.6 1.6 0 0 1 2.3 0l2.3 2.3M15.5 8.6h.01';
+function picHtml(r: Row): string {
+  const c = r.cards.find(x => x.id === picFor) ?? r.cards[0], own = picOf(c.id);
+  const who = r.cards.length > 1 ? `<p class="nf-pic-who" role="group" aria-label="だれのカードの画像か">${r.cards.map(x => `<button type="button" data-pic-who="${esc(x.id)}" aria-pressed="${x === c}">${esc(x.name)}</button>`).join('')}</p>` : '';
+  const input = '<input type="file" accept="image/*" data-pic-file hidden aria-hidden="true" tabindex="-1">';
+  if (own) return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<div class="nf-pic-own"><img src="${own.url}" width="${own.w}" height="${own.h}" alt="${esc(c.name)}「${esc(c.costume)}」に自分で入れた画像"><div><button type="button" data-pic-add>画像を変える</button><button type="button" data-pic-crop>切り取る</button><button type="button" data-pic-off>画像を外す</button></div></div>${input}</div>`;
+  return `<div class="nf-pic" data-pic="${esc(c.id)}">${who}<button type="button" data-pic-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC_ICON}"/></svg>カードの画像を入れる</button>${undo?.id === c.id ? '<button type="button" data-pic-undo>外した画像を戻す</button>' : ''}${picCount() ? '' : '<p class="nf-more-note">スクショや、Xから写真に保存した画像を選べます。画像はこの端末の中だけに残り、どこにも送りません。アプリを消すと一緒に消えるので、もとの画像は写真アプリにも残しておいてください。</p>'}${input}</div>`;
+}
+
+/** 選んだ画像を入れる。カードだけの画像はそのまま、画面を撮った物は使う所を選ぶ（2枚目からは前と同じ所） */
+async function addPic(id: string, blob: Blob, redraw: () => void, again = false): Promise<void> {
+  let img: HTMLImageElement;
+  try { img = await readImage(blob); } catch { showToast('この画像は読めませんでした', 'error'); return; }
+  const w = img.naturalWidth, h = img.naturalHeight, screen = isScreen(w, h), before = screen ? lastCrop(w, h) : undefined;
+  const save = async (c: Crop | undefined, said: string) => {
+    try { showToast(await savePic(id, img, c) ? said : '端末に残せませんでした。アプリを閉じると消えます', 'success'); } catch { showToast('画像を入れられませんでした', 'error'); }
+    undo = null;
+    redraw();
+  };
+  if (!again) setSource(id, blob);
+  if (!again && !screen) { await save(undefined, '画像を入れました'); return; }
+  if (!again && before) { await save(before, '前と同じ所を切り取って入れました'); return; }
+  const wide = 0.84, tall = Math.min(0.7, wide * (w / h) * (4 / 3));
+  openCrop(img, before ?? (screen ? { x: 0.08, y: (1 - tall) / 2, w: wide, h: tall } : { x: 0.04, y: 0.04, w: 0.92, h: 0.92 }), c => {
+    if (c && screen) keepCrop(w, h, c);
+    void save(c ?? undefined, '画像を入れました');
+  });
+}
+
 function detailHtml(r: Row): string {
   const [c] = r.cards, [tip, lines, more, mates, avoid, where] = cache!.fx?.[String(c.same)] ?? ['', [] as Fx[], 0, [] as Mate[], '', 0];
   // スキルの中の、命中率など自分だけの細かい物はたたむ。パッシブは全部出しておく
@@ -192,6 +231,7 @@ function detailHtml(r: Row): string {
   return `
     <div class="nf-detail">
       ${back ? `<button type="button" class="nf-back" data-back>${esc(back.name)}に戻る</button>` : ''}
+      ${picHtml(r)}
       ${r.cards.length > 1 ? `<p>効果が同じ${r.cards.length}人: ${r.cards.map(x => `<span class="nf-who">${dot(x.type)}${esc(x.name)}</span>`).join(' ')}</p>` : ''}
       ${tip ? `<p class="nf-tip"><b>使い方</b>${esc(tip)}</p>` : ''}
       ${where ? `<p class="nf-tip"><b>置く場所の目安</b><strong>${esc(where[0])}</strong>${esc(where[1])}。</p>${where[2] ? `<p class="nf-tip nf-where"><b>チャレンジの時</b><strong>${esc(where[2].split('。')[0])}</strong>${esc(where[2].slice(where[2].indexOf('。') + 1))}。</p>` : ''}${where[3] ? `<p class="nf-tip nf-where"><b>サポートに置くなら</b><strong>${esc(where[3].split('。')[0])}</strong>${esc(where[3].slice(where[3].indexOf('。') + 1))}。</p>` : ''}<p class="nf-more-note">センターを1番目と数えています。</p>` : ''}
@@ -286,8 +326,17 @@ function draw(data: NogifraFile, body: HTMLElement): void {
   body.querySelector('.nf-more')?.addEventListener('click', () => { shown += PAGE; const y = window.scrollY; draw(data, body); window.scrollTo({ top: y, behavior: 'instant' }); });
   body.querySelectorAll<HTMLElement>('[data-new]').forEach(b => b.addEventListener('click', () => openCard(data, body, data.cards.find(c => c.id === b.dataset.new)!)));
   const list = body.querySelector<HTMLElement>('.nf-list')!;
+  /** 画像を入れ替えた後に、同じ所を見せたまま描き直す */
+  const refresh = () => { if (!list.isConnected) return; const y = window.scrollY; draw(data, body); window.scrollTo({ top: y, behavior: 'instant' }); };
+  list.addEventListener('change', e => {
+    const input = e.target as HTMLInputElement, file = input.files?.[0], box = input.closest<HTMLElement>('.nf-pic');
+    if (file && box) void addPic(box.dataset.pic!, file, refresh);
+    input.value = '';
+  });
   list.addEventListener('click', e => {
     if (back && (e.target as HTMLElement).closest('[data-back]')) { ({ axis, member, type, kind, shown, openKey } = back); back = null; draw(data, body); showOpen(body); return; }
+    const box = (e.target as HTMLElement).closest<HTMLElement>('.nf-pic');
+    if (box) { pressPic(box, e.target as HTMLElement, refresh); return; }
     const mate = (e.target as HTMLElement).closest<HTMLElement>('[data-mate]');
     if (mate) { const all = data.cards.filter(c => c.same === Number(mate.dataset.mate)); openCard(data, body, all.find(c => !c.left) ?? all[0], true); return; }
     const row = (e.target as HTMLElement).closest<HTMLElement>('[data-nf]');
@@ -302,6 +351,16 @@ function draw(data: NogifraFile, body: HTMLElement): void {
     window.scrollBy({ top: now.getBoundingClientRect().top - top, behavior: 'instant' });
     now.focus({ preventScroll: true });
   });
+}
+
+function pressPic(box: HTMLElement, el: HTMLElement, refresh: () => void): void {
+  const id = box.dataset.pic!, b = el.closest<HTMLElement>('button');
+  if (!b) return;
+  if (b.dataset.picWho) { picFor = b.dataset.picWho; refresh(); }
+  else if ('picAdd' in b.dataset) box.querySelector<HTMLInputElement>('[data-pic-file]')!.click();
+  else if ('picCrop' in b.dataset) { const s = sourceOf(id); if (s) void addPic(id, s, refresh, true); }
+  else if ('picOff' in b.dataset) void removePic(id).then(run => { undo = { id, run }; refresh(); });
+  else if ('picUndo' in b.dataset && undo) void undo.run().then(() => { undo = null; refresh(); });
 }
 
 /** 画面を離れる時に、開いたままのメニューを残さない */

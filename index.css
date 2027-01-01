@@ -5541,6 +5541,25 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-fx small::before { content: '・'; }
 .nf-back { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; text-align: left; color: var(--tabbar-accent); cursor: pointer; }
 .nf-back::before { content: ''; flex: none; width: 7px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.nf-face.is-pic { height: 56px; border-radius: 9px; background: none; }
+.nf-face.is-pic img { object-position: 50% 22%; }
+.nf-new .nf-face.is-pic { height: 43px; }
+.nf-pic { margin: 4px 0 10px; }
+.nf-pic button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-right: 16px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--tabbar-accent); cursor: pointer; touch-action: manipulation; }
+.nf-detail .nf-pic p { margin: 0; }
+.nf-pic-own { display: flex; align-items: center; gap: 18px; padding-top: 6px; }
+.nf-pic-own img { flex: 0 1 auto; display: block; width: auto; max-width: 56%; height: auto; max-height: 260px; border-radius: 14px; }
+.nf-pic-own > div { flex: none; display: grid; }
+.nf-pic .nf-pic-who button { margin-right: 14px; font-weight: 500; color: var(--text-secondary); }
+.nf-pic .nf-pic-who button[aria-pressed=true] { font-weight: 700; color: var(--text-primary); }
+.crop p { margin: 0 0 12px; font-size: 13px; color: var(--text-secondary); }
+.crop-stage { position: relative; width: fit-content; margin: 0 auto 16px; overflow: hidden; border-radius: 12px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.crop-stage img { display: block; max-width: 100%; max-height: min(54vh, 560px); pointer-events: none; }
+.crop-box { position: absolute; outline: 2px solid #fff; box-shadow: 0 0 0 999px rgba(8, 6, 24, 0.62); cursor: move; touch-action: none; }
+.crop-box i { position: absolute; width: 44px; height: 44px; }
+.crop-box i::after { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: #fff; }
+.crop-box [data-c=nw] { left: -22px; top: -22px; } .crop-box [data-c=ne] { right: -22px; top: -22px; }
+.crop-box [data-c=sw] { left: -22px; bottom: -22px; } .crop-box [data-c=se] { right: -22px; bottom: -22px; }
 .nf-avoid { margin: 0 0 8px; color: var(--text-primary); }
 .nf-row.is-open { scroll-margin-top: 76px; }
 .nf-mates { display: grid; gap: 2px; margin: 0 -10px 10px; }
@@ -5548,6 +5567,7 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-mates button:active { background: rgba(255, 255, 255, 0.08); }
 .nf-mates b { color: var(--text-primary); }
 .nf-mates .nf-face { width: 34px; height: 34px; }
+.nf-mates .nf-face.is-pic { height: 45px; }
 .nf-mates button > span:nth-child(2) > span { display: block; font-size: 12px; }
 .nf-steps { grid-column: 1 / -1; display: grid; gap: 3px; line-height: 1.6; }
 .nf-steps > span { display: grid; grid-template-columns: 34px 1fr; gap: 10px; }
