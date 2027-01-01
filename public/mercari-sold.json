@@ -1,8 +1,128 @@
 {
-  "updatedAt": "2026-12-31T23:56:38.172Z",
+  "updatedAt": "2027-01-01T05:57:05.337Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m13688598956",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "池田 瑛紗",
+      "price": 3666,
+      "title": "乃木坂46 生写真 ビックリボン池田瑛紗コンプ",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m17797965768",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "岡本 姫奈",
+      "price": 555,
+      "title": "乃木坂46 岡本姫奈 ビックリボン コンプ",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m19737998157",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "柴田 柚菜",
+      "price": 500,
+      "title": "乃木坂46 柴田柚菜 生写真 ビックリボン 大感謝祭 コンプ",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m22027554455",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "矢田 萌華",
+      "price": 777,
+      "title": "乃木坂46 矢田萌華 アウター×スカート コンプ",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m31605174965",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "池田 瑛紗",
+      "price": 9400,
+      "title": "乃木坂46 池田瑛紗 生写真 ダリア 大感謝祭 コンプ",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m40715740617",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "伊藤 理々杏",
+      "price": 444,
+      "title": "乃木坂46 生写真 伊藤理々杏 デニムセットアップ 3種 コンプ",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m42163987770",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "矢田 萌華",
+      "price": 1255,
+      "title": "矢田萌華　乃木坂46　生写真　コンプ　バブーシュカ　真夏の全国ツアー　衣装",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m44503874984",
+      "seriesId": "mercari-2026-10-babushka-comp",
+      "member": "賀喜 遥香",
+      "price": 6222,
+      "title": "賀喜遥香　乃木坂46　生写真　コンプ　バブーシュカ　真夏の全国ツアー　衣装",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m45238096785",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "池田 瑛紗",
+      "price": 3666,
+      "title": "乃木坂46 池田瑛紗　ビックリボン　コンプ　1",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m46374185907",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "森平 麗心",
+      "price": 3000,
+      "title": "の*お様 乃木坂46 森平麗心 生写真 3枚コンプ ダリア",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m48048461138",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "矢田 萌華",
+      "price": 2222,
+      "title": "乃木坂46 生写真　ダリア　ビックリボン　6種コンプ　矢田萌華",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m73816335434",
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "川﨑 桜",
+      "price": 3800,
+      "title": "乃木坂46 川﨑桜 生写真 スペシャル衣装48 コンプ　②",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m76671430893",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "池田 瑛紗",
+      "price": 1999,
+      "title": "乃木坂46 池田瑛紗 生写真 アウタースカート コンプ",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m80321281728",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "賀喜 遥香",
+      "price": 8888,
+      "title": "乃木坂46 賀喜遥香 生写真 ダリア3種コンプ",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
+    {
+      "id": "m95117448060",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "矢田 萌華",
+      "price": 888,
+      "title": "乃木坂46 矢田萌華　アウター×スカート　コンプ　2",
+      "firstSeenAt": "2027-01-01T05:57:05.337Z"
+    },
     {
       "id": "m15424518878",
       "seriesId": "mercari-2026-dahlia-comp",
