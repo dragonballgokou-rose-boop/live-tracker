@@ -156,14 +156,16 @@ console.log('ok');
   const fx = JSON.parse((await import('node:fs')).readFileSync(new URL('../public/nogifra.json', import.meta.url))).fx, keys = new Set(Object.keys(fx));
   for (const [k, v] of Object.entries(fx)) for (const m of v[3]) assert.ok(keys.has(String(m[0])) && String(m[0]) !== k && m[2] && m[3] && !/[①-⑮]|undefined|ライバル|自身の|場合/.test(m[2] + m[3]), `${k} ${m}`);
   console.log('mates ok');
-  const { placeOf, SLOTS } = await import('./nogifra/place.mjs'), at = (c, t) => placeOf(c.said, t)?.[0];
-  assert.equal(at(up, ['buff']), SLOTS[1]); assert.equal(at(bare, ['attack']), SLOTS[0]); assert.equal(at(hit, ['attack']), SLOTS[2]);
+  const { placeOf, SLOTS, BENCH, EITHER } = await import('./nogifra/place.mjs'), at = (c, t) => placeOf(c.said, t)?.[0];
+  assert.equal(at(up, ['buff']), SLOTS[1]); assert.equal(at(bare, ['attack']), SLOTS[0]); assert.equal(at(hit, ['attack']), EITHER);
+  const late = who('あとの人', '[①]ライバルに3回、900%のアピールを行う[②]①の各アピール前、対象の残りHP割合が50%未満の場合、①のアピール倍率が3倍になる', ['attack']), fast = who('先の人', '[①]ライバルに3回、900%のアピールを行う[②]①の各アピール前、対象の残りHP割合が70%以上の場合、①のアピール倍率が3倍になる', ['attack']);
+  assert.equal(at(late, ['attack']), `${BENCH}の上のほう`, 'あとから強いアタックはサポート枠'); assert.equal(at(fast, ['attack']), SLOTS[1], '相手のHPが多いうちが強いアタックはフロント');
   const leak = who('混乱の人', '[①]ライバル5名を3ターンの間「混乱」状態にする\n※混乱:行動後に残りHPの3%分のダメージを受ける', ['disrupt']);
   if (leak.said[0]?.[0].props?.some(p => p.leak)) assert.match(placeOf(leak.said, ['disrupt'])[2], /残りHPの割合/);
-  for (const [k, v] of Object.entries(fx)) { assert.ok(v[5] === 0 || (SLOTS.includes(v[5][0]) && v[5][1] && !/undefined|ライバル|自身の/.test(v[5].join())), `${k} ${v[5]}`); assert.ok(!/場の(?:味方|相手)|(?:味方|相手)が場に/.test(JSON.stringify(v)), `${k} 場のまま`); }
+  for (const [k, v] of Object.entries(fx)) { assert.ok(v[5] === 0 || ([...SLOTS, `${BENCH}の上のほう`, `${BENCH}の下のほう`, EITHER].includes(v[5][0]) && !/倍ので/.test(v[5][1]) && v[5][1] && !/undefined|ライバル|自身の/.test(v[5].join())), `${k} ${v[5]}`); assert.ok(!/場の(?:味方|相手)|(?:味方|相手)が場に/.test(JSON.stringify(v)), `${k} 場のまま`); }
   assert.ok(Object.values(fx).filter(v => v[5]).length > Object.keys(fx).length * 0.9);
   assert.match(placeOf(who('治す人', '[①]残りHP割合が最も低い味方3名のHPを自身のアピール力の50%分回復する', ['heal']).said, ['heal'])[3], /^上のほう。/);
-  assert.equal(placeOf(hit.said, ['attack'])[3], '');
+  assert.match(placeOf(hit.said, ['attack'])[3], /^上のほう。/);
   console.log('place ok');
 }
 {

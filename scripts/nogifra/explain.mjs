@@ -403,7 +403,7 @@ export function tipOf(lines, types) {
     },
     attack() {
       const [a, b] = peaks(lines); if (!a) return;
-      out.push(`${a.k}に使うと、スキル${a.place}のアピールが${a.x}倍です。`);
+      out.push(`${a.k}${/から$/.test(a.k) ? '' : 'に'}使うと、スキル${a.place}のアピールが${a.x}倍です。`);
       if (b && b.k !== a.k) out.push(`${b.k}も、スキル${b.place}が${b.x}倍になります。`);
       const mate = a.mate || b?.mate; if (mate) out.push(mate === 'buff' ? 'バフ型と組ませるのが向いています。' : 'デバフ型と組ませるのが向いています。');
     },
