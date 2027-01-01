@@ -5470,3 +5470,66 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .rate-recent-price small { margin-left: 3px; font-size: 10px; color: var(--text-tertiary); }
 .rate-recent-price.is-up { color: #fbbf24; font-weight: 700; }
 .rate-recent-price.is-down { color: #7cc4ff; }
+
+/* ================================================================
+   乃木フラの目安ランキング（js/views/nogifra.ts）
+   ================================================================ */
+.photos-screen-tabs { margin-bottom: 14px; }
+.nf-lead { margin: 10px 4px 0; font-size: 12px; line-height: 1.6; color: var(--text-secondary); }
+.nf-left { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: -6px 4px 12px; font-size: 14px; color: var(--text-secondary); }
+.nf-dot { flex: none; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; }
+.nf-new { padding: 12px 14px 6px; margin-bottom: 12px; }
+.nf-new h3 { margin: 0 0 4px; font-size: 13px; font-weight: 700; }
+.nf-new button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 0; text-align: left; color: var(--text-primary); font-size: 13px; }
+.nf-new time { flex: none; width: 40px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.nf-new span { flex: 1; min-width: 0; line-height: 1.5; }
+.nf-new b { margin-right: 8px; }
+.nf-new em { flex: none; font-style: normal; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.nf-list { padding: 0; overflow: hidden; }
+.nf-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 9px 14px 9px 10px; text-align: left; color: var(--text-primary); border-bottom: 1px solid var(--border-color); touch-action: manipulation; }
+.nf-row:last-child { border-bottom: 0; }
+.nf-row.is-open { background: rgba(255, 255, 255, 0.06); border-bottom-color: transparent; }
+.nf-place { flex: none; width: 25px; text-align: right; font-size: 13px; font-weight: 700; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.nf-face { position: relative; flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; font-size: 15px; font-weight: 700; color: rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.12); background: color-mix(in srgb, var(--c) 38%, #1b1730); }
+.nf-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.nf-face img[hidden] { display: none; }
+.nf-new .nf-face { flex: none; width: 32px; height: 32px; font-size: 12px; }
+.nf-mode { margin: 0 2px 12px; font-size: 13px; line-height: 1.65; color: var(--text-secondary); }
+.nf-mode h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 2px; font-size: 15px; color: var(--text-primary); }
+.nf-mode h3 span { padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fcd34d; background: rgba(252, 211, 77, 0.14); }
+.nf-mode h3 .is-ok { color: #86efac; background: rgba(134, 239, 172, 0.14); }
+.nf-mode p { margin: 0 0 4px; }
+.nf-modes { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.nf-modes b { margin-left: 5px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.nf-name { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.nf-name b { font-size: 14px; font-weight: 700; }
+.nf-name small { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.nf-name > span { font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
+.nf-name > span .nf-dot + .nf-dot { margin-left: -2px; }
+.nf-score { flex: none; display: grid; justify-items: end; gap: 3px; font-size: 17px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.nf-score small { margin-left: 2px; font-size: 11px; font-weight: 500; color: var(--text-tertiary); }
+.nf-detail { padding: 2px 14px 14px 46px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); background: rgba(255, 255, 255, 0.06); border-bottom: 1px solid var(--border-color); }
+.nf-detail p { margin: 0 0 10px; }
+.nf-who { display: inline-block; margin-right: 8px; white-space: nowrap; }
+.nf-detail dl { margin: 0 0 10px; display: grid; gap: 4px; }
+.nf-detail dl div { display: grid; grid-template-columns: 34px 1fr 28px; align-items: center; gap: 8px; }
+.nf-detail dd { margin: 0; }
+.nf-detail dd:nth-child(2) { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+.nf-detail dd i { display: block; height: 100%; border-radius: 3px; background: var(--tabbar-accent); }
+.nf-detail dd:last-child { text-align: right; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.nf-detail ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.nf-detail li b { display: block; color: var(--text-primary); }
+.nf-detail li small { display: block; font-size: 12px; color: var(--text-tertiary); }
+.nf-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.nf-tags span { padding: 2px 9px; border-radius: 999px; font-size: 12px; background: rgba(255, 255, 255, 0.09); }
+.nf-detail .nf-part { color: #fcd34d; }
+.nf-detail a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 700; color: var(--tabbar-accent); text-decoration: none; }
+.nf-none { padding: 24px; margin: 0; text-align: center; font-size: 13px; color: var(--text-tertiary); }
+.nf-more { width: 100%; min-height: 48px; margin-top: 12px; }
+.nf-rule { margin: 16px 4px 0; font-size: 13px; line-height: 1.7; color: var(--text-secondary); }
+.nf-rule summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--text-primary); cursor: pointer; }
+.nf-rule ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.nf-rule b { margin-right: 8px; color: var(--text-primary); }
+.nf-rule p { margin: 0 0 8px; }
+.nf-source { margin: 10px 4px 0; font-size: 12px; line-height: 1.6; color: var(--text-tertiary); }
+.nf-source a { color: var(--text-secondary); }

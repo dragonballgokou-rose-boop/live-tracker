@@ -1,0 +1,223 @@
+// ============================================
+// Nogifra View — 乃木坂的フラクタルの「目安の強さ」ランキング（生写真の画面の中の切り替え）
+// ============================================
+//
+// public/nogifra.json（scripts/nogifra/build.mjs が1日1回つくる）を並べる。
+// 点は、カードの効果の文面から数えた目安。実戦の強さではないので、画面でもそう書く。
+// 効果の文面は載せず、元の図鑑のそのカードのページへ案内する。
+
+import { fetchOfficialMembers } from '../officialMembers.js';
+import { glassPickHtml, bindGlassPick, closeGlassMenu, type Pick } from '../components/GlassMenu.js';
+
+/**
+ * 乃木フラの画面を出すか。図鑑の作者から取り下げを頼まれたら、ここを false にして public/nogifra.json を消す。
+ * 切り替えごと消え、自動の取り込み（scripts/nogifra/build.mjs）もここを見て止まる。
+ */
+export const SHOW_NOGIFRA = true;
+
+type Role = 'attack' | 'defense' | 'support' | 'disrupt';
+type Mode = 'challenge' | 'produce' | 'match' | 'tour' | 'encore';
+type Axis = 'total' | Role | Mode;
+interface Card {
+  id: string; name: string; costume: string; type: '努力' | '感謝' | '笑顔'; tier: string; added: string; left?: boolean; same: number;
+  score: Record<Axis, number>; skills: [plain: number, full: number, targets: number, hits: number][]; up: number; hp: number; tags: string[]; part?: number;
+}
+interface NogifraFile { updatedAt: string; source: { name: string; url: string }; cards: Card[]; }
+
+const ROLES: [Role, string][] = [['attack', '攻め'], ['defense', '守り'], ['support', '支え'], ['disrupt', '妨害']];
+/** 遊び方ごとの見方。重さは scripts/nogifra/score.mjs の MODES とそろえる */
+const MODES: { id: Mode; label: string; sub: string; state: string; rule: string; weight: string }[] = [
+  { id: 'challenge', label: 'チャレンジ', sub: '1人に集中する力', state: 'ルール未確認',
+    rule: 'ステージごとに、CPUのチームを倒して進みます。2021年の攻略サイトの説明で、今のルールは確かめられていません。', weight: '1〜2人へのアピール45、守り25、支え20、妨害10' },
+  { id: 'produce', label: 'プロデュース', sub: '大人数を続けて倒す力', state: 'ルール未確認',
+    rule: 'ふだんの自動で進むライブです。2021年の攻略サイトの説明で、今のルールは確かめられていません。', weight: '3人以上へのアピール60、攻め20、長くもつ力20' },
+  { id: 'match', label: 'お見立て会', sub: '人のチームに撃ち勝つ力', state: 'ルール未確認',
+    rule: 'ほかの人のチームと自動で戦います。2021年の攻略サイトの説明で、今のルールは確かめられていません。', weight: '攻め35、妨害35、守り30' },
+  { id: 'tour', label: '対抗ツアー', sub: '連戦で長くもつ力', state: '一部だけ確認',
+    rule: '会場入り1回ごとに、復活や無効化の回数が戻ります（カードの効果の文で確認）。勝っても傷が残る連戦というのは、2021年の攻略サイトの説明です。', weight: '長くもつ力45、守り25、3人以上へのアピール20、妨害10' },
+  { id: 'encore', label: 'アンコールライブ', sub: 'HPを残して進む力', state: 'ルール確認済み',
+    rule: 'ライブが終わってもHPとSPが引き継がれ、その状態で全ステージのクリアを目指します（公式のお知らせ、2024年9月）。', weight: '長くもつ力40、支え30、守り15、攻め15' },
+];
+const LABEL: Record<Axis, string> = Object.fromEntries([['total', '総合'], ...ROLES, ...MODES.map(m => [m.id, m.label])]) as Record<Axis, string>;
+const AXIS_SUB: Record<'total' | Role, string> = { total: '得意な役割を重く数える', attack: 'アピールの大きさ', defense: '倒れにくさ', support: '味方の回復と強化', disrupt: '相手を弱める、止める' };
+const TYPE_COLOR: Record<Card['type'], string> = { 努力: '#f87171', 感謝: '#a78bfa', 笑顔: '#fbbf24' };
+const PAGE = 30;
+/** 図鑑をまとめて入れていた日（8月〜10月）は、カードが出た日と関係ないので「新しく入った」に出さない */
+const DAILY_FROM = '2026-10-13';
+
+let axis: Axis = 'total';
+let member = '';
+let type = '';
+let withLeft = false;
+let shown = PAGE;
+let openKey: string | null = null;
+let cache: NogifraFile | null = null;
+/** 公式サイトの顔写真（アプリのほかの画面と同じ、公式のアドレスから出す）。カードの絵は、ゲームの配信ガイドラインで使えない */
+let faces = new Map<string, string>();
+
+const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const md = (d: string) => { const [, m, day] = d.split('-').map(Number); return `${m}/${day}`; };
+const pct = (n: number) => `${n.toLocaleString('ja-JP')}%`;
+
+/** 全カードの中での順位で段を分ける。上から3%、10%、30%、60% */
+function rankOf(share: number): { label: string; cls: string } {
+  if (share < 0.03) return { label: 'S+', cls: 'rank-s' };
+  if (share < 0.10) return { label: 'S', cls: 'rank-s' };
+  if (share < 0.30) return { label: 'A', cls: 'rank-a' };
+  if (share < 0.60) return { label: 'B', cls: 'rank-b' };
+  return { label: 'C', cls: 'rank-c' };
+}
+
+interface Row { key: string; cards: Card[]; place: number; share: number; }
+
+/** 効果が同じカードは1行にまとめ、点の高い順に並べる。同じ点は同じ順位 */
+export function rowsFor(cards: Card[], by: Axis, filter: { member?: string; type?: string; withLeft?: boolean }): Row[] {
+  const groups = new Map<number, Card[]>();
+  for (const c of cards) if (c.score[by] > 0 && (filter.withLeft || !c.left || c.name === filter.member)) groups.set(c.same, [...(groups.get(c.same) ?? []), c]);
+  const sorted = [...groups.values()].sort((a, b) => b[0].score[by] - a[0].score[by] || b[0].added.localeCompare(a[0].added));
+  let place = 0, last = NaN;
+  return sorted
+    .map((g, i) => {
+      if (g[0].score[by] !== last) { place = i + 1; last = g[0].score[by]; }
+      return { key: String(g[0].same), cards: g, place, share: (place - 1) / sorted.length };
+    })
+    .map(r => ({ ...r, cards: r.cards.filter(c => (!filter.member || c.name === filter.member) && (!filter.type || c.type === filter.type)) }))
+    .filter(r => r.cards.length);
+}
+
+async function load(): Promise<NogifraFile | null> {
+  if (cache) return cache;
+  try {
+    const res = await fetch(`./nogifra.json?v=${Date.now()}`, { cache: 'no-store' });
+    if (res.ok) cache = await res.json() as NogifraFile;
+  } catch { /* 下で案内する */ }
+  return cache;
+}
+
+export async function renderNogifra(body: HTMLElement): Promise<void> {
+  const [data, official] = await Promise.all([load(), fetchOfficialMembers().catch(() => null)]);
+  if (official) faces = new Map(official.members.filter(m => m.group === 'nogi' && m.name && m.imgUrl).map(m => [m.name!.replace(/\s/g, ''), m.imgUrl!]));
+  if (!body.isConnected) return;
+  if (!data) {
+    body.innerHTML = '<div class="card" style="padding:20px;text-align:center;color:var(--text-tertiary);">カードのデータを読めませんでした。<br>時間をおいて開き直してください。</div>';
+    return;
+  }
+  shown = PAGE;
+  openKey = null;
+  draw(data, body);
+}
+
+const dot = (t: Card['type']) => `<i class="nf-dot" style="background:${TYPE_COLOR[t]}"></i>`;
+
+/** 顔写真。読めない時は名前の頭の字が見える */
+function faceHtml(c: Card): string {
+  const url = faces.get(c.name);
+  return `<span class="nf-face" style="--c:${TYPE_COLOR[c.type]}" aria-hidden="true">${esc(c.name.slice(0, 1))}${url ? `<img src="${esc(url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</span>`;
+}
+/** 読めなかった写真は見せない */
+const watchFaces = (el: HTMLElement) => el.querySelectorAll<HTMLImageElement>('.nf-face img').forEach(i => i.addEventListener('error', () => { i.hidden = true; }));
+
+function nameOf(r: Row): string {
+  const [c] = r.cards;
+  return r.cards.length > 1 ? `${esc(c.name)} <small>ほか${r.cards.length - 1}人</small>` : esc(c.name);
+}
+
+function rowHtml(r: Row): string {
+  const [c] = r.cards, rank = rankOf(r.share), open = openKey === r.key;
+  const types = [...new Set(r.cards.map(x => x.type))];
+  return `
+    <button type="button" class="nf-row${open ? ' is-open' : ''}" data-nf="${r.key}" aria-expanded="${open}">
+      <span class="nf-place">${r.place}</span>
+      ${faceHtml(c)}
+      <span class="nf-name"><b>${nameOf(r)}</b><span>${types.map(dot).join('')}${esc(c.costume)}${c.tier === 'UR' ? '・UR' : ''}</span></span>
+      <span class="nf-score"><span class="rate-rank-badge ${rank.cls}">${rank.label}</span><span>${Math.round(c.score[axis])}<small>点</small></span></span>
+    </button>
+    ${open ? detailHtml(r) : ''}`;
+}
+
+function detailHtml(r: Row): string {
+  const [c] = r.cards;
+  const skill = ([plain, full, targets, hits]: Card['skills'][number], i: number) => `<li><b>スキル${i + 1}</b>${!full ? 'アピールなし（支えや守りの効果）'
+    : `アピール合計 ${pct(plain)}${full > plain ? `、条件がそろうと最大 ${pct(full)}` : ''}<small>${targets > 1 ? `最大${targets}人に` : '1人に'}${hits > 1 ? `、${hits}回` : ''}</small>`}</li>`;
+  return `
+    <div class="nf-detail">
+      ${r.cards.length > 1 ? `<p>効果が同じ${r.cards.length}人: ${r.cards.map(x => `<span class="nf-who">${dot(x.type)}${esc(x.name)}</span>`).join(' ')}</p>` : ''}
+      <dl>${ROLES.map(([k, label]) => `<div><dt>${label}</dt><dd><i style="width:${Math.max(1, Math.round(c.score[k]))}%"></i></dd><dd>${Math.round(c.score[k])}</dd></div>`).join('')}</dl>
+      <p class="nf-modes">${MODES.map(m => `<span>${m.label}<b>${Math.round(c.score[m.id])}</b></span>`).join('')}</p>
+      <ul>${c.skills.map(skill).join('')}</ul>
+      ${c.tags.length ? `<p class="nf-tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
+      ${c.part ? '<p class="nf-part">数えられなかった効果があります。点は確かめ中です。</p>' : ''}
+      ${r.cards.slice(0, 1).map(x => `<a href="${esc(cache!.source.url)}c/${esc(x.id)}/" target="_blank" rel="noopener">効果の全文を図鑑で見る</a>`).join('')}
+    </div>`;
+}
+
+function draw(data: NogifraFile, body: HTMLElement): void {
+  const rows = rowsFor(data.cards, axis, { member, type, withLeft });
+  const names = [...new Map(data.cards.filter(c => withLeft || !c.left || c.name === member).map(c => [c.name, c])).keys()];
+  const count = (n: string) => data.cards.filter(c => c.name === n).length;
+  const picks: Pick[] = [
+    { id: 'nf-axis', label: '見方', allLabel: '', selected: [axis], options: [
+      ...([['total', '総合'], ...ROLES] as ['total' | Role, string][]).map(([k, label]) => ({ value: k, label, sub: AXIS_SUB[k], group: '役割' })),
+      ...MODES.map(m => ({ value: m.id, label: m.label, sub: m.sub, group: '遊び方' })),
+    ], onChange: ([v]) => { axis = (v ?? 'total') as Axis; again(); } },
+    { id: 'nf-member', label: 'メンバー', allLabel: '全員', selected: member ? [member] : [], options: names.map(n => ({ value: n, label: n, note: `${count(n)}枚` })), onChange: ([v]) => { member = v ?? ''; again(); } },
+    { id: 'nf-type', label: 'タイプ', allLabel: 'すべて', selected: type ? [type] : [], options: (Object.keys(TYPE_COLOR) as Card['type'][]).map(t => ({ value: t, label: t, color: TYPE_COLOR[t] })), onChange: ([v]) => { type = v ?? ''; again(); } },
+  ];
+  const again = () => { shown = PAGE; openKey = null; draw(data, body); };
+  const all = rowsFor(data.cards, axis, { withLeft });
+  const fresh = data.cards.filter(c => c.added > DAILY_FROM).sort((a, b) => b.added.localeCompare(a.added)).slice(0, 3);
+  const d = new Date(data.updatedAt), mode = MODES.find(m => m.id === axis);
+
+  body.innerHTML = `
+    <p class="nf-lead">効果の文面から数えた目安の点です。実戦の強さとは違うことがあります。</p>
+    <div class="glass-picks">${picks.map(glassPickHtml).join('')}</div>
+    ${mode ? `<section class="nf-mode"><h3>${mode.label}<span class="${mode.id === 'encore' ? 'is-ok' : ''}">${mode.state}</span></h3><p>${mode.rule}</p><p>点の重さ（ルールからの見立て）: ${mode.weight}</p></section>` : ''}
+    <label class="nf-left"><span>卒業したメンバーも出す</span><span class="glass-switch"><input type="checkbox" id="nf-left"${withLeft ? ' checked' : ''}><i></i></span></label>
+    ${!member && !type ? `
+      <section class="card nf-new">
+        <h3>新しく入ったカード</h3>
+        ${fresh.map(c => { const r = all.find(x => x.key === String(c.same)); return `
+          <button type="button" data-new="${esc(c.id)}"><time>${md(c.added)}</time>${faceHtml(c)}<span><b>${esc(c.name)}</b>${dot(c.type)}${esc(c.costume)}</span>${r ? `<em>${LABEL[axis]} ${r.place}位</em>` : '<em>効果なし</em>'}</button>`; }).join('')}
+      </section>` : ''}
+    <div class="card photos-list-card nf-list">
+      ${rows.slice(0, shown).map(rowHtml).join('') || '<p class="nf-none">当てはまるカードがありません。</p>'}
+    </div>
+    ${rows.length > shown ? `<button type="button" class="btn btn-secondary nf-more">続きを見る（残り${rows.length - shown}）</button>` : ''}
+    <details class="nf-rule">
+      <summary>点の付け方</summary>
+      <ul>
+        <li><b>攻め</b>アピール倍率×回数×人数。条件なしの値と、条件が全部そろった値の間をとります。</li>
+        <li><b>守り</b>HPの上がり幅、受けるアピールの減り方、復活や無効化の回数、自動回復。</li>
+        <li><b>支え</b>味方の回復、強化、不調の解除を、人数とターン数で。</li>
+        <li><b>妨害</b>相手を弱める、動きを止める、強化を消す効果を、人数とターン数と確率で。</li>
+        <li><b>遊び方</b>上の点に、1〜2人へのアピール、3人以上へのアピール、長くもつ力（復活、無効化、回復）を加え、ルールに合わせて重さを変えています。</li>
+        <li><b>総合</b>得意な役割から順に 60・25・10・5 の重さで足します。</li>
+      </ul>
+      <p>それぞれ、全${data.cards.length}枚の中での位置を0〜100点にしています。会心、命中、反射、耐性、SP、育て具合、編成の相性は数えていません。固定値の上乗せは、ゲームの計算式が公開されていないので仮の重さです。</p>
+      <p>キミプロライブ、フラクタルライブ、メンバー育成ライブ、軍団ライブは、どの効果が点になるかを確かめられなかったので、順位を出していません。</p>
+      <p>S+は上から3%、Sは10%、Aは30%、Bは60%まで。</p>
+    </details>
+    <p class="nf-source">データ: <a href="${esc(data.source.url)}" target="_blank" rel="noopener">${esc(data.source.name)}</a>（個人制作・非公式）。LRを中心に${data.cards.length}枚、${d.getMonth() + 1}/${d.getDate()}に更新。読み取りの誤りが含まれることがあります。顔写真は乃木坂46公式サイトの物です。</p>`;
+  watchFaces(body);
+
+  picks.forEach(bindGlassPick);
+  body.querySelector<HTMLInputElement>('#nf-left')!.addEventListener('change', e => { withLeft = (e.target as HTMLInputElement).checked; if (!withLeft && member && data.cards.some(c => c.name === member && c.left)) member = ''; again(); });
+  body.querySelector('.nf-more')?.addEventListener('click', () => { shown += PAGE; const y = window.scrollY; draw(data, body); window.scrollTo({ top: y, behavior: 'instant' }); });
+  body.querySelectorAll<HTMLElement>('[data-new]').forEach(b => b.addEventListener('click', () => { member = data.cards.find(c => c.id === b.dataset.new)!.name; shown = PAGE; openKey = String(data.cards.find(c => c.id === b.dataset.new)!.same); draw(data, body); }));
+  const list = body.querySelector<HTMLElement>('.nf-list')!;
+  list.addEventListener('click', e => {
+    const row = (e.target as HTMLElement).closest<HTMLElement>('[data-nf]');
+    if (!row) return;
+    // 押した行は画面の上で動かさない。前に開いていた行だけ閉じる
+    const top = row.getBoundingClientRect().top, key = row.dataset.nf!;
+    openKey = openKey === key ? null : key;
+    list.innerHTML = rows.slice(0, shown).map(rowHtml).join('');
+    watchFaces(list);
+    const now = list.querySelector<HTMLElement>(`[data-nf="${key}"]`)!;
+    window.scrollBy({ top: now.getBoundingClientRect().top - top, behavior: 'instant' });
+    now.focus({ preventScroll: true });
+  });
+}
+
+/** 画面を離れる時に、開いたままのメニューを残さない */
+export const leaveNogifra = closeGlassMenu;

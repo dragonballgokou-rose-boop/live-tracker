@@ -1,0 +1,49 @@
+name: Update Nogifra Cards
+
+on:
+  schedule:
+    # 毎日 06:40 と 21:40 JST。新しいカードは夕方に出て、図鑑にはその夜から数日で載る
+    - cron: '40 21 * * *'
+    - cron: '40 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-nogifra.yml'
+      - 'scripts/nogifra/**'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Test
+        run: node scripts/test-nogifra.mjs
+      - name: Build
+        run: node scripts/nogifra/build.mjs
+      - name: Commit if changed
+        id: commit
+        run: |
+          if git diff --quiet -- public/nogifra.json; then echo "No changes"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/nogifra.json
+          git commit -m "chore: update nogifra cards (auto)"
+          git pull --rebase -q origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger Pages deploy
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main -R "${{ github.repository }}"

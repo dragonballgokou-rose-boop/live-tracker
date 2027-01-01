@@ -15,6 +15,7 @@ import {
   upsertRate, createSeries,
 } from '../photoRatesUser.js';
 import { fetchOfficialMembers } from '../officialMembers.js';
+import { renderNogifra, leaveNogifra, SHOW_NOGIFRA } from './nogifra.js';
 import type { OfficialMember } from '../types.js';
 
 // ── 型（ローカル参照用） ─────────────────────────────────────
@@ -45,6 +46,21 @@ interface RatesFile {
   series: SeriesEntry[];
 }
 type Rank = 'S+' | 'S' | 'S-' | 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C';
+
+/** 生写真の画面の中の切り替え。乃木フラは js/views/nogifra.ts */
+let screen: 'photos' | 'nogifra' = 'photos';
+const screenTabs = () => !SHOW_NOGIFRA ? '' : `
+  <div class="event-type-tabs photos-screen-tabs" role="tablist" aria-label="画面">
+    ${([['photos', '生写真'], ['nogifra', '乃木フラ']] as const).map(([k, label]) => `<button type="button" role="tab" aria-selected="${screen === k}" data-screen="${k}" class="event-type-tab${screen === k ? ' active' : ''}">${label}</button>`).join('')}
+  </div>`;
+function bindScreenTabs(content: HTMLElement): void {
+  content.querySelectorAll<HTMLElement>('[data-screen]').forEach(b => b.addEventListener('click', () => {
+    if (screen === b.dataset.screen) return;
+    screen = b.dataset.screen as typeof screen;
+    leaveNogifra();
+    void renderPhotos();
+  }));
+}
 
 // ── State ──────────────────────────────────────────────────────
 /** null = すべてのシリーズ、undefined = まだ選んでいない（いちばん新しい生写真で開く） */
@@ -211,8 +227,16 @@ export async function renderPhotos(): Promise<void> {
   // 画面を開くたびに、いちばん新しい生写真で開く（「すべてのシリーズ」はメニューに残す）
   activeSeriesFilter = undefined;
 
+  if (SHOW_NOGIFRA && screen === 'nogifra') {
+    content.innerHTML = `<section class="photos-section">${screenTabs()}<div id="nogifra-body"><div style="text-align:center;padding:40px 0;color:var(--text-tertiary);font-size:13px;">読み込み中...</div></div></section>`;
+    bindScreenTabs(content);
+    await renderNogifra(document.getElementById('nogifra-body')!);
+    return;
+  }
+
   content.innerHTML = `
     <section class="photos-section">
+      ${screenTabs()}
       <div class="card" style="padding:16px;margin-bottom:14px;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -228,6 +252,7 @@ export async function renderPhotos(): Promise<void> {
       </div>
     </section>
   `;
+  bindScreenTabs(content);
 
   // 公式メンバー一覧（編集 UI のメンバー picker 用）— 失敗しても本体は表示する
   try {
