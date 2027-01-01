@@ -65,12 +65,13 @@ function fixedTop(s, u, note, turnCap) {
   return Math.max(one, cap || one * (/ターン数/.test(s) ? turnCap || MANY : MANY));
 }
 
-/** 割合で削る力がいちばん効くチャレンジは、相手が少人数（攻略サイトの説明、2021年）。大人数への効果も2人分までで数える */
-const FEW = 2;
+/** 割合で削る力がいちばん効くチャレンジは、相手が2〜3人で、節目だけ5人くらい（遊んでいる人の話、2027年1月）。大人数への効果も3人分までで数える */
+const FEW = 3;
+/** 相手のフロントの人数。ふつうは6人。チャレンジの点を数える時だけ3人にする */
+let FRONT = 6;
 /** 相手のHPの割合で乗る分（%）。続けて書いてある上限（HP上限の4%分まで）があれば、いちばん多い場合はその値 */
 function cutOf(s) {
-  const few = /人数が少ないほど/.test(s);
-  const body = s.replace(/[（(][^）)]*[）)]/g, '').replace(/(\d+(?:\.\d+)?)[~〜](\d+(?:\.\d+)?)%/g, few ? '$2%' : '$&');
+  const body = s.replace(/[（(][^）)]*[）)]/g, ''); // 「人数が少ないほど 3〜7%」は、3人なら真ん中くらい
   const one = grab(new RegExp(`対象のHP上限の?${N}%`), body) + grab(new RegExp(`対象の残りHPの?${N}%`), body) / 2;
   const cap = one && /×(?:[①-⑮]の)?(?:アピール)?対象のHP上限/.test(body) ? grab(new RegExp(`対象のHP上限の?${N}%分?まで`), s) : 0;
   return { one, top: Math.max(one, cap) };
@@ -139,7 +140,7 @@ function readSkill(text, states, u, turnCap = 0) {
   steps = steps.length > 1 ? steps.slice(1).reduce((a, s, i, all) => (i % 2 ? a : [...a, { mark: s, t: all[i + 1].trim() }]), []) : [{ mark: '①', t: body.trim() }];
   steps = steps.flatMap(split2);
   const hit = {};            // mark → 攻撃
-  const r = { plain: 0, full: 0, heal: 0, buff: 0, disrupt: 0, self: [], targets: 1, hits: 0, unknown: 0, steps: steps.length, tags: new Set(), multi: false, leak: 0, rate: 0, bonus: 0 };
+  const r = { plain: 0, full: 0, heal: 0, buff: 0, disrupt: 0, self: [], targets: 1, hits: 0, unknown: 0, steps: steps.length, tags: new Set(), multi: false, shots: 0, leak: 0, rate: 0, bonus: 0 };
   const targetsOf = {}, branch = new Set(), alias = {}, given = {};
   let again = 1;
 
@@ -169,17 +170,17 @@ function readSkill(text, states, u, turnCap = 0) {
       const vary = /をアピール回数として/.test(main); // 回数が、会心や解除の回数で決まる。0回のこともあるので、条件つきと同じに数える
       const src = vary && hit[(main.match(/[①-⑮]/) || t.match(/[①-⑮]/) || [])[0]];
       const times = vary ? grab(/最大で?(\d+)回/, t) || Math.min(8, Math.max(0, grab(/「(\d)-/, t) - 1) || (src ? src.people * src.times : 1)) : (grab(/に(\d+)回/, main) || 1) * (from ? from.people * from.times : 1);
-      const few = x => (/人数が少ないほど/.test(t) && people > 2 ? x.replace(/[~〜]\d+(?:\.\d+)?%/g, '%') : x);
+      const few = x => (/人数が少ないほど/.test(t) && Math.min(people, FRONT) > 3 ? x.replace(/[~〜]\d+(?:\.\d+)?%/g, '%') : x);
       const own = few(main.replace(pct ? pct[0] : '', ''));
       const f = only || pct ? fixedOf(own, u, t) : 0;
-      const a = { m: pct ? range(few(pct[1] + '%').replace('%', '')) : 0, f: f + (relFix ? grab(new RegExp(`自身の最大アピールの?${N}%まで`), t) : 0), people: Math.min(6, people), times, mul: 1, fmul: 1, add: 0, extra: only || pct ? fixedTop(own, u, t, turnCap) - f : 0, extraMul: 1, more: 0, redo: 1, redoMul: 1, step: 0, relMul: 1, relTop: 0, low: 0, dots: [], follow: from, cond: conditional || vary, half, rel: rel ? range(rel[1]) / 100 : 0, cut: cutOf(t.slice(cond ? t.indexOf('場合、') + 3 : 0)).one, cutMore: 0 };
+      const a = { m: pct ? range(few(pct[1] + '%').replace('%', '')) : 0, f: f + (relFix ? grab(new RegExp(`自身の最大アピールの?${N}%まで`), t) : 0), people: Math.min(FRONT, people), times, mul: 1, fmul: 1, add: 0, extra: only || pct ? fixedTop(own, u, t, turnCap) - f : 0, extraMul: 1, more: 0, redo: 1, redoMul: 1, step: 0, relMul: 1, relTop: 0, low: 0, dots: [], follow: from, cond: conditional || vary, half, rel: rel ? range(rel[1]) / 100 : 0, cut: cutOf(t.slice(cond ? t.indexOf('場合、') + 3 : 0)).one, cutMore: 0 };
       { const c = cutOf(t.slice(cond ? t.indexOf('場合、') + 3 : 0)); a.cutMore = c.top - c.one; }
       // 「回数×600%の倍率を上乗せした」
       const plus = main.match(new RegExp(`×${N}%の倍率を上乗せ`));
       if (plus) a.add = grab(/上乗せは最大(\d+)%/, t) || range(plus[1]) * MANY;
       // ランダムな相手に何回も当てる時、当たる人数の見込み
       const same = /最大アピールが最も|割合が最も低い|ディフェンスが最も|対象を変更せず/.test(t) && !/選び直す/.test(t);
-      a.distinct = same ? a.people : 6 * (1 - (1 - a.people / 6) ** Math.min(times, 12));
+      a.distinct = same ? a.people : FRONT * (1 - (1 - a.people / FRONT) ** Math.min(times, 12));
       hit[mark] = a; targetsOf[mark] = a.people; known = true;
     }
     if (/自身の[^「]*会心|必ず会心|会心アピールになる/.test(main) && !/倍率が[^、]*になる$/.test(main)) { const c = critOf(main + (t.match(/[（(][^）)]*会心[^）)]*[）)]/) || [''])[0]); const k = conditional ? 0.5 : 1; r.rate += k * c.rate; r.bonus += k * c.bonus; known = true; }
@@ -206,7 +207,7 @@ function readSkill(text, states, u, turnCap = 0) {
         else if (/合計アピールの?\d+%分?を固定値/.test(main)) { const k = a.times * grab(new RegExp(`合計アピールの?${N}%`), main) / 100; if (/再度/.test(main)) a.redoMul *= 1 + k; else again += k; known = true; } // くり返しの時だけ、合計の10%などが毎回乗る
         else if (/上乗せ(?:する|し)/.test(main)) { a.extra += fixedTop(main, u, t, turnCap); a.cutMore += cutOf(t).top; known = true; }
         if (/アピール回数/.test(main)) { a.more += grab(/最大で?(\d+)回/, t) || grab(/(\d+)回増加/, main) || 1; known = true; }
-        if (new RegExp(`${k}(?:と[①-⑮])?の(?:各)?(?:アピール)?対象(?:人数)?[がを].*名増加`).test(main) && hit[k]) { a.people0 ??= a.people; a.people = Math.min(6, a.people + (grab(/最大で?(\d+)名/, t) || grab(/(\d+)名増加/, main) || 1)); known = true; }
+        if (new RegExp(`${k}(?:と[①-⑮])?の(?:各)?(?:アピール)?対象(?:人数)?[がを].*名増加`).test(main) && hit[k]) { a.people0 ??= a.people; a.people = Math.min(FRONT, a.people + (grab(/最大で?(\d+)名/, t) || grab(/(\d+)名増加/, main) || 1)); known = true; }
       }
     }
     if (ref && !hit[mark] && !alias[mark]) { const a = hit[ref] || alias[ref]; if (a) alias[mark] = a; }
@@ -226,7 +227,7 @@ function readSkill(text, states, u, turnCap = 0) {
       }
       if (!last) return ref && hit[ref] ? { side: 'rival', n: targetsOf[ref] } : { side: 'self', n: 1 };
       if (last[1]) return { side: 'ally', n: num(last[1]) };
-      if (last[2]) return { side: 'rival', n: num(last[2]) };
+      if (last[2]) return { side: 'rival', n: Math.min(FRONT, num(last[2])) };
       if (last[0] === '味方') return { side: 'ally', n: /人数とし[てた]|人数」を効果人数|させた数だけ/.test(t) ? (grab(/最大(?:人数は)?(\d+)[名人]/, t) || MANY * 2) / 2 : 1 }; // 人数が回数で決まる時は、最大の半分
       if (last[0] === 'ライバル') return { side: 'rival', n: 1 };
       if (/対象/.test(last[0])) { const p = sides[ref] || { side: 'rival', n: targetsOf[ref] || 1 }; return p.side === 'rival' ? spread(p, hit[ref] || hit[mark]) : p; }
@@ -339,6 +340,7 @@ function readSkill(text, states, u, turnCap = 0) {
     if (!a.cond) cut.plain += c0 * a.half;
     cut.full += c1 * a.half;
     r.hits += a.times;
+    if (!a.cond) r.shots += base * a.times;
     r.targets = Math.max(r.targets, a.people);
   }
   plainSum += dot.plain; fullSum += dot.full;
@@ -352,7 +354,11 @@ function readSkill(text, states, u, turnCap = 0) {
 }
 let sides = {};
 
-export function scoreCard(card, u = UNITS) {
+export function scoreCard(card, u = UNITS, front = 6) {
+  FRONT = front;
+  try { return countCard(card, u); } finally { FRONT = 6; }
+}
+function countCard(card, u) {
   const passive = card.passive.flatMap(p => p.effect);
   const ptext = passive.join('\n');
   const pstates = readStates(ptext);
@@ -383,7 +389,15 @@ export function scoreCard(card, u = UNITS) {
     for (const x of m[2].matchAll(/「([^」]+)」/g)) self.push({ name: x[1], turns: num(m[1]), w: /ライブ開始時/.test(e) || /^自身を/.test(e) ? 1 : 0.5, s: pstates[x[1]] || ONE });
   }
   // 「自身のアピールのたびにターン数を+1」する状態は、始めのターン数と上限（6ターンまでで見る）の真ん中だけ続くとみなす
-  for (const x of self) { const e = passive.find(e => !/^※/.test(e) && new RegExp(`自身の「?${x.name}」?(?:状態)?のターン数を\\+`).test(e)); if (e) x.turns = Math.max(x.turns, (Math.min(x.turns, 6) + Math.min(6, grab(/上限は(\d+)ターン/, e) || 6)) / 2); }
+  // ただし、1回の行動で何人にも（何回も）当てるカードは、1ターンで減る分より多くのびるので、上限まで続くとみなす。
+  // のびる見込み: 当てる数 × 条件に合う見込み（能力値が相手以上は半分、会心は4分の1） × のびるターン数
+  const shots = skills.reduce((a, s) => a + s.shots, 0) / skills.length;
+  for (const x of self) {
+    const e = passive.find(e => !/^※/.test(e) && new RegExp(`自身の「?${x.name}」?(?:状態)?のターン数を\\+`).test(e)); if (!e) continue;
+    const most = Math.min(6, grab(/上限は(\d+)ターン/, e) || 6), own = /自身の各アピール/.test(e);
+    const grows = own ? shots * (/会心アピールの場合/.test(e) ? 0.25 : 0.5) * (grab(/ターン数を\+(\d+)/, e) || 1) : 0;
+    x.turns = Math.max(x.turns, grows >= 1 ? most : (Math.min(x.turns, 6) + most) / 2);
+  }
   // スキルの中で自分に付ける状態は、スキルが2つあるので半分（readSkill で半分にしてある）。アドバンスは行動のたびに付け直すので、切れずに続く
   const extraSelf = [...advance.flatMap(x => x.self.map(s => ({ ...s, turns: 6, w: Math.min(1, s.w * 2) * window }))), ...encore.flatMap(x => x.self.map(s => ({ ...s, w: s.w * 0.5 })))];
   const all = [...self, ...skills.flatMap(s => s.self), ...extraSelf];
@@ -424,18 +438,22 @@ export function scoreCard(card, u = UNITS) {
 }
 
 export const AXES = ['attack', 'defense', 'heal', 'buff', 'disrupt']; // アタック、ディフェンス、サポート、バフ、デバフ
-/** 遊び方ごとの重さ（合わせて100）。wide=3人以上へのアピール、focus=1〜2人へのアピール、last=復活・無効化・回復で長くもつ力、cut=相手のHPを割合で削る力、ally=サポートとバフを合わせた力。
- *  ルールから考えた見立てで、ゲームが決めている数ではない。画面の説明（js/views/nogifra.ts の MODES）とそろえる */
+/** 遊び方ごとの重さ（合わせて100）。wide=3人以上へのアピール、last=復活・無効化・回復で長くもつ力、cut=相手のHPを割合で削る力、ally=サポートとバフを合わせた力。
+ *  few と hold は、相手を3人として数え直したアタックとデバフ（チャレンジ用）。
+ *  ルールから考えた見立てで、ゲームが決めている数ではない。画面の説明（js/views/nogifra.ts の MODES）とそろえる
+ *   チャレンジ: 相手は2〜3人で、20ターンを超えると強くなる。それまでに多いHPを削り切る必要があるので、割合で削る力をいちばん重く見る（2027年1月の遊んでいる人の話）
+ *   お見立て会: ターンの制限の前に決着が付くので、「決まったターンまでに勝つ」ために上げていたアタックの重さを、元の配分（35・35・30）に戻す（同じ）
+ *   対抗ツアー: HPを引き継いで連戦するので、長くもつ力をいちばん重く見る（同じ） */
 export const MODES = {
-  challenge: { cut: 45, focus: 15, defense: 15, disrupt: 15, ally: 10 },
+  challenge: { cut: 45, few: 15, hold: 15, defense: 15, ally: 10 },
   produce: { wide: 50, last: 20, attack: 15, defense: 15 },
-  match: { attack: 45, disrupt: 30, defense: 25 },
+  match: { attack: 35, disrupt: 35, defense: 30 },
   tour: { last: 40, defense: 25, attack: 25, disrupt: 10 },
   encore: { last: 40, ally: 30, defense: 15, attack: 15 },
 };
-const PARTS = [...AXES, 'ally', 'wide', 'focus', 'last', 'cut'];
+const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold'];
 /** 持っていないカードが多い力は、持っているカードどうしで比べる（持っていなければ0点） */
-const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut']);
+const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold']);
 
 /** カードの型。5つの役割でいちばん高い点の物。2つ目は、80点以上で、1つ目との差が10点以内の時だけ */
 export const TYPE_RULE = { second: 80, gap: 10 };
@@ -447,6 +465,7 @@ export function typesOf(score) {
 /** 生の値を、全カードの中での位置（0〜100点）に直す。総合は得意な役割ほど重く数える（60:25:10:5） */
 export function rankAll(cards, u = UNITS) {
   const rows = cards.map(c => ({ card: c, ...scoreCard(c, u), score: {} }));
+  for (const r of rows) { const x = scoreCard(r.card, u, FEW).raw; r.raw.few = x.attack; r.raw.hold = x.disrupt; }
   for (const k of PARTS) {
     const v = rows.map(r => r.raw[k]).filter(x => !SOME.has(k) || x > 0).sort((a, b) => a - b);
     for (const r of rows) {

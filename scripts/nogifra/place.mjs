@@ -70,7 +70,12 @@ const RULES = {
   },
 };
 
-/** 置く場所。[場所, 理由, チャレンジでの理由] か、言えなければ null */
+/** サポートの中の順番。フロントがだれか倒れると、サポートの上から順に、その場所へ入る（遊んでいる人の話、2027年1月） */
+const BENCH = {
+  3: '上のほう。フロントがだれか倒れると上から順に入るので、早く回復を始められる',
+  5: '下のほう。フロントが減ってから使うカードなので、あとから入るように',
+};
+/** 置く場所。[場所, 理由, チャレンジでの理由, サポートの中の順番] か、言えなければ null */
 export function placeOf(said, types) {
   const lines = said.map(x => x[0]);
   const order = types[0] === 'defense' && types[1] ? [types[1], 'defense'] : types;
@@ -79,5 +84,5 @@ export function placeOf(said, types) {
   if (!at) return null;
   // 残りHPの割合で削る状態は、相手のHPが多いほど、早いほど大きく削れる
   const leak = top(lines, l => l.side === 'rival' && l.place <= 2 && any(l, p => p.leak));
-  return [SLOTS[at[0]], at[1], leak ? `${SLOTS[0]}。${sk(leak)}の「${name(leak) || '混乱'}」は残りHPの割合で削るので、相手のHPが多い早いうちほど大きい` : ''];
+  return [SLOTS[at[0]], at[1], leak ? `${SLOTS[0]}。${sk(leak)}の「${name(leak) || '混乱'}」は残りHPの割合で削るので、相手のHPが多い早いうちほど大きい` : '', BENCH[at[0]] || ''];
 }
