@@ -5389,12 +5389,13 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .ask-top .nf-face, .ask-lines .nf-face { font-style: normal; }
 .ask-lines .nf-face { grid-row: span 2; align-self: center; width: 38px; height: 38px; font-size: 14px; }
 .ask-lines .nf-face.is-pic { height: 50px; }
-.ask-lines li.has-face:not(.is-ask), .ask-lines li.has-face > button { grid-template-columns: 38px minmax(0, 1fr) auto; }
-.ask-lines li.has-face small { grid-column: 3; }
 .ask-lines li.is-ask { display: block; padding: 0; }
 .ask-lines li.is-ask > button { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; width: 100%; min-height: 44px; padding: 7px 0; text-align: left; color: inherit; background: none; }
 .ask-lines li.is-ask > button:active { opacity: 0.6; }
 .ask-lines b:empty, .ask-lines small:empty { min-width: 0; }
+/* .is-ask の2列より後ろに書く（同じ強さなので、後の方が効く） */
+.ask-lines li.has-face:not(.is-ask), .ask-lines li.has-face > button { grid-template-columns: 38px minmax(0, 1fr) auto; }
+.ask-lines li.has-face small { grid-column: 3; }
 .ask-tip { margin: 10px 0; }
 .ask-tip h4, .ask-songs-head { margin: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--tabbar-accent); }
 .ask-tip strong { display: block; font-size: 16px; font-weight: 700; color: var(--text-primary); }
