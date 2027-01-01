@@ -1,0 +1,75 @@
+{
+  "ranAt": "2027-01-01T02:19:43.112Z",
+  "indexUrl": "https://nogizakaworld.com/rate/",
+  "indexFetch": {
+    "ok": false,
+    "error": "all candidates failed"
+  },
+  "linkCount": 0,
+  "rateLinkCount": 0,
+  "targets": [
+    {
+      "id": "13th-birthday-anniv",
+      "reason": "no index link matched"
+    },
+    {
+      "id": "13th-birthday-tshirt",
+      "reason": "no index link matched"
+    },
+    {
+      "id": "12th-birthday-anniv",
+      "reason": "no index link matched"
+    },
+    {
+      "id": "12th-birthday-animal",
+      "reason": "no index link matched"
+    },
+    {
+      "id": "11th-birthday-varsity",
+      "reason": "series not in JSON"
+    },
+    {
+      "id": "11th-birthday-anniv",
+      "reason": "series not in JSON"
+    },
+    {
+      "id": "10th-birthday-anniv",
+      "reason": "series not in JSON"
+    }
+  ],
+  "discovered": [],
+  "skippedLinks": [],
+  "prunedFromExisting": 0,
+  "droppedOld": 2,
+  "seriesCountAfter": 16,
+  "graduatedCount": 65,
+  "indexAttempts": [
+    {
+      "url": "https://nogizakaworld.com/rate/",
+      "ok": false,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://nogizakaworld.com/category/nogizaka46/rate-nogizaka46/",
+      "ok": false,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://nogizakaworld.com/",
+      "ok": false,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://nogizakarate.com/",
+      "ok": false,
+      "error": "fetch failed"
+    }
+  ],
+  "summary": {
+    "updated": 0,
+    "discovered": 0,
+    "skipped": 25,
+    "prunedFromExisting": 0,
+    "droppedOld": 2
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generatedAt": "2026-12-31T23:56:38.172Z",
+  "generatedAt": "2027-01-01T02:19:46.201Z",
   "sources": [
     "https://nogizakaworld.com/rate/",
     "https://nogizakarate.com/",
@@ -4202,50 +4202,6 @@
       ],
       "saleDate": "2025-02",
       "officialCategoryId": "783"
-    },
-    {
-      "id": "12th-birthday-anniv",
-      "label": "12周年記念",
-      "group": "nogi",
-      "event": "12th YEAR BIRTHDAY LIVE",
-      "saleYear": 2024,
-      "price": 1100,
-      "rates": [
-        {
-          "memberName": "遠藤 さくら",
-          "rank": "S"
-        },
-        {
-          "memberName": "賀喜 遥香",
-          "rank": "A+"
-        },
-        {
-          "memberName": "井上 和",
-          "rank": "S"
-        }
-      ],
-      "saleDate": "2024-02",
-      "officialCategoryId": "666"
-    },
-    {
-      "id": "12th-birthday-animal",
-      "label": "アニマルルームウェア",
-      "group": "nogi",
-      "event": "12th YEAR BIRTHDAY LIVE",
-      "saleYear": 2024,
-      "price": 1100,
-      "rates": [
-        {
-          "memberName": "賀喜 遥香",
-          "rank": "A+"
-        },
-        {
-          "memberName": "遠藤 さくら",
-          "rank": "A+"
-        }
-      ],
-      "saleDate": "2024-02",
-      "officialCategoryId": "666"
     }
   ]
 }
