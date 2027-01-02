@@ -297,3 +297,16 @@ console.log('ok');
   const l = JOBS.tour.lanes[0], one = rows[21]; assert.ok(l.only(one)); assert.ok(one.mix.tour >= l.times * Object.entries(l.of).reduce((x, [k, n]) => x + one.score[k] * n, 0) / 100 - 1e-9);
   console.log('place ok 2');
 }
+
+// プロデュース: 命中ともう一度攻撃を足す。バフ役は、命中が無くても火力だけの点の8割より下がらない
+{
+  const { rankAll, JOBS, isBooster } = await import('./nogifra/score.mjs');
+  const hit = '[①]ライバル4名に500%のアピールを行う', low = Array.from({ length: 12 }, (_, i) => card([`[①]ライバル4名に${200 + i * 40}%のアピールを行う`, `[①]ライバル4名に${200 + i * 40}%のアピールを行う`]));
+  const aim = card(['[①]このスキル中、自身の命中率を+20%する[②]①の効果後、ライバル4名に500%のアピールを行う', `${hit}[②]①のアピールが全て終了後、①のアピールでライバルがリタイアしなかった場合、再度①を実行する(再実行は最大1回まで)`], ['命中値をC.Rank×250アップ']);
+  const buff = card(['[①]最大アピールが最も高い味方6名を3ターンの間「全力」状態にする', '[①]最大アピールが最も高い味方6名を3ターンの間「全力」状態にする'], ['※全力:アピール力が50%上昇する']);
+  const rows = rankAll([...low, card([hit, hit]), aim, buff]), [p, a, b] = rows.slice(-3);
+  assert.deepEqual([a.raw.aim, a.raw.hitStat, a.raw.again], [20, 250, 1]); assert.deepEqual([p.raw.aim, p.raw.hitStat, p.raw.again], [0, 0, 0]);
+  assert.ok(a.mix.produce > p.mix.produce); assert.ok(isBooster(b) && !isBooster(a) && !isBooster(p));
+  assert.ok(Math.abs(b.mix.produce - 0.8 * b.score.team) < 1e-9); assert.equal(Object.values(JOBS.produce.lanes[0].of)[0], 100);
+  console.log('produce ok');
+}

@@ -494,7 +494,9 @@ function countCard(card, u) {
   const steps = [...skills, ...extra].reduce((a, s) => a + s.steps, 0);
   const unknown = [...skills, ...extra].reduce((a, s) => a + s.unknown, 0);
   return {
-    raw: { pierce, mirror, attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
+    raw: { pierce, mirror,
+      aim: card.skills.reduce((a, s) => a + grab(/自身の命中率を\+?(\d+)%/, s.text.split('※')[0]), 0), hitStat: grab(/命中値をC\.Rank×(\d+)/, ptext), again: card.skills.filter(s => /再度|を再実行/.test(s.text.split('※')[0])).length,
+      attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
       quick: skills.reduce((a, s, i) => a + (s.quick[i] ?? 0), 0), crack: skills.reduce((a, s, i) => a + (s.crack[i] ?? 0) + Math.min(s.strip, STRIP_MAX) * STRIP * ([1, 0.5][i] ?? 0), 0) },
     mends: skills.length > 1 && skills.every(s => s.mend),
     skills: skills.map(s => ({ plain: Math.round(s.plain), full: Math.round(s.full), targets: s.targets, hits: s.hits })),
@@ -512,10 +514,13 @@ export const AXES = ['attack', 'defense', 'heal', 'buff', 'disrupt']; // アタ�
 export const MODES = {
   challenge: { cut: 40, buff: 15, few: 15, hold: 10, hush: 10, defense: 5, pierce: 5 },
 };
+/** プロデュースのバフ役: 味方に増やす火力が、自分の火力より大きく、半人分以上あるカード。自分ではあまり攻撃しないので、命中が無くても下げすぎない */
+export const isBooster = r => r.raw.back > r.raw.solo && r.raw.back >= 0.5;
 /** 集中型: ヒーラーではなく、3人以上へのアピールが無くて、1〜2人へのアピールが上から3割に入るカード */
 export const isFocused = r => !r.types.includes('heal') && r.raw.wide === 0 && r.score.focus >= 70;
 /** 得意な働きで貢献する遊び方。12人で分担するので、働きごとの点を高い順に並べ、share の重さで足す（1つの働きだけで強いカードも上に来る）
- *   プロデュース: 相手は1〜5人（4人が多い）で、スキルを使わず火力も低い。早く倒すほど良いので、自分の火力、味方の火力を上げるバフ、相手を倒れやすくするデバフだけを見る。回復と長くもつ力は入れない
+ *   プロデュース: 相手は1〜5人（4人が多い）で、スキルを使わず火力も低い。早く倒すほど良いので、自分の火力、味方の火力を上げるバフ、相手を倒れやすくするデバフだけを見る。回復と長くもつ力は入れない。
+ *     命中（スキル中の上がり幅 aim と、パッシブの命中値 hitStat）と、もう一度攻撃する効果（again）も足す。攻略サイトの評価（LR 140枚。ほとんどが2025年4月までのカード）とのずれから見つけた物で、自動で進むライブで外さずに倒し切る力と見ている（推測）
  *   お見立て会: 大人数へのアピール、長くもつ力、倒れにくさ、回復、バフを足す。重さは、攻略サイトの評価（LR 140枚。ほとんどが2025年4月までのカード）と並び方が近くなるように決めた（評価そのものは、アプリにもここにも入れない）。
  *     lanes は別枠。ヒーラー型と、1〜2人だけを強く攻撃する集中型は、別の足し方でも数えて、高いほうの点を使う（どちらも強い、という2027年1月の遊んでいる人の話）。
  *     times は、上位がヒーラーや集中型ばかりにならないように、手で合わせた数
@@ -523,7 +528,7 @@ export const isFocused = r => !r.types.includes('heal') && r.raw.wide === 0 && r
  *   キミプロライブ: 相手は5人で、1〜2ターンで全員を倒すほど点が高い。プロデュースと同じ足し方で、2ターンの間に効く火力だけを数える
  *  もとにした物: 攻略サイトの説明（2025年4月まで）と、遊んでいる人の話（2027年1月） */
 export const JOBS = {
-  produce: { of: [{ team: 100 }], share: [100] },
+  produce: { of: [{ team: 60, aim: 20, hitStat: 10, again: 10 }], share: [100], lanes: [{ only: r => isBooster(r), of: { team: 100 }, times: 0.8 }] },
   match: { of: [{ wide: 30, last: 25, solid: 25, heal: 15, buff: 5 }], share: [100], lanes: [
     { only: r => r.types.includes('heal'), of: { heal: 65, solid: 35 }, times: 0.86 },
     { only: r => isFocused(r), of: { focus: 55, solid: 45 }, times: 0.8 },
@@ -535,7 +540,7 @@ export const JOBS = {
 };
 /** 相手に付けたデバフは、その相手が倒れると無くなる。味方のバフは次の相手にも残るので、デバフは半分で数える。相手が4人の時の、1人分の割合も掛ける（アタックの味方は4人くらい） */
 const TORN = 0.5, CRACK = 0.5;
-const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'focus', 'hush', 'team', 'dash', 'pierce', 'mirror'];
+const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'focus', 'hush', 'team', 'dash', 'pierce', 'mirror', 'aim', 'hitStat', 'again'];
 /** 持っていないカードが多い力は、持っているカードどうしで比べる（持っていなければ0点） */
 const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold', 'hush', 'pierce', 'mirror']);
 
@@ -558,6 +563,7 @@ export function rankAll(cards, u = UNITS) {
   for (const r of rows) { const x = scoreCard(r.card, u, FEW).raw; r.raw.few = x.attack; r.raw.hold = x.disrupt; r.raw.cut = x.cut; r.raw.hush = x.hush; const y = scoreCard(r.card, u, FIVE).raw; r.raw.rush = y.rush; r.raw.quick = y.quick; r.raw.crack = y.crack; const z = scoreCard(r.card, u, FOUR).raw; r.raw.sweep = z.sweep; r.raw.back = z.back; r.raw.torn = z.torn; }
   // プロデュース: 編成全体の火力に、アタック何人分を足すか。ものさしの1人分は、上から1割くらいのアタックの大きさ
   const one = rows.map(r => r.raw.sweep).sort((a, b) => a - b)[Math.floor(rows.length * 0.9)];
+  for (const r of rows) r.raw.solo = r.raw.sweep / one;
   for (const r of rows) r.raw.team = r.raw.sweep / one + r.raw.back + r.raw.torn * TORN;
   // キミプロライブ: 同じ足し方で、2ターンの間だけ。相手はずっと同じ5人だが、1ターン目に倒れる相手や耐性のある相手には効かず、能力を下げた分がそのまま火力になるかも分からないので、デバフは同じく半分で数える
   const five = rows.map(r => r.raw.rush).sort((a, b) => a - b)[Math.floor(rows.length * 0.9)];
