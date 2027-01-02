@@ -516,6 +516,8 @@ export const MODES = {
 };
 /** プロデュースのバフ役: 味方に増やす火力が、自分の火力より大きく、半人分以上あるカード。自分ではあまり攻撃しないので、命中が無くても下げすぎない */
 export const isBooster = r => r.raw.back > r.raw.solo && r.raw.back >= 0.5;
+/** キミプロライブのバフ役。決め方は isBooster と同じで、2ターンの間の火力で比べる */
+export const isRusher = r => r.raw.quick > r.raw.soloRush && r.raw.quick >= 0.5;
 /** 集中型: ヒーラーではなく、3人以上へのアピールが無くて、1〜2人へのアピールが上から3割に入るカード */
 export const isFocused = r => !r.types.includes('heal') && r.raw.wide === 0 && r.score.focus >= 70;
 /** 得意な働きで貢献する遊び方。12人で分担するので、働きごとの点を高い順に並べ、share の重さで足す（1つの働きだけで強いカードも上に来る）
@@ -525,7 +527,8 @@ export const isFocused = r => !r.types.includes('heal') && r.raw.wide === 0 && r
  *     lanes は別枠。ヒーラー型と、1〜2人だけを強く攻撃する集中型は、別の足し方でも数えて、高いほうの点を使う（どちらも強い、という2027年1月の遊んでいる人の話）。
  *     times は、上位がヒーラーや集中型ばかりにならないように、手で合わせた数
  *   対抗ツアー: HPを引き継いで連戦するので、長くもつ力をいちばん重く見る（2027年1月の遊んでいる人の話）。相手は最大4人で、大人数へのアピールとリフレクトが強い（攻略サイトの、古いカードの説明）。集中型はお見立て会と同じく別枠にする（対抗ツアーでも強いかは確かめていない）
- *   キミプロライブ: 相手は5人で、1〜2ターンで全員を倒すほど点が高い。プロデュースと同じ足し方で、2ターンの間に効く火力だけを数える
+ *   キミプロライブ: 相手は5人で、1〜2ターンで全員を倒すほど点が高い。プロデュースと同じ足し方で、2ターンの間に効く火力だけを数える。
+ *     命中ともう一度攻撃は、プロデュースの半分くらいの重さで足す（同じ早く倒すライブなので。キミプロライブでどれくらい効くかは、確かめていない）
  *  もとにした物: 攻略サイトの説明（2025年4月まで）と、遊んでいる人の話（2027年1月） */
 export const JOBS = {
   produce: { of: [{ team: 60, aim: 20, hitStat: 10, again: 10 }], share: [100], lanes: [{ only: r => isBooster(r), of: { team: 100 }, times: 0.8 }] },
@@ -536,7 +539,7 @@ export const JOBS = {
   tour: { of: [{ last: 40, defense: 20, wide: 15, mirror: 10, attack: 5, heal: 5, disrupt: 5 }], share: [100], lanes: [
     { only: r => isFocused(r), of: { focus: 40, last: 35, defense: 25 }, times: 0.8 },
   ] },
-  kimipro: { of: [{ dash: 100 }], share: [100] },
+  kimipro: { of: [{ dash: 80, aim: 10, hitStat: 5, again: 5 }], share: [100], lanes: [{ only: r => isRusher(r), of: { dash: 100 }, times: 0.75 }] },
 };
 /** 相手に付けたデバフは、その相手が倒れると無くなる。味方のバフは次の相手にも残るので、デバフは半分で数える。相手が4人の時の、1人分の割合も掛ける（アタックの味方は4人くらい） */
 const TORN = 0.5, CRACK = 0.5;
@@ -567,6 +570,7 @@ export function rankAll(cards, u = UNITS) {
   for (const r of rows) r.raw.team = r.raw.sweep / one + r.raw.back + r.raw.torn * TORN;
   // キミプロライブ: 同じ足し方で、2ターンの間だけ。相手はずっと同じ5人だが、1ターン目に倒れる相手や耐性のある相手には効かず、能力を下げた分がそのまま火力になるかも分からないので、デバフは同じく半分で数える
   const five = rows.map(r => r.raw.rush).sort((a, b) => a - b)[Math.floor(rows.length * 0.9)];
+  for (const r of rows) r.raw.soloRush = r.raw.rush / five;
   for (const r of rows) r.raw.dash = r.raw.rush / five + r.raw.quick + r.raw.crack * CRACK;
   for (const k of PARTS) {
     const v = rows.map(r => r.raw[k]).filter(x => !SOME.has(k) || x > 0).sort((a, b) => a - b);

@@ -308,5 +308,7 @@ console.log('ok');
   assert.deepEqual([a.raw.aim, a.raw.hitStat, a.raw.again], [20, 250, 1]); assert.deepEqual([p.raw.aim, p.raw.hitStat, p.raw.again], [0, 0, 0]);
   assert.ok(a.mix.produce > p.mix.produce); assert.ok(isBooster(b) && !isBooster(a) && !isBooster(p));
   assert.ok(Math.abs(b.mix.produce - 0.8 * b.score.team) < 1e-9); assert.equal(Object.values(JOBS.produce.lanes[0].of)[0], 100);
+  const { isRusher } = await import('./nogifra/score.mjs'); // キミプロライブも同じ形
+  assert.ok(a.mix.kimipro > p.mix.kimipro); assert.ok(isRusher(b) && !isRusher(a) && !isRusher(p)); assert.ok(b.mix.kimipro >= 0.75 * b.score.dash - 1e-9);
   console.log('produce ok');
 }
