@@ -312,3 +312,16 @@ console.log('ok');
   assert.ok(a.mix.kimipro > p.mix.kimipro); assert.ok(isRusher(b) && !isRusher(a) && !isRusher(p)); assert.ok(b.mix.kimipro >= 0.75 * b.score.dash - 1e-9);
   console.log('produce ok');
 }
+
+// お見立て会の上乗せ: 反撃と、味方を守る強化。だれに付くかを読み分ける
+{
+  const { rankAll } = await import('./nogifra/score.mjs'), hit = '[①]ライバル4名に500%のアピールを行う', raw = (t, e) => scoreCard(card([t, hit], e)).raw;
+  const stun = '※聖域:受けるアピールが60%減少、聖域状態でライバルにアピールされた場合、50%の確率でライバルを1ターン転倒状態にする', wall = '※反響:リフレクトを+70%し、受けるアピールが30%減少する';
+  assert.ok(Math.abs(raw(`[①]ライバル4名に500%のアピールを行う[②]①のアピールが全て終了後、自身を6ターンの間「聖域」状態にする${stun}`).strike - 0.5) < 1e-9);
+  assert.equal(raw(hit, ['ライブ開始時、自身を6ターンの間「遮音」状態にする', '※遮音:遮音状態でライバルにアピールされた場合、75%の確率でライバルを2ターン嫉妬状態にする']).strike, 0.75);
+  const own = raw(`[①]自身を6ターンの間「反響」状態にする${wall}`), ally = raw(`[①]自身のHPを自身のHP上限の30%分回復し、残りHP割合が最も低い味方3名を6ターンの間「反響」状態にする${wall}`), far = raw(`[①]味方3名のHPを自身のHP上限の30%分回復する[②]①の効果後、①の効果対象を6ターンの間「反響」状態にする${wall}`), rival = raw('[①]ライバル3名を100%の確率で6ターンの間「空腹」状態にする※空腹:受けるアピールが50%増加する');
+  assert.equal(own.cover, 0); assert.ok(Math.abs(ally.cover - 2.4) < 1e-9); assert.equal(far.cover, ally.cover); assert.deepEqual([rival.cover, rival.strike], [0, 0]);
+  const rows = rankAll([card([hit, hit]), card([`${hit}[②]①のアピールが全て終了後、自身を6ターンの間「見本」状態にする※見本:ライバルから受けるランダム対象のアピールを集中させる`, hit])]);
+  assert.ok(rows[1].mix.match > rows[0].mix.match);
+  console.log('guard ok');
+}

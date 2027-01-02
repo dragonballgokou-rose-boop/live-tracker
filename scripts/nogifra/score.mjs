@@ -399,6 +399,43 @@ export function readyAt(text) {
   return all.length ? all.reduce((a, b) => a + b, 0) / all.length : 0.5;
 }
 
+/** お見立て会で足す2つの力。
+ *  strike: 攻撃してきた相手を止める（転倒）、回復を止める（嫉妬）、相手のアピールを自分に集める（魅了など）。自分に付いている間の長さ（6ターンまで）で数える
+ *  cover: 味方に付ける、受けるアピールを減らす・返す・無効にする強化。人数と長さで数える。スキルの中の物は、スキルが2つあるので半分 */
+function guardOf(card) {
+  const passive = card.passive.flatMap(p => p.effect), texts = [...card.skills.map(s => s.text), ...passive], about = {}, given = [];
+  for (const t of texts) for (const p of t.split('※').slice(1)) { const m = p.match(/^([^:：\n]{1,24})[:：]([\s\S]*)$/); if (m) about[m[1].trim()] = m[2]; }
+  const scan = (t, w) => {
+    const count = {}; // 番号 → その効果の味方の人数
+    for (const step of t.split('※')[t.startsWith('※') ? 1 : 0].split(/(?=\[[①-⑮]\])/)) {
+      const mark = step.match(/^\[([①-⑮])\]/)?.[1];
+      for (const m of step.matchAll(/(\d+)ターンの間((?:「[^」]+」(?:状態)?と?)+)/g)) {
+        const before = step.slice(0, m.index), to = [...before.matchAll(/味方(\d)名|ライバル|([①-⑮])の(?:各)?(?:効果|アピール)?対象|自身(?=を|と)/g)].pop();
+        if (!to) continue;
+        const ally = to[1] ? num(to[1]) : to[2] ? count[to[2]] || 0 : 0;
+        if (to[0] === 'ライバル' || (to[2] && !ally)) continue;
+        const self = to[0] === '自身' || /自身と(?:自身以外の)?[^、]*味方\d名[^、]*$/.test(before);
+        for (const x of m[2].matchAll(/「([^」]+)」/g)) given.push({ self, ally, share: Math.min(num(m[1]), 6) / 6 * w, d: about[x[1]] || '' });
+      }
+      const n = step.match(/味方(\d)名/), same = step.match(/([①-⑮])の効果対象/);
+      if (mark && n) count[mark] = num(n[1]); else if (mark && same && count[same[1]]) count[mark] = count[same[1]];
+    }
+  };
+  for (const s of card.skills) scan(s.text, 0.5);
+  for (const e of passive) if (!/^※(?!アドバンス)/.test(e)) scan(e, /ライブ開始時/.test(e) ? 1 : 0.5);
+  const pct = (re, d) => { const m = d.match(re); return m ? num(m[1]) : 0; };
+  let strike = 0, cover = 0;
+  for (const { self, ally, share, d } of given) {
+    if (self) {
+      if (/アピールされた場合/.test(d) && /転倒|行動ができなく/.test(d)) strike += 2 * pct(/(\d+)%の確率/, d) / 100 * share;
+      if (/(?:された場合|受けた際)/.test(d) && /嫉妬/.test(d)) strike += (pct(/(\d+)%の確率/, d) || 100) / 100 * share;
+      if (/集中させる/.test(d)) strike += share;
+    }
+    if (ally) cover += ally * share * (pct(/受けるアピール[がを](\d+)%(?:低下|減少)/, d) / 50 + pct(/リフレクト[をが]?\+?(\d+)%/, d.replace(/リフレクト耐性[^、]*/g, '')) / 70 + (/無効化/.test(d) ? 1 : 0) + pct(/ディフェンスが(\d+)%上昇/, d) / 200);
+  }
+  return { strike, cover };
+}
+
 export function scoreCard(card, u = UNITS, front = 6) {
   FRONT = front;
   try { return countCard(card, u); } finally { FRONT = 6; }
@@ -494,7 +531,7 @@ function countCard(card, u) {
   const steps = [...skills, ...extra].reduce((a, s) => a + s.steps, 0);
   const unknown = [...skills, ...extra].reduce((a, s) => a + s.unknown, 0);
   return {
-    raw: { pierce, mirror,
+    raw: { pierce, mirror, ...guardOf(card),
       aim: card.skills.reduce((a, s) => a + grab(/自身の命中率を\+?(\d+)%/, s.text.split('※')[0]), 0), hitStat: grab(/命中値をC\.Rank×(\d+)/, ptext), again: card.skills.filter(s => /再度|を再実行/.test(s.text.split('※')[0])).length,
       attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
       quick: skills.reduce((a, s, i) => a + (s.quick[i] ?? 0), 0), crack: skills.reduce((a, s, i) => a + (s.crack[i] ?? 0) + Math.min(s.strip, STRIP_MAX) * STRIP * ([1, 0.5][i] ?? 0), 0) },
@@ -525,6 +562,7 @@ export const isFocused = r => !r.types.includes('heal') && r.raw.wide === 0 && r
  *     命中（スキル中の上がり幅 aim と、パッシブの命中値 hitStat）と、もう一度攻撃する効果（again）も足す。攻略サイトの評価（LR 140枚。ほとんどが2025年4月までのカード）とのずれから見つけた物で、自動で進むライブで外さずに倒し切る力と見ている（推測）
  *   お見立て会: 大人数へのアピール、長くもつ力、倒れにくさ、回復、バフを足す。重さは、攻略サイトの評価（LR 140枚。ほとんどが2025年4月までのカード）と並び方が近くなるように決めた（評価そのものは、アプリにもここにも入れない）。
  *     lanes は別枠。ヒーラー型と、1〜2人だけを強く攻撃する集中型は、別の足し方でも数えて、高いほうの点を使う（どちらも強い、という2027年1月の遊んでいる人の話）。
+ *     plus は上乗せ。反撃と、味方を守る強化。ヒーラーは別枠で見ているので、守る強化は足さない
  *     times は、上位がヒーラーや集中型ばかりにならないように、手で合わせた数
  *   対抗ツアー: HPを引き継いで連戦するので、長くもつ力をいちばん重く見る（2027年1月の遊んでいる人の話）。相手は最大4人で、大人数へのアピールとリフレクトが強い（攻略サイトの、古いカードの説明）。集中型はお見立て会と同じく別枠にする（対抗ツアーでも強いかは確かめていない）
  *   キミプロライブ: 相手は5人で、1〜2ターンで全員を倒すほど点が高い。プロデュースと同じ足し方で、2ターンの間に効く火力だけを数える。
@@ -535,7 +573,7 @@ export const JOBS = {
   match: { of: [{ wide: 30, last: 25, solid: 25, heal: 15, buff: 5 }], share: [100], lanes: [
     { only: r => r.types.includes('heal'), of: { heal: 65, solid: 35 }, times: 0.86 },
     { only: r => isFocused(r), of: { focus: 55, solid: 45 }, times: 0.8 },
-  ] },
+  ], plus: [{ strike: 7 }, { only: r => !r.types.includes('heal'), cover: 5 }] },
   tour: { of: [{ last: 40, defense: 20, wide: 15, mirror: 10, attack: 5, heal: 5, disrupt: 5 }], share: [100], lanes: [
     { only: r => isFocused(r), of: { focus: 40, last: 35, defense: 25 }, times: 0.8 },
   ] },
@@ -543,9 +581,9 @@ export const JOBS = {
 };
 /** 相手に付けたデバフは、その相手が倒れると無くなる。味方のバフは次の相手にも残るので、デバフは半分で数える。相手が4人の時の、1人分の割合も掛ける（アタックの味方は4人くらい） */
 const TORN = 0.5, CRACK = 0.5;
-const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'focus', 'hush', 'team', 'dash', 'pierce', 'mirror', 'aim', 'hitStat', 'again'];
+const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'focus', 'hush', 'team', 'dash', 'pierce', 'mirror', 'aim', 'hitStat', 'again', 'strike', 'cover'];
 /** 持っていないカードが多い力は、持っているカードどうしで比べる（持っていなければ0点） */
-const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold', 'hush', 'pierce', 'mirror']);
+const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold', 'hush', 'pierce', 'mirror', 'strike', 'cover']);
 
 /** カードの型。5つの役割でいちばん高い点の物。2つ目は、80点以上で、1つ目との差が10点以内の時だけ。
  *  スキル1と2の両方で味方のHPを回復するカード（mends）は、回復の点が60点以上なら、いちばん高い物が別でもヒーラーを付ける */
@@ -587,6 +625,7 @@ export function rankAll(cards, u = UNITS) {
     for (const [mode, w] of Object.entries(MODES)) r.score[mode] = sum(w);
     for (const [mode, j] of Object.entries(JOBS)) r.score[mode] = j.of.map(sum).sort((a, b) => b - a).reduce((a, v, i) => a + v * (j.share[i] ?? 0), 0) / 100;
     for (const [mode, j] of Object.entries(JOBS)) for (const lane of j.lanes || []) if (lane.only(r)) r.score[mode] = Math.max(r.score[mode], lane.times * sum(lane.of));
+    for (const [mode, j] of Object.entries(JOBS)) for (const { only, ...w } of j.plus || []) if (!only || only(r)) r.score[mode] += sum(w);
   }
   // 遊び方の点も、全カードの中での位置にそろえる（足しただけの点は、遊び方ごとに高さが違って比べられない）。順番は変わらない。足しただけの点は mix に残す
   for (const mode of [...Object.keys(MODES), ...Object.keys(JOBS)]) {
