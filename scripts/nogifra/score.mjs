@@ -392,9 +392,12 @@ function readSkill(text, states, u, turnCap = 0) {
 let sides = {};
 
 /** 始まりの1〜2ターンで、条件がどれくらいそろうか（0〜1）。アピールが伸びる条件の文から、そろいやすい物は高く、あとからの物は低くする */
-export function readyAt(text) {
+/** プロデュースは相手が弱く、倒せるのがふつうなので、「相手がリタイアした場合」は8割そろうとみなす（weak）。ほかの条件は同じ */
+const FELL = 0.8;
+export function readyAt(text, weak = false) {
   const all = [...text.split('※')[0].matchAll(/([^、。[\]\n]*?)の?場合、[^[\n]{0,40}?(?:倍|再度|上乗せ)/g)].map(m => m[1]).map(t =>
-    /残りHP割合が\d+%(?:未満|以下)|人数が\d+名以下|メンバーが居ない|回以上発動した|リタイア/.test(t) ? 0.1
+    weak && /リタイアした/.test(t) ? FELL
+      : /残りHP割合が\d+%(?:未満|以下)|人数が\d+名以下|メンバーが居ない|回以上発動した|リタイア/.test(t) ? 0.1
       : /残りHP割合が(?:\d+%以上|.*残りHP割合以上)|人数が\d+名以上|バフ・アゲ効果状態ではない/.test(t) ? 0.9 : 0.5);
   return all.length ? all.reduce((a, b) => a + b, 0) / all.length : 0.5;
 }
@@ -509,10 +512,13 @@ function countCard(card, u) {
   const defense = (100 + hp) * (1 + (revive + guard + heal) / 100) / Math.max(keep, 0.15);
 
   // 始まりの1〜2ターンの大きさ（キミプロライブ用）。条件のそろいやすさで、条件なしの値と全部そろった値の間をとる。1〜2人へのアピールは、ほかの相手に吸われることがあるので半分
-  const at = (s, x) => { const k = readyAt(s.text); return x.plain ? x.plain ** (1 - k) * x.full ** k : x.full * k; };
-  const early = s => at(s, s.wide) + at(s, s.focus) / 2, earlyAll = s => at(s, s.wide) + at(s, s.focus);
+  const at = (s, x, weak) => { const k = readyAt(s.text, weak); return x.plain ? x.plain ** (1 - k) * x.full ** k : x.full * k; };
+  const early = s => at(s, s.wide) + at(s, s.focus) / 2, earlyAll = s => at(s, s.wide, true) + at(s, s.focus, true);
   const first = (f) => skills.reduce((a, s, i) => a + f(s) * (FIRST[i] ?? 0), 0), own = s => s.self.reduce((a, x) => ({ up: a.up + Math.min(1, x.w * 2) * x.s.up, rate: a.rate + Math.min(1, x.w * 2) * (x.s.crit?.rate || 0), bonus: a.bonus + Math.min(1, x.w * 2) * (x.s.crit?.bonus || 0) }), { up: 0, rate: 0, bonus: 0 });
-  const mine = skills.map(own), base = self.reduce((a, x) => a + x.s.up * share(x), 0), cr0 = self.reduce((a, x) => a + (x.s.crit?.rate || 0) * share(x), 0);
+  // アドバンススキルは行動のたびに出るので、そこで自分に付ける強化は、スキル1と2のどちらの時にも付いている（loud がもう1つのスキルの分を半分足すので、合わせて1回分になるように割る）
+  const each = { up: 0, rate: 0, bonus: 0 };
+  for (const a of advance) for (const x of a.self) { const k = Math.min(1, x.w * 2) * window / 1.5; each.up += k * x.s.up; each.rate += k * (x.s.crit?.rate || 0); each.bonus += k * (x.s.crit?.bonus || 0); }
+  const mine = skills.map(own).map(m => ({ up: m.up + each.up, rate: m.rate + each.rate, bonus: m.bonus + each.bonus })), base = self.reduce((a, x) => a + x.s.up * share(x), 0), cr0 = self.reduce((a, x) => a + (x.s.crit?.rate || 0) * share(x), 0);
   const bonusP = passive.reduce((a, e) => a + (/^会心アピールを?\+/.test(e) ? critOf(e).bonus : 0), 0) + self.reduce((a, x) => a + (x.s.crit?.bonus || 0) * share(x), 0);
   /** そのスキルの前に自分へ付けた強化を入れた倍率。もう1つのスキルで付けた分は、半分だけ続いているとみなす */
   const loud = s => { const i = skills.indexOf(s), o = mine[1 - i] || { up: 0, rate: 0, bonus: 0 }, m = mine[i]; return (1 + (appeal + base + m.up + o.up / 2) / 100) * (1 + Math.min(100, s.rate + cr0 + m.rate + o.rate / 2) / 100 * (50 + s.bonus + bonusP + m.bonus + o.bonus / 2) / 100); };

@@ -334,3 +334,13 @@ console.log('ok');
   assert.ok(rows[1].mix.challenge > rows[0].mix.challenge);
   console.log('mend ok');
 }
+
+// プロデュースでは「相手がリタイアした場合」がそろいやすい。アドバンススキルで自分に付ける強化は、火力に入る
+{
+  const { readyAt } = await import('./nogifra/score.mjs'), hit = '[①]ライバル4名に500%のアピールを行う', again = `${hit}[②]①のアピールが全て終了後、①のアピールでライバルがリタイアした場合、再度①を実行する(再実行は最大1回まで)`;
+  assert.equal(readyAt(again), 0.1); assert.equal(readyAt(again, true), 0.8);
+  assert.equal(readyAt(again.replace('リタイアした', 'リタイアしなかった'), true), readyAt(again.replace('リタイアした', 'リタイアしなかった')));
+  const a = scoreCard(card([hit, hit])).raw, b = scoreCard(card([hit, hit], ['※アドバンススキル:[①]自身を1ターンの間「全力」状態にする', '※全力:アピール力が50%上昇する'])).raw;
+  assert.ok(Math.abs(b.sweep / a.sweep - 1.5) < 1e-9 && Math.abs(b.rush / a.rush - 1.5) < 1e-9);
+  console.log('weak ok');
+}
