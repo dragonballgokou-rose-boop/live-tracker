@@ -8,7 +8,7 @@
 //             「HP減少分の8%（自身の最大アピールの500%まで）」は、HPが多い相手では上限で止まるので、割合ではなくアピールの上乗せとして数える
 //   会心: カードに書いてある「会心率の上がり幅」と「会心アピールの上がり幅」を掛けた分だけ、アタックに足す（元の会心率と倍率は分からないので、いちばん少ない見積もり）
 // 数えない物: 命中と、能力値の回避・会心（元の確率が分からない）、リフレクト（返る量は相手のアピールしだい）、
-//             各種の耐性と貫通（相手がその効果を使うかしだい）、消費SP（図鑑に無い）、能力値（ディフェンスなど）を無視する効果
+//             各種の耐性と貫通（相手がその効果を使うかしだい。サゲ効果耐性貫通だけは、チャレンジで数える）、消費SP（図鑑に無い）、能力値（ディフェンスなど）を無視する効果
 const num = s => parseFloat(s);
 /** "40~60" は真ん中をとる */
 const range = s => { const a = s.split(/[~〜]/).map(num); return a.reduce((x, y) => x + y, 0) / a.length; };
@@ -80,6 +80,22 @@ const inTwo = turns => [Math.min(turns, 2) / 2, Math.min(turns, 1) / 2], STRIP =
 const backOf = s => clamp(s.up / (s.root ? 1 : OWN) + (s.hit || 0) + (s.crit?.rate || 0) / 2 + (s.crit?.bonus || 0) / 4, 0, 150) / 100, tornOf = s => clamp(s.open + (s.slip || 0) + s.soft / 2, 0, 150) / 100;
 /** 相手のフロントの人数。ふつうは6人。チャレンジの点を数える時だけ3人にする */
 let FRONT = 6;
+/** そのカードが自分のスキルで相手に付けるデバフの名前（7割以上の確率の物） */
+let OWN_BAD = new Set();
+/** チャレンジ（長く戦う）では、ほぼいつもそろう条件か。相手の残りHPが7割以上の所から始まる条件と、自分で付けたデバフが付いている条件 */
+const likely = c => FRONT === FEW && (/対象の残りHP割合が(?:7\d|[89]\d)%(?:未満|以下)の場合/.test(c)
+  || (OWN_BAD.size > 0 && /対象が(?:いずれかの)?デバフ・サゲ効果状態の場合/.test(c)) || [...c.matchAll(/対象が「([^」]+)」状態の場合/g)].some(m => OWN_BAD.has(m[1])));
+/** 相手を弱らせる状態か（味方に付ける強化は入れない） */
+const isBad = s => !!s && !!(s.down || s.open || s.soft || s.stop || s.noHeal || s.leak || s.dot || s.slip) && !(s.up || s.cut || s.guard);
+function ownBad(texts, pstates) {
+  const out = new Set();
+  for (const t of texts) {
+    const states = { ...pstates, ...readStates(t) }, body = t.split('※')[t.startsWith('※') ? 1 : 0];
+    for (const m of body.matchAll(/(?:ライバル|対象)[^「」[]*?(?:(\d+)%の確率で)?\d+ターンの間((?:「[^」]+」(?:状態)?と?)+)/g))
+      if (!m[1] || num(m[1]) >= 70) for (const x of m[2].matchAll(/「([^」]+)」/g)) if (isBad(states[x[1]])) out.add(x[1]);
+  }
+  return out;
+}
 /** 相手のHPの割合で乗る分（%）。続けて書いてある上限（HP上限の4%分まで）があれば、いちばん多い場合はその値 */
 function cutOf(s) {
   const body = s.replace(/[（(][^）)]*[）)]/g, ''); // 「人数が少ないほど 3〜7%」は、3人なら真ん中くらい
@@ -215,7 +231,8 @@ function readSkill(text, states, u, turnCap = 0) {
           a.grow = { by: range(m[2]), fixed: !!m[1], first: /各アピール後/.test(t) ? 0 : 1, cap: num((t.match(/(?:最大は?|上限値は)(\d{3,5})%/) || [])[1] || 'NaN') || Infinity }; known = true;
         } else if (/再度/.test(main) && (m = main.match(new RegExp(`倍率(?:と固定値倍率)?[がを]${N}倍`)))) { a.redoMul *= range(m[1]); known = true; }
         else if ((m = main.match(new RegExp(`(?:アピール|[①-⑮]の)倍率(と(?:固定値倍率|固定値|上乗せ倍率))?(?:と固定値の上限値?)?[がを]${N}倍`)))) {
-          if (a.rel) a.relMul *= range(m[2]); else { a.mul *= range(m[2]); if (m[1] || !a.m) a.fmul *= range(m[2]); } known = true;
+          if (!a.rel && likely(cond)) { const x = range(m[2]); a.m *= x; if (m[1] || !a.m) { a.f *= x; a.extra *= x; a.cut *= x; a.cutMore *= x; } } // いつもそろう条件は、条件なしの値にも入れる
+          else if (a.rel) a.relMul *= range(m[2]); else { a.mul *= range(m[2]); if (m[1] || !a.m) a.fmul *= range(m[2]); } known = true;
           const caps = [...t.matchAll(/(?:最大は?|まで|倍率)(\d{3,5})%/g)].map(x => num(x[1])); if (caps.length && a.m) a.cap = Math.max(a.cap || 0, ...caps);
         } else if ((m = main.match(new RegExp(`固定値倍率[がを]${N}倍`)))) { if (viaAlias) a.extraMul *= range(m[1]); else a.fmul *= range(m[1]); known = true; }
         if (/倍率に.*上乗せ/.test(main)) { a.add += MANY * grab(new RegExp(`${N}%(?:の倍率を|をアピール倍率に)上乗せ`), main); known = true; }
@@ -253,7 +270,7 @@ function readSkill(text, states, u, turnCap = 0) {
     // ランダムに何回も当てるアピールに付く効果は、当たる見込みの人数に付く
     const spread = (p, a) => (a && p.n === a.people && !a.rel ? { ...p, n: Math.max(p.n, a.distinct) } : p);
     // 「③か④のどちらか」で半分にした効果は、その条件の文でもう一度半分にしない
-    const w = half < 1 ? half : conditional ? 0.5 : 1;
+    const w = half < 1 ? half : conditional && !likely(cond) ? 0.5 : 1;
     const repeat = each && hit[each] ? hit[each].people * hit[each].times : sides[ref]?.repeat || 1;
     // 状態を付ける
     for (const m of main.matchAll(/(\d+)ターンの?間?、?([^「、]*(?:、[^「、]*)?上昇量を持つ)?((?:「[^」]+」(?:状態)?と?、?)+)(?:(?:状態)?に(?:する|し)|(?<=と)(?=\d+ターン))/g)) {
@@ -390,6 +407,10 @@ function countCard(card, u) {
   const passive = card.passive.flatMap(p => p.effect);
   const ptext = passive.join('\n');
   const pstates = readStates(ptext);
+  OWN_BAD = ownBad([...card.skills.map(s => s.text), ...passive.filter(e => /^※アドバンススキル/.test(e))], pstates);
+  // デバフを付けるカードの、サゲ効果耐性貫通（耐性のある相手にも通る力）。パッシブと、スキル中の上がり幅のいちばん大きい物
+  const pierce = !OWN_BAD.size ? 0 : passive.reduce((a, e) => a + grab(new RegExp(`^(?:デバフ・)?(?:サゲ効果|デバフ)耐性貫通を?\\+${N}%`), e), 0)
+    + Math.max(0, ...card.skills.map(s => grab(new RegExp(`自身の(?:デバフ・)?サゲ効果耐性貫通を?\\+${N}%`), s.text)));
   const turnCap = grab(/ターン数の上限は(\d+)ターン/, ptext);
   const skills = card.skills.map(s => { sides = {}; return Object.assign(readSkill(s.text, { ...pstates, ...readStates(s.text) }, u, turnCap), { text: s.text }); });
   const inner = (re, e) => { sides = {}; return readSkill(e.replace(re, ''), pstates, u, turnCap); };
@@ -472,7 +493,7 @@ function countCard(card, u) {
   const steps = [...skills, ...extra].reduce((a, s) => a + s.steps, 0);
   const unknown = [...skills, ...extra].reduce((a, s) => a + s.unknown, 0);
   return {
-    raw: { attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
+    raw: { pierce, attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
       quick: skills.reduce((a, s, i) => a + (s.quick[i] ?? 0), 0), crack: skills.reduce((a, s, i) => a + (s.crack[i] ?? 0) + Math.min(s.strip, STRIP_MAX) * STRIP * ([1, 0.5][i] ?? 0), 0) },
     mends: skills.length > 1 && skills.every(s => s.mend),
     skills: skills.map(s => ({ plain: Math.round(s.plain), full: Math.round(s.full), targets: s.targets, hits: s.hits })),
@@ -483,13 +504,13 @@ function countCard(card, u) {
 
 export const AXES = ['attack', 'defense', 'heal', 'buff', 'disrupt']; // アタック、ディフェンス、ヒーラー、バフ、デバフ
 /** 遊び方ごとの重さ（合わせて100）。wide=3人以上へのアピール、last=復活・無効化・回復で長くもつ力、cut=相手のHPを割合で削る力、ally=ヒーラーとバフを合わせた力。
- *  few と hold は、相手を3人として数え直したアタックとデバフ（チャレンジ用）。
+ *  few と hold は、相手を3人として数え直したアタックとデバフ（チャレンジ用）。cut と hush も同じ数え直しの値。pierce=デバフを付けるカードのサゲ効果耐性貫通。
  *  ルールから考えた見立てで、ゲームが決めている数ではない。画面の説明（js/views/nogifra.ts の MODES）とそろえる
  *   チャレンジ: 相手は2〜3人で、20ターンを超えると強くなる。それまでに多いHPを削り切る必要があるので、割合で削る力をいちばん重く見る（2027年1月の遊んでいる人の話）。
  *     ほかの重さは、攻略サイトの評価（LR 140枚。ほとんどが2025年4月までのカード）と並び方が近くなるように決めた（評価そのものは、アプリにもここにも入れない）。倒れにくさと回復を止める力は、評価だけに合わせると0と5になるが、遊んでいる人の話から残した
  *   対抗ツアー: HPを引き継いで連戦するので、長くもつ力をいちばん重く見る（同じ） */
 export const MODES = {
-  challenge: { cut: 40, buff: 20, few: 15, hold: 10, hush: 10, defense: 5 },
+  challenge: { cut: 40, buff: 15, few: 15, hold: 10, hush: 10, defense: 5, pierce: 5 },
   tour: { last: 40, defense: 25, attack: 25, disrupt: 10 },
 };
 /** 集中型: ヒーラーではなく、3人以上へのアピールが無くて、1〜2人へのアピールが上から3割に入るカード */
@@ -511,9 +532,9 @@ export const JOBS = {
 };
 /** 相手に付けたデバフは、その相手が倒れると無くなる。味方のバフは次の相手にも残るので、デバフは半分で数える。相手が4人の時の、1人分の割合も掛ける（アタックの味方は4人くらい） */
 const TORN = 0.5, CRACK = 0.5;
-const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'focus', 'hush', 'team', 'dash'];
+const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'focus', 'hush', 'team', 'dash', 'pierce'];
 /** 持っていないカードが多い力は、持っているカードどうしで比べる（持っていなければ0点） */
-const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold', 'hush']);
+const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold', 'hush', 'pierce']);
 
 /** カードの型。5つの役割でいちばん高い点の物。2つ目は、80点以上で、1つ目との差が10点以内の時だけ。
  *  スキル1と2の両方で味方のHPを回復するカード（mends）は、回復の点が60点以上なら、いちばん高い物が別でもヒーラーを付ける */
@@ -531,7 +552,7 @@ export function topTypes(score) {
 /** 生の値を、全カードの中での位置（0〜100点）に直す。総合は得意な役割ほど重く数える（60:25:10:5） */
 export function rankAll(cards, u = UNITS) {
   const rows = cards.map(c => ({ card: c, ...scoreCard(c, u), score: {} }));
-  for (const r of rows) { const x = scoreCard(r.card, u, FEW).raw; r.raw.few = x.attack; r.raw.hold = x.disrupt; const y = scoreCard(r.card, u, FIVE).raw; r.raw.rush = y.rush; r.raw.quick = y.quick; r.raw.crack = y.crack; const z = scoreCard(r.card, u, FOUR).raw; r.raw.sweep = z.sweep; r.raw.back = z.back; r.raw.torn = z.torn; }
+  for (const r of rows) { const x = scoreCard(r.card, u, FEW).raw; r.raw.few = x.attack; r.raw.hold = x.disrupt; r.raw.cut = x.cut; r.raw.hush = x.hush; const y = scoreCard(r.card, u, FIVE).raw; r.raw.rush = y.rush; r.raw.quick = y.quick; r.raw.crack = y.crack; const z = scoreCard(r.card, u, FOUR).raw; r.raw.sweep = z.sweep; r.raw.back = z.back; r.raw.torn = z.torn; }
   // プロデュース: 編成全体の火力に、アタック何人分を足すか。ものさしの1人分は、上から1割くらいのアタックの大きさ
   const one = rows.map(r => r.raw.sweep).sort((a, b) => a - b)[Math.floor(rows.length * 0.9)];
   for (const r of rows) r.raw.team = r.raw.sweep / one + r.raw.back + r.raw.torn * TORN;

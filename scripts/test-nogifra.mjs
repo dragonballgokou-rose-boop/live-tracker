@@ -269,3 +269,16 @@ console.log('ok');
   for (const r of rows.slice(0, 12)) assert.ok(Math.abs(r.score.match - sum(r, main)) < 1e-9);
   console.log('match ok');
 }
+
+// チャレンジでは、自分で付けたデバフの条件はいつもそろうとみなす。味方への強化は、デバフに数えない
+{
+  const dbl = '[①]ライバルに4回、アピール対象のHP上限1%分の固定値を上乗せした600%のアピールを行う[②]①の各アピール前、①の各アピール対象がデバフ・サゲ効果状態の場合、①のアピール倍率と固定値倍率が2倍になる';
+  const own = card([dbl, '[①]ライバル3名を100%の確率で3ターンの間「混乱」状態にする※混乱:行動毎に残りHP3%分を失う'], ['サゲ効果耐性貫通を+20%']);
+  const not = card([dbl, '[①]最大アピールが最も高い味方3名のデバフ・サゲ効果を1つ解除し、①の効果対象を3ターンの間「興奮」状態にする※興奮:アピール力が40%上昇する'], ['サゲ効果耐性貫通を+20%']);
+  assert.equal(scoreCard(own, undefined, 3).skills[0].plain, 6400); assert.equal(scoreCard(own).skills[0].plain, 3200); assert.equal(scoreCard(not, undefined, 3).skills[0].plain, 3200);
+  assert.equal(scoreCard(own, undefined, 3).skills[0].full, scoreCard(own).skills[0].full, 'いちばん多い時の値は変わらない');
+  assert.equal(scoreCard(own).raw.pierce, 20); assert.equal(scoreCard(not).raw.pierce, 0);
+  const jeal = p => scoreCard(card([`[①]ライバル3名に500%のアピールを行う[②]①の各アピール後、①のアピール対象の残りHP割合が${p}%未満の場合、①の各アピール対象を100%の確率で3ターンの間「嫉妬」状態にする※嫉妬:HPが回復しなくなる`]), undefined, 3).raw.hush;
+  assert.equal(jeal(75), jeal(30) * 2);
+  console.log('likely ok');
+}
