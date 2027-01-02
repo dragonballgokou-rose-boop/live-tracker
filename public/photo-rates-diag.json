@@ -1,5 +1,5 @@
 {
-  "ranAt": "2027-01-01T02:19:43.112Z",
+  "ranAt": "2027-01-02T02:20:41.866Z",
   "indexUrl": "https://nogizakaworld.com/rate/",
   "indexFetch": {
     "ok": false,
@@ -18,11 +18,11 @@
     },
     {
       "id": "12th-birthday-anniv",
-      "reason": "no index link matched"
+      "reason": "series not in JSON"
     },
     {
       "id": "12th-birthday-animal",
-      "reason": "no index link matched"
+      "reason": "series not in JSON"
     },
     {
       "id": "11th-birthday-varsity",
@@ -40,7 +40,7 @@
   "discovered": [],
   "skippedLinks": [],
   "prunedFromExisting": 0,
-  "droppedOld": 2,
+  "droppedOld": 0,
   "seriesCountAfter": 16,
   "graduatedCount": 65,
   "indexAttempts": [
@@ -68,8 +68,8 @@
   "summary": {
     "updated": 0,
     "discovered": 0,
-    "skipped": 25,
+    "skipped": 23,
     "prunedFromExisting": 0,
-    "droppedOld": 2
+    "droppedOld": 0
   }
 }
