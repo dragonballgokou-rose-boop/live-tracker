@@ -184,6 +184,26 @@ export function mergeObservations(existing, fresh, { now, windowDays }) {
     .sort((a, b) => String(b.firstSeenAt).localeCompare(String(a.firstSeenAt)) || a.id.localeCompare(b.id));
 }
 
+/**
+ * 長い期間の記録。前の記録に、30日分の記録と今回の分を足す。同じ商品は、いちばん早く見つけた日時を残す
+ * （30日分の記録から消えた後に検索でまた見えた商品が、新しく売れた物に見えないように）
+ */
+export function mergeHistory(prev, recent, fresh, { now, historyDays }) {
+  const first = new Map();
+  for (const o of [...(prev || []), ...(recent || []), ...(fresh || [])]) {
+    const t = first.get(o.id);
+    if (!t || String(o.firstSeenAt) < t) first.set(o.id, String(o.firstSeenAt));
+  }
+  return mergeObservations(mergeObservations(prev, recent, { now, windowDays: historyDays }), fresh, { now, windowDays: historyDays })
+    .map(o => ({ ...o, firstSeenAt: first.get(o.id) }));
+}
+
+/** 1件を1行で書く（ファイルを小さくし、変わった所だけが差分に出るように） */
+export function formatHistory(items, { now, historyDays }) {
+  const note = 'メルカリで「売り切れ」と表示された商品の、長い期間の記録。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。';
+  return `{"updatedAt":${JSON.stringify(now)},"historyDays":${historyDays},"note":${JSON.stringify(note)},"items":[\n${items.map(o => JSON.stringify(o)).join(',\n')}\n]}\n`;
+}
+
 function median(nums) {
   const a = [...nums].sort((x, y) => x - y);
   if (a.length === 0) return null;

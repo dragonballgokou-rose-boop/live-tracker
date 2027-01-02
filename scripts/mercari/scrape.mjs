@@ -7,6 +7,7 @@
 //   ページの間は 8〜15 秒あける（config.json で変更可）。
 // - アクセス制限らしき画面が出たら、その回はすぐ止めて既存データを残す。
 // - 結果:
+//     public/mercari-sold-90d.json   … 同じ物を90日分。今の相場（直近30日）には使わない。メンバー別の3か月の相場を出すための記録
 //     public/mercari-sold.json       … 根拠（どの商品がいくらで売れたか）
 //     public/photo-rates.json        … メルカリ由来シリーズを差し込み
 //     mobile/src/data/photo-rates.json（同じ内容のコピー）
@@ -21,7 +22,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  buildMemberMatchers, classifyItems, findSeriesCandidates, mergeUnmatched, matchSingleMember, normalizeText, mergeObservations, dropUnfitObservations, buildSeries, applyToRatesFile, parsePrice,
+  buildMemberMatchers, classifyItems, findSeriesCandidates, mergeUnmatched, matchSingleMember, normalizeText, mergeHistory, formatHistory, mergeObservations, dropUnfitObservations, buildSeries, applyToRatesFile, parsePrice,
   looksBlocked,
   mergeListings, planListingSearches, titleFitsSeries, listingExcludeReason, dropBundleListings, planMemberListingSearches, listingNeedByMember, classifyCuts, buildCutStats, mergeCuts, cutGlobalExclude,
 } from './lib.mjs';
@@ -34,6 +35,7 @@ const P = {
   rates:    resolve(ROOT, 'public', 'photo-rates.json'),
   mobile:   resolve(ROOT, 'mobile', 'src', 'data', 'photo-rates.json'),
   evidence: resolve(ROOT, 'public', 'mercari-sold.json'),
+  history: resolve(ROOT, 'public', 'mercari-sold-90d.json'),
   listings: resolve(ROOT, 'public', 'mercari-listings.json'),
   cuts:     resolve(ROOT, 'public', 'mercari-cuts.json'),
   candidates: resolve(ROOT, 'public/mercari-candidates.json'),
@@ -227,6 +229,14 @@ async function main() {
     config.series, config.globalExclude || [], config.itemSeries || {},
   );
 
+  // 相場に使うのは windowDays（30日）だけ。長い期間の記録は別に残す。初めてなら、今ある30日分から始める
+  const historyDays = config.historyDays ?? 90, prevHistory = await readJson(P.history, null);
+  const history = dropUnfitObservations(
+    mergeHistory(prevHistory?.items, merged, fresh, { now, historyDays }),
+    config.series, config.globalExclude || [], config.itemSeries || {},
+  );
+  diag.historyKept = history.length;
+
   // どの枠にも入らなかった売り切れのセット出品（コンプ・N種・N枚）を記録し、新しい衣装の候補を作る。
   // 候補は相場に入れない。画面の「新しい衣装の候補」欄に出すだけ。
   const freshIds = new Set(fresh.map(o => o.id));
@@ -326,6 +336,7 @@ async function main() {
     note: 'メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。',
     items: merged,
   }, null, 2) + '\n');
+  await writeFile(P.history, formatHistory(history, { now, historyDays }));
   await writeFile(P.candidates, JSON.stringify({
     updatedAt: now,
     windowDays: config.windowDays ?? 30,

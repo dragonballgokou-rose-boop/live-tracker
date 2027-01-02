@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
   normalizeText, buildMemberMatchers, matchSingleMember, titleFitsSeries, parsePrice,
-  classifyItems, mergeObservations, findSeriesCandidates, candidateTokens, dropUnfitObservations, trimHighOutliers, buildSeries, priceToRank, applyToRatesFile, looksBlocked,
+  classifyItems, mergeHistory, formatHistory, mergeObservations, findSeriesCandidates, candidateTokens, dropUnfitObservations, trimHighOutliers, buildSeries, priceToRank, applyToRatesFile, looksBlocked,
 } from './lib.mjs';
 
 const config = JSON.parse(await readFile(new URL('./config.json', import.meta.url), 'utf8'));
@@ -81,6 +81,17 @@ const old = [{ id: 'm0', seriesId: combo.id, member: '井上 和', price: 1, tit
 const merged = mergeObservations(old, obs, { now, windowDays: 30 });
 assert.equal(merged.length, 4);
 assert.equal(merged.find(o => o.id === 'm1').firstSeenAt, '2026-12-18T00:00:00.000Z');
+
+// 長い期間の記録: 30日を過ぎても残り、90日で落ちる。また見えた商品は、最初の日時のまま
+{
+  const o = (id, day) => ({ id, seriesId: combo.id, member: '井上 和', price: 1000, title: '', firstSeenAt: `${day}T00:00:00.000Z` });
+  const at = '2026-12-20T00:00:00.000Z', h = mergeHistory([o('a', '2026-11-01'), o('b', '2026-09-01')], [o('c', '2026-12-10')], [o('a', '2026-12-20'), o('d', '2026-12-20')], { now: at, historyDays: 90 });
+  assert.deepEqual(h.map(x => x.id).sort(), ['a', 'c', 'd']);
+  assert.equal(h.find(x => x.id === 'a').firstSeenAt, '2026-11-01T00:00:00.000Z');
+  assert.deepEqual(mergeHistory(undefined, [o('c', '2026-12-10')], [], { now: at, historyDays: 90 }).map(x => x.id), ['c']);
+  const back = JSON.parse(formatHistory(h, { now: at, historyDays: 90 }));
+  assert.deepEqual([back.historyDays, back.items.length], [90, 3]); assert.deepEqual(JSON.parse(formatHistory([], { now: at, historyDays: 90 })).items, []);
+}
 
 // 集計とランク（1枚あたり = 中央値 ÷ 枚数）
 const built = buildSeries(merged, config.series, rates.rankPriceYen, { asOf: now });

@@ -1,6 +1,8 @@
 {
   "_comment": "メルカリの売り切れ（SOLD）検索の設定。シリーズを足すときは series に1つ追加するだけ。",
   "windowDays": 30,
+  "_historyDays": "売れた記録を残す日数。相場に使うのは windowDays の分だけ",
+  "historyDays": 90,
   "maxPagesPerQuery": 3,
   "delaySecondsMin": 8,
   "delaySecondsMax": 15,
