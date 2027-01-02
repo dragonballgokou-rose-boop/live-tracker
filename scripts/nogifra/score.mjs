@@ -1,6 +1,6 @@
 // 乃木フラのカードの「目安の点」を、効果の文面から機械で数える。実戦の強さではない。
 //   アタック: アピール倍率×回数×人数。条件なしの値と、条件が全部そろった値の真ん中（掛け算の平均）。スキル2つの平均に、毎ターン出るアドバンススキルを足す
-//   ディフェンス: HPの上がり幅、受けるアピールの減り方、復活と無効化の回数、自動回復（能力値の「ディフェンス」とは別の、守る力の点）
+//   ディフェンス: HPの上がり幅、受けるアピールの減り方、復活と無効化の回数、自動回復、自分のHPの回復（「HP上限の30%」は、自動回復と同じものさしで数える。能力値の「ディフェンス」とは別の、守る力の点）
 //   ヒーラー: 味方の回復と、不調の解除（人数）
 //   バフ: 味方に付ける強化（人数とターン数）
 //   デバフ: 相手への不調、行動の停止、強化の解除（人数とターン数と確率）
@@ -231,7 +231,7 @@ function readSkill(text, states, u, turnCap = 0) {
     if (/再度|を再実行する/.test(main)) {
       const n = grab(/再実行は最大で?(\d+)回/, t) || 1;
       if (/からスキルを実行/.test(main)) again += n;
-      else for (const k of refs) { if (hit[k]) hit[k].redo += n; }
+      else for (const k of refs) { if (hit[k]) { hit[k].redo += n; /* チャレンジの相手はHPが多く、1回では倒れにくいので、毎回起きるとみなす */ if (FRONT === FEW && /リタイアしなかった場合/.test(cond)) hit[k].sure = (hit[k].sure || 0) + n; } }
       known = true;
     }
 
@@ -252,7 +252,8 @@ function readSkill(text, states, u, turnCap = 0) {
     };
     // ランダムに何回も当てるアピールに付く効果は、当たる見込みの人数に付く
     const spread = (p, a) => (a && p.n === a.people && !a.rel ? { ...p, n: Math.max(p.n, a.distinct) } : p);
-    const w = (conditional ? 0.5 : 1) * half;
+    // 「③か④のどちらか」で半分にした効果は、その条件の文でもう一度半分にしない
+    const w = half < 1 ? half : conditional ? 0.5 : 1;
     const repeat = each && hit[each] ? hit[each].people * hit[each].times : sides[ref]?.repeat || 1;
     // 状態を付ける
     for (const m of main.matchAll(/(\d+)ターンの?間?、?([^「、]*(?:、[^「、]*)?上昇量を持つ)?((?:「[^」]+」(?:状態)?と?、?)+)(?:(?:状態)?に(?:する|し)|(?<=と)(?=\d+ターン))/g)) {
@@ -302,7 +303,7 @@ function readSkill(text, states, u, turnCap = 0) {
       const size = m[3] ? range(m[3]) * (num(m[1]) || grab(/味方に(\d+)回/, main) || 1) * (/直前|合計/.test(m[2]) ? 1 : repeat) : 30;
       if (p.side === 'ally') { const v = w * 3 * clamp(size / 50, 0.5, 2); r.heal += v * p.n; r.mend = true; (given[mark] ||= []).push(['heal', v, p.n]); r.tags.add('味方を回復'); }
       else r.tags.add('自分を回復');
-      if (p.side !== 'ally') r.selfHeal = (r.selfHeal || 0) + w * clamp(size / 50, 0.5, 2);
+      if (p.side !== 'ally') { if (m[3] && /自身のHP上限の?$/.test(m[2])) r.healPct = (r.healPct || 0) + w * size; else r.selfHeal = (r.selfHeal || 0) + w * clamp(size / 50, 0.5, 2); }
       sides[mark] ||= { ...p, repeat }; known = true;
     }
     // 解除
@@ -342,7 +343,7 @@ function readSkill(text, states, u, turnCap = 0) {
     let m0 = a.m; if (a.low) { m0 = 0; for (let k = 0; k < a.times; k++) m0 += Math.max(a.m / 2 ** k, a.low); m0 /= a.times; }
     const one0 = m0 + a.f, one1 = Math.min((a.m + a.add) * mul, a.cap || Infinity) * g + (a.f + a.extra * a.extraMul) * fmul;
     const rel1 = Math.max(a.rel * a.relMul, a.relTop);
-    const plain = a.rel ? a.rel * plainSum * base * a.times : one0 * base * a.times;
+    const plain = a.rel ? a.rel * plainSum * base * a.times : one0 * base * a.times * (1 + Math.min(a.sure || 0, 5));
     const full = a.rel ? rel1 * fullSum * a.people * count * redo : one1 * a.people * count * redo;
     if (!a.cond) plainSum += plain * a.half;
     fullSum += full * a.half;
@@ -446,7 +447,7 @@ function countCard(card, u) {
   const cut = skills.reduce((a, s) => a + mid(s.cut), 0) / skills.length + extra.reduce((a, s) => a + mid(s.cut) * s.part, 0);
   const keep = all.reduce((a, x) => a * (1 - Math.min(0.9, x.s.cut / 100 + (x.s.def / (100 + x.s.def)) / 2 + x.s.dodge / 200) * share(x)), 1 - firm / (100 + firm) / 2);
   const guard = all.reduce((a, x) => a + x.s.guard * 30 * x.w, 0);
-  const heal = (auto + sum(s => s.heal)) * 4 + drain * 2 + skills.reduce((a, s) => a + (s.selfHeal || 0) * 15, 0) / 2 + extra.reduce((a, s) => a + (s.selfHeal || 0) * 15 * s.part, 0);
+  const heal = (auto + sum(s => s.heal)) * 4 + drain * 2 + skills.reduce((a, s) => a + (s.selfHeal || 0) * 15, 0) / 2 + extra.reduce((a, s) => a + (s.selfHeal || 0) * 15 * s.part, 0) + 4 * (skills.reduce((a, s) => a + (s.healPct || 0), 0) / skills.length + extra.reduce((a, s) => a + (s.healPct || 0) * s.part, 0));
   const defense = (100 + hp) * (1 + (revive + guard + heal) / 100) / Math.max(keep, 0.15);
 
   // 始まりの1〜2ターンの大きさ（キミプロライブ用）。条件のそろいやすさで、条件なしの値と全部そろった値の間をとる。1〜2人へのアピールは、ほかの相手に吸われることがあるので半分

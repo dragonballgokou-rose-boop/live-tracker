@@ -241,3 +241,14 @@ console.log('ok');
   assert.deepEqual(['Same numbersMV', '人は夢を二度見るMV', '人は夢を二度見る MV', 'Monopoly'].map(titleOf), ['Same numbers MV', '人は夢を二度見る MV', '人は夢を二度見る MV', 'Monopoly']);
   console.log('title ok');
 }
+
+// 二重に半分にしない、自分のHPの回復は自動回復と同じものさし、倒れなければ再度（チャレンジだけ毎回）
+{
+  const hit = '[①]ライバル1名に500%のアピールを行う', def = (...e) => s(hit, e).raw.defense;
+  const adv = t => [`※アドバンススキル:${t}`];
+  const auto = def('自動HP回復を+15%'), either = def(...adv('[①]自身の状態に応じて②か③の効果どちらかを適用する[②]自身が「見本」状態ではない場合、ライバル1名に1%のアピールを行う[③]自身が「見本」状態の場合、自身のHPを自身のHP上限の30%分回復する'));
+  assert.ok(Math.abs(auto - either) < 1e-9, '30%を半分の時だけなら、毎ターン15%と同じ');
+  const again = card(['[①]ライバル1名に500%のアピールを行う[②]①のアピールが全て終了後、①のアピールでライバルがリタイアしなかった場合、再度①を実行する(再実行は最大1回まで)']);
+  assert.equal(scoreCard(again).skills[0].plain, 500); assert.equal(scoreCard(again, undefined, 3).skills[0].plain, 1000);
+  console.log('sure ok');
+}
