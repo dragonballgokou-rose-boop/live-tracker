@@ -228,7 +228,7 @@ function readSkill(text, states, u, turnCap = 0) {
         else if (/アピール対象の最大アピールの\d+%分、自身のアピール力を上昇/.test(main)) { a.mul *= 1 + grab(new RegExp(`最大アピールの${N}%分`), main) / 100; known = true; } // 相手の最大アピールは自分と同じとみなす
         else if (/アピール倍率が半分になる/.test(main)) { a.low = grab(new RegExp(`最低倍率は${N}%`), t) || 1; known = true; }
         else if (/(?:度に?、)$/.test(cond) && (m = main.match(new RegExp(`倍率(と固定値倍率)?が${N}倍`)))) { // そのたびに2倍: 回を追うごとに増える
-          a.grow = { by: range(m[2]), fixed: !!m[1], first: /各アピール後/.test(t) ? 0 : 1, cap: num((t.match(/(?:最大は?|上限値は)(\d{3,5})%/) || [])[1] || 'NaN') || Infinity }; known = true;
+          a.grow = { by: range(m[2]), fixed: !!m[1], first: /各アピール後/.test(t) ? 0 : 1, cap: num((t.match(/(?:最大は?|上限値は)(\d{3,5})%/) || [])[1] || 'NaN') || Infinity, only: /上乗せ倍率は変化しない/.test(t) }; known = true;
         } else if (/再度/.test(main) && (m = main.match(new RegExp(`倍率(?:と固定値倍率)?[がを]${N}倍`)))) { a.redoMul *= range(m[1]); known = true; }
         else if ((m = main.match(new RegExp(`(?:アピール|[①-⑮]の)倍率(と(?:固定値倍率|固定値|上乗せ倍率))?(?:と固定値の上限値?)?[がを]${N}倍`)))) {
           if (!a.rel && likely(cond)) { const x = range(m[2]); a.m *= x; if (m[1] || !a.m) { a.f *= x; a.extra *= x; a.cut *= x; a.cutMore *= x; } } // いつもそろう条件は、条件なしの値にも入れる
@@ -358,7 +358,8 @@ function readSkill(text, states, u, turnCap = 0) {
     const mul = Math.min(a.mul * Math.max(a.step, 1), 20), fmul = Math.min(a.fmul * Math.max(a.step, 1), 20) * (a.grow?.fixed ? g : 1);
     // 当てるたびに半分になる時は、条件なしの値だけ下げる
     let m0 = a.m; if (a.low) { m0 = 0; for (let k = 0; k < a.times; k++) m0 += Math.max(a.m / 2 ** k, a.low); m0 /= a.times; }
-    const one0 = m0 + a.f, one1 = Math.min((a.m + a.add) * mul, a.cap || Infinity) * g + (a.f + a.extra * a.extraMul) * fmul;
+    // 「上乗せ倍率は変化しない」なら、回数で増える上乗せは2倍にしない
+    const one0 = m0 + a.f, one1 = (a.grow?.only ? Math.min(a.m * mul, a.cap || Infinity) * g + a.add * mul : Math.min((a.m + a.add) * mul, a.cap || Infinity) * g) + (a.f + a.extra * a.extraMul) * fmul;
     const rel1 = Math.max(a.rel * a.relMul, a.relTop);
     const plain = a.rel ? a.rel * plainSum * base * a.times : one0 * base * a.times * (1 + Math.min(a.sure || 0, 5));
     const full = a.rel ? rel1 * fullSum * a.people * count * redo : one1 * a.people * count * redo;
@@ -384,6 +385,8 @@ function readSkill(text, states, u, turnCap = 0) {
   { const k = Math.min(again, 3); wide.full *= k; focus.full *= k; cut.full *= k; }
   cut.plain += r.leak; cut.full += r.leak;
   r.wide = wide; r.focus = focus; r.cut = cut;
+  r.reach = Math.max(0, ...list.map(a => a.people0 ?? a.people)); // 条件で増える前の、当たる人数
+  r.shift = list.some(a => a.rel || (a.people0 && a.people0 !== a.people)) || new Set(list.map(a => a.people)).size > 1; // 当たる相手や人数が、途中で変わる
   if (cut.full) r.tags.add('相手のHPを割合で削る');
   r.plain = plainSum; r.full = Math.max(fullSum * Math.min(again, 3), plainSum);
   if (r.hits) r.tags.add(r.targets >= 4 ? '大人数へ' : r.targets === 1 ? '1人に集中' : '数人へ');
@@ -542,7 +545,7 @@ function countCard(card, u) {
       attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
       quick: skills.reduce((a, s, i) => a + (s.quick[i] ?? 0), 0), crack: skills.reduce((a, s, i) => a + (s.crack[i] ?? 0) + Math.min(s.strip, STRIP_MAX) * STRIP * ([1, 0.5][i] ?? 0), 0) },
     mends: skills.length > 1 && skills.every(s => s.mend),
-    skills: skills.map(s => ({ plain: Math.round(s.plain), full: Math.round(s.full), targets: s.targets, hits: s.hits })),
+    skills: skills.map(s => ({ plain: Math.round(s.plain), full: Math.round(s.full), targets: s.targets, hits: s.hits, ...(s.shift ? { shift: true } : {}), ...(s.reach !== s.targets ? { reach: s.reach } : {}) })),
     up: Math.round(appeal), hp: Math.round(hp), tags: [...tags], steps, unknown,
     unknownText: [...skills, ...extra].flatMap(s => s.unknownText || []),
   };

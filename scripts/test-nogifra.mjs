@@ -344,3 +344,16 @@ console.log('ok');
   assert.ok(Math.abs(b.sweep / a.sweep - 1.5) < 1e-9 && Math.abs(b.rush / a.rush - 1.5) < 1e-9);
   console.log('weak ok');
 }
+
+// 当てるたびに2倍になる時、「上乗せ倍率は変化しない」なら、回数で増える上乗せは2倍にしない
+{
+  const text = note => `[①]ライバルに3回、ライブ中に発動した自身のスキル2「あ」の回数×450%の倍率を上乗せした250%のアピールを行う[②]①の各アピール後、①のアピールが成功する度に、次に行う①のアピール倍率が2倍になる(最大4000%のアピール${note})`;
+  const fixed = s(text('、②によって①の上乗せ倍率は変化しない')).skills[0], grown = s(text('')).skills[0];
+  assert.equal(fixed.full, 250 * (1 + 2 + 4) + 3 * 1350);
+  assert.ok(grown.full > fixed.full);
+  const card = (...t) => ({ name: 'あ', costume: 'い', skills: t.map(text => ({ text })), passive: [] }), shift = t => scoreCard(card(t)).skills[0];
+  assert.ok(!shift('[①]ライバルに4回、500%のアピールを行う').shift);
+  assert.ok(shift('[①]ライバル4名に500%のアピールを行う[②]①のアピールが全て終了後、ライバルに3回、400%のアピールを行う').shift);
+  assert.ok(shift('[①]ライバルに4回、500%のアピールを行う[②]①のアピールが全て終了後、ライバル3名に①で行った合計アピールの40%分のアピールを行う').shift);
+  console.log('skills ok');
+}

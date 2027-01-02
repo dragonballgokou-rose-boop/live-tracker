@@ -7,6 +7,7 @@
 // 効果は、短く言いかえた行（scripts/nogifra/explain.mjs）で見せる。図鑑の文は載せず、そのカードのページへ案内する。
 
 import { isScreen, keepCrop, lastCrop, loadPics, picCount, picOf, readImage, removePic, savePic, setSource, sourceOf, type Crop } from '../cardPics.js';
+import { renderSkills, type SkillSum } from './nogifraSkills.js';
 import { autoCut, faceFit, readPack, type PackItem } from '../picPack.js';
 import { openCrop } from '../components/CropBox.js';
 import { showModal, closeModal } from '../components/GlassModal.js';
@@ -26,7 +27,7 @@ type Mode = 'challenge' | 'produce' | 'match' | 'tour' | 'kimipro';
 type Axis = 'total' | Role | Mode;
 interface Card {
   id: string; name: string; costume: string; type: '努力' | '感謝' | '笑顔'; tier: string; added: string; debut?: string; left?: boolean; same: number;
-  score: Record<Axis, number>; skills: [plain: number, full: number][]; kind: Role[]; part?: number;
+  score: Record<Axis, number>; skills: SkillSum[]; kind: Role[]; part?: number;
 }
 /** 効果の1行: どこで（1と2=スキル、3=パッシブ、4=アドバンス、5=アンコール）、役割の番号、だれに、選び方、何を、条件など */
 type Fx = [place: number, role: number, who: string, how: string, what: string, notes: string[]];
@@ -493,6 +494,7 @@ function draw(data: NogifraFile, body: HTMLElement): void {
         ${fresh.map(c => { const r = all.find(x => x.key === String(c.same)); return `
           <button type="button" data-new="${esc(c.id)}"><time>${md(newDay(c))}</time>${faceHtml(c)}<span><b>${esc(c.name)}${tierHtml([c])}</b>${dot(c.type)}${esc(c.costume)}${kindHtml(c)}</span><em>${r ? `${LABEL[axis]} ${r.place}位` : '効果なし'}</em></button>`; }).join('')}
       </section>${nextHtml(data)}` : ''}
+    <div id="nf-skills"></div>
     <div class="card photos-list-card nf-list">
       ${rows.slice(0, shown).map(rowHtml).join('') || '<p class="nf-none">当てはまるカードがありません。</p>'}
     </div>
@@ -530,6 +532,9 @@ function draw(data: NogifraFile, body: HTMLElement): void {
   body.querySelector('.nf-more')?.addEventListener('click', () => { shown += PAGE; const y = window.scrollY; draw(data, body); window.scrollTo({ top: y, behavior: 'instant' }); });
   body.querySelectorAll<HTMLElement>('[data-who]').forEach(b => b.addEventListener('click', () => { member = b.dataset.who!; again(); body.querySelector('.nf-list')?.scrollIntoView({ block: 'nearest' }); }));
   body.querySelectorAll<HTMLElement>('[data-new]').forEach(b => b.addEventListener('click', () => openCard(data, body, data.cards.find(c => c.id === b.dataset.new)!)));
+  renderSkills(body.querySelector<HTMLElement>('#nf-skills')!, rowsFor(data.cards, 'attack', { member, type, withLeft }).map(r => ({
+    key: r.key, name: r.cards[0].name + (r.cards.length > 1 ? `ほか${r.cards.length - 1}人` : ''), costume: r.cards[0].costume, skills: r.cards[0].skills,
+  })), key => { const c = data.cards.filter(x => String(x.same) === key && (!member || x.name === member)); openCard(data, body, c.find(x => !x.left) ?? c[0], true); });
   const list = body.querySelector<HTMLElement>('.nf-list')!;
   /** 画像を入れ替えた後に、同じ所を見せたまま描き直す */
   const refresh = () => { if (!list.isConnected) return; const y = window.scrollY; draw(data, body); window.scrollTo({ top: y, behavior: 'instant' }); };

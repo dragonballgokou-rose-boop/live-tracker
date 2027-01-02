@@ -64,7 +64,7 @@ export function build(cards, members, now) {
       ...(left ? { left: true } : {}),
       same: same.get(key),
       score: Object.fromEntries(['total', ...AXES, ...Object.keys(MODES), ...Object.keys(JOBS)].map(k => [k, Math.round(r.score[k] * 10) / 10])),
-      skills: r.skills.map(s => [s.plain, s.full]),
+      skills: r.skills.map(s => [s.plain, s.full, s.hits ? s.reach ?? s.targets : 0, s.shift ? 1 : 0]),
       kind: r.types, ...(r.unknown ? { part: r.unknown } : {}),
     };
   });
