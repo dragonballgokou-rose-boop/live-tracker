@@ -14,6 +14,8 @@ import { placeOf } from './place.mjs';
 const SITE = 'https://ryomochi0918.github.io/nogifra-characters/';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = path.join(ROOT, 'public/nogifra.json');
+/** 図鑑は「Same numbersMV」と続けて書くので、公式Xの告知と同じ「Same numbers MV」にする */
+export const titleOf = s => s.trim().replace(/(?<=\S)MV$/, ' MV').replace(/\s+MV$/, ' MV');
 const squash = s => String(s).replace(/\s+/g, '');
 /** 画面では、ゲームと同じ「フロント」と言う */
 const front = s => s.replace(/場の(?=味方|相手)/g, 'フロントの').replace(/(味方|相手)が場に/g, '$1がフロントに');
@@ -56,7 +58,7 @@ export function build(cards, members, now) {
     g.names.push(name); if (!left) g.left = false;
     const slug = c.skills[0].file.replace(/^data\//, '').replace(/_skill\d\.mmd$/i, '');
     return {
-      id: slug, name, costume: c.costume.trim(), type: c.attribute, tier: /^(?:NOGI|S{0,2}R|UR|LR)$/.test(c.tier) ? c.tier : '', // 知らない値や空なら、画面には出さない
+      id: slug, name, costume: titleOf(c.costume), type: c.attribute, tier: /^(?:NOGI|S{0,2}R|UR|LR)$/.test(c.tier) ? c.tier : '', // 知らない値や空なら、画面には出さない
       added: c.addedDate,
       ...(left ? { left: true } : {}),
       same: same.get(key),

@@ -153,8 +153,8 @@ function faceHtml(c: Card): string {
 /** 読めなかった写真は見せない */
 const watchFaces = (el: HTMLElement) => el.querySelectorAll<HTMLImageElement>('.nf-face img').forEach(i => i.addEventListener('error', () => { i.hidden = true; }));
 
-/** レアリティ。データに無ければ何も出さない */
-const tierHtml = (cs: Card[]) => { const t = [...new Set(cs.map(c => c.tier).filter(Boolean))]; return t.length ? `<small class="nf-tier">${t.map(esc).join('・')}</small>` : ''; };
+/** レアリティ。データに無ければ何も出さない。名前のすぐ横から離れて折り返さないように、間に「ここで折らない」印を入れる */
+const tierHtml = (cs: Card[]) => { const t = [...new Set(cs.map(c => c.tier).filter(Boolean))]; return t.length ? `\u2060<small class="nf-tier">${t.map(esc).join('・')}</small>` : ''; };
 
 /** 何型か。絵と言葉の両方で出す */
 const kindHtml = (c: Card) => `<span class="nf-kind">${c.kind.map(k => `<span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ROLE_ICON[k]}"/></svg>${LABEL[k]}</span>`).join('')}</span>`;
@@ -437,7 +437,7 @@ function draw(data: NogifraFile, body: HTMLElement): void {
       <section class="card nf-new">
         <h3>新しく入ったカード</h3>
         ${fresh.map(c => { const r = all.find(x => x.key === String(c.same)); return `
-          <button type="button" data-new="${esc(c.id)}"><time>${md(c.added)}</time>${faceHtml(c)}<span><b>${esc(c.name)}${tierHtml([c])}</b>${dot(c.type)}${esc(c.costume)}</span><em>${r ? `${LABEL[axis]} ${r.place}位` : '効果なし'}${kindHtml(c)}</em></button>`; }).join('')}
+          <button type="button" data-new="${esc(c.id)}"><time>${md(c.added)}</time>${faceHtml(c)}<span><b>${esc(c.name)}${tierHtml([c])}</b>${dot(c.type)}${esc(c.costume)}${kindHtml(c)}</span><em>${r ? `${LABEL[axis]} ${r.place}位` : '効果なし'}</em></button>`; }).join('')}
       </section>` : ''}
     <div class="card photos-list-card nf-list">
       ${rows.slice(0, shown).map(rowHtml).join('') || '<p class="nf-none">当てはまるカードがありません。</p>'}

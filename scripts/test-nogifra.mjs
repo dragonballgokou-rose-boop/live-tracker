@@ -192,3 +192,10 @@ console.log('ok');
   assert.deepEqual(typesOf(sc, true), ['defense', 'heal']); assert.deepEqual(typesOf(sc), ['defense']);
   console.log('jobs ok');
 }
+
+// 「MV」は題名から離す
+{
+  const { titleOf } = await import('./nogifra/build.mjs');
+  assert.deepEqual(['Same numbersMV', '人は夢を二度見るMV', '人は夢を二度見る MV', 'Monopoly'].map(titleOf), ['Same numbers MV', '人は夢を二度見る MV', '人は夢を二度見る MV', 'Monopoly']);
+  console.log('title ok');
+}

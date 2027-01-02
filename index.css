@@ -5507,7 +5507,8 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-new time { flex: none; width: 40px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
 .nf-new span { flex: 1; min-width: 0; line-height: 1.5; }
 .nf-new b { display: block; }
-.nf-new em { flex: none; font-style: normal; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; line-height: 1.5; }
+.nf-tier { white-space: nowrap; }
+.nf-new em { flex: none; white-space: nowrap; font-style: normal; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; line-height: 1.5; }
 .nf-list { padding: 0; overflow: hidden; }
 .nf-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 9px 14px 9px 10px; text-align: left; color: var(--text-primary); border-bottom: 1px solid var(--border-color); touch-action: manipulation; }
 .nf-row:last-child { border-bottom: 0; }
@@ -5532,7 +5533,6 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-name > .nf-kind, .nf-new .nf-kind { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--text-primary); }
 .nf-kind > span { display: inline-flex; align-items: center; gap: 4px; flex: none; white-space: nowrap; }
 .nf-kind svg { flex: none; }
-.nf-new .nf-kind { justify-content: flex-end; }
 .nf-name > span .nf-dot + .nf-dot { margin-left: -2px; }
 .nf-score { flex: none; display: grid; justify-items: end; gap: 3px; font-size: 17px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
 .nf-score small { margin-left: 2px; font-size: 11px; font-weight: 500; color: var(--text-tertiary); }
