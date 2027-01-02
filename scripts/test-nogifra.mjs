@@ -185,7 +185,7 @@ console.log('ok');
   const hits = Array.from({ length: 12 }, (_, i) => card([`[①]ライバル4名に${300 + i * 100}%のアピールを行う`, `[①]ライバル4名に${300 + i * 100}%のアピールを行う`]));
   const buffer = card(['[①]最大アピールが最も高い味方4名を2ターンの間「全力」状態にする', '[①]ライバル4名に200%のアピールを行う'], ['※全力:アピール力が50%上昇する']);
   const all = rankAll([...hits, buffer]), b = all.at(-1);
-  assert.equal(Math.round(b.score.boost), 100); assert.ok(b.score.produce > all[8].score.produce, 'バフは弱いアタックより上');
+  assert.ok(b.score.produce > all[8].score.produce, 'バフは弱いアタックより上');
   const two = '[①]残りHP割合が最も低い味方3名のHPを自身のHP上限の20%分回復する';
   assert.equal(rankAll([card([two, two])])[0].mends, true); assert.equal(rankAll([card([two, '[①]自身のHPを自身のHP上限の20%分回復する'])])[0].mends, false);
   const sc = { attack: 9, defense: 86, heal: 67, buff: 60, disrupt: 21 };
@@ -194,6 +194,11 @@ console.log('ok');
   const mk = (pct, turns) => card([`[①]最大アピールが最も高い味方4名を${turns}ターンの間「全力」状態にする`, '[①]ライバル4名に200%のアピールを行う'], [`※全力:アピール力が${pct}%上昇する`]);
   const ps = rankAll([...hits, mk(50, 2), mk(50, 3), mk(100, 3)]), team = ps.slice(-3).map(r => r.raw.team);
   assert.ok(team[0] < team[1] && team[1] < team[2]); assert.ok(ps.at(-1).score.produce > ps[10].score.produce, '頭打ちにならない');
+  // キミプロライブ: 2ターンで決まるので、3ターン目の分は数えない。強いバフは、大きく当てるカードとも並ぶ
+  const ds = ps.slice(-3).map(r => r.raw.dash);
+  assert.equal(ds[0], ds[1]); assert.ok(ds[1] < ds[2]); assert.ok(ps.at(-1).score.kimipro > ps[10].score.kimipro);
+  const first2 = card(['[①]ライバル4名に200%のアピールを行う', '[①]最大アピールが最も高い味方4名を2ターンの間「全力」状態にする'], ['※全力:アピール力が50%上昇する']);
+  assert.ok(Math.abs(rankAll([...hits, first2]).at(-1).raw.quick * 2 - ps.at(-3).raw.quick) < 1e-9, 'スキル2は2ターン目からなので半分');
   // もとの値を上げる「熱中」は、ふつうの「アピール力+50%」より大きい
   const root = card(['[①]最大アピールが最も高い味方4名を2ターンの間、自身の最大アピール50%分の上昇量を持つ「熱中」状態にする', '[①]ライバル4名に200%のアピールを行う']);
   assert.ok(rankAll([...hits, root]).at(-1).raw.back > ps.at(-3).raw.back);

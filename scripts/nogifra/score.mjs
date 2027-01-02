@@ -72,8 +72,9 @@ const FIVE = 5, FOUR = 4, FIRST = [0.65, 0.35];
 /** 味方がパッシブスキルで初めから持っているアピール力の上乗せ（真ん中くらいのカードで約+60%）。「アピール力+50%」はこれに足し算されるので、実際の伸びは 1.5倍ではなく 2.1/1.6倍。
  *  もとの値を上げる状態（熱中）は、その上に掛かるので、書いてある分だけ伸びる */
 const OWN = 1.6;
-/** 始まりの2ターンで、味方のアピールを強くする分と、相手を倒れやすくする分 */
-const boostOf = s => clamp((s.up + (s.hit || 0) + (s.crit?.rate || 0) / 2 + (s.crit?.bonus || 0) / 4) / 50, 0, 3), openOf = s => clamp((s.open + (s.slip || 0) + s.soft / 2) / 50, 0, 3);
+/** キミプロライブは2ターンで決まるので、その2ターンのうち何ターン効くかで数える（スキル1は1ターン目、スキル2は2ターン目。3ターン目から先は数えない）。
+ *  相手のバフを1つ消すと、その相手へのアピールが1割ほど増えるとみなす（相手のバフの中身は回ごとに変わるので、控えめに置いた数）。1つのスキルで5人分まで */
+const inTwo = turns => [Math.min(turns, 2) / 2, Math.min(turns, 1) / 2], STRIP = 0.1, STRIP_MAX = 5;
 /** プロデュースで、味方1人の火力を何人分ふやすか（0.5 = 半人分）と、相手1人の受けるアピールを何割ふやすか。
  *  アピールはその行動だけだが、付けた状態は続いている間ずっと効く。最初の3ターンのうち何ターン効くかで数える（スキル1は1ターン目、スキル2は2ターン目に使うとみなす） */
 const backOf = s => clamp(s.up / (s.root ? 1 : OWN) + (s.hit || 0) + (s.crit?.rate || 0) / 2 + (s.crit?.bonus || 0) / 4, 0, 150) / 100, tornOf = s => clamp(s.open + (s.slip || 0) + s.soft / 2, 0, 150) / 100;
@@ -156,7 +157,7 @@ function readSkill(text, states, u, turnCap = 0) {
   steps = steps.length > 1 ? steps.slice(1).reduce((a, s, i, all) => (i % 2 ? a : [...a, { mark: s, t: all[i + 1].trim() }]), []) : [{ mark: '①', t: body.trim() }];
   steps = steps.flatMap(split2);
   const hit = {};            // mark → 攻撃
-  const r = { plain: 0, full: 0, heal: 0, buff: 0, disrupt: 0, self: [], targets: 1, hits: 0, unknown: 0, steps: steps.length, tags: new Set(), multi: false, shots: 0, leak: 0, rate: 0, bonus: 0, boost: 0, open: 0, aim: 0, hush: 0, back: [0, 0], torn: [0, 0] };
+  const r = { plain: 0, full: 0, heal: 0, buff: 0, disrupt: 0, self: [], targets: 1, hits: 0, unknown: 0, steps: steps.length, tags: new Set(), multi: false, shots: 0, leak: 0, rate: 0, bonus: 0, aim: 0, hush: 0, back: [0, 0], torn: [0, 0], quick: [0, 0], crack: [0, 0], strip: 0 };
   const targetsOf = {}, branch = new Set(), alias = {}, given = {};
   let again = 1;
 
@@ -264,8 +265,8 @@ function readSkill(text, states, u, turnCap = 0) {
       const prob = (grab(/(\d+)%の確率で$/, main.slice(0, m.index)) || 100) / 100;
       for (const name of names) {
         const s = gain ? { ...ONE, up: gain, root: true } : states[name] || ONE;
-        if (p.side === 'ally') { const v = w * num(m[1]) * buffValue(s); r.buff += v * p.n; r.boost += w * Math.min(num(m[1]), 2) * boostOf(s) * p.n; r.back[0] += w * Math.min(num(m[1]), 3) / 3 * backOf(s) * p.n; r.back[1] += w * Math.min(num(m[1]), 2) / 3 * backOf(s) * p.n; (given[mark] ||= []).push(['buff', v, p.n, num(m[1])]); r.tags.add('味方を強化'); }
-        else if (p.side === 'rival') { const v = w * num(m[1]) * prob * debuffValue(s), a = hit[mark] || hit[ref]; r.disrupt += v * p.n; r.open += w * Math.min(num(m[1]), 2) * prob * openOf(s) * p.n; r.torn[0] += w * Math.min(num(m[1]), 3) / 3 * prob * tornOf(s) * p.n; r.torn[1] += w * Math.min(num(m[1]), 2) / 3 * prob * tornOf(s) * p.n; (given[mark] ||= []).push(['disrupt', v, p.n, num(m[1])]); if (s.dot && a && !a.rel) a.dots.push({ n: p.n, rate: s.dot * num(m[1]) * prob, cond: conditional }); r.leak += w * Math.min(p.n, FEW) * num(m[1]) * prob * s.leak / 2; if (s.noHeal) r.hush += w * Math.min(p.n, FEW) * num(m[1]) * prob; r.tags.add(s.stop ? '行動を止める' : s.noHeal ? '回復を止める' : '相手を弱める'); }
+        if (p.side === 'ally') { const v = w * num(m[1]) * buffValue(s); r.buff += v * p.n; r.back[0] += w * Math.min(num(m[1]), 3) / 3 * backOf(s) * p.n; r.back[1] += w * Math.min(num(m[1]), 2) / 3 * backOf(s) * p.n; inTwo(num(m[1])).forEach((x, i) => { r.quick[i] += w * x * backOf(s) * p.n; }); (given[mark] ||= []).push(['buff', v, p.n, num(m[1])]); r.tags.add('味方を強化'); }
+        else if (p.side === 'rival') { const v = w * num(m[1]) * prob * debuffValue(s), a = hit[mark] || hit[ref]; r.disrupt += v * p.n; r.torn[0] += w * Math.min(num(m[1]), 3) / 3 * prob * tornOf(s) * p.n; r.torn[1] += w * Math.min(num(m[1]), 2) / 3 * prob * tornOf(s) * p.n; inTwo(num(m[1])).forEach((x, i) => { r.crack[i] += w * x * prob * tornOf(s) * p.n; }); (given[mark] ||= []).push(['disrupt', v, p.n, num(m[1])]); if (s.dot && a && !a.rel) a.dots.push({ n: p.n, rate: s.dot * num(m[1]) * prob, cond: conditional }); r.leak += w * Math.min(p.n, FEW) * num(m[1]) * prob * s.leak / 2; if (s.noHeal) r.hush += w * Math.min(p.n, FEW) * num(m[1]) * prob; r.tags.add(s.stop ? '行動を止める' : s.noHeal ? '回復を止める' : '相手を弱める'); }
         if (p.side === 'self' || /自身と/.test(main.slice(0, m.index))) r.self.push({ name, turns: num(m[1]), w: w * 0.5, s });
       }
       sides[mark] = p; known = true;
@@ -275,7 +276,7 @@ function readSkill(text, states, u, turnCap = 0) {
       const rival = /対象を[^（(]*状態にする/.test(main), base = grab(/(\d+)ターン/, main);
       for (const m of t.matchAll(/(\d)回目[:：]([^、）)※]+)/g)) {
         const own = m[2].match(/(\d+)ターンの間「([^」]+)」/), s = states[own ? own[2] : m[2].trim()] || ONE, turns = own ? num(own[1]) : base;
-        if (rival) { r.disrupt += turns * debuffValue(s); r.open += Math.min(turns, 2) * openOf(s); r.leak += turns * s.leak / 2; if (s.noHeal) r.hush += turns / num(m[1]); r.tags.add(s.stop ? '行動を止める' : s.noHeal ? '回復を止める' : '相手を弱める'); }
+        if (rival) { r.disrupt += turns * debuffValue(s); r.leak += turns * s.leak / 2; if (s.noHeal) r.hush += turns / num(m[1]); r.tags.add(s.stop ? '行動を止める' : s.noHeal ? '回復を止める' : '相手を弱める'); }
         else r.self.push({ name: own ? own[2] : m[2].trim(), turns, w: 0.5 / num(m[1]), s });
       }
       known = true;
@@ -315,7 +316,7 @@ function readSkill(text, states, u, turnCap = 0) {
       const a = hit[mark] || hit[ref];
       const n = a ? a.people * (/各アピール/.test(t) || a === hit[mark] ? Math.min(a.times, 5) : 1) : who(m.index).n;
       const many = /を回数として/.test(main) ? (grab(/最大で?(\d+)回/, t) || MANY * 2) / 2 : 1; // 回数が決まっていない時は、最大の半分
-      const off = w * n * many * (m[1] ? num(m[1]) : /人数分/.test(m[0]) ? 1 : 3); r.disrupt += off; r.open += off / 2; r.tags.add('強化を消す'); sides[mark] ||= { side: 'rival', n: a ? a.people : n }; known = true;
+      const off = w * n * many * (m[1] ? num(m[1]) : /人数分/.test(m[0]) ? 1 : 3); r.disrupt += off; r.strip += off; r.tags.add('強化を消す'); sides[mark] ||= { side: 'rival', n: a ? a.people : n }; known = true;
     }
     if (/特殊状態1つを1ターン減少/.test(main)) { r.disrupt += w * (who(main.indexOf('特殊状態1つ')).n || 1) / 3; r.tags.add('強化を消す'); known = true; } // 1つ消すのを、3ターンぶんとみなす
     if (!sides[mark]) { const m = main.match(/味方(\d+)名/); sides[mark] = m ? { side: 'ally', n: num(m[1]) } : hit[mark] ? { side: 'rival', n: hit[mark].people } : ref ? sides[ref] : undefined; }
@@ -471,7 +472,8 @@ function countCard(card, u) {
   const steps = [...skills, ...extra].reduce((a, s) => a + s.steps, 0);
   const unknown = [...skills, ...extra].reduce((a, s) => a + s.unknown, 0);
   return {
-    raw: { attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, duel, boost: first(s => s.boost), open: first(s => s.open), hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0) },
+    raw: { attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, duel, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
+      quick: skills.reduce((a, s, i) => a + (s.quick[i] ?? 0), 0), crack: skills.reduce((a, s, i) => a + (s.crack[i] ?? 0) + Math.min(s.strip, STRIP_MAX) * STRIP * ([1, 0.5][i] ?? 0), 0) },
     mends: skills.length > 1 && skills.every(s => s.mend),
     skills: skills.map(s => ({ plain: Math.round(s.plain), full: Math.round(s.full), targets: s.targets, hits: s.hits })),
     up: Math.round(appeal), hp: Math.round(hp), tags: [...tags], steps, unknown,
@@ -492,20 +494,18 @@ export const MODES = {
 /** 得意な働きで貢献する遊び方。12人で分担するので、働きごとの点を高い順に並べ、share の重さで足す（1つの働きだけで強いカードも上に来る）
  *   プロデュース: 相手は1〜5人（4人が多い）で、スキルを使わず火力も低い。早く倒すほど良いので、自分の火力、味方の火力を上げるバフ、相手を倒れやすくするデバフだけを見る。回復と長くもつ力は入れない
  *   お見立て会: 倒れにくさとアタックを両方持つカード、ヒーラー、相手を弱らせるカードの3つの働き。ヒーラーはいないと厳しい（2027年1月の遊んでいる人の話）
- *   キミプロライブ: 相手は5人で、1〜2ターンで全員を倒すほど点が高い。自分で大きく当てるか、味方が大きく当てられるようにするか
+ *   キミプロライブ: 相手は5人で、1〜2ターンで全員を倒すほど点が高い。プロデュースと同じ足し方で、2ターンの間に効く火力だけを数える
  *  もとにした物: 攻略サイトの説明（2025年4月まで）と、遊んでいる人の話（2027年1月） */
 export const JOBS = {
   produce: { of: [{ team: 100 }], share: [100] },
   match: { of: [{ duel: 35, solid: 65 }, { heal: 80, solid: 20 }, { disrupt: 50, solid: 50 }], share: [65, 25, 10] },
-  kimipro: { of: [{ rush: 100 }, { boost: 100 }, { open: 100 }], share: [80, 15, 5] },
+  kimipro: { of: [{ dash: 100 }], share: [100] },
 };
 /** 相手に付けたデバフは、その相手が倒れると無くなる。味方のバフは次の相手にも残るので、デバフは半分で数える。相手が4人の時の、1人分の割合も掛ける（アタックの味方は4人くらい） */
-const TORN = 0.5;
-const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'duel', 'boost', 'open', 'hush', 'team'];
+const TORN = 0.5, CRACK = 0.5;
+const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'duel', 'hush', 'team', 'dash'];
 /** 持っていないカードが多い力は、持っているカードどうしで比べる（持っていなければ0点） */
 const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold', 'hush']);
-/** 味方を強くする力と、相手を倒れやすくする力は、位置ではなく大きさで見る。「4人に、50%を、2ターン」をスキル1で付けられたら満点 */
-const FULL = { boost: 4 * 2 * FIRST[0], open: 4 * 2 * FIRST[0] };
 
 /** カードの型。5つの役割でいちばん高い点の物。2つ目は、80点以上で、1つ目との差が10点以内の時だけ。
  *  スキル1と2の両方で味方のHPを回復するカード（mends）は、回復の点が60点以上なら、いちばん高い物が別でもヒーラーを付ける */
@@ -523,12 +523,14 @@ export function topTypes(score) {
 /** 生の値を、全カードの中での位置（0〜100点）に直す。総合は得意な役割ほど重く数える（60:25:10:5） */
 export function rankAll(cards, u = UNITS) {
   const rows = cards.map(c => ({ card: c, ...scoreCard(c, u), score: {} }));
-  for (const r of rows) { const x = scoreCard(r.card, u, FEW).raw; r.raw.few = x.attack; r.raw.hold = x.disrupt; const y = scoreCard(r.card, u, FIVE).raw; r.raw.rush = y.rush; r.raw.boost = y.boost; r.raw.open = y.open; const z = scoreCard(r.card, u, FOUR).raw; r.raw.sweep = z.sweep; r.raw.back = z.back; r.raw.torn = z.torn; }
+  for (const r of rows) { const x = scoreCard(r.card, u, FEW).raw; r.raw.few = x.attack; r.raw.hold = x.disrupt; const y = scoreCard(r.card, u, FIVE).raw; r.raw.rush = y.rush; r.raw.quick = y.quick; r.raw.crack = y.crack; const z = scoreCard(r.card, u, FOUR).raw; r.raw.sweep = z.sweep; r.raw.back = z.back; r.raw.torn = z.torn; }
   // プロデュース: 編成全体の火力に、アタック何人分を足すか。ものさしの1人分は、上から1割くらいのアタックの大きさ
   const one = rows.map(r => r.raw.sweep).sort((a, b) => a - b)[Math.floor(rows.length * 0.9)];
   for (const r of rows) r.raw.team = r.raw.sweep / one + r.raw.back + r.raw.torn * TORN;
+  // キミプロライブ: 同じ足し方で、2ターンの間だけ。相手はずっと同じ5人だが、1ターン目に倒れる相手や耐性のある相手には効かず、能力を下げた分がそのまま火力になるかも分からないので、デバフは同じく半分で数える
+  const five = rows.map(r => r.raw.rush).sort((a, b) => a - b)[Math.floor(rows.length * 0.9)];
+  for (const r of rows) r.raw.dash = r.raw.rush / five + r.raw.quick + r.raw.crack * CRACK;
   for (const k of PARTS) {
-    if (FULL[k]) { for (const r of rows) r.score[k] = Math.min(100, r.raw[k] / FULL[k] * 100); continue; }
     const v = rows.map(r => r.raw[k]).filter(x => !SOME.has(k) || x > 0).sort((a, b) => a - b);
     for (const r of rows) {
       const below = v.filter(x => x < r.raw[k]).length, same = v.filter(x => x === r.raw[k]).length;
