@@ -10,6 +10,7 @@ import { rankAll, topTypes, AXES, MODES, JOBS } from './score.mjs';
 import { detail } from './explain.mjs';
 import { pairUp } from './mates.mjs';
 import { placeOf } from './place.mjs';
+import { debutOf, lookBack } from './next.mjs';
 
 const SITE = 'https://ryomochi0918.github.io/nogifra-characters/';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -59,7 +60,7 @@ export function build(cards, members, now) {
     const slug = c.skills[0].file.replace(/^data\//, '').replace(/_skill\d\.mmd$/i, '');
     return {
       id: slug, name, costume: titleOf(c.costume), type: c.attribute, tier: /^(?:NOGI|S{0,2}R|UR|LR)$/.test(c.tier) ? c.tier : '', // 知らない値や空なら、画面には出さない
-      added: c.addedDate,
+      added: c.addedDate, debut: debutOf(slug, c.addedDate),
       ...(left ? { left: true } : {}),
       same: same.get(key),
       score: Object.fromEntries(['total', ...AXES, ...Object.keys(MODES), ...Object.keys(JOBS)].map(k => [k, Math.round(r.score[k] * 10) / 10])),
@@ -68,7 +69,7 @@ export function build(cards, members, now) {
     };
   });
   pairUp(groups).forEach((p, i) => { fx[i] = frontAll([...fx[i], p.mates, p.avoid || '', groups[i].where || 0, groups[i].uses]); });
-  return { version: 1, updatedAt: now, source: { name: '乃木フラ スキルフローチャート図鑑', url: SITE }, cards: out, fx };
+  return { version: 1, updatedAt: now, source: { name: '乃木フラ スキルフローチャート図鑑', url: SITE }, next: lookBack(out), cards: out, fx };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -93,8 +94,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (why) { console.log(`::warning::${why}。前のデータを残します`); process.exit(0); }
   const members = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/official-members.json'), 'utf8')).members.filter(m => m.group === 'nogi');
   const data = build(cards, members, new Date().toISOString());
-  if (before && JSON.stringify([before.cards, before.fx]) === JSON.stringify([data.cards, data.fx])) { console.log(`図鑑を読みました（${data.cards.length}枚）。変わりなし`); process.exit(0); }
+  if (before && JSON.stringify([before.cards, before.fx, before.next]) === JSON.stringify([data.cards, data.fx, data.next])) { console.log(`図鑑を読みました（${data.cards.length}枚）。変わりなし`); process.exit(0); }
   const old = new Set(before?.cards.map(c => c.id));
-  fs.writeFileSync(OUT, `{"version":1,"updatedAt":${JSON.stringify(data.updatedAt)},"source":${JSON.stringify(data.source)},"cards":[\n${data.cards.map(c => JSON.stringify(c)).join(',\n')}\n],\n"fx":{\n${Object.entries(data.fx).map(([k, v]) => `"${k}":${JSON.stringify(v)}`).join(',\n')}\n}}\n`);
+  fs.writeFileSync(OUT, `{"version":1,"updatedAt":${JSON.stringify(data.updatedAt)},"source":${JSON.stringify(data.source)},"next":${JSON.stringify(data.next)},"cards":[\n${data.cards.map(c => JSON.stringify(c)).join(',\n')}\n],\n"fx":{\n${Object.entries(data.fx).map(([k, v]) => `"${k}":${JSON.stringify(v)}`).join(',\n')}\n}}\n`);
   console.log(`${data.cards.length}枚。新しく入ったカード: ${data.cards.filter(c => !old.has(c.id)).slice(0, 10).map(c => `${c.name} ${c.costume}`).join('、') || 'なし'}`);
 }

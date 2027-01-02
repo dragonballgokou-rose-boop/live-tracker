@@ -25,7 +25,7 @@ type Role = 'attack' | 'defense' | 'heal' | 'buff' | 'disrupt';
 type Mode = 'challenge' | 'produce' | 'match' | 'tour' | 'kimipro';
 type Axis = 'total' | Role | Mode;
 interface Card {
-  id: string; name: string; costume: string; type: '努力' | '感謝' | '笑顔'; tier: string; added: string; left?: boolean; same: number;
+  id: string; name: string; costume: string; type: '努力' | '感謝' | '笑顔'; tier: string; added: string; debut?: string; left?: boolean; same: number;
   score: Record<Axis, number>; skills: [plain: number, full: number][]; kind: Role[]; part?: number;
 }
 /** 効果の1行: どこで（1と2=スキル、3=パッシブ、4=アドバンス、5=アンコール）、役割の番号、だれに、選び方、何を、条件など */
@@ -36,7 +36,9 @@ type Where = [slot: string, why: string, challenge: string, bench: string, brief
 type Use = [icon: Icon | 'when', words: string, num: string, sub: string];
 /** 相性のいいカード: 相手の番号（Card.same）、順番（0=相手が先、1=このカードが先）、先のカードがすること、後のカードが良くなること */
 type Mate = [same: number, order: 0 | 1, give: string, take: string];
-interface NogifraFile { updatedAt: string; source: { name: string; url: string }; cards: Card[]; fx?: Record<string, [tip: string, lines: Fx[], more: 0 | 1, mates: Mate[], avoid: string, where: Where | 0, uses: Use[]]>; }
+/** 次の予想に使う、これまでの当たり具合。作り方は scripts/nogifra/next.mjs の lookBack */
+interface Next { hit: [all: number, top: number]; wait: [from: number, to: number][]; }
+interface NogifraFile { updatedAt: string; source: { name: string; url: string }; next?: Next | null; cards: Card[]; fx?: Record<string, [tip: string, lines: Fx[], more: 0 | 1, mates: Mate[], avoid: string, where: Where | 0, uses: Use[]]>; }
 
 /** 5つの役割。カードの「型」も同じ言葉を使う。決め方は scripts/nogifra/score.mjs の typesOf */
 const ROLES: [Role, string][] = [['attack', 'アタック'], ['defense', 'ディフェンス'], ['heal', 'ヒーラー'], ['buff', 'バフ'], ['disrupt', 'デバフ']];
@@ -85,6 +87,8 @@ let undo: { id: string; run: () => Promise<void> } | null = null;
 let faces = new Map<string, string>();
 
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** 「新しく入ったカード」に出す日 */
+const newDay = (c: Card) => debutDay(c) || c.added;
 const md = (d: string) => { const [, m, day] = d.split('-').map(Number); return `${m}/${day}`; };
 const pct = (n: number) => `${n.toLocaleString('ja-JP')}%`;
 
@@ -156,6 +160,56 @@ const watchFaces = (el: HTMLElement) => el.querySelectorAll<HTMLImageElement>('.
 /** レアリティ。データに無ければ何も出さない。名前のすぐ横から離れて折り返さないように、間に「ここで折らない」印を入れる */
 const tierHtml = (cs: Card[]) => { const t = [...new Set(cs.map(c => c.tier).filter(Boolean))]; return t.length ? `\u2060<small class="nf-tier">${t.map(esc).join('・')}</small>` : ''; };
 
+/** 初出の日。書き方は scripts/nogifra/next.mjs。分からなければ何も出さない */
+function debutText(d = ''): string {
+  const day = d.match(/^(~?)(\d{4})-0?(\d+)-0?(\d+)$/), month = d.match(/^(<?)(\d{4})-0?(\d+)(?:\/\d{4}-0?(\d+))?$/);
+  if (day) return `${day[2]}/${day[3]}/${day[4]}${day[1] ? 'ごろ' : ''}`;
+  return month ? `${month[2]}年${month[3]}${month[4] ? `〜${month[4]}` : ''}月${month[1] ? 'より前' : ''}` : '';
+}
+/** 日までわかる初出 */
+const debutDay = (c: Card): string => c.debut?.match(/^~?(\d{4}-\d\d-\d\d)$/)?.[1] ?? '';
+const debutHtml = (c: Card) => { const t = debutText(c.debut); return t ? `<small class="nf-debut">初出 ${t}</small>` : ''; };
+
+const DAY = 864e5, WEEK = '日月火水木金土';
+const toIso = (t: number) => new Date(t).toISOString().slice(0, 10);
+/** 「1月上旬」 */
+const third = (iso: string) => { const [, m, d] = iso.split('-').map(Number); return [`${m}月`, d <= 10 ? '上旬' : d <= 20 ? '中旬' : '下旬']; };
+/**
+ * 次に新しいカードが出そうな人。前の新カードから長く空いている順に5人。
+ * 大勢で一度に出る衣装（バスラ、白衣装）は、1人ずつの順番とは別なので数えない。
+ */
+export function nextUp(data: NogifraFile, now = Date.now()): { days: string[]; list: { card: Card; wait: number; range: string }[] } | null {
+  if (!data.next) return null;
+  const today = toIso(now + 9 * 36e5), t0 = Date.parse(today), last = new Map<string, Card>();
+  for (const c of data.cards) {
+    const day = debutDay(c);
+    if (c.left || !day || /バスラ|白衣装/.test(c.costume)) continue;
+    const had = last.get(c.name);
+    if (!had || debutDay(had) < day) last.set(c.name, c);
+  }
+  const list = [...last.values()].sort((a, b) => debutDay(a).localeCompare(debutDay(b))), newest = list.length ? debutDay(list[list.length - 1]) : '';
+  // 新しいカードが3週間見つからない時は、読み取りが止まっているかもしれないので出さない
+  if (!newest || t0 - Date.parse(newest) > 21 * DAY) return null;
+  const days: string[] = [];
+  for (let t = t0 + (newest >= today ? DAY : 0); days.length < 2; t += DAY) { const w = new Date(t).getUTCDay(); if (w === 1 || w === 4) days.push(`${md(toIso(t))}（${WEEK[w]}）`); }
+  return { days, list: list.slice(0, data.next.wait.length).map((card, i) => {
+    const [from, to] = data.next!.wait[i].map(n => third(toIso(t0 + n * DAY)));
+    return { card, wait: Math.round((t0 - Date.parse(debutDay(card))) / DAY), range: `${from.join('')}${from.join('') === to.join('') ? '' : `〜${from[0] === to[0] ? to[1] : to.join('')}`}` };
+  }) };
+}
+function nextHtml(data: NogifraFile): string {
+  const n = nextUp(data);
+  if (!n) return '';
+  return `
+      <section class="card nf-new nf-next">
+        <h3>次に出そう<span class="nf-guess">予想</span></h3>
+        <p>次の新カードは ${n.days.join('か')}ごろ</p>
+        ${n.list.map(x => `
+          <button type="button" data-who="${esc(x.card.name)}">${faceHtml(x.card)}<span><b>${esc(x.card.name)}</b>前回から${x.wait}日</span><em>${x.range}</em></button>`).join('')}
+        <p>前の新カードから長く空いている順です。直近の${data.next!.hit[0]}枚で、次の人がこの5人にいたのは${data.next!.hit[1]}枚でした。</p>
+      </section>`;
+}
+
 /** 何型か。絵と言葉の両方で出す */
 const kindHtml = (c: Card) => `<span class="nf-kind">${c.kind.map(k => `<span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ROLE_ICON[k]}"/></svg>${LABEL[k]}</span>`).join('')}</span>`;
 
@@ -171,7 +225,7 @@ function rowHtml(r: Row): string {
     <button type="button" class="nf-row${open ? ' is-open' : ''}" data-nf="${r.key}" aria-expanded="${open}">
       <span class="nf-place">${r.place}</span>
       ${faceHtml(c)}
-      <span class="nf-name"><b>${nameOf(r)}${tierHtml(r.cards)}</b><span>${types.map(dot).join('')}${esc(c.costume)}</span>${kindHtml(c)}</span>
+      <span class="nf-name"><b><span>${nameOf(r)}${tierHtml(r.cards)}</span>${debutHtml(c)}</b><span>${types.map(dot).join('')}${esc(c.costume)}</span>${kindHtml(c)}</span>
       <span class="nf-score"><span class="rate-rank-badge ${rank.cls}">${rank.label}</span><span>${Math.round(c.score[axis])}<small>点</small></span></span>
     </button>
     ${open ? detailHtml(r) : ''}`;
@@ -425,7 +479,7 @@ function draw(data: NogifraFile, body: HTMLElement): void {
   ];
   const again = () => { shown = PAGE; openKey = null; back = null; draw(data, body); };
   const all = rowsFor(data.cards, axis, { withLeft });
-  const fresh = data.cards.filter(c => c.added > DAILY_FROM).sort((a, b) => b.added.localeCompare(a.added)).slice(0, 3);
+  const fresh = data.cards.filter(c => c.added > DAILY_FROM).sort((a, b) => newDay(b).localeCompare(newDay(a))).slice(0, 3);
   const d = new Date(data.updatedAt), mode = MODES.find(m => m.id === axis);
 
   body.innerHTML = `
@@ -437,8 +491,8 @@ function draw(data: NogifraFile, body: HTMLElement): void {
       <section class="card nf-new">
         <h3>新しく入ったカード</h3>
         ${fresh.map(c => { const r = all.find(x => x.key === String(c.same)); return `
-          <button type="button" data-new="${esc(c.id)}"><time>${md(c.added)}</time>${faceHtml(c)}<span><b>${esc(c.name)}${tierHtml([c])}</b>${dot(c.type)}${esc(c.costume)}${kindHtml(c)}</span><em>${r ? `${LABEL[axis]} ${r.place}位` : '効果なし'}</em></button>`; }).join('')}
-      </section>` : ''}
+          <button type="button" data-new="${esc(c.id)}"><time>${md(newDay(c))}</time>${faceHtml(c)}<span><b>${esc(c.name)}${tierHtml([c])}</b>${dot(c.type)}${esc(c.costume)}${kindHtml(c)}</span><em>${r ? `${LABEL[axis]} ${r.place}位` : '効果なし'}</em></button>`; }).join('')}
+      </section>${nextHtml(data)}` : ''}
     <div class="card photos-list-card nf-list">
       ${rows.slice(0, shown).map(rowHtml).join('') || '<p class="nf-none">当てはまるカードがありません。</p>'}
     </div>
@@ -459,6 +513,7 @@ function draw(data: NogifraFile, body: HTMLElement): void {
         <li><b>相性のいいカード</b>片方の効果が、もう片方の条件を満たす組です。効果の文だけで選んでいて、実戦で試した組ではありません。</li>
         <li><b>遊び方</b>上の点に、3人以上へのアピール、相手のHPを割合で削る力、長くもつ力（復活、無効化、回復）を加え、ルールに合わせて重さを変えています。お見立て会とキミプロライブは、いちばん得意な働きを重く見るので、1つの働きだけで強いカードも上に来ます。プロデュースは、自分の火力と味方に増やす火力を足して比べます。キミプロライブのバフとデバフは、4人に50%を2ターン、スキル1で付けられたら満点です。</li>
         <li><b>割合で削る</b>「相手のHP上限の1%」と、行動ごとに残りHPを失う混乱や衰弱を、回数とターン数で。「HP減少分の8%」は自分のアピールの上限で止まるので、ふつうのアピールとして数えます。</li>
+        <li><b>次に出そう</b>1人ずつの新カードは、2025年11月から、ほぼ毎週の月曜と木曜に出ています。時期の幅は、これまで同じ順番にいた人の半分が出た期間です。バスラや白衣装のように大勢で一度に出る衣装と、卒業したメンバーは数えていません。公式の予告ではありません。</li>
         <li><b>総合</b>得意な役割から順に 60・25・10・5 の重さで足します。</li>
       </ul>
       <p>それぞれ、全${data.cards.length}枚の中での位置を0〜100点にしています。ヒーラー、バフ、デバフ、割合で削る力は、持っていないカードが多いので、持っているカードどうしで比べます（持っていなければ0点）。</p>
@@ -467,12 +522,13 @@ function draw(data: NogifraFile, body: HTMLElement): void {
       <p>アンコールライブ、フラクタルライブ、メンバー育成ライブ、軍団ライブは、どの効果が点になるかを確かめられなかったので、順位を出していません。</p>
       <p>S+は上から3%、Sは10%、Aは30%、Bは60%まで。</p>
     </details>
-    <p class="nf-source">データ: <a href="${esc(data.source.url)}" target="_blank" rel="noopener">${esc(data.source.name)}</a>（個人制作・非公式）。${tierCount(data.cards)}、${d.getMonth() + 1}/${d.getDate()}に更新。読み取りの誤りが含まれることがあります。顔写真は乃木坂46公式サイトの物です。</p>`;
+    <p class="nf-source">データ: <a href="${esc(data.source.url)}" target="_blank" rel="noopener">${esc(data.source.name)}</a>（個人制作・非公式）。${tierCount(data.cards)}、${d.getMonth() + 1}/${d.getDate()}に更新。読み取りの誤りが含まれることがあります。顔写真は乃木坂46公式サイトの物です。<br>初出の日: 乃木坂的フラクタルの公式Xと公式サイトの告知の日。2025年までの分は<a href="https://nogizaka46.u-ff.com/x-nogifra2025/" target="_blank" rel="noopener">投稿のまとめ</a>も見て確かめました。</p>`;
   watchFaces(body);
 
   picks.forEach(bindGlassPick);
   body.querySelector<HTMLInputElement>('#nf-left')!.addEventListener('change', e => { withLeft = (e.target as HTMLInputElement).checked; if (!withLeft && member && data.cards.some(c => c.name === member && c.left)) member = ''; again(); });
   body.querySelector('.nf-more')?.addEventListener('click', () => { shown += PAGE; const y = window.scrollY; draw(data, body); window.scrollTo({ top: y, behavior: 'instant' }); });
+  body.querySelectorAll<HTMLElement>('[data-who]').forEach(b => b.addEventListener('click', () => { member = b.dataset.who!; again(); body.querySelector('.nf-list')?.scrollIntoView({ block: 'nearest' }); }));
   body.querySelectorAll<HTMLElement>('[data-new]').forEach(b => b.addEventListener('click', () => openCard(data, body, data.cards.find(c => c.id === b.dataset.new)!)));
   const list = body.querySelector<HTMLElement>('.nf-list')!;
   /** 画像を入れ替えた後に、同じ所を見せたまま描き直す */

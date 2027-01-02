@@ -5528,6 +5528,14 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-name b { font-size: 14px; font-weight: 700; }
 .nf-name small { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
 .nf-tier { margin-left: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--text-secondary); }
+.nf-name b { display: flex; flex-wrap: wrap; align-items: baseline; }
+.nf-name .nf-debut { margin-left: 8px; white-space: nowrap; font-size: 12px; font-weight: 500; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.nf-next p { margin: 0 0 6px; font-size: 12px; line-height: 1.6; color: var(--text-secondary); }
+.nf-next p:last-child { margin: 4px 0 6px; color: var(--text-tertiary); }
+.nf-guess { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.nf-next em { color: var(--text-primary); font-weight: 600; }
+.nf-next button > span:not(.nf-face) { color: var(--text-secondary); font-size: 12px; }
+.nf-next button b { color: var(--text-primary); font-size: 13px; }
 .nf-name > span { font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
 .nf-picks { grid-template-columns: 1fr 1fr; }
 .nf-name > .nf-kind, .nf-new .nf-kind { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--text-primary); }

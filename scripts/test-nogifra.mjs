@@ -215,6 +215,21 @@ console.log('ok');
   console.log('hush ok');
 }
 
+// 初出の日と、次の予想
+{
+  const { debutOf, dayOf, isGroup, lookBack } = await import('./nogifra/next.mjs');
+  const { readFileSync } = await import('node:fs');
+  const known = JSON.parse(readFileSync(new URL('./nogifra/debut.json', import.meta.url)));
+  for (const [id, d] of Object.entries(known)) assert.match(d, /^(?:|\d{4}-\d\d-\d\d|<?\d{4}-\d\d|\d{4}-\d\d\/\d{4}-\d\d)$/, id);
+  assert.equal(debutOf('mihon/mada', '2027-01-04'), '~2027-01-04'); assert.equal(dayOf('~2027-01-04'), '2027-01-04'); assert.equal(dayOf('2026-08'), ''); assert.ok(isGroup('13thバスラ (Red)衣装'));
+  // 6人が1週おきに順番どおり出るなら、次の人はいつも上の5人にいて、1番目の人は1週で出る
+  const day = n => new Date(Date.UTC(2026, 0, 1) + n * 7 * 864e5).toISOString().slice(0, 10);
+  const even = Array.from({ length: 60 }, (_, n) => ({ name: `見本${n % 6}`, costume: '見本', debut: day(n) })), b = lookBack(even);
+  assert.deepEqual(b.hit, [50, 50]); assert.ok(b.wait[0][0] >= 7 && b.wait[0][1] <= 21 && b.wait[4][1] <= 42);
+  assert.equal(lookBack([]), null);
+  console.log('next ok');
+}
+
 // 「MV」は題名から離す
 {
   const { titleOf } = await import('./nogifra/build.mjs');
