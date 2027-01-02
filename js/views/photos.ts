@@ -7,6 +7,7 @@
 // merge して表示する。scraper が止まっていても、ユーザが自分で正確なレートを
 // 入力 → 即時反映 / メンバー詳細モーダル・ダッシュボード sparkline にも伝播。
 
+import { renderPhotoTrade, type TradeFile } from './photoTrade';
 import { getMembers } from '../store.js';
 import { showToast, showModal, closeModal, showConfirm } from '../utils.js';
 import { fetchPhotoRates, getPhotoRatesSeedSync } from '../photoRates.js';
@@ -249,6 +250,7 @@ export async function renderPhotos(): Promise<void> {
           公式ウェブショップで確認した生写真と、メルカリで実際に売れた値段（直近30日の中央値）。値段の行をタップすると根拠の商品が見られます。編集モードでご自身の情報も入力できます（端末内に保存）。
         </p>
       </div>
+      <div id="photos-trade"></div>
       <div id="photos-body">
         <div style="text-align:center;padding:40px 0;color:var(--text-tertiary);font-size:13px;">読み込み中...</div>
       </div>
@@ -262,12 +264,13 @@ export async function renderPhotos(): Promise<void> {
     officialMembersCache = (f.members || []).filter(m => !m.graduated);
   } catch { officialMembersCache = []; }
 
-  const [data, sold, official, cands, listing] = await Promise.all([
+  const [data, sold, official, cands, listing, trade] = await Promise.all([
     fetchPhotoRates({ noCache: true }),
     loadJsonQuiet<{ items: SoldItem[] }>('./mercari-sold.json'),
     loadJsonQuiet<OfficialCheck>('./official-photo-series.json'),
     loadJsonQuiet<CandidatesFile>('./mercari-candidates.json'),
     loadJsonQuiet<{ items: ListingItem[] }>('./mercari-listings.json'),
+    loadJsonQuiet<TradeFile>('./trade-rates.json'),
   ]);
   soldItemsCache = sold?.items ?? null;
   listingItemsCache = listing?.items ?? null;
@@ -291,6 +294,8 @@ export async function renderPhotos(): Promise<void> {
     updatedEl.textContent = `更新: ${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
   }
 
+  const tradeEl = document.getElementById('photos-trade');
+  if (tradeEl) renderPhotoTrade(tradeEl, trade);
   renderBody(data, body);
 }
 

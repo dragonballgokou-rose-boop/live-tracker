@@ -5637,3 +5637,34 @@ body.has-ask-button .toast-container { bottom: calc(var(--space-md) + 92px + var
 .nf-packing .form-actions { margin-top: 14px; } .nf-packing .form-actions[hidden] { display: none; }
 .nf-source { margin: 10px 4px 0; font-size: 12px; line-height: 1.6; color: var(--text-tertiary); }
 .nf-source a { color: var(--text-secondary); }
+
+/* 生写真のトレード計算 */
+.photo-trade { padding: 10px 14px; margin-bottom: 14px; }
+.photo-trade summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 15px; font-weight: 700; list-style: none; }
+.photo-trade summary::-webkit-details-marker { display: none; }
+.photo-trade summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-left: auto; margin-right: 4px; border-right: 2px solid var(--text-tertiary); border-bottom: 2px solid var(--text-tertiary); transform: rotate(45deg); }
+.photo-trade details[open] > summary::after, .photo-trade[open] > summary::after { transform: rotate(-135deg); }
+.photo-trade-note { margin: 4px 0 12px; font-size: 12px; line-height: 1.6; color: var(--text-secondary); }
+.photo-trade-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.photo-trade-side { min-width: 0; margin: 0; padding: 0; border: 0; }
+.photo-trade-side legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+.photo-trade-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-items: center; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+.photo-trade-row > * { grid-column: span 2; min-width: 0; }
+.photo-trade-row > .photo-trade-member, .photo-trade-row > .photo-trade-costume { grid-column: span 3; }
+.photo-trade-row .form-input { min-height: 44px; padding: 0 10px; font-size: 16px; text-overflow: ellipsis; }
+.photo-trade-row .form-input option { color: #111; background: #fff; }
+.photo-trade-price { text-align: right; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.photo-trade-price small { display: block; font-size: 11px; font-weight: 400; color: var(--text-secondary); }
+.photo-trade-total { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.photo-trade-answer { margin: 14px 0 6px; line-height: 1.5; }
+.photo-trade-answer strong { display: block; font-size: 18px; color: var(--accent-amber); }
+.photo-trade-hint { font-size: 12px; color: var(--text-secondary); }
+.photo-trade-more summary { font-size: 13px; }
+.photo-trade-sorts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.photo-trade-sorts button { min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--glass-bg); color: var(--text-primary); font-size: 13px; }
+.photo-trade-sorts button[aria-pressed=true] { background: var(--accent-purple-dark); color: #fff; font-weight: 700; }
+.photo-trade-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.photo-trade-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border-color); font-size: 14px; font-variant-numeric: tabular-nums; }
+.photo-trade-list li > span { text-align: right; color: var(--text-secondary); }
+.photo-trade-list small { font-size: 12px; color: var(--text-secondary); }
+.photo-trade-sub { display: block; }

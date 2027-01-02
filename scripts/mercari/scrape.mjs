@@ -18,6 +18,7 @@
 //   node scrape.mjs            # 取得して JSON を更新
 //   node scrape.mjs --dry-run  # 取得だけして書き込まない
 
+import { buildTradeRates, formatTradeRates } from './trade.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,6 +37,7 @@ const P = {
   mobile:   resolve(ROOT, 'mobile', 'src', 'data', 'photo-rates.json'),
   evidence: resolve(ROOT, 'public', 'mercari-sold.json'),
   history: resolve(ROOT, 'public', 'mercari-sold-90d.json'),
+  trade: resolve(ROOT, 'public', 'trade-rates.json'),
   listings: resolve(ROOT, 'public', 'mercari-listings.json'),
   cuts:     resolve(ROOT, 'public', 'mercari-cuts.json'),
   candidates: resolve(ROOT, 'public/mercari-candidates.json'),
@@ -337,6 +339,8 @@ async function main() {
     items: merged,
   }, null, 2) + '\n');
   await writeFile(P.history, formatHistory(history, { now, historyDays }));
+  const trade = buildTradeRates(history, config.series, cutItems, { now });
+  if (trade) await writeFile(P.trade, formatTradeRates(trade));
   await writeFile(P.candidates, JSON.stringify({
     updatedAt: now,
     windowDays: config.windowDays ?? 30,

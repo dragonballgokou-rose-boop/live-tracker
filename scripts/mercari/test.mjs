@@ -1,4 +1,5 @@
 // オフライン検証: node scripts/mercari/test.mjs
+import { buildTradeRates, formatTradeRates } from './trade.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
@@ -388,4 +389,25 @@ console.log('mercari lib: all tests passed');
   if (by.a.rank !== 'A') throw new Error('splus none');
   if (by.g.rank !== 'S+' || by.g.market.splus.ratio) throw new Error('splus listing price only');
   console.log('splus: ok');
+}
+
+// トレード計算: メンバーと衣装の差を分け、外れ値・6期生だけの衣装・少ないばら売りを扱う
+{
+  const series = [{ id: 'a', label: '衣装A 3種コンプ', cutsPerSet: 3 }, { id: 'b', label: '衣装B 3種コンプ', cutsPerSet: 3 }, { id: 'six', label: '6期生X 3枚コンプ', cutsPerSet: 3 }, { id: 'mix', label: '衣装A＋B 6種コンプ', cutsPerSet: 6 }];
+  const many = (seriesId, member, price, n) => Array.from({ length: n }, () => ({ seriesId, member, price, firstSeenAt: '2026-12-20T00:00:00.000Z' }));
+  const items = [...many('a', '人 一', 6000, 12), ...many('b', '人 一', 3000, 12), ...many('a', '人 二', 3000, 12), ...many('b', '人 三', 1500, 12), ...many('a', '人 三', 3000, 13), ...many('a', '人 四', 6000, 13), ...many('b', '人 四', 3000, 12), ...many('six', '人 三', 1500, 20),
+    ...many('mix', '人 一', 9000, 25), { seriesId: 'a', member: '人 一', price: 90000, firstSeenAt: '2026-12-21T00:00:00.000Z' }, { seriesId: 'a', member: '人 二', price: 100, firstSeenAt: '2026-12-01T00:00:00.000Z' }];
+  const r = buildTradeRates(items, series, [], { now: '2026-12-30T00:00:00.000Z' }), who = n => r.members.find(m => m.name === n), at = id => r.costumes.findIndex(c => c.id === id);
+  assert.equal(r.n, 131);                                        // 高すぎる1件と300円未満の1件を外す
+  assert.equal(r.from, '2026-12-20T00:00:00.000Z');
+  assert.deepEqual(r.costumes.map(c => c.id).sort(), ['a', 'b', 'six']); // 2つの衣装が混ざる6種コンプは選べない
+  assert.equal(r.costumes[at('a')].label, '衣装A');
+  assert.deepEqual(who('人一').costumes[at('a')], [2000, 12]);
+  assert.deepEqual(who('人二').costumes[at('b')], [500, 0]);     // 売れた例が無い組み合わせは、人と衣装の差から見積もる
+  assert.equal(who('人一').costumes[at('six')], null);           // 6期生だけの衣装
+  assert.ok(who('人三').costumes[at('six')]);
+  assert.equal(r.cuts.yori.ratio, 1.2);                          // ばら売りが少ない間は決めた目安
+  assert.deepEqual(JSON.parse(formatTradeRates(r)), r);
+  assert.equal(buildTradeRates([], series, [], { now: '2026-12-30T00:00:00.000Z' }), null);
+  console.log('trade: ok');
 }
