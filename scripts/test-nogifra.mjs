@@ -325,3 +325,12 @@ console.log('ok');
   assert.ok(rows[1].mix.match > rows[0].mix.match);
   console.log('guard ok');
 }
+
+// チャレンジには、味方の回復も入る
+{
+  const { rankAll, MODES } = await import('./nogifra/score.mjs'), hit = '[①]ライバル3名に500%のアピールを行う';
+  assert.equal(MODES.challenge.heal, 10); assert.equal(Object.values(MODES.challenge).reduce((a, b) => a + b), 100);
+  const rows = rankAll([card([hit, hit]), card([hit, `${hit}[②]①のアピールが全て終了後、味方6名のHPを自身のHP上限の50%分回復する`])]);
+  assert.ok(rows[1].mix.challenge > rows[0].mix.challenge);
+  console.log('mend ok');
+}
