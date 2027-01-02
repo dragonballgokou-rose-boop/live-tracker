@@ -252,3 +252,20 @@ console.log('ok');
   assert.equal(scoreCard(again).skills[0].plain, 500); assert.equal(scoreCard(again, undefined, 3).skills[0].plain, 1000);
   console.log('sure ok');
 }
+
+// お見立て会: ヒーラー型と集中型は、別枠の点と比べて高いほう。当てはまらないカードには、別枠を使わない
+{
+  const { rankAll, JOBS, isFocused } = await import('./nogifra/score.mjs');
+  const wide = Array.from({ length: 12 }, (_, i) => card([`[①]ライバル4名に${300 + i * 40}%のアピールを行う`, `[①]ライバル4名に${300 + i * 40}%のアピールを行う`]));
+  const one = card(['[①]ライバル1名に4回、900%のアピールを行う', '[①]ライバル1名に4回、900%のアピールを行う']);
+  const healer = card(['[①]残りHP割合が最も低い味方3名のHPを自身のアピール力の50%分回復する', '[①]残りHP割合が最も低い味方3名のHPを自身のアピール力の50%分回復する']);
+  const weak = card(['[①]残りHP割合が最も低い味方1名のHPを自身のアピール力の50%分回復する', '[①]ライバル4名に300%のアピールを行う']); // 回復の点は、回復を持つカードどうしで比べる
+  const rows = rankAll([...wide, weak, one, healer]), [f, h] = rows.slice(-2), sum = (r, w) => Object.entries(w).reduce((a, [k, n]) => a + r.score[k] * n, 0) / 100;
+  for (const l of JOBS.match.lanes) assert.equal(Object.values(l.of).reduce((a, b) => a + b), 100);
+  assert.ok(isFocused(f) && !isFocused(h) && h.types.includes('heal') && !rows.slice(0, 12).some(isFocused));
+  const [heal, focus] = JOBS.match.lanes, main = JOBS.match.of[0];
+  assert.ok(Math.abs(f.score.match - Math.max(sum(f, main), focus.times * sum(f, focus.of))) < 1e-9 && f.score.match > sum(f, main));
+  assert.ok(Math.abs(h.score.match - Math.max(sum(h, main), heal.times * sum(h, heal.of))) < 1e-9 && h.score.match > sum(h, main));
+  for (const r of rows.slice(0, 12)) assert.ok(Math.abs(r.score.match - sum(r, main)) < 1e-9);
+  console.log('match ok');
+}

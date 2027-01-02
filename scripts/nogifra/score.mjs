@@ -461,8 +461,7 @@ function countCard(card, u) {
   const rush = first(s => early(s) * loud(s)), sweep = first(s => earlyAll(s) * loud(s) * (1 + Math.min(s.aim, 40) / 100));
 
   const resist = passive.reduce((a, e) => a + grab(new RegExp(`^(?:デバフ・)?サゲ効果耐性を?\\+${N}%`), e), 0) + sum(s => s.resist || 0);
-  const mirror = passive.reduce((a, e) => a + grab(new RegExp(`^リフレクトを?\\+${N}%`), e), 0) + sum(s => s.mirror || 0);
-  const solid = defense * (1 + Math.min(resist, 100) / 200), duel = (skills.reduce((a, s) => a + earlyAll(s) * loud(s), 0) / skills.length + extra.reduce((a, s) => a + mid(s) * s.part, 0)) * (1 + mirror / 200);
+  const solid = defense * (1 + Math.min(resist, 100) / 200);
   const avg = k => skills.reduce((a, s) => a + s[k], 0) / skills.length + extra.reduce((a, s) => a + s[k] * s.part, 0);
   const counter = all.reduce((a, x) => a + x.s.counter / 100 * Math.min(x.turns, 6) / 2 * x.w, 0);
   // 受けるとその相手の回復を止める状態は、付いている間に、1ターンに1人から受けるとみなす
@@ -473,7 +472,7 @@ function countCard(card, u) {
   const steps = [...skills, ...extra].reduce((a, s) => a + s.steps, 0);
   const unknown = [...skills, ...extra].reduce((a, s) => a + s.unknown, 0);
   return {
-    raw: { attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, duel, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
+    raw: { attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
       quick: skills.reduce((a, s, i) => a + (s.quick[i] ?? 0), 0), crack: skills.reduce((a, s, i) => a + (s.crack[i] ?? 0) + Math.min(s.strip, STRIP_MAX) * STRIP * ([1, 0.5][i] ?? 0), 0) },
     mends: skills.length > 1 && skills.every(s => s.mend),
     skills: skills.map(s => ({ plain: Math.round(s.plain), full: Math.round(s.full), targets: s.targets, hits: s.hits })),
@@ -492,19 +491,26 @@ export const MODES = {
   challenge: { cut: 40, few: 13, hold: 13, defense: 13, ally: 9, hush: 12 },
   tour: { last: 40, defense: 25, attack: 25, disrupt: 10 },
 };
+/** 集中型: ヒーラーではなく、3人以上へのアピールが無くて、1〜2人へのアピールが上から3割に入るカード */
+export const isFocused = r => !r.types.includes('heal') && r.raw.wide === 0 && r.score.focus >= 70;
 /** 得意な働きで貢献する遊び方。12人で分担するので、働きごとの点を高い順に並べ、share の重さで足す（1つの働きだけで強いカードも上に来る）
  *   プロデュース: 相手は1〜5人（4人が多い）で、スキルを使わず火力も低い。早く倒すほど良いので、自分の火力、味方の火力を上げるバフ、相手を倒れやすくするデバフだけを見る。回復と長くもつ力は入れない
- *   お見立て会: 倒れにくさとアタックを両方持つカード、ヒーラー、相手を弱らせるカードの3つの働き。ヒーラーはいないと厳しい（2027年1月の遊んでいる人の話）
+ *   お見立て会: 大人数へのアピール、長くもつ力、倒れにくさ、回復、バフを足す。重さは、攻略サイトの評価（LR 140枚。ほとんどが2025年4月までのカード）と並び方が近くなるように決めた（評価そのものは、アプリにもここにも入れない）。
+ *     lanes は別枠。ヒーラー型と、1〜2人だけを強く攻撃する集中型は、別の足し方でも数えて、高いほうの点を使う（どちらも強い、という2027年1月の遊んでいる人の話）。
+ *     times は、上位がヒーラーや集中型ばかりにならないように、手で合わせた数
  *   キミプロライブ: 相手は5人で、1〜2ターンで全員を倒すほど点が高い。プロデュースと同じ足し方で、2ターンの間に効く火力だけを数える
  *  もとにした物: 攻略サイトの説明（2025年4月まで）と、遊んでいる人の話（2027年1月） */
 export const JOBS = {
   produce: { of: [{ team: 100 }], share: [100] },
-  match: { of: [{ duel: 35, solid: 65 }, { heal: 80, solid: 20 }, { disrupt: 50, solid: 50 }], share: [65, 25, 10] },
+  match: { of: [{ wide: 30, last: 25, solid: 25, heal: 15, buff: 5 }], share: [100], lanes: [
+    { only: r => r.types.includes('heal'), of: { heal: 65, solid: 35 }, times: 0.86 },
+    { only: r => isFocused(r), of: { focus: 55, solid: 45 }, times: 0.8 },
+  ] },
   kimipro: { of: [{ dash: 100 }], share: [100] },
 };
 /** 相手に付けたデバフは、その相手が倒れると無くなる。味方のバフは次の相手にも残るので、デバフは半分で数える。相手が4人の時の、1人分の割合も掛ける（アタックの味方は4人くらい） */
 const TORN = 0.5, CRACK = 0.5;
-const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'duel', 'hush', 'team', 'dash'];
+const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'focus', 'hush', 'team', 'dash'];
 /** 持っていないカードが多い力は、持っているカードどうしで比べる（持っていなければ0点） */
 const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold', 'hush']);
 
@@ -545,6 +551,7 @@ export function rankAll(cards, u = UNITS) {
     const sum = w => Object.entries(w).reduce((a, [k, n]) => a + r.score[k] * n, 0) / 100;
     for (const [mode, w] of Object.entries(MODES)) r.score[mode] = sum(w);
     for (const [mode, j] of Object.entries(JOBS)) r.score[mode] = j.of.map(sum).sort((a, b) => b - a).reduce((a, v, i) => a + v * (j.share[i] ?? 0), 0) / 100;
+    for (const [mode, j] of Object.entries(JOBS)) for (const lane of j.lanes || []) if (lane.only(r)) r.score[mode] = Math.max(r.score[mode], lane.times * sum(lane.of));
   }
   return rows;
 }
