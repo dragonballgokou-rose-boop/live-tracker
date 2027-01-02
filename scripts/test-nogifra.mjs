@@ -264,9 +264,9 @@ console.log('ok');
   for (const l of JOBS.match.lanes) assert.equal(Object.values(l.of).reduce((a, b) => a + b), 100);
   assert.ok(isFocused(f) && !isFocused(h) && h.types.includes('heal') && !rows.slice(0, 12).some(isFocused));
   const [heal, focus] = JOBS.match.lanes, main = JOBS.match.of[0];
-  assert.ok(Math.abs(f.score.match - Math.max(sum(f, main), focus.times * sum(f, focus.of))) < 1e-9 && f.score.match > sum(f, main));
-  assert.ok(Math.abs(h.score.match - Math.max(sum(h, main), heal.times * sum(h, heal.of))) < 1e-9 && h.score.match > sum(h, main));
-  for (const r of rows.slice(0, 12)) assert.ok(Math.abs(r.score.match - sum(r, main)) < 1e-9);
+  assert.ok(Math.abs(f.mix.match - Math.max(sum(f, main), focus.times * sum(f, focus.of))) < 1e-9 && f.mix.match > sum(f, main));
+  assert.ok(Math.abs(h.mix.match - Math.max(sum(h, main), heal.times * sum(h, heal.of))) < 1e-9 && h.mix.match > sum(h, main));
+  for (const r of rows.slice(0, 12)) assert.ok(Math.abs(r.mix.match - sum(r, main)) < 1e-9);
   console.log('match ok');
 }
 
@@ -281,4 +281,19 @@ console.log('ok');
   const jeal = p => scoreCard(card([`[①]ライバル3名に500%のアピールを行う[②]①の各アピール後、①のアピール対象の残りHP割合が${p}%未満の場合、①の各アピール対象を100%の確率で3ターンの間「嫉妬」状態にする※嫉妬:HPが回復しなくなる`]), undefined, 3).raw.hush;
   assert.equal(jeal(75), jeal(30) * 2);
   console.log('likely ok');
+}
+
+// 遊び方の点は、全カードの中での位置。順番は、足しただけの点と同じ。対抗ツアーのリフレクトと、集中型の別枠も見る
+{
+  const { rankAll, MODES, JOBS } = await import('./nogifra/score.mjs');
+  const rows = rankAll([...Array.from({ length: 20 }, (_, i) => card([`[①]ライバル4名に${300 + i * 40}%のアピールを行う`, `[①]ライバル4名に${300 + i * 40}%のアピールを行う`])),
+    card(['[①]ライバル4名に300%のアピールを行う', '[①]ライバル4名に300%のアピールを行う'], ['リフレクトを+25%']), card(['[①]ライバル1名に4回、900%のアピールを行う', '[①]ライバル1名に4回、900%のアピールを行う'])]);
+  for (const m of [...Object.keys(MODES), ...Object.keys(JOBS)]) {
+    const a = [...rows].sort((x, y) => y.mix[m] - x.mix[m]);
+    for (let i = 1; i < a.length; i++) assert.ok(a[i - 1].mix[m] === a[i].mix[m] ? a[i - 1].score[m] === a[i].score[m] : a[i - 1].score[m] > a[i].score[m], m);
+    assert.ok(rows.every(r => r.score[m] >= 0 && r.score[m] <= 100));
+  }
+  assert.ok(rows[20].raw.mirror === 25 && rows[20].mix.tour > rows[0].mix.tour);
+  const l = JOBS.tour.lanes[0], one = rows[21]; assert.ok(l.only(one)); assert.ok(one.mix.tour >= l.times * Object.entries(l.of).reduce((x, [k, n]) => x + one.score[k] * n, 0) / 100 - 1e-9);
+  console.log('place ok 2');
 }

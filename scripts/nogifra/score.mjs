@@ -482,6 +482,7 @@ function countCard(card, u) {
   const rush = first(s => early(s) * loud(s)), sweep = first(s => earlyAll(s) * loud(s) * (1 + Math.min(s.aim, 40) / 100));
 
   const resist = passive.reduce((a, e) => a + grab(new RegExp(`^(?:デバフ・)?サゲ効果耐性を?\\+${N}%`), e), 0) + sum(s => s.resist || 0);
+  const mirror = passive.reduce((a, e) => a + grab(new RegExp(`^リフレクトを?\\+${N}%`), e), 0) + sum(s => s.mirror || 0);
   const solid = defense * (1 + Math.min(resist, 100) / 200);
   const avg = k => skills.reduce((a, s) => a + s[k], 0) / skills.length + extra.reduce((a, s) => a + s[k] * s.part, 0);
   const counter = all.reduce((a, x) => a + x.s.counter / 100 * Math.min(x.turns, 6) / 2 * x.w, 0);
@@ -493,7 +494,7 @@ function countCard(card, u) {
   const steps = [...skills, ...extra].reduce((a, s) => a + s.steps, 0);
   const unknown = [...skills, ...extra].reduce((a, s) => a + s.unknown, 0);
   return {
-    raw: { pierce, attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
+    raw: { pierce, mirror, attack, defense, heal: avg('heal'), buff: avg('buff'), ally: avg('heal') + avg('buff'), disrupt: avg('disrupt') + counter, wide: part('wide'), focus: part('focus'), last: revive + guard + heal, cut, rush, sweep, solid, hush: avg('hush') + jam, back: skills.reduce((a, s, i) => a + (s.back[i] ?? 0), 0), torn: skills.reduce((a, s, i) => a + (s.torn[i] ?? 0), 0),
       quick: skills.reduce((a, s, i) => a + (s.quick[i] ?? 0), 0), crack: skills.reduce((a, s, i) => a + (s.crack[i] ?? 0) + Math.min(s.strip, STRIP_MAX) * STRIP * ([1, 0.5][i] ?? 0), 0) },
     mends: skills.length > 1 && skills.every(s => s.mend),
     skills: skills.map(s => ({ plain: Math.round(s.plain), full: Math.round(s.full), targets: s.targets, hits: s.hits })),
@@ -507,11 +508,9 @@ export const AXES = ['attack', 'defense', 'heal', 'buff', 'disrupt']; // アタ�
  *  few と hold は、相手を3人として数え直したアタックとデバフ（チャレンジ用）。cut と hush も同じ数え直しの値。pierce=デバフを付けるカードのサゲ効果耐性貫通。
  *  ルールから考えた見立てで、ゲームが決めている数ではない。画面の説明（js/views/nogifra.ts の MODES）とそろえる
  *   チャレンジ: 相手は2〜3人で、20ターンを超えると強くなる。それまでに多いHPを削り切る必要があるので、割合で削る力をいちばん重く見る（2027年1月の遊んでいる人の話）。
- *     ほかの重さは、攻略サイトの評価（LR 140枚。ほとんどが2025年4月までのカード）と並び方が近くなるように決めた（評価そのものは、アプリにもここにも入れない）。倒れにくさと回復を止める力は、評価だけに合わせると0と5になるが、遊んでいる人の話から残した
- *   対抗ツアー: HPを引き継いで連戦するので、長くもつ力をいちばん重く見る（同じ） */
+ *     ほかの重さは、攻略サイトの評価（LR 140枚。ほとんどが2025年4月までのカード）と並び方が近くなるように決めた（評価そのものは、アプリにもここにも入れない）。倒れにくさと回復を止める力は、評価だけに合わせると0と5になるが、遊んでいる人の話から残した */
 export const MODES = {
   challenge: { cut: 40, buff: 15, few: 15, hold: 10, hush: 10, defense: 5, pierce: 5 },
-  tour: { last: 40, defense: 25, attack: 25, disrupt: 10 },
 };
 /** 集中型: ヒーラーではなく、3人以上へのアピールが無くて、1〜2人へのアピールが上から3割に入るカード */
 export const isFocused = r => !r.types.includes('heal') && r.raw.wide === 0 && r.score.focus >= 70;
@@ -520,6 +519,7 @@ export const isFocused = r => !r.types.includes('heal') && r.raw.wide === 0 && r
  *   お見立て会: 大人数へのアピール、長くもつ力、倒れにくさ、回復、バフを足す。重さは、攻略サイトの評価（LR 140枚。ほとんどが2025年4月までのカード）と並び方が近くなるように決めた（評価そのものは、アプリにもここにも入れない）。
  *     lanes は別枠。ヒーラー型と、1〜2人だけを強く攻撃する集中型は、別の足し方でも数えて、高いほうの点を使う（どちらも強い、という2027年1月の遊んでいる人の話）。
  *     times は、上位がヒーラーや集中型ばかりにならないように、手で合わせた数
+ *   対抗ツアー: HPを引き継いで連戦するので、長くもつ力をいちばん重く見る（2027年1月の遊んでいる人の話）。相手は最大4人で、大人数へのアピールとリフレクトが強い（攻略サイトの、古いカードの説明）。集中型はお見立て会と同じく別枠にする（対抗ツアーでも強いかは確かめていない）
  *   キミプロライブ: 相手は5人で、1〜2ターンで全員を倒すほど点が高い。プロデュースと同じ足し方で、2ターンの間に効く火力だけを数える
  *  もとにした物: 攻略サイトの説明（2025年4月まで）と、遊んでいる人の話（2027年1月） */
 export const JOBS = {
@@ -528,13 +528,16 @@ export const JOBS = {
     { only: r => r.types.includes('heal'), of: { heal: 65, solid: 35 }, times: 0.86 },
     { only: r => isFocused(r), of: { focus: 55, solid: 45 }, times: 0.8 },
   ] },
+  tour: { of: [{ last: 40, defense: 20, wide: 15, mirror: 10, attack: 5, heal: 5, disrupt: 5 }], share: [100], lanes: [
+    { only: r => isFocused(r), of: { focus: 40, last: 35, defense: 25 }, times: 0.8 },
+  ] },
   kimipro: { of: [{ dash: 100 }], share: [100] },
 };
 /** 相手に付けたデバフは、その相手が倒れると無くなる。味方のバフは次の相手にも残るので、デバフは半分で数える。相手が4人の時の、1人分の割合も掛ける（アタックの味方は4人くらい） */
 const TORN = 0.5, CRACK = 0.5;
-const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'focus', 'hush', 'team', 'dash', 'pierce'];
+const PARTS = [...AXES, 'ally', 'wide', 'last', 'cut', 'few', 'hold', 'rush', 'sweep', 'solid', 'focus', 'hush', 'team', 'dash', 'pierce', 'mirror'];
 /** 持っていないカードが多い力は、持っているカードどうしで比べる（持っていなければ0点） */
-const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold', 'hush', 'pierce']);
+const SOME = new Set(['heal', 'buff', 'ally', 'disrupt', 'cut', 'hold', 'hush', 'pierce', 'mirror']);
 
 /** カードの型。5つの役割でいちばん高い点の物。2つ目は、80点以上で、1つ目との差が10点以内の時だけ。
  *  スキル1と2の両方で味方のHPを回復するカード（mends）は、回復の点が60点以上なら、いちばん高い物が別でもヒーラーを付ける */
@@ -574,6 +577,12 @@ export function rankAll(cards, u = UNITS) {
     for (const [mode, w] of Object.entries(MODES)) r.score[mode] = sum(w);
     for (const [mode, j] of Object.entries(JOBS)) r.score[mode] = j.of.map(sum).sort((a, b) => b - a).reduce((a, v, i) => a + v * (j.share[i] ?? 0), 0) / 100;
     for (const [mode, j] of Object.entries(JOBS)) for (const lane of j.lanes || []) if (lane.only(r)) r.score[mode] = Math.max(r.score[mode], lane.times * sum(lane.of));
+  }
+  // 遊び方の点も、全カードの中での位置にそろえる（足しただけの点は、遊び方ごとに高さが違って比べられない）。順番は変わらない。足しただけの点は mix に残す
+  for (const mode of [...Object.keys(MODES), ...Object.keys(JOBS)]) {
+    const v = rows.map(r => r.score[mode]);
+    rows.forEach((r, i) => { (r.mix ||= {})[mode] = v[i]; });
+    for (const r of rows) r.score[mode] = r.mix[mode] <= 0 ? 0 : (v.filter(x => x < r.mix[mode]).length + v.filter(x => x === r.mix[mode]).length / 2) / v.length * 100;
   }
   return rows;
 }
