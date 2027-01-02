@@ -1,8 +1,120 @@
 {
-  "updatedAt": "2027-01-01T23:56:36.363Z",
+  "updatedAt": "2027-01-02T05:58:03.073Z",
   "windowDays": 30,
   "note": "メルカリで「売り切れ」と表示された商品。firstSeenAt はこの仕組みが初めて見た日時で、実際に売れた日時ではない。",
   "items": [
+    {
+      "id": "m14062706085",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "賀喜 遥香",
+      "price": 6000,
+      "title": "乃木坂46 賀喜遥香 生写真 ビックリボン 3種コンプ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m16973060876",
+      "seriesId": "mercari-2026-dahlia-comp",
+      "member": "池田 瑛紗",
+      "price": 8888,
+      "title": "乃木坂46 池田瑛紗 生写真 ダリア 大感謝祭 コンプ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m18255169320",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "遠藤 さくら",
+      "price": 11111,
+      "title": "乃木坂46 生写真 遠藤さくら 大感謝祭6種コンプ ダリア ビックリボン",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m22778278641",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "池田 瑛紗",
+      "price": 4222,
+      "title": "乃木坂46 池田瑛紗　ビックリボン　3種コンプ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m31168174446",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "鈴木 佑捺",
+      "price": 1666,
+      "title": "乃木坂46　生写真　鈴木佑捺　6期生スペシャル3　3種コンプ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m31603069107",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "川端 晃菜",
+      "price": 350,
+      "title": "川端晃菜　乃木坂46　生写真　コンプ　デニムセットアップ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m47567600473",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "中西 アルノ",
+      "price": 1222,
+      "title": "中西アルノ 乃木坂46 生写真 デニムセットアップ コンプ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m52487215141",
+      "seriesId": "mercari-2026-dahlia-bigribbon-comp",
+      "member": "川﨑 桜",
+      "price": 5000,
+      "title": "乃木坂46 川﨑桜 生写真 ダリア ビックリボン 大感謝祭 6種コンプ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m57187415989",
+      "seriesId": "mercari-2026-6th-special3-comp",
+      "member": "海邉 朱莉",
+      "price": 1888,
+      "title": "乃木坂46　生写真　海邉朱莉　6期生スペシャル3　3種コンプ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m65247510651",
+      "seriesId": "mercari-2026-bigribbon-comp",
+      "member": "賀喜 遥香",
+      "price": 8888,
+      "title": "乃木坂46 生写真　ビックリボン　3種コンプ　賀喜遥香",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m70319755139",
+      "seriesId": "mercari-2026-02-special48-comp",
+      "member": "大越 ひなの",
+      "price": 2999,
+      "title": "乃木坂46 生写真 スペシャル衣装48 コンプ 大越ひなの　最安値",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m73233382488",
+      "seriesId": "mercari-2026-december4-outer-skirt-comp",
+      "member": "賀喜 遥香",
+      "price": 2777,
+      "title": "乃木坂46 賀喜遥香 アウター×スカート コンプ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m88348137712",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "井上 和",
+      "price": 2200,
+      "title": "乃木坂46　井上和 デニムセットアップ　生写真 3枚コンプ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
+    {
+      "id": "m95106597137",
+      "seriesId": "mercari-2026-11-denim-setup-comp",
+      "member": "岩本 蓮加",
+      "price": 444,
+      "title": "岩本蓮加 乃木坂46 生写真 デニムセットアップ コンプ",
+      "firstSeenAt": "2027-01-02T05:58:03.073Z"
+    },
     {
       "id": "m11033148787",
       "seriesId": "mercari-2026-december4-outer-skirt-comp",
