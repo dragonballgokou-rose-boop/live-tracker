@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "updatedAt": "2027-01-02T11:12:43.438Z",
+  "updatedAt": "2027-01-02T18:01:09.425Z",
   "feeds": {
     "nogi:36749": {
       "blog": [
@@ -2512,6 +2512,12 @@
     "nogi:55397": {
       "blog": [
         {
+          "url": "https://www.nogizaka46.com/s/n46/diary/detail/105158?ima=0000&cd=MEMBER",
+          "title": "神奈川県警第三交通機動隊",
+          "date": "2027-01-02T21:39:00",
+          "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202701/mobeu9evgktvkhc35B7OXo.png"
+        },
+        {
           "url": "https://www.nogizaka46.com/s/n46/diary/detail/105152?ima=0000&cd=MEMBER",
           "title": "あけましておメ〜でとうございます🐑⸒⸒‎",
           "date": "2027-01-01T21:14:00",
@@ -2594,12 +2600,6 @@
           "title": "てれぱん屋さん",
           "date": "2026-09-10T20:55:00",
           "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202609/mobesgjyw.png"
-        },
-        {
-          "url": "https://www.nogizaka46.com/s/n46/diary/detail/104791?ima=0000&cd=MEMBER",
-          "title": "夢中で駆け抜けた日々",
-          "date": "2026-08-25T20:47:00",
-          "thumbnail": "https://www.nogizaka46.com/files/46/diary/n46/MEMBER/moblog/202608/moblq0Tun.png"
         }
       ],
       "schedule": [
@@ -5635,7 +5635,7 @@
       ],
       "schedule": [],
       "errors": [
-        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/58: 0 items (sched-html, 37129b) | /s/s46/api/list/schedule: HTTP 404"
+        "schedule: /s/s46/api/list/schedule: HTTP 404 | /s/s46/api/list/schedule: HTTP 404 | /s/s46/artist/58: 0 items (sched-html, 36464b) | /s/s46/api/list/schedule: HTTP 404"
       ],
       "profile": {
         "birthday": "2000-01-02",
