@@ -190,7 +190,29 @@ console.log('ok');
   assert.equal(rankAll([card([two, two])])[0].mends, true); assert.equal(rankAll([card([two, '[①]自身のHPを自身のHP上限の20%分回復する'])])[0].mends, false);
   const sc = { attack: 9, defense: 86, heal: 67, buff: 60, disrupt: 21 };
   assert.deepEqual(typesOf(sc, true), ['defense', 'heal']); assert.deepEqual(typesOf(sc), ['defense']);
+  // プロデュース: 強い人4人を長く強くするカードは、大きく当てるカードとも並ぶ。バフが大きいほど、長いほど上
+  const mk = (pct, turns) => card([`[①]最大アピールが最も高い味方4名を${turns}ターンの間「全力」状態にする`, '[①]ライバル4名に200%のアピールを行う'], [`※全力:アピール力が${pct}%上昇する`]);
+  const ps = rankAll([...hits, mk(50, 2), mk(50, 3), mk(100, 3)]), team = ps.slice(-3).map(r => r.raw.team);
+  assert.ok(team[0] < team[1] && team[1] < team[2]); assert.ok(ps.at(-1).score.produce > ps[10].score.produce, '頭打ちにならない');
+  // もとの値を上げる「熱中」は、ふつうの「アピール力+50%」より大きい
+  const root = card(['[①]最大アピールが最も高い味方4名を2ターンの間、自身の最大アピール50%分の上昇量を持つ「熱中」状態にする', '[①]ライバル4名に200%のアピールを行う']);
+  assert.ok(rankAll([...hits, root]).at(-1).raw.back > ps.at(-3).raw.back);
   console.log('jobs ok');
+}
+{
+  // 相手の回復を止める力は、チャレンジだけに入る
+  const { rankAll, AXES } = await import('./nogifra/score.mjs');
+  const base = Array.from({ length: 8 }, (_, i) => card([`[①]ライバル3名に${300 + i * 100}%のアピールを行う`, `[①]ライバル1名に${300 + i * 100}%のアピールを行う`]));
+  const hit = (name, def) => card([`[①]ライバル3名を100%の確率で3ターンの間「${name}」状態にし、500%のアピールを行う ※${name}:${def}`, '[①]ライバル1名に500%のアピールを行う']);
+  const r = rankAll([...base, hit('嫉妬', 'HPが回復しなくなる')]).at(-1); assert.equal(r.raw.hush, 4.5); assert.ok(r.score.hush > 0);
+  const jam = card(['[①]ライバル1名に500%のアピールを行う', '[①]ライバル1名に500%のアピールを行う'], ['ライブ開始時、自身を6ターンの間「遮音」状態にする', '※遮音:受けるアピールを40%低下、遮音状態でライバルにアピールされた場合、80%の確率でライバルを2ターン嫉妬状態にする']);
+  assert.ok(Math.abs(rankAll([...base, jam]).at(-1).raw.hush - 1.6) < 1e-9);
+  const j2 = card(['[①]ライバル1名に500%のアピールを行う', '[①]ライバル1名に500%のアピールを行う'], ['ライブ開始時、自身を6ターンの間「遮音」状態にする', '※遮音:受けるアピールが30%低下し、アピールを受けた際に50%の確率でライバルに2ターン「嫉妬」を付与する']);
+  assert.ok(Math.abs(rankAll([...base, j2]).at(-1).raw.hush - 1) < 1e-9);
+  const { MODES, JOBS } = await import('./nogifra/score.mjs');
+  assert.deepEqual(Object.entries(MODES).filter(([, w]) => 'hush' in w).map(x => x[0]), ['challenge']); assert.ok(!JSON.stringify(JOBS).includes('hush')); assert.equal(Object.values(MODES.challenge).reduce((a, b) => a + b), 100);
+  const { hushOf } = await import('./nogifra/explain.mjs'); assert.equal(hushOf([{ side: 'self', props: [{ jam: 1 }] }]).who, ''); assert.equal(hushOf([{ side: 'rival', props: [{ noHeal: false }] }]), null);
+  console.log('hush ok');
 }
 
 // 「MV」は題名から離す

@@ -358,6 +358,13 @@ function peaks(lines) {
   return [...out.values()].sort((a, b) => b.x - a.x);
 }
 
+/** 相手の回復を止める効果（「嫉妬」を付ける、受けると返す）。チャレンジは相手の回復が多いので、使い方に出す（遊んでいる人の話、2027年1月） */
+export function hushOf(lines) {
+  const direct = lines.filter(l => l.side === 'rival' && l.props?.some(p => p.noHeal)).sort((a, b) => (b.n || 1) * (b.turns || 1) - (a.n || 1) * (a.turns || 1))[0];
+  if (direct) return { who: direct.n > 1 ? `相手${direct.n}人` : '相手', turns: direct.turns || 0 };
+  return lines.some(l => l.side === 'self' && l.props?.some(p => p.jam)) ? { who: '', turns: 0 } : null;
+}
+
 /** 使い方の1〜2文。効果から決まった形で作り、言えることが無ければ空 */
 export function tipOf(lines, types) {
   const out = [], [t] = types, sk = lines.filter(l => l.place !== 3);
@@ -412,7 +419,8 @@ export function tipOf(lines, types) {
   const first = out.filter(Boolean);
   if (types[1]) { const n = out.length; say[types[1]]?.(); first.push(...out.slice(n, n + 1).filter(Boolean)); }
   else if (t !== 'attack') { const a = peaks(lines).find(x => x.mate === 'buff'); if (t === 'buff' && a) first.push(`${a.k}使うと、スキル${a.place}のアピールも${a.x}倍です。`.replace('から使う', 'から使う')); }
-  return hp(first.slice(0, 3).join(''));
+  const h = hushOf(lines);
+  return hp(first.slice(0, 3).join('') + (!h ? '' : h.who ? `チャレンジでは、${h.who}の回復を止められるのも強みです。` : 'チャレンジでは、アピールしてきた相手の回復を止められるのも強みです。'));
 }
 
 /**
@@ -454,7 +462,8 @@ export function usesOf(lines, types) {
   };
   all.push(...say[t]().slice(0, 3), ...(types[1] ? say[types[1]]().slice(0, 2) : []));
   const rows = all.map(([i, a, n, b]) => [i, tidy(a), n, b]);
-  return rows.some(r => NEVER.test(r.join())) ? [] : rows.slice(0, 4);
+  const h = hushOf(lines), last = h && ['stop', h.who ? `${h.who}の回復を止める` : 'アピールされると相手の回復を止める', '', 'チャレンジで効く'], out = rows.filter(r => !h?.who || !/を回復できなくする$/.test(r[1]));
+  return rows.some(r => NEVER.test(r.join())) ? [] : last ? [...out.slice(0, 3), last] : rows.slice(0, 4);
 }
 
 const PLAIN = { 落胆: '動けない', 転倒: '動けない', 雑音: 'スキルを使えない', 嫉妬: '回復できない', 空腹: '受けるアピールが増え、アピール力が下がる', 不調: 'アピール力と会心率が下がる', 緊張: 'アピール力とディフェンスが下がる' };
