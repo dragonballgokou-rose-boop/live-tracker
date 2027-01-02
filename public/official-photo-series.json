@@ -1,13 +1,29 @@
 {
-  "checkedAt": "2027-01-01T01:59:23.287Z",
+  "checkedAt": "2027-01-02T02:07:58.324Z",
   "note": "乃木坂46 OFFICIAL WEB SHOP の公開ページ（サインインなし）で確認した生写真シリーズ。",
   "sources": [
     "https://www.nogizaka46shop.com/category/2",
     "https://www.nogizaka46shop.com/category/4"
   ],
-  "requests": 77,
+  "requests": 79,
   "errors": [],
   "series": [
+    {
+      "categoryId": "997",
+      "name": "【WebShop 限定】2027年1月ランダム生写真5枚セット",
+      "parentName": "生写真",
+      "url": "https://www.nogizaka46shop.com/category/997",
+      "yearMonth": "2027-01",
+      "ended": false,
+      "productCount": 1,
+      "members": [],
+      "sampleProducts": [
+        {
+          "name": "【予約商品】2027年1月月間ランダム生写真5枚セット/干支 未 &yen;1,200 (税込)",
+          "url": "https://www.nogizaka46shop.com/product/16665"
+        }
+      ]
+    },
     {
       "categoryId": "973",
       "name": "【WebShop 限定】2026年12月ランダム生写真5枚セット",
@@ -655,19 +671,25 @@
         "appSeriesId": "13th-birthday-tshirt",
         "label": "13th BDライブTシャツ",
         "official": null
-      },
-      {
-        "appSeriesId": "12th-birthday-anniv",
-        "label": "12周年記念",
-        "official": null
-      },
-      {
-        "appSeriesId": "12th-birthday-animal",
-        "label": "アニマルルームウェア",
-        "official": null
       }
     ],
     "missingInApp": [
+      {
+        "categoryId": "997",
+        "name": "【WebShop 限定】2027年1月ランダム生写真5枚セット",
+        "parentName": "生写真",
+        "url": "https://www.nogizaka46shop.com/category/997",
+        "yearMonth": "2027-01",
+        "ended": false,
+        "productCount": 1,
+        "members": [],
+        "sampleProducts": [
+          {
+            "name": "【予約商品】2027年1月月間ランダム生写真5枚セット/干支 未 &yen;1,200 (税込)",
+            "url": "https://www.nogizaka46shop.com/product/16665"
+          }
+        ]
+      },
       {
         "categoryId": "973",
         "name": "【WebShop 限定】2026年12月ランダム生写真5枚セット",
